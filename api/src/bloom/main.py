@@ -1,0 +1,66 @@
+import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+import psycopg
+from fastapi import FastAPI
+from fastapi.responses import JSONResponse
+from psycopg_pool import AsyncConnectionPool, PoolTimeout
+from pydantic import BaseModel
+
+from bloom.settings import Settings
+
+log = logging.getLogger(__name__)
+
+
+class Status(BaseModel):
+    status: str
+
+
+class Version(BaseModel):
+    git_commit: str
+    image_digest: str | None
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or Settings()
+    pool = AsyncConnectionPool(
+        settings.database_url,
+        min_size=1,
+        max_size=5,
+        open=False,
+        kwargs={"connect_timeout": 5},
+    )
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        await pool.open(wait=False)
+        try:
+            yield
+        finally:
+            await pool.close()
+
+    app = FastAPI(title="Bloom", lifespan=lifespan)
+
+    @app.get("/health", response_model=Status)
+    async def health() -> Status:
+        return Status(status="ok")
+
+    @app.get("/ready", response_model=Status, responses={503: {"model": Status}})
+    async def ready() -> Status | JSONResponse:
+        try:
+            async with pool.connection(timeout=2) as conn:
+                await conn.execute("select 1")
+        except (psycopg.Error, PoolTimeout):
+            log.exception("database not reachable")
+            return JSONResponse(Status(status="unavailable").model_dump(), status_code=503)
+        return Status(status="ok")
+
+    @app.get("/version", response_model=Version)
+    async def version() -> Version:
+        return Version(git_commit=settings.git_commit, image_digest=settings.image_digest)
+
+    return app
+
+
+app = create_app()
