@@ -21,6 +21,10 @@ tenant_id=$(az account show --query tenantId -o tsv)
 az group create --name "$RESOURCE_GROUP" --location "$LOCATION" --tags project=bloom --output none
 scope=$(az group show --name "$RESOURCE_GROUP" --query id -o tsv)
 
+# GitHub signs its tokens with a subject that carries the owner and repository ids, so a
+# renamed or recreated repository cannot reuse this trust.
+SUBJECT_PREFIX=$(gh api "repos/$REPO/actions/oidc/customization/sub" --jq .sub_claim_prefix)
+
 # Prints the service principal id of an app that GitHub can sign in as from one subject.
 github_identity() {
   local name=$1 subject=$2 app_id sp_id
@@ -32,13 +36,19 @@ github_identity() {
   if [ -z "$sp_id" ]; then
     sp_id=$(az ad sp create --id "$app_id" --query id -o tsv)
   fi
-  if [ -z "$(az ad app federated-credential list --id "$app_id" --query "[?name=='github'].name" -o tsv)" ]; then
-    az ad app federated-credential create --id "$app_id" --output none --parameters "{
-      \"name\": \"github\",
-      \"issuer\": \"https://token.actions.githubusercontent.com\",
-      \"subject\": \"$subject\",
-      \"audiences\": [\"api://AzureADTokenExchange\"]
-    }"
+  local credential="{
+    \"name\": \"github\",
+    \"issuer\": \"https://token.actions.githubusercontent.com\",
+    \"subject\": \"$subject\",
+    \"audiences\": [\"api://AzureADTokenExchange\"]
+  }"
+  local current
+  current=$(az ad app federated-credential list --id "$app_id" --query "[?name=='github'].subject" -o tsv)
+  if [ -z "$current" ]; then
+    az ad app federated-credential create --id "$app_id" --output none --parameters "$credential"
+  elif [ "$current" != "$subject" ]; then
+    az ad app federated-credential update --id "$app_id" --federated-credential-id github \
+      --output none --parameters "$credential"
   fi
   echo "$app_id $sp_id"
 }
@@ -68,12 +78,12 @@ if [ -z "$(az role definition list --name "$WHAT_IF_ROLE" --custom-role-only tru
   done
 fi
 
-plan=$(github_identity github-bloom-plan "repo:$REPO:pull_request")
+plan=$(github_identity github-bloom-plan "$SUBJECT_PREFIX:pull_request")
 read -r plan_app_id plan_sp_id <<<"$plan"
 grant "$plan_sp_id" Reader
 grant "$plan_sp_id" "$WHAT_IF_ROLE"
 
-deploy=$(github_identity github-bloom-deploy "repo:$REPO:ref:refs/heads/main")
+deploy=$(github_identity github-bloom-deploy "$SUBJECT_PREFIX:ref:refs/heads/main")
 read -r deploy_app_id deploy_sp_id <<<"$deploy"
 grant "$deploy_sp_id" Contributor
 grant "$deploy_sp_id" "Role Based Access Control Administrator" "\
