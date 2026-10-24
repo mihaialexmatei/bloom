@@ -1,3 +1,4 @@
+import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -49,9 +50,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/ready", response_model=Status, responses={503: {"model": Status}})
     async def ready() -> Status | JSONResponse:
         try:
-            async with pool.connection(timeout=2) as conn:
+            # A hung server answers 503 after about 13 s: psycopg spends up to 10 s
+            # cancelling the timed-out query. Without the deadline it would wait forever.
+            async with asyncio.timeout(3), pool.connection(timeout=2) as conn:
                 await conn.execute("select 1")
-        except (psycopg.Error, PoolTimeout):
+        except (psycopg.Error, PoolTimeout, TimeoutError):
             log.exception("database not reachable")
             return JSONResponse(Status(status="unavailable").model_dump(), status_code=503)
         return Status(status="ok")
