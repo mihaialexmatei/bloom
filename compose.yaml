@@ -18,6 +18,7 @@ services:
 
   api:
     build: ./api
+    restart: unless-stopped
     environment:
       BLOOM_DATABASE_URL: postgresql://bloom@db:5432/bloom
     ports:
