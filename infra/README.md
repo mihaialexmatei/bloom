@@ -1,0 +1,47 @@
+# Infrastructure
+
+Bicep for Bloom's single Azure environment, in resource group `rg-bloom` (Poland Central).
+
+| File | Creates |
+|---|---|
+| `main.bicep` | The API's managed identity, a monthly budget, and the modules below |
+| `modules/monitoring.bicep` | Log Analytics workspace (30 days, 1 GB/day cap) |
+| `modules/registry.bicep` | Container Registry Basic, no admin user; AcrPull for the API identity |
+| `modules/openai.bicep` | Azure OpenAI with key auth off, the model deployments (EU Data Zone); OpenAI User for the API identity |
+| `modules/postgres.bicep` | PostgreSQL 17 Flexible Server B1ms, Entra sign-in only, pgvector allowed, database `bloom` |
+| `modules/environment.bicep` | Container Apps environment (consumption) that sends logs to the workspace |
+| `main.bicepparam` | The values: Postgres admin, models, budget |
+
+The Container App itself arrives with the release pipeline, which builds the image first.
+
+## How changes are applied
+
+Nothing is deployed from a laptop. A pull request that touches `infra/` runs `infra.yml`:
+
+1. **build**: lint and compile, no Azure access.
+2. **what-if**: runs after approval of the `azure-plan` environment and lists what would change in
+   the job summary.
+
+Merging to `main` runs **deploy** with the same template.
+
+GitHub signs in to Azure with a federated credential (OIDC), so no Azure secret is stored in
+GitHub. That identity is Contributor on `rg-bloom` only, and may grant only AcrPull, Cognitive
+Services OpenAI User and Storage Blob Data Contributor.
+
+## First-time setup
+
+The deploy identity cannot create itself. The subscription owner runs this once, with `az`
+signed in to the Azure for Students subscription and `gh` signed in as the repository owner:
+
+```sh
+bash infra/bootstrap.sh
+```
+
+It is safe to re-run.
+
+## Check locally
+
+```sh
+az bicep lint --file infra/main.bicep
+az bicep build-params --file infra/main.bicepparam --stdout > /dev/null
+```
