@@ -33,6 +33,35 @@
     .sky-bottom { stop-color: var(--sky-bottom); }
     .sky-top, .sky-bottom { transition: --sky-top var(--calm), --sky-bottom var(--calm); }
 
+    .scene .s, .scene .t { opacity: 0; transition: opacity var(--calm); }
+    [data-season="spring"] .s-spring, [data-season="summer"] .s-summer,
+    [data-season="autumn"] .s-autumn, [data-season="winter"] .s-winter,
+    [data-time="morning"] .t-morning, [data-time="day"] .t-day,
+    [data-time="evening"] .t-evening, [data-time="night"] .t-night { opacity: 1; }
+    .scene .fall, .scene .snow, .scene .glide, .scene .drift, .scene .twinkle, .scene .flutter { transform-box: fill-box; }
+    .fall { animation: fall 11s linear infinite; }
+    .snow { animation: snow 14s linear infinite; }
+    .glide { animation: glide 40s linear infinite; }
+    .drift { animation: drift 60s ease-in-out infinite alternate; }
+    .twinkle { animation: twinkle 4s ease-in-out infinite; }
+    .flutter { animation: flutter 3s ease-in-out infinite alternate; }
+    @keyframes fall {
+      0% { transform: translate(0, -30px) rotate(0); opacity: 0; }
+      10%, 80% { opacity: 1; }
+      100% { transform: translate(-60px, 110px) rotate(200deg); opacity: 0; }
+    }
+    @keyframes snow {
+      0% { transform: translate(0, -40px); opacity: 0; }
+      10%, 85% { opacity: 1; }
+      100% { transform: translate(-20px, 150px); opacity: 0; }
+    }
+    @keyframes glide { from { transform: translateX(-200px); } to { transform: translateX(600px); } }
+    @keyframes drift { from { transform: translateX(0); } to { transform: translateX(160px); } }
+    @keyframes twinkle { 50% { opacity: 0.35; } }
+    @keyframes flutter { to { transform: translate(-8px, -6px) rotate(-6deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .scene * { animation: none !important; }
+    }
     .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
     .greeting h1 { color: var(--ink); }
     .greeting p { color: var(--ink); }
@@ -61,8 +90,8 @@
     .kicker { font-size: var(--step--1); color: var(--ink-soft); margin-bottom: var(--space-2); }
 
     .idea {
-      position: relative; padding: var(--space-4) var(--space-4) var(--space-3);
-      background: color-mix(in srgb, var(--petal) 45%, var(--paper));
+      position: relative; padding: var(--space-4);
+      background: color-mix(in srgb, var(--petal) var(--card-tint), var(--paper));
       border-radius: var(--radius-soft); rotate: -0.6deg;
     }
     .idea::before {
@@ -76,9 +105,6 @@
       border-radius: 999px; border: 2px solid var(--line); color: var(--ink); background: transparent;
     }
     .actions .yes { background: var(--leaf); color: #1d2620; }
-    details { margin-top: var(--space-3); }
-    summary { cursor: pointer; font-family: var(--font-hand); color: var(--ink-soft); }
-    details ul { margin: var(--space-2) 0 0; padding-left: 1.2rem; color: var(--ink-soft); font-size: var(--step--1); }
 
     .answer .question { font-family: var(--font-hand); font-size: var(--step-1); margin-bottom: var(--space-2); }
     .answer .reply { display: grid; gap: var(--space-2); }
@@ -121,8 +147,50 @@
       </defs>
       <rect width="1600" height="240" fill="url(#sky)"/>
       <circle cx="1010" cy="70" r="28" fill="var(--sun)" filter="url(#wobble)"/>
+      <g class="t t-night" fill="var(--sun)">
+        <path class="twinkle" d="M300 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+        <path class="twinkle" style="animation-delay:-1.5s" d="M520 80 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>
+        <path class="twinkle" style="animation-delay:-3s" d="M1240 36 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+        <path class="twinkle" style="animation-delay:-2.2s" d="M1420 90 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>
+        <circle cx="1024" cy="62" r="24" fill="var(--sky-top)"/>
+      </g>
+      <g class="t t-day" fill="#fff" opacity="0.75" filter="url(#wobble)">
+        <path class="drift" d="M380 70 c0 -14 20 -18 28 -8 c6 -14 30 -12 32 4 c14 0 16 18 2 20 h-58 c-14 0 -16 -16 -4 -16z"/>
+      </g>
+      <g class="t t-morning t-evening" stroke="var(--line)" stroke-width="2" fill="none" stroke-linecap="round">
+        <path class="glide" d="M660 64 q7 -7 14 0 q7 -7 14 0"/>
+        <path class="glide" style="animation-delay:-6s" d="M700 84 q5 -5 10 0 q5 -5 10 0"/>
+      </g>
       <path d="M0 165 C240 125 480 150 720 158 S1200 118 1600 150 V240 H0Z" fill="var(--hill-far)" filter="url(#wobble)"/>
       <path d="M0 200 C300 175 600 212 900 196 S1400 172 1600 190 V240 H0Z" fill="var(--hill-near)" filter="url(#wobble)"/>
+      <g class="s s-spring" stroke="var(--line)" stroke-width="2" stroke-linecap="round" filter="url(#wobble)">
+        <path d="M1190 206 v-20 M1222 208 v-24 M1222 196 q8 -2 10 -10" fill="none"/>
+        <path d="M1182 172 l4 5 4 -5 4 5 4 -5 c0 9 -3 14 -8 14 c-5 0 -8 -5 -8 -14z M1214 168 l4 5 4 -5 4 5 4 -5 c0 9 -3 14 -8 14 c-5 0 -8 -5 -8 -14z" fill="var(--petal)"/>
+        <path class="flutter" d="M1320 110 c-10 -12 -14 4 0 2 c14 2 10 -14 0 -2z" fill="var(--sun)"/>
+      </g>
+      <g class="s s-summer" stroke="var(--line)" stroke-width="2" stroke-linecap="round" filter="url(#wobble)">
+        <path d="M1210 210 v-40" fill="none"/>
+        <g fill="var(--petal)"><circle cx="1210" cy="160" r="7"/><circle cx="1222" cy="168" r="7"/><circle cx="1198" cy="168" r="7"/><circle cx="1204" cy="180" r="7"/><circle cx="1216" cy="180" r="7"/></g>
+        <circle cx="1210" cy="171" r="7" fill="#8a6a3f"/>
+      </g>
+      <g class="s s-autumn" stroke="var(--line)" stroke-width="2" stroke-linecap="round" filter="url(#wobble)">
+        <path d="M1340 162 v-30 M1340 142 l-10 -8 M1340 138 l9 -9" fill="none"/>
+        <circle cx="1330" cy="122" r="14" fill="var(--petal)"/><circle cx="1350" cy="118" r="13" fill="var(--leaf)"/><circle cx="1340" cy="106" r="12" fill="var(--petal)"/>
+        <path d="M1170 208 v-10 M1158 198 q12 -18 24 0z" fill="var(--petal)"/>
+        <path class="fall" d="M1300 100 c4 -6 10 -6 12 0 c-2 6 -8 6 -12 0z" fill="var(--leaf)"/>
+        <path class="fall" style="animation-delay:-4s; animation-duration:13s" d="M1360 96 c4 -6 10 -6 12 0 c-2 6 -8 6 -12 0z" fill="var(--petal)"/>
+        <path class="fall" style="animation-delay:-8s; animation-duration:15s" d="M1240 110 c4 -6 10 -6 12 0 c-2 6 -8 6 -12 0z" fill="var(--leaf)"/>
+      </g>
+      <g class="s s-winter" stroke-linecap="round" filter="url(#wobble)">
+        <path d="M0 165 C240 125 480 150 720 158 S1200 118 1600 150" fill="none" stroke="#fff" stroke-width="5" opacity="0.85"/>
+        <path d="M1340 160 v-34 M1340 140 l-12 -10 M1340 134 l10 -12 M1334 130 l-6 -8" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <g fill="#fff" stroke="var(--line)" stroke-width="1">
+          <circle class="snow" cx="1180" cy="60" r="3"/>
+          <circle class="snow" style="animation-delay:-5s" cx="1280" cy="40" r="2.5"/>
+          <circle class="snow" style="animation-delay:-9s" cx="1400" cy="70" r="3"/>
+          <circle class="snow" style="animation-delay:-3s" cx="420" cy="50" r="2.5"/>
+        </g>
+      </g>
       <g transform="translate(980 0)">
         <g stroke="var(--line)" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#wobble)">
           <path d="M118 200 C116 186 122 176 120 165"/>
@@ -167,21 +235,12 @@
 
     <main>
       <section class="idea" aria-labelledby="idea-title">
-        <p class="kicker">A small idea from Bloom</p>
         <h2 id="idea-title">A slow walk before dinner?</h2>
         <p>You've had three long study days in a row. Twenty minutes outside often makes the evening feel lighter. No pressure, it's just an idea.</p>
         <div class="actions">
           <button class="yes" type="button">Sounds nice</button>
           <button type="button">Not today</button>
         </div>
-        <details>
-          <summary>Why am I seeing this?</summary>
-          <ul>
-            <li>Rule "long study streak" matched: more than 6 hours of study on 3 days.</li>
-            <li>You turned on evening ideas, and it is outside your quiet hours.</li>
-            <li>This is your first idea today; Bloom sends at most two.</li>
-          </ul>
-        </details>
       </section>
 
       <section class="answer" aria-labelledby="answer-title">
