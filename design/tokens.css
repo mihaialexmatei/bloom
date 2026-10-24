@@ -1,0 +1,86 @@
+/* Bloom design tokens. Time of day sets light and sky, season sets the accents. */
+
+@property --sky-top { syntax: "<color>"; inherits: true; initial-value: #cfe3f0; }
+@property --sky-bottom { syntax: "<color>"; inherits: true; initial-value: #eef5ea; }
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #f1f6ef; }
+
+:root {
+  --font-hand: "Shantell Sans", "Comic Neue", cursive;
+  --font-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: 1.75rem;
+  --step-3: 2.5rem;
+
+  --space-1: 0.375rem;
+  --space-2: 0.75rem;
+  --space-3: 1.25rem;
+  --space-4: 2rem;
+  --space-5: 3.25rem;
+
+  --radius-soft: 1.1rem 1.4rem 1rem 1.6rem;
+  --wobble: url(#wobble);
+  --calm: 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --paper: #f1f6ef;
+  --ink: #2f3b35;
+  --ink-soft: #5b6b62;
+  --line: #2f3b35;
+  --sky-top: #cfe3f0;
+  --sky-bottom: #eef5ea;
+  --hill-far: #bcd6b4;
+  --hill-near: #9cc29a;
+  --sun: #f6d58e;
+
+  --leaf: #8cc49a;
+  --petal: #f4b6c8;
+  --petal-ink: #7a3550;
+}
+
+/* Time of day */
+[data-time="morning"] {
+  --paper: #f1f6ef;
+  --sky-top: #cfe3f0;
+  --sky-bottom: #f7e7d4;
+  --sun: #f6d58e;
+}
+[data-time="day"] {
+  --paper: #f6f9f1;
+  --sky-top: #a9d3ee;
+  --sky-bottom: #e4f1f7;
+  --sun: #f8dc7a;
+}
+[data-time="evening"] {
+  --paper: #f5ebe6;
+  --ink: #3b2f3f;
+  --ink-soft: #6c5a69;
+  --line: #3b2f3f;
+  --sky-top: #b8a6d9;
+  --sky-bottom: #f2c4b3;
+  --hill-far: #b9a7b9;
+  --hill-near: #8f8199;
+  --sun: #f4a98c;
+}
+[data-time="night"] {
+  --paper: #1f2433;
+  --ink: #e9e7f5;
+  --ink-soft: #b4b2c9;
+  --line: #c9c6e2;
+  --sky-top: #1a1f33;
+  --sky-bottom: #36406a;
+  --hill-far: #3c4670;
+  --hill-near: #2b3354;
+  --sun: #e8e3c6;
+}
+
+/* Season */
+[data-season="spring"] { --leaf: #8cc49a; --petal: #f4b6c8; }
+[data-season="summer"] { --leaf: #6fb59a; --petal: #f7c873; }
+[data-season="autumn"] { --leaf: #c9a15e; --petal: #e7a98c; }
+[data-season="winter"] { --leaf: #9fb7c9; --petal: #cdbfe8; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --calm: 0s; }
+}

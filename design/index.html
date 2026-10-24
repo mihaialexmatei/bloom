@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom style lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Shantell+Sans:wght,INFM@400..700,0..100&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    html[data-time="night"] { color-scheme: dark; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: var(--step-0)/1.55 var(--font-body);
+      transition: --paper var(--calm), color var(--calm);
+    }
+    h1, h2, h3 { font-family: var(--font-hand); font-weight: 600; line-height: 1.2; margin: 0; }
+    h1 { font-size: var(--step-3); font-variation-settings: "INFM" 60; }
+    h2 { font-size: var(--step-2); font-variation-settings: "INFM" 40; }
+    h3 { font-size: var(--step-1); }
+    p { margin: 0; max-width: 64ch; }
+    :focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
+
+    .scene { position: relative; height: 15rem; overflow: hidden; }
+    .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .scene .greeting { position: absolute; left: 0; right: 0; bottom: var(--space-3); }
+    .sky-top { stop-color: var(--sky-top); }
+    .sky-bottom { stop-color: var(--sky-bottom); }
+    .sky-top, .sky-bottom { transition: --sky-top var(--calm), --sky-bottom var(--calm); }
+
+    .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
+    .greeting h1 { color: var(--ink); }
+    .greeting p { color: var(--ink); }
+
+    .dial {
+      display: flex; flex-wrap: wrap; gap: var(--space-3);
+      padding: var(--space-3) 0; border-bottom: 2px dashed color-mix(in srgb, var(--line) 30%, transparent);
+    }
+    .dial fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: var(--space-1); flex-wrap: wrap; align-items: center; }
+    .dial legend { font-size: var(--step--1); color: var(--ink-soft); padding: 0 0 var(--space-1); width: 100%; }
+    .dial label { cursor: pointer; }
+    .dial input { position: absolute; opacity: 0; pointer-events: none; }
+    .dial span {
+      display: inline-block; padding: 0.2rem 0.75rem; border-radius: 999px;
+      border: 2px solid color-mix(in srgb, var(--line) 35%, transparent);
+      font-family: var(--font-hand); font-size: var(--step--1);
+    }
+    .dial input:checked + span { background: var(--leaf); border-color: var(--line); color: #1d2620; }
+    .dial input:focus-visible + span { outline: 3px dashed var(--ink); outline-offset: 2px; }
+    .dial button {
+      font: inherit; font-family: var(--font-hand); font-size: var(--step--1); color: inherit;
+      background: none; border: 2px dashed var(--line); border-radius: 999px; padding: 0.2rem 0.75rem; cursor: pointer;
+    }
+
+    main { display: grid; gap: var(--space-5); padding: var(--space-4) 0 var(--space-5); }
+    .kicker { font-size: var(--step--1); color: var(--ink-soft); margin-bottom: var(--space-2); }
+
+    .idea {
+      position: relative; padding: var(--space-4) var(--space-4) var(--space-3);
+      background: color-mix(in srgb, var(--petal) 45%, var(--paper));
+      border-radius: var(--radius-soft); rotate: -0.6deg;
+    }
+    .idea::before {
+      content: ""; position: absolute; inset: 0; border: 2.5px solid var(--line);
+      border-radius: inherit; filter: var(--wobble); pointer-events: none;
+    }
+    .idea h2 { margin-bottom: var(--space-2); }
+    .actions { display: flex; gap: var(--space-2); margin-top: var(--space-3); flex-wrap: wrap; }
+    .actions button {
+      font: 600 var(--step-0) var(--font-hand); padding: 0.45rem 1.1rem; cursor: pointer;
+      border-radius: 999px; border: 2px solid var(--line); color: var(--ink); background: transparent;
+    }
+    .actions .yes { background: var(--leaf); color: #1d2620; }
+    details { margin-top: var(--space-3); }
+    summary { cursor: pointer; font-family: var(--font-hand); color: var(--ink-soft); }
+    details ul { margin: var(--space-2) 0 0; padding-left: 1.2rem; color: var(--ink-soft); font-size: var(--step--1); }
+
+    .answer .question { font-family: var(--font-hand); font-size: var(--step-1); margin-bottom: var(--space-2); }
+    .answer .reply { display: grid; gap: var(--space-2); }
+    .vine { list-style: none; margin: var(--space-3) 0 0; padding: 0 0 0 1.6rem; position: relative; }
+    .vine::before {
+      content: ""; position: absolute; left: 0.45rem; top: 0.4rem; bottom: 0.4rem;
+      border-left: 2.5px solid var(--leaf); filter: var(--wobble);
+    }
+    .vine li { position: relative; padding: 0 0 var(--space-2); font-size: var(--step--1); }
+    .vine li::before {
+      content: ""; position: absolute; left: -1.55rem; top: 0.3rem; width: 0.8rem; height: 0.55rem;
+      background: var(--leaf); border-radius: 0 100% 0 100%; border: 1.5px solid var(--line);
+    }
+    .vine b { font-family: var(--font-hand); font-weight: 600; color: var(--ink); }
+    .vine span { color: var(--ink-soft); }
+
+    .meal { display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-3); align-items: start; }
+    .meal svg { width: 7rem; height: 7rem; }
+    .meal h3 { margin-bottom: var(--space-1); }
+    .chips { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-2) 0; padding: 0; list-style: none; }
+    .chips li {
+      font-size: var(--step--1); padding: 0.1rem 0.6rem; border-radius: 0.6rem 0.9rem 0.7rem 0.8rem;
+      background: color-mix(in srgb, var(--petal) 60%, var(--paper)); color: var(--ink);
+    }
+    .meal .note { font-size: var(--step--1); color: var(--ink-soft); }
+    @media (max-width: 30rem) { .meal { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+  </svg>
+
+  <header class="scene">
+    <svg viewBox="0 0 1600 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop class="sky-top" offset="0"/><stop class="sky-bottom" offset="1"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="240" fill="url(#sky)"/>
+      <circle cx="1010" cy="70" r="28" fill="var(--sun)" filter="url(#wobble)"/>
+      <path d="M0 165 C240 125 480 150 720 158 S1200 118 1600 150 V240 H0Z" fill="var(--hill-far)" filter="url(#wobble)"/>
+      <path d="M0 200 C300 175 600 212 900 196 S1400 172 1600 190 V240 H0Z" fill="var(--hill-near)" filter="url(#wobble)"/>
+      <g transform="translate(980 0)">
+        <g stroke="var(--line)" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#wobble)">
+          <path d="M118 200 C116 186 122 176 120 165"/>
+          <path d="M120 184 C110 180 104 174 102 168"/>
+        </g>
+        <g fill="var(--petal)" stroke="var(--line)" stroke-width="2" filter="url(#wobble)">
+          <circle cx="112" cy="158" r="8"/><circle cx="128" cy="158" r="8"/>
+          <circle cx="120" cy="150" r="8"/><circle cx="120" cy="166" r="8"/>
+          <circle cx="120" cy="158" r="5" fill="var(--sun)"/>
+        </g>
+      </g>
+    </svg>
+    <div class="greeting wrap">
+      <h1 id="greeting">Good evening, Ada</h1>
+      <p id="weather">A soft autumn evening in Kortrijk.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <form class="dial" aria-label="Preview settings">
+      <fieldset>
+        <legend>Time of day</legend>
+        <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+        <label><input type="radio" name="time" value="day"><span>Day</span></label>
+        <label><input type="radio" name="time" value="evening" checked><span>Evening</span></label>
+        <label><input type="radio" name="time" value="night"><span>Night</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Season</legend>
+        <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+        <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+        <label><input type="radio" name="season" value="autumn" checked><span>Autumn</span></label>
+        <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Region</legend>
+        <label><input type="radio" name="region" value="kortrijk" checked><span>Kortrijk</span></label>
+        <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+        <button type="button" id="now">Use right now</button>
+      </fieldset>
+    </form>
+
+    <main>
+      <section class="idea" aria-labelledby="idea-title">
+        <p class="kicker">A small idea from Bloom</p>
+        <h2 id="idea-title">A slow walk before dinner?</h2>
+        <p>You've had three long study days in a row. Twenty minutes outside often makes the evening feel lighter. No pressure, it's just an idea.</p>
+        <div class="actions">
+          <button class="yes" type="button">Sounds nice</button>
+          <button type="button">Not today</button>
+        </div>
+        <details>
+          <summary>Why am I seeing this?</summary>
+          <ul>
+            <li>Rule "long study streak" matched: more than 6 hours of study on 3 days.</li>
+            <li>You turned on evening ideas, and it is outside your quiet hours.</li>
+            <li>This is your first idea today; Bloom sends at most two.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="answer" aria-labelledby="answer-title">
+        <h2 id="answer-title" class="kicker">You asked</h2>
+        <p class="question">Can I still go running after a bad night's sleep?</p>
+        <div class="reply">
+          <p>Yes, an easy run is fine for most people. Keep it short and at a pace where you can still talk, and skip the hard intervals until you've slept well again.</p>
+          <p>If you feel dizzy or unusually tired, rest today. That counts as training too.</p>
+        </div>
+        <ol class="vine" aria-label="How Bloom got to this answer">
+          <li><b>Understood the question</b> <span>training after poor sleep, no medical warning signs</span></li>
+          <li><b>Picked sources</b> <span>2 of 6 matched: the national sleep guideline, a sports-medicine overview</span></li>
+          <li><b>Wrote the answer</b> <span>every claim points to one of those sources</span></li>
+          <li><b>Checked the tone</b> <span>no pressure words, no diet talk</span></li>
+        </ol>
+      </section>
+
+      <section class="meal" aria-labelledby="meal-title">
+        <svg viewBox="0 0 112 112" aria-hidden="true">
+          <g stroke="var(--line)" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#wobble)">
+            <path d="M14 56 H98 C98 82 80 98 56 98 C32 98 14 82 14 56Z" fill="var(--petal)"/>
+            <path d="M40 40 C36 32 44 28 40 20"/><path d="M56 40 C52 32 60 28 56 18"/><path d="M72 40 C68 32 76 28 72 20"/>
+          </g>
+        </svg>
+        <div>
+          <p class="kicker">Something warm for this week</p>
+          <h3 id="meal-title">Pumpkin and red lentil soup</h3>
+          <p id="meal-text">Cheap, filling and in season. Makes four bowls, so tomorrow's lunch is sorted.</p>
+          <ul class="chips" id="meal-chips"></ul>
+          <p class="note">Room for a treat on the side is part of the plan.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="lab.js"></script>
+</body>
+</html>
