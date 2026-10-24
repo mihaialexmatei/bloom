@@ -12,6 +12,30 @@ coaching. ChatGPT / Claude over MCP is an add-on.
   Open `diagrams/index.html` through any static server, for example
   `python3 -m http.server 8765 --directory diagrams`.
 
+- `api/`: the FastAPI service (Python 3.13, uv). SQL migrations live in `api/src/bloom/migrations/`,
+  numbered, and are never edited once applied (the runner refuses a changed checksum).
+- `compose.yaml`: local Postgres 17 + pgvector and the API.
+
+## Develop
+
+```sh
+docker compose up -d db                     # local database on 127.0.0.1:5432
+cd api && uv sync
+uv run pytest                               # creates and migrates a fresh bloom_test database
+uv run ruff check && uv run ruff format --check && uv run mypy src tests
+docker compose up -d --build api            # API on http://127.0.0.1:8000
+```
+
+`/health` is liveness (no database), `/ready` checks the database, `/version` reports the build.
+
+## Verification
+
+1. `cd api && uv run ruff check && uv run ruff format --check && uv run mypy src tests && uv run pytest`
+2. `docker compose up -d --build`, then `curl` `/health`, `/ready` and `/version` on port 8000:
+   all 200. `/version` reports `dev` locally; CI and deploys bake the commit in with
+   `--build-arg GIT_COMMIT=<sha>`.
+3. Stop the database (`docker compose stop db`): `/ready` must return 503 while `/health` stays 200.
+
 ## Accounts (do not mix them)
 
 - **GitHub:** `mihaialexmatei`, personal repository (not the `howest-mct` org). Commit author is set
