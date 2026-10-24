@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# One-time setup that CI cannot do for itself: the resource group, the identity GitHub Actions
-# deploys with, its permissions, and the repository variables and environment that use it.
+# One-time setup that CI cannot do for itself: the resource group and the two identities
+# GitHub Actions signs in with, their permissions, and the repository variables that name them.
 # Run by the subscription owner, logged in to Azure (az) and GitHub (gh). Safe to re-run.
 set -euo pipefail
 
@@ -8,9 +8,9 @@ SUBSCRIPTION="Azure for Students"
 LOCATION=polandcentral
 RESOURCE_GROUP=rg-bloom
 REPO=mihaialexmatei/bloom
-APP_NAME=github-bloom-deploy
+WHAT_IF_ROLE="Bloom What-If"
 
-# Bicep may grant only these roles: AcrPull, Cognitive Services OpenAI User,
+# The deploy identity may grant only these roles: AcrPull, Cognitive Services OpenAI User,
 # Storage Blob Data Contributor.
 GRANTABLE_ROLES="7f951dda-4ed3-4680-a7ca-43fe172d538d, 5e0bd9bd-7b93-4f28-af87-19fc36ad61bd, ba92f5b4-2d11-453d-a403-e96b0029c9fe"
 
@@ -21,54 +21,70 @@ tenant_id=$(az account show --query tenantId -o tsv)
 az group create --name "$RESOURCE_GROUP" --location "$LOCATION" --tags project=bloom --output none
 scope=$(az group show --name "$RESOURCE_GROUP" --query id -o tsv)
 
-app_id=$(az ad app list --display-name "$APP_NAME" --query "[0].appId" -o tsv)
-if [ -z "$app_id" ]; then
-  app_id=$(az ad app create --display-name "$APP_NAME" --query appId -o tsv)
-fi
-sp_id=$(az ad sp list --filter "appId eq '$app_id'" --query "[0].id" -o tsv)
-if [ -z "$sp_id" ]; then
-  sp_id=$(az ad sp create --id "$app_id" --query id -o tsv)
-fi
-
-add_credential() {
-  local name=$1 subject=$2
-  if [ -z "$(az ad app federated-credential list --id "$app_id" --query "[?name=='$name'].name" -o tsv)" ]; then
+# Prints the service principal id of an app that GitHub can sign in as from one subject.
+github_identity() {
+  local name=$1 subject=$2 app_id sp_id
+  app_id=$(az ad app list --display-name "$name" --query "[0].appId" -o tsv)
+  if [ -z "$app_id" ]; then
+    app_id=$(az ad app create --display-name "$name" --query appId -o tsv)
+  fi
+  sp_id=$(az ad sp list --filter "appId eq '$app_id'" --query "[0].id" -o tsv)
+  if [ -z "$sp_id" ]; then
+    sp_id=$(az ad sp create --id "$app_id" --query id -o tsv)
+  fi
+  if [ -z "$(az ad app federated-credential list --id "$app_id" --query "[?name=='github'].name" -o tsv)" ]; then
     az ad app federated-credential create --id "$app_id" --output none --parameters "{
-      \"name\": \"$name\",
+      \"name\": \"github\",
       \"issuer\": \"https://token.actions.githubusercontent.com\",
       \"subject\": \"$subject\",
       \"audiences\": [\"api://AzureADTokenExchange\"]
     }"
   fi
+  echo "$app_id $sp_id"
 }
-add_credential main "repo:$REPO:ref:refs/heads/main"
-add_credential azure-plan "repo:$REPO:environment:azure-plan"
 
 grant() {
-  local role=$1 condition=${2:-}
-  if [ -z "$(az role assignment list --assignee "$sp_id" --role "$role" --scope "$scope" --query "[].id" -o tsv)" ]; then
-    if [ -n "$condition" ]; then
-      az role assignment create --assignee-object-id "$sp_id" --assignee-principal-type ServicePrincipal \
-        --role "$role" --scope "$scope" --condition "$condition" --condition-version 2.0 --output none
-    else
-      az role assignment create --assignee-object-id "$sp_id" --assignee-principal-type ServicePrincipal \
-        --role "$role" --scope "$scope" --output none
-    fi
+  local principal=$1 role=$2 condition=${3:-}
+  if [ -n "$(az role assignment list --assignee "$principal" --role "$role" --scope "$scope" --query "[].id" -o tsv)" ]; then
+    return
   fi
+  local args=(--assignee-object-id "$principal" --assignee-principal-type ServicePrincipal
+    --role "$role" --scope "$scope" --output none)
+  if [ -n "$condition" ]; then
+    args+=(--condition "$condition" --condition-version 2.0)
+  fi
+  az role assignment create "${args[@]}"
 }
-grant Contributor
-grant "Role Based Access Control Administrator" "\
+
+if [ -z "$(az role definition list --name "$WHAT_IF_ROLE" --custom-role-only true --query "[].id" -o tsv)" ]; then
+  az role definition create --output none --role-definition "{
+    \"Name\": \"$WHAT_IF_ROLE\",
+    \"Description\": \"Preview a deployment to $RESOURCE_GROUP without changing it.\",
+    \"Actions\": [\"Microsoft.Resources/deployments/whatIf/action\"],
+    \"AssignableScopes\": [\"$scope\"]
+  }"
+  until [ -n "$(az role definition list --name "$WHAT_IF_ROLE" --custom-role-only true --query "[].id" -o tsv)" ]; do
+    sleep 5
+  done
+fi
+
+plan=$(github_identity github-bloom-plan "repo:$REPO:pull_request")
+read -r plan_app_id plan_sp_id <<<"$plan"
+grant "$plan_sp_id" Reader
+grant "$plan_sp_id" "$WHAT_IF_ROLE"
+
+deploy=$(github_identity github-bloom-deploy "repo:$REPO:ref:refs/heads/main")
+read -r deploy_app_id deploy_sp_id <<<"$deploy"
+grant "$deploy_sp_id" Contributor
+grant "$deploy_sp_id" "Role Based Access Control Administrator" "\
 ((!(ActionMatches{'Microsoft.Authorization/roleAssignments/write'})) \
 OR (@Request[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {$GRANTABLE_ROLES})) \
 AND ((!(ActionMatches{'Microsoft.Authorization/roleAssignments/delete'})) \
 OR (@Resource[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {$GRANTABLE_ROLES}))"
 
-gh variable set AZURE_CLIENT_ID --repo "$REPO" --body "$app_id"
 gh variable set AZURE_TENANT_ID --repo "$REPO" --body "$tenant_id"
 gh variable set AZURE_SUBSCRIPTION_ID --repo "$REPO" --body "$subscription_id"
+gh variable set AZURE_PLAN_CLIENT_ID --repo "$REPO" --body "$plan_app_id"
+gh variable set AZURE_DEPLOY_CLIENT_ID --repo "$REPO" --body "$deploy_app_id"
 
-owner_id=$(gh api "users/${REPO%%/*}" --jq .id)
-gh api --method PUT "repos/$REPO/environments/azure-plan" --silent \
-  --input - <<<"{\"reviewers\": [{\"type\": \"User\", \"id\": $owner_id}]}"
-
-echo "Bootstrap done: $RESOURCE_GROUP in $LOCATION, deploy identity $APP_NAME."
+echo "Bootstrap done: $RESOURCE_GROUP in $LOCATION, identities github-bloom-plan and github-bloom-deploy."

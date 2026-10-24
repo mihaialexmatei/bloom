@@ -67,15 +67,4 @@ resource database 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2024-08-0
   dependsOn: [extensions]
 }
 
-// Lets Azure services reach the server; sign-in still requires an Entra token.
-resource allowAzure 'Microsoft.DBforPostgreSQL/flexibleServers/firewallRules@2024-08-01' = {
-  parent: server
-  name: 'AllowAzureServices'
-  properties: {
-    startIpAddress: '0.0.0.0'
-    endIpAddress: '0.0.0.0'
-  }
-  dependsOn: [database]
-}
-
 output host string = server.properties.fullyQualifiedDomainName

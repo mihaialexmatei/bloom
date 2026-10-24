@@ -30,7 +30,6 @@ jobs:
     if: github.event_name == 'pull_request'
     needs: build
     runs-on: ubuntu-latest
-    environment: azure-plan
     permissions:
       contents: read
       id-token: write
@@ -38,13 +37,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: azure/login@v2
         with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          client-id: ${{ vars.AZURE_PLAN_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       - name: What-if
         run: |
           az deployment group what-if --resource-group "$RESOURCE_GROUP" \
-            --parameters infra/main.bicepparam --no-pretty-print --result-format ResourceIdOnly \
+            --parameters infra/main.bicepparam --validation-level ProviderNoRbac \
+            --no-pretty-print --result-format ResourceIdOnly \
             > what-if.json
           {
             echo '## What-if'
@@ -64,7 +64,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: azure/login@v2
         with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          client-id: ${{ vars.AZURE_DEPLOY_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       - name: Deploy

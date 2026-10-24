@@ -8,25 +8,29 @@ Bicep for Bloom's single Azure environment, in resource group `rg-bloom` (Poland
 | `modules/monitoring.bicep` | Log Analytics workspace (30 days, 1 GB/day cap) |
 | `modules/registry.bicep` | Container Registry Basic, no admin user; AcrPull for the API identity |
 | `modules/openai.bicep` | Azure OpenAI with key auth off, the model deployments (EU Data Zone); OpenAI User for the API identity |
-| `modules/postgres.bicep` | PostgreSQL 17 Flexible Server B1ms, Entra sign-in only, pgvector allowed, database `bloom` |
+| `modules/postgres.bicep` | PostgreSQL 17 Flexible Server B1ms, Entra sign-in only, pgvector allowed, database `bloom`, no firewall openings yet |
 | `modules/environment.bicep` | Container Apps environment (consumption) that sends logs to the workspace |
 | `main.bicepparam` | The values: Postgres admin, models, budget |
 
-The Container App itself arrives with the release pipeline, which builds the image first.
+The Container App itself arrives with the release pipeline, which builds the image first. That
+change also opens the Postgres firewall to the app's outbound addresses only.
 
 ## How changes are applied
 
 Nothing is deployed from a laptop. A pull request that touches `infra/` runs `infra.yml`:
 
 1. **build**: lint and compile, no Azure access.
-2. **what-if**: runs after approval of the `azure-plan` environment and lists what would change in
-   the job summary.
+2. **what-if**: lists what would change, in the job summary.
 
 Merging to `main` runs **deploy** with the same template.
 
-GitHub signs in to Azure with a federated credential (OIDC), so no Azure secret is stored in
-GitHub. That identity is Contributor on `rg-bloom` only, and may grant only AcrPull, Cognitive
-Services OpenAI User and Storage Blob Data Contributor.
+GitHub signs in to Azure with federated credentials (OIDC), so no Azure secret is stored in
+GitHub. There are two identities, each usable from one place only:
+
+| Identity | Signs in from | Can |
+|---|---|---|
+| `github-bloom-plan` | pull requests | read `rg-bloom` and run a what-if; change nothing |
+| `github-bloom-deploy` | the `main` branch | change `rg-bloom` (Contributor), and grant only AcrPull, Cognitive Services OpenAI User and Storage Blob Data Contributor |
 
 ## First-time setup
 
