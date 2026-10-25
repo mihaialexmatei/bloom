@@ -1,0 +1,292 @@
+/* Tea house menu: a pastel menu board on a café wall, paper tickets and a recipe card. */
+:root {
+  --serif: "Young Serif", Georgia, serif;
+  --hand: "Kalam", "Comic Neue", cursive;
+
+  --wall: #f6dcd8;
+  --dot: rgb(160 90 100 / 0.16);
+  --on-wall: #4a2c3f;
+  --on-wall-soft: #6e4c5f;
+  --board: #d9ede2;
+  --chalk: #21465a;
+  --chalk-soft: #3f6375;
+  --wood: #b5845a;
+  --paper: #fffdf6;
+  --rule: #c9dcec;
+  --margin-line: #efa3ad;
+  --line: #3a2b33;
+  --berry: #f4b0b5;
+  --matcha: #b9d6a5;
+  --butter: #f5d98f;
+  --bowl: #fbf4ea;
+  --cup: #c9dff2;
+  --vase: #b9a2d9;
+  --teapot: #f2b8a2;
+  --lampshade: #f5d98f;
+  --catfur: #f1d5b8;
+  --bagfill: #eadcf6;
+  --sky: #f8d9c5;
+  --hill: #c8dcb0;
+  --glow: 0.15;
+
+  --dish-a: #eea25f;
+  --dish-b: #d9776a;
+  --leafy: #8fbf7a;
+  --drink: #f2d27a;
+}
+
+[data-time="morning"] { --wall: #f6dcd8; --sky: #fbe0c8; --glow: 0; }
+[data-time="day"] { --wall: #f8e7b4; --dot: rgb(160 120 40 / 0.16); --sky: #bfe0f4; --glow: 0; --on-wall: #4a3524; --on-wall-soft: #6d5640; }
+[data-time="evening"] { --wall: #f3c9b6; --dot: rgb(150 70 60 / 0.16); --sky: #c8b4e2; --hill: #a99bbf; --glow: 0.9; --on-wall: #4a2630; --on-wall-soft: #6b4350; }
+[data-time="night"] {
+  --wall: #2e2a45; --dot: rgb(255 255 255 / 0.07); --on-wall: #f3ecf7; --on-wall-soft: #cfc4dc;
+  --board: #cfe5d9; --sky: #1d2140; --hill: #3c4468; --glow: 1; --wood: #8d6748;
+}
+
+[data-season="spring"] { --dish-a: #a8d08d; --dish-b: #f29bb0; --leafy: #7fbf6a; --drink: #bfe3a8; }
+[data-season="summer"] { --dish-a: #ee8a7e; --dish-b: #f6c443; --leafy: #79b86a; --drink: #f6a6a0; }
+[data-season="autumn"] { --dish-a: #eea25f; --dish-b: #d9776a; --leafy: #8fbf7a; --drink: #f2d27a; }
+[data-season="winter"] { --dish-a: #c7a6d9; --dish-b: #e5735f; --leafy: #6fa58a; --drink: #e8cbb0; }
+
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+html[data-time="night"] { color-scheme: dark; }
+body {
+  margin: 0; color: var(--on-wall);
+  background: var(--wall) radial-gradient(var(--dot) 1.2px, transparent 1.6px) 0 0 / 18px 18px;
+  font: 400 16px/1.45 var(--hand);
+  transition: background-color 1.6s ease;
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 400; }
+p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2.5px dashed currentColor; outline-offset: 3px; }
+
+/* Presentation board */
+.board-head {
+  max-width: 1680px; margin: 0 auto; padding: 24px 16px 14px;
+  display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: end; justify-content: space-between;
+}
+.board-head h1 { font-family: var(--serif); font-size: 38px; line-height: 1.15; }
+.board-head p { max-width: 64ch; color: var(--on-wall-soft); font-size: 17px; margin-top: 4px; }
+.switches { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.switches fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.switches legend { font-size: 14px; color: var(--on-wall-soft); padding-bottom: 2px; }
+.switches label { position: relative; cursor: pointer; }
+.switches input { position: absolute; opacity: 0; pointer-events: none; }
+.switches span {
+  display: inline-block; padding: 1px 12px 1px 20px; position: relative;
+  background: var(--paper); color: #3a2b33; border: 1.5px solid var(--line);
+  border-radius: 4px 12px 12px 4px; font-size: 15px;
+}
+.switches span::before {
+  content: ""; position: absolute; left: 7px; top: 50%; width: 5px; height: 5px; margin-top: -3px;
+  border-radius: 50%; border: 1.3px solid var(--line);
+}
+.switches input:checked + span { background: var(--berry); rotate: -3deg; }
+.switches input:focus-visible + span { outline: 2.5px dashed var(--on-wall); outline-offset: 2px; }
+
+.phones {
+  max-width: 1680px; margin: 0 auto; padding: 6px 16px 64px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 22px;
+}
+.phone { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.phone figcaption { font-family: var(--serif); font-size: 15px; color: var(--on-wall-soft); }
+.screen {
+  position: relative; width: 390px; max-width: calc(100vw - 32px); height: 844px;
+  overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+  border: 6px solid #5b4a5e; border-radius: 46px;
+  background: var(--wall) radial-gradient(var(--dot) 1.2px, transparent 1.6px) 0 0 / 18px 18px;
+  padding: 0 18px 28px; color: var(--on-wall);
+}
+.screen::-webkit-scrollbar { display: none; }
+.status { height: 38px; display: grid; place-items: center; font-size: 14px; color: var(--on-wall-soft); }
+
+/* Buttons are little paper tags */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.actions button {
+  background: var(--paper); color: #3a2b33; border: 1.5px solid var(--line); border-radius: 999px;
+  padding: 1px 12px; font-size: 15px; font-weight: 700;
+}
+.actions .yes { background: var(--berry); }
+.actions .plain { border-color: transparent; background: none; padding: 1px 4px; text-decoration: underline wavy; text-decoration-thickness: 1px; text-underline-offset: 4px; font-weight: 400; }
+.actions.small button { font-size: 14.5px; }
+
+/* Seasons and time in the scene */
+.s-spring, .s-summer, .s-autumn, .s-winter, .t-morning, .t-day, .t-night { display: none; }
+[data-season="spring"] .s-spring, [data-season="summer"] .s-summer,
+[data-season="autumn"] .s-autumn, [data-season="winter"] .s-winter,
+[data-time="morning"] .t-morning, [data-time="day"] .t-day, [data-time="night"] .t-night { display: inline; }
+.glow { opacity: var(--glow); transition: opacity 1.6s; }
+.steam, .fall, .snow, .flit, .rain, .zz { transform-box: fill-box; transform-origin: center; }
+.steam { animation: steam 4s ease-in-out infinite; }
+.fall { animation: fall 9s ease-in infinite; }
+.snow { animation: snow 10s linear infinite; }
+.rain { animation: rain 1.6s linear infinite; }
+.flit { animation: flit 3s ease-in-out infinite alternate; }
+.zz { animation: zz 5s ease-in-out infinite; }
+.late { animation-delay: -5s; }
+@keyframes steam { 50% { opacity: 0.25; translate: 0 -2px; } }
+@keyframes fall { 0% { translate: 0 -20px; rotate: 0deg; opacity: 0; } 20%, 80% { opacity: 1; } 100% { translate: -14px 60px; rotate: 160deg; opacity: 0; } }
+@keyframes snow { 0% { translate: 0 -20px; opacity: 0; } 20%, 80% { opacity: 1; } 100% { translate: -6px 70px; opacity: 0; } }
+@keyframes rain { from { translate: 0 -8px; opacity: 0.2; } to { translate: -3px 10px; opacity: 0.9; } }
+@keyframes flit { to { translate: 8px -6px; } }
+@keyframes zz { 0%, 100% { opacity: 0; translate: 0 4px; } 50% { opacity: 1; translate: 3px -3px; } }
+@media (prefers-reduced-motion: reduce) {
+  .steam, .fall, .snow, .rain, .flit, .zz { animation: none; }
+  * { transition: none !important; }
+}
+
+/* 1. Today: the menu board */
+.corner { display: block; width: calc(100% + 36px); margin: -4px -18px 0; height: 104px; overflow: visible; }
+.menuboard {
+  position: relative; margin-top: -2px; padding: 12px 16px 18px;
+  background: var(--board); color: var(--chalk);
+  border: 7px solid var(--wood); border-radius: 6px;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.5), 0 3px 0 rgb(0 0 0 / 0.12);
+}
+.board-kicker { font-size: 15px; color: var(--chalk-soft); }
+.hello { font-family: var(--hand); font-weight: 700; font-size: 28px; line-height: 1.15; }
+.drink { display: grid; grid-template-columns: 46px 1fr; gap: 10px; align-items: center; margin-top: 4px; }
+.drink svg { width: 46px; height: 40px; }
+.drink span { display: block; font-size: 14px; color: var(--chalk-soft); line-height: 1.2; }
+.drink b { font-weight: 700; font-size: 16.5px; line-height: 1.25; }
+
+.special {
+  position: relative; margin: 14px -4px 2px; padding: 14px 14px 12px; rotate: -1.2deg;
+  background: var(--paper); color: #3a2b33; border-radius: 3px;
+  box-shadow: 0 2px 0 rgb(58 43 51 / 0.18);
+}
+.special::before {
+  content: ""; position: absolute; top: -9px; left: 50%; width: 74px; height: 18px; translate: -50% 0; rotate: 3deg;
+  background: color-mix(in srgb, var(--dish-b) 55%, transparent); border-radius: 2px;
+}
+.special h3 { font-family: var(--serif); font-size: 19px; line-height: 1.3; }
+.special p { margin-top: 6px; font-size: 15.5px; color: #5a4650; }
+
+.board-h { font-family: var(--serif); font-size: 17px; margin-top: 12px; padding-bottom: 2px; border-bottom: 1.5px dashed color-mix(in srgb, var(--chalk) 35%, transparent); }
+.line { display: flex; align-items: baseline; gap: 6px; }
+.line b { font-weight: 700; font-size: 16.5px; }
+.line i { flex: 1; border-bottom: 2px dotted color-mix(in srgb, var(--chalk) 45%, transparent); min-width: 12px; translate: 0 -4px; }
+.line span { font-size: 15px; white-space: nowrap; }
+.item { margin-top: 4px; }
+.item .actions { margin-top: 8px; }
+.desc { font-size: 15px; line-height: 1.3; color: var(--chalk-soft); }
+.goals { margin-top: 4px; display: grid; gap: 2px; font-size: 15px; line-height: 1.3; }
+.goals b { font-weight: 700; }
+.food-today { margin-top: 6px; display: grid; gap: 2px; }
+.food-today li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: center; }
+.food-today svg { width: 44px; height: 32px; }
+.food-today .line b { font-size: 15.5px; font-weight: 400; }
+.chalk-note { margin-top: 8px; font-size: 15px; color: var(--chalk-soft); rotate: -1deg; }
+
+/* 2. Ask: order slip, the answer, and the recipe card */
+.order {
+  margin: 10px 0 0 auto; width: 86%; padding: 12px 14px 10px; position: relative;
+  background: #fff3b8; color: #3a2b33; font-size: 16px; line-height: 1.3; font-weight: 700; rotate: 1.5deg;
+  clip-path: polygon(0 6px, 4% 0, 8% 6px, 12% 0, 16% 6px, 20% 0, 24% 6px, 28% 0, 32% 6px, 36% 0, 40% 6px, 44% 0, 48% 6px, 52% 0, 56% 6px, 60% 0, 64% 6px, 68% 0, 72% 6px, 76% 0, 80% 6px, 84% 0, 88% 6px, 92% 0, 96% 6px, 100% 0, 100% 100%, 0 100%);
+}
+.order span { display: block; font-weight: 400; font-size: 14px; color: #6b5a3a; }
+.served {
+  margin-top: 14px; padding: 16px 16px 14px; background: var(--paper); color: #3a2b33;
+  border-radius: 18px 18px 18px 4px; border: 1.5px solid var(--line);
+}
+.served h3 { font-family: var(--serif); font-size: 19px; line-height: 1.3; }
+.served p { margin-top: 6px; font-size: 15.5px; line-height: 1.4; }
+.served sup, .changes sup, .kitchen-notes sup { font-size: 11px; font-weight: 700; color: #8a3b4c; }
+.served .gp { font-size: 14px; color: #6a5560; }
+
+.recipe {
+  position: relative; margin: 16px 4px 0; padding: 12px 14px 22px 34px; rotate: -0.8deg;
+  color: #2f3b4a; font-size: 14.5px; line-height: 22px;
+  background:
+    linear-gradient(90deg, transparent 24px, var(--margin-line) 24px, var(--margin-line) 25.5px, transparent 25.5px),
+    repeating-linear-gradient(transparent 0 21px, var(--rule) 21px 22px) 0 34px / 100% calc(100% - 34px) no-repeat,
+    var(--paper);
+  border-radius: 3px; box-shadow: 0 2px 0 rgb(58 43 51 / 0.2);
+}
+.clip { position: absolute; top: -14px; right: 34px; width: 14px; height: 34px; border: 2px solid #8b8f9a; border-radius: 8px; }
+.recipe h3 { font-family: var(--serif); font-size: 19px; line-height: 22px; color: #3a2b33; }
+.recipe h4 { font-family: var(--serif); font-size: 15px; line-height: 22px; margin-top: 22px; color: #8a3b4c; }
+.recipe h3 + h4 { margin-top: 0; }
+.ingredients { display: block; }
+.ingredients li { position: relative; }
+.ingredients li::before { content: ""; position: absolute; left: -10px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--dish-a); }
+.ingredients .from { font-weight: 700; color: #4f5d6e; }
+.ingredients ul { padding-left: 12px; }
+.ingredients i, .quote i { font-style: normal; font-weight: 700; font-size: 11.5px; color: #8a3b4c; padding-right: 3px; }
+.left-out { font-size: 13.5px; color: #5b6676; }
+.method { list-style: none; counter-reset: step; }
+.method li { counter-increment: step; position: relative; }
+.method li::before {
+  content: counter(step); position: absolute; left: -24px; top: 1px; width: 17px; height: 17px; border-radius: 50%;
+  border: 1.3px solid #2f3b4a; font-size: 11px; font-weight: 700; line-height: 15px; text-align: center; background: var(--paper);
+}
+.quote { display: block; font-size: 13.5px; color: #3b4a5c; padding-left: 8px; border-left: 2px solid var(--matcha); }
+.quote q { font-style: italic; }
+.taste { display: grid; max-width: 220px; }
+.screen.ask, .screen.review { padding-bottom: 44px; }
+.taste li { position: relative; padding-left: 16px; }
+.taste li::before { content: ""; position: absolute; left: 0; top: 7px; width: 9px; height: 5px; border-left: 2px solid #4b8a52; border-bottom: 2px solid #4b8a52; rotate: -45deg; }
+.stamp { position: absolute; right: 12px; bottom: 12px; width: 76px; height: 76px; color: #4b8a52; rotate: -14deg; font-family: var(--hand); font-weight: 700; opacity: 0.9; }
+
+/* 3. This week's food */
+.paper-menu {
+  margin-top: 10px; padding: 18px 18px 16px; background: var(--paper); color: #3a2b33; text-align: center;
+  border-radius: 4px; box-shadow: 0 0 0 1.5px var(--line), 0 0 0 6px var(--paper), 0 0 0 7.5px var(--line);
+  margin-inline: 8px;
+}
+.paper-menu h2 { font-family: var(--serif); font-size: 25px; }
+.paper-menu .sub { font-size: 15.5px; color: #6a5560; margin-top: 2px; }
+.dishes { margin-top: 10px; display: grid; gap: 4px; text-align: left; }
+.dishes button {
+  width: 100%; border: 0; background: none; text-align: left; display: grid; grid-template-columns: 58px 1fr; gap: 10px;
+  align-items: center; padding: 4px 0; position: relative; border-radius: 8px;
+}
+.dishes svg { width: 58px; height: 42px; }
+.dishes b { display: block; font-family: var(--serif); font-weight: 400; font-size: 16px; line-height: 1.25; }
+.dishes span { display: block; font-size: 14.5px; color: #6a5560; line-height: 1.25; }
+.dishes button[aria-pressed="true"] { background: color-mix(in srgb, var(--berry) 30%, transparent); }
+.dishes button { padding-bottom: 14px; }
+.dishes button[aria-pressed="true"]::after {
+  content: "Ada's pick"; position: absolute; left: 0; width: 58px; bottom: 0; text-align: center;
+  font-size: 12.5px; line-height: 1.2; font-weight: 700; color: #8a3b4c; rotate: -4deg;
+}
+.why { margin-top: 10px; font-size: 14px; color: #6a5560; line-height: 1.35; }
+.for-two {
+  margin-top: 10px; border: 1.5px dashed var(--line); background: none; border-radius: 999px; padding: 2px 14px; font-size: 15px; color: #3a2b33;
+}
+.for-two[aria-pressed="true"] { background: var(--matcha); border-style: solid; }
+.take-home { font-family: var(--serif); font-size: 19px; margin: 18px 4px 4px; }
+.bags { display: grid; gap: 8px; }
+.bags div { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: center; padding: 6px 10px; background: color-mix(in srgb, var(--paper) 85%, var(--wall)); border-radius: 12px; color: #3a2b33; }
+.bags svg { width: 40px; height: 44px; }
+.bags b { display: block; font-weight: 700; font-size: 15.5px; line-height: 1.2; }
+.bags span { display: block; font-size: 15px; color: #5a4650; line-height: 1.3; }
+
+/* 4. Weekly review: a guest check */
+.check {
+  margin: 10px 6px 0; padding: 16px 16px 14px; color: #2d4a3b; rotate: 0.8deg;
+  background: repeating-linear-gradient(transparent 0 27px, #bcd9c4 27px 28px) 0 76px / 100% calc(100% - 76px) no-repeat, #f3fbf3;
+  border-top: 10px solid #8fc19d; border-radius: 2px; box-shadow: 0 2px 0 rgb(0 0 0 / 0.15);
+}
+.check h2 { font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+.check .sub { font-size: 14px; color: #4f6b5a; }
+.tally { margin-top: 10px; }
+.tally li { display: grid; grid-template-columns: 1fr auto; gap: 8px; line-height: 28px; font-size: 15px; }
+.tally li span { white-space: nowrap; }
+.tally b { text-align: right; font-weight: 700; font-size: 14.5px; line-height: 1.2; align-self: center; }
+.kind { margin-top: 4px; font-weight: 700; color: #8a3b4c; rotate: -1.5deg; }
+.board-h.on-wall { border-bottom-color: color-mix(in srgb, var(--on-wall) 30%, transparent); margin: 18px 6px 0; font-size: 19px; }
+.changes { margin: 8px 6px 0; display: grid; gap: 8px; counter-reset: change; }
+.changes li { counter-increment: change; position: relative; padding: 8px 12px 8px 40px; background: var(--board); color: var(--chalk); border-radius: 10px; }
+.changes li::before {
+  content: counter(change); position: absolute; left: 10px; top: 9px; width: 21px; height: 21px; border-radius: 50%;
+  background: var(--paper); border: 1.5px solid var(--chalk); text-align: center; line-height: 18px; font-weight: 700; font-size: 13px;
+}
+.changes b { display: block; font-weight: 700; font-size: 16px; line-height: 1.25; }
+.changes p { font-size: 14.5px; line-height: 1.35; color: var(--chalk-soft); margin-top: 2px; }
+.kitchen-notes { margin: 10px 8px 0; font-size: 14px; line-height: 1.35; color: var(--on-wall-soft); }
+.review-actions { margin: 12px 6px 0; }
+.cat { display: block; width: 92px; height: 44px; margin: 6px 0 0 auto; }

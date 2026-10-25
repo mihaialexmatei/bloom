@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Shantell+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f4ee;
+    --ink: #2f3a33;
+    --soft: #5d6a61;
+    --line: #dcd6c8;
+    --leaf: #6f9a74;
+    --card: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  }
+  header, main { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 48px; padding-bottom: 24px; }
+  h1 {
+    font: 700 clamp(2rem, 4vw, 2.8rem)/1.1 "Shantell Sans", cursive;
+    margin: 0 0 12px;
+  }
+  header p { max-width: 62ch; margin: 0 0 8px; color: var(--soft); }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 64px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+    gap: 28px;
+  }
+  li a {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px 18px 12px 16px;
+    overflow: hidden;
+  }
+  li a:hover, li a:focus-visible { border-color: var(--leaf); }
+  li a:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1260 / 825;
+    object-fit: cover;
+    object-position: top left;
+    background: var(--line);
+  }
+  .text { padding: 16px 18px 20px; }
+  h2 { font: 700 1.25rem/1.25 "Shantell Sans", cursive; margin: 0 0 6px; }
+  h2 span { color: var(--soft); font-weight: 500; margin-right: 6px; }
+  .text p { margin: 0 0 6px; }
+  .text p.meta { color: var(--soft); font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ten ways Bloom could look</h1>
+  <p>Each direction shows the same flows on four phone screens: Today, a coach answer with its reasoning, this week's food, and one more flow. Use the switches on each page to change the time of day and the season.</p>
+  <p>The style lab is direction zero. Pick favourites, then mix: the trace from one, the scenery from another.</p>
+</header>
+<main>
+  <ol id="list"></ol>
+</main>
+<script>
+  const directions = [
+    ["..", "Style lab", "The current direction: watercolour sky, small seasonal scenery, hand-drawn cards.", "Trace as numbered steps under the answer.", "Meal idea"],
+    ["01-herbarium", "Herbarium journal", "A pressed-flower notebook with washi tape and handwritten margin notes.", "Trace as field notes in the margin, sources as specimen labels.", "Gym workout log"],
+    ["02-window-seat", "Window seat", "Today is the view through a cozy window; cards sit like notes on the sill.", "Trace rises as a thread of thoughts from the mug.", "Onboarding tone"],
+    ["03-growing-plant", "A plant that grows with you", "One potted plant per goal that grows gently and never wilts.", "Trace as roots reaching into labelled soil layers.", "Low-energy swap"],
+    ["04-storybook", "Storybook companion", "A picture book with a small hedgehog companion in every screen.", "Trace as a four-panel story before the answer.", "Goals"],
+    ["05-seed-packets", "Seed packets", "Seed packets and recipe cards, with the week as a raised garden bed.", "Trace as planting instructions on the back of the packet.", "Weekly review"],
+    ["06-lantern-night", "Lantern evening", "Dark-first and moonlit for late openings, lightening into dawn.", "Trace as a string of lanterns, sources hanging as tags.", "Meal log"],
+    ["07-paper-cut", "Paper cut-out", "Layered paper hills, trees and flowers with soft depth.", "Trace as peeled paper layers under the answer.", "Cycle-aware mode"],
+    ["08-postcards", "Postcards from Bloom", "Ideas arrive as postcards from your own city, Kortrijk or Valencia.", "Trace as a route across the back of the card, sources as stamps.", "Gym workout log"],
+    ["09-ikebana", "Ikebana calm", "Radical restraint: one stem, one card, a lot of quiet space.", "Trace as a thin stem with buds for steps and leaves for sources.", "Onboarding"],
+    ["10-tea-house", "Tea house menu", "The day as a little café menu with today's drink and dishes.", "Trace as a recipe card: ingredients, method, taste check.", "Weekly review"],
+  ];
+  const list = document.getElementById("list");
+  directions.forEach(([dir, name, idea, trace, fourth], i) => {
+    const li = document.createElement("li");
+    const href = dir === ".." ? "../index.html" : `${dir}/index.html`;
+    const img = `<img src="${dir === ".." ? "lab-preview.webp" : `${dir}/preview.webp`}" alt="" loading="lazy">`;
+    li.innerHTML = `<a href="${href}">${img}<div class="text">
+      <h2><span>${String(i).padStart(2, "0")}</span>${name}</h2>
+      <p>${idea}</p>
+      <p class="meta">${trace} Fourth screen: ${fourth}.</p></div></a>`;
+    list.append(li);
+  });
+</script>
+</body>
+</html>

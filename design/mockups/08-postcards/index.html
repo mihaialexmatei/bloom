@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" data-time="day" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom postcards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Kalam:wght@400;700&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="board-head">
+    <div class="title">
+      <h1>Postcards from Bloom</h1>
+      <p>Direction 08. Every idea arrives as mail from your own city, stamped with what's in season there. Turn an answer over and the route Bloom took to write it runs across the back, one stamp for each source it visited.</p>
+    </div>
+    <form class="switches" aria-label="Preview settings">
+      <fieldset class="region">
+        <legend>City</legend>
+        <label><input type="radio" name="region" value="kortrijk"><span>Kortrijk</span></label>
+        <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Time</legend>
+        <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+        <label><input type="radio" name="time" value="day"><span>Day</span></label>
+        <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
+        <label><input type="radio" name="time" value="night"><span>Night</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Season</legend>
+        <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+        <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+        <label><input type="radio" name="season" value="autumn"><span>Autumn</span></label>
+        <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+      </fieldset>
+    </form>
+  </header>
+
+  <main class="board">
+    <!-- 1. Today -->
+    <figure>
+      <figcaption>Today</figcaption>
+      <div class="phone">
+        <div class="screen">
+          <div class="greet">
+            <h2 id="greeting">Hi Ada</h2>
+            <p id="dateline">Sunday 25 October, Kortrijk</p>
+          </div>
+
+          <div class="mail">
+            <div class="card front">
+              <svg viewBox="0 0 316 190" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="sky-a" offset="0"/><stop class="sky-b" offset="1"/></linearGradient>
+                </defs>
+                <rect width="316" height="190" fill="url(#sky)"/>
+                <g class="t t-morning"><circle cx="62" cy="118" r="16" fill="var(--sun)"/></g>
+                <g class="t t-day"><circle cx="268" cy="38" r="15" fill="var(--sun)"/></g>
+                <g class="t t-evening"><circle cx="252" cy="116" r="22" fill="var(--sun)"/></g>
+                <g class="t t-night" fill="var(--sun)">
+                  <path d="M266 26 a17 17 0 1 0 16 24 a13 13 0 1 1 -16 -24Z"/>
+                  <circle cx="200" cy="30" r="1.6"/><circle cx="140" cy="18" r="1.3"/><circle cx="96" cy="44" r="1.5"/><circle cx="300" cy="80" r="1.2"/><circle cx="20" cy="28" r="1.4"/>
+                </g>
+
+                <!-- Kortrijk: Broel towers on the Leie, the belfry and Sint-Maarten behind, stepped gables. -->
+                <g class="r r-kortrijk">
+                  <g fill="#fff" opacity="0.45"><rect x="14" y="48" width="120" height="7" rx="3.5"/><rect x="150" y="66" width="150" height="6" rx="3"/><rect x="60" y="82" width="90" height="5" rx="2.5"/></g>
+                  <g fill="var(--stone)">
+                    <rect x="40" y="58" width="20" height="84"/><path d="M37 60 L50 18 L63 60Z" fill="var(--roof)"/>
+                    <rect x="240" y="70" width="18" height="72"/><path d="M238 72 L249 42 L260 72Z" fill="var(--roof)"/>
+                    <path d="M238 72 l-3 -8 3 0Z M260 72 l3 -8 -3 0Z" fill="var(--roof)"/>
+                  </g>
+                  <g id="houses"></g>
+                  <g>
+                    <rect x="112" y="92" width="30" height="68" rx="2" fill="var(--stone-2)"/>
+                    <rect x="192" y="92" width="30" height="68" rx="2" fill="var(--stone-2)"/>
+                    <path d="M108 95 L127 58 L146 95Z M188 95 L207 58 L226 95Z" fill="var(--roof)"/>
+                    <g fill="var(--win)"><rect x="124" y="106" width="5" height="11" rx="2.5"/><rect x="124" y="128" width="5" height="11" rx="2.5"/><rect x="204" y="106" width="5" height="11" rx="2.5"/><rect x="204" y="128" width="5" height="11" rx="2.5"/></g>
+                    <rect x="142" y="134" width="50" height="6" fill="var(--stone-2)"/>
+                    <path d="M142 140 H192 V158 C188 148 178 142 167 142 C156 142 146 148 142 158Z" fill="var(--stone)"/>
+                  </g>
+                  <g class="rs-kw" fill="#fff">
+                    <path d="M118 78 L127 58 L136 78 Q127 74 118 78Z M198 78 L207 58 L216 78 Q207 74 198 78Z M42 38 L50 18 L58 38 Q50 35 42 38Z M243 58 L249 42 L255 58 Q249 56 243 58Z"/>
+                  </g>
+                  <rect y="156" width="316" height="34" fill="var(--river)"/>
+                  <g stroke="#fff" stroke-width="1.5" opacity="0.5" stroke-linecap="round"><path d="M20 168 h40 M90 176 h60 M180 166 h30 M232 180 h54 M120 186 h40"/></g>
+                  <rect y="118" width="316" height="26" fill="#fff" opacity="0.12"/>
+                </g>
+
+                <!-- Valencia: the Micalet, a tiled dome, the Serranos towers, palms over the Turia garden. -->
+                <g class="r r-valencia">
+                  <g>
+                    <rect x="46" y="54" width="26" height="114" fill="var(--stone)"/>
+                    <rect x="60" y="54" width="12" height="114" fill="var(--stone-2)" opacity="0.6"/>
+                    <rect x="42" y="38" width="34" height="18" fill="var(--stone)"/>
+                    <rect x="60" y="38" width="16" height="18" fill="var(--stone-2)" opacity="0.6"/>
+                    <g fill="var(--win)"><path d="M47 54 v-8 a3 3 0 0 1 6 0 v8Z M56 54 v-8 a3 3 0 0 1 6 0 v8Z M65 54 v-8 a3 3 0 0 1 6 0 v8Z"/><rect x="56" y="80" width="5" height="12" rx="2.5"/><rect x="56" y="118" width="5" height="12" rx="2.5"/></g>
+                    <rect x="53" y="26" width="12" height="12" fill="var(--stone)"/><path d="M53 26 a6 6 0 0 1 12 0Z" fill="var(--stone-2)"/>
+                  </g>
+                  <g>
+                    <rect x="118" y="120" width="64" height="44" fill="var(--brick)"/>
+                    <rect x="152" y="120" width="30" height="44" fill="var(--stone-2)" opacity="0.35"/>
+                    <path d="M116 122 C116 84 184 84 184 122Z" fill="var(--roof)"/>
+                    <path d="M150 122 C150 92 184 94 184 122Z" fill="#1b4a8a" opacity="0.45"/>
+                    <g stroke="#cfe1f5" stroke-width="1" opacity="0.7" fill="none"><path d="M124 110 C140 104 160 104 176 110 M120 118 C140 112 160 112 180 118 M150 88 V122 M134 92 C132 102 132 112 133 122 M166 92 C168 102 168 112 167 122"/></g>
+                    <rect x="146" y="76" width="8" height="12" fill="var(--brick)"/>
+                    <g fill="var(--win)"><rect x="128" y="132" width="6" height="14" rx="3"/><rect x="147" y="132" width="6" height="14" rx="3"/><rect x="166" y="132" width="6" height="14" rx="3"/></g>
+                  </g>
+                  <g>
+                    <path d="M212 98 h4 v-5 h5 v5 h5 v-5 h5 v5 h5 v-5 h4 V166 H212Z" fill="var(--stone)"/>
+                    <path d="M262 98 h4 v-5 h5 v5 h5 v-5 h5 v5 h5 v-5 h4 V166 H262Z" fill="var(--stone)"/>
+                    <rect x="228" y="98" width="12" height="68" fill="var(--stone-2)" opacity="0.6"/>
+                    <rect x="278" y="98" width="12" height="68" fill="var(--stone-2)" opacity="0.6"/>
+                    <rect x="240" y="112" width="22" height="54" fill="var(--stone)"/>
+                    <path d="M243 166 V138 a8 8 0 0 1 16 0 V166Z" fill="#5a4630"/>
+                    <g fill="var(--win)"><rect x="220" y="116" width="5" height="10" rx="2.5"/><rect x="270" y="116" width="5" height="10" rx="2.5"/></g>
+                  </g>
+                  <g stroke-linecap="round" fill="none">
+                    <path d="M304 170 C304 140 300 120 294 98" stroke="#8a6a48" stroke-width="4"/>
+                    <g stroke="var(--accent-3)" stroke-width="3.5"><path d="M294 98 C284 92 274 96 268 104"/><path d="M294 98 C300 88 310 88 316 94"/><path d="M294 98 C290 86 282 82 274 84"/><path d="M294 98 C304 96 312 102 314 110"/><path d="M294 98 C296 86 300 80 306 78"/></g>
+                    <path d="M98 170 C98 146 100 130 104 112" stroke="#8a6a48" stroke-width="3.5"/>
+                    <g stroke="var(--accent-3)" stroke-width="3"><path d="M104 112 C96 106 88 108 84 114"/><path d="M104 112 C110 104 118 104 122 110"/><path d="M104 112 C102 102 96 98 90 100"/><path d="M104 112 C110 108 116 114 118 120"/></g>
+                  </g>
+                  <rect y="164" width="316" height="26" fill="var(--ground)"/>
+                  <g fill="#2a4a30" opacity="0.18"><ellipse cx="80" cy="168" rx="40" ry="3"/><ellipse cx="250" cy="168" rx="50" ry="3"/></g>
+                  <g class="rs-vw">
+                    <path d="M26 180 V156" stroke="#7a5a3c" stroke-width="3.5"/>
+                    <circle cx="26" cy="146" r="16" fill="#4f7d43"/>
+                    <g fill="#f08a24"><circle cx="18" cy="142" r="3"/><circle cx="30" cy="138" r="3"/><circle cx="34" cy="150" r="3"/><circle cx="21" cy="153" r="3"/></g>
+                  </g>
+                </g>
+
+                <!-- Season, small and readable without colour -->
+                <g class="s s-spring">
+                  <path d="M0 10 C24 14 46 22 70 36 M30 18 C34 26 32 32 30 38" stroke="#6b5240" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  <g id="blossoms"></g>
+                  <g class="flutter"><ellipse cx="156" cy="70" rx="6" ry="4" fill="#f6d77b" transform="rotate(-30 156 70)"/><ellipse cx="164" cy="70" rx="6" ry="4" fill="#f3a9be" transform="rotate(30 164 70)"/><rect x="159" y="66" width="2" height="9" rx="1" fill="#3a302a"/></g>
+                </g>
+                <g class="s s-summer">
+                  <g class="fly" fill="none" stroke="#2c2c34" stroke-width="1.8" stroke-linecap="round"><path d="M100 40 q5 -5 10 0 q5 -5 10 0"/><path d="M130 52 q4 -4 8 0 q4 -4 8 0"/><path d="M80 58 q3 -3 7 0 q3 -3 7 0"/></g>
+                  <path d="M276 190 l4 -16 h22 l4 16Z" fill="#b8663f"/>
+                  <g fill="#e0464f"><circle cx="284" cy="168" r="5"/><circle cx="292" cy="164" r="5"/><circle cx="300" cy="169" r="5"/></g>
+                  <g fill="#4f8f4e"><ellipse cx="280" cy="174" rx="5" ry="3"/><ellipse cx="302" cy="175" rx="5" ry="3"/></g>
+                </g>
+                <g class="s s-autumn">
+                  <g class="fall"><path d="M120 14 c5 -5 12 -3 12 3 c-5 5 -12 3 -12 -3Z" fill="#c9792f"/></g>
+                  <g class="fall" style="animation-delay:-4s"><path d="M200 30 c5 -5 12 -3 12 3 c-5 5 -12 3 -12 -3Z" fill="#9a5a2c"/></g>
+                  <g class="fall" style="animation-delay:-7s"><path d="M60 40 c4 -4 10 -2 10 2 c-4 4 -10 2 -10 -2Z" fill="#d6a03a"/></g>
+                  <g class="r r-kortrijk">
+                    <rect x="20" y="176" width="5" height="10" rx="2" fill="#f3ead8"/><path d="M14 178 c0 -10 17 -10 17 0Z" fill="#b8553d"/>
+                    <rect x="34" y="179" width="4" height="8" rx="2" fill="#f3ead8"/><path d="M30 181 c0 -7 12 -7 12 0Z" fill="#9a6a3f"/>
+                  </g>
+                  <g class="r r-valencia" fill="#3a3330">
+                    <ellipse cx="200" cy="160" rx="9" ry="6"/><circle cx="208" cy="152" r="5"/><path d="M204 149 l1 -6 3 4Z M210 148 l2 -5 2 5Z"/><path d="M191 162 c-6 0 -8 -6 -5 -10" stroke="#3a3330" stroke-width="2" fill="none"/>
+                  </g>
+                </g>
+                <g class="s s-winter">
+                  <g class="rs-kw" fill="#fff"><circle class="fall" cx="80" cy="20" r="2.2"/><circle class="fall" style="animation-delay:-3s" cx="180" cy="10" r="2"/><circle class="fall" style="animation-delay:-6s" cx="280" cy="30" r="2.2"/><circle class="fall" style="animation-delay:-8s" cx="20" cy="60" r="2"/></g>
+                  <g transform="translate(160 122)">
+                    <ellipse cx="6" cy="8" rx="8" ry="6.5" fill="#7b6a5d"/><circle cx="13" cy="3" r="4.5" fill="#7b6a5d"/>
+                    <path d="M3 10 c1 -6 9 -8 12 -3 c-1 5 -8 6 -12 3Z" fill="#e98a55"/><path d="M17 3 l4 1 -4 1.5Z" fill="#e0a640"/><circle cx="14" cy="2" r="1" fill="#1d1a18"/>
+                  </g>
+                </g>
+              </svg>
+              <span class="caption" id="front-caption">Kortrijk, the Broel towers on the Leie</span>
+            </div>
+
+            <section class="card idea" aria-labelledby="idea-title">
+              <div class="msg">
+                <h3 id="idea-title">Rainy week ahead: 3 cozy soups from your usual shop</h3>
+                <p id="idea-text">Pumpkin and red lentil, leek and potato, and a mushroom barley stew.</p>
+                <p class="sign">Bloom</p>
+              </div>
+              <div class="side">
+                <div class="stamp" id="idea-stamp"></div>
+                <svg class="postmark" viewBox="0 0 96 70" aria-hidden="true">
+                  <defs><path id="pm-ring" d="M10 35 a24 24 0 1 1 48 0 a24 24 0 1 1 -48 0"/></defs>
+                  <circle cx="34" cy="35" r="27" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="34" cy="35" r="17" fill="none" stroke="currentColor" stroke-width="1"/>
+                  <text font-family="Young Serif" font-size="8.5" fill="currentColor" letter-spacing="1.5"><textPath href="#pm-ring" startOffset="2%" id="pm-city">Kortrijk</textPath></text>
+                  <text x="34" y="38" text-anchor="middle" font-family="Instrument Sans" font-size="8" font-weight="600" fill="currentColor" id="pm-date">25.10.26</text>
+                  <g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M62 24 q6 -4 12 0 t12 0 t10 0"/><path d="M62 32 q6 -4 12 0 t12 0 t10 0"/><path d="M62 40 q6 -4 12 0 t12 0 t10 0"/><path d="M62 48 q6 -4 12 0 t12 0 t10 0"/></g>
+                </svg>
+                <div class="addr"><span>Ada</span><span id="addr-city">Kortrijk</span></div>
+              </div>
+            </section>
+
+            <div class="idea-actions">
+              <div class="row">
+                <button class="btn main" type="button" data-say="Lovely. The recipes and a shopping list are in this week's food.">Try it</button>
+                <button class="btn" type="button" data-say="Okay. This card comes back on Thursday.">Later</button>
+                <button class="btn quiet" type="button" data-say="Got it. No more cards like this unless you switch them back on.">Not this kind</button>
+              </div>
+              <p class="feedback" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <section class="card ticket" aria-labelledby="session-title">
+            <div class="main-part">
+              <h3 id="session-title">Push day, about 40 minutes</h3>
+              <p id="session-text">Bench press, overhead press, lateral raises. Last week's numbers are filled in.</p>
+            </div>
+            <div class="stub">
+              <button class="btn" type="button" id="swap">Not feeling it</button>
+              <small>Swap for something smaller</small>
+            </div>
+          </section>
+
+          <ul class="stops" aria-label="Next stops for your goals">
+            <li><b>Feel stronger by January.</b> Next stop: today's push day.</li>
+            <li><b>Vegetables most days.</b> Next stop: a handful with lunch.</li>
+          </ul>
+
+          <p class="journal" id="food-today">Breakfast was oats with apple. Lunch and dinner are still open, and there's room for something sweet.</p>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 2. Ask the coach -->
+    <figure>
+      <figcaption>Ask the coach</figcaption>
+      <div class="phone">
+        <div class="screen">
+          <div class="screen-title"><h2>Ask Bloom</h2><span>You asked this morning</span></div>
+          <p class="asked">How much protein do I need if I lift three times a week?</p>
+
+          <article class="card back" aria-label="Bloom's answer, with the route it took on the back">
+            <div class="letter">
+              <p>Dear Ada,</p>
+              <p>For most adults the EU reference is about 0.83 g of protein per kg a day<sup>1</sup>, so roughly 50 g for you. Three lifting days is more than the two strength days the WHO suggests<sup>2</sup>. No special products needed: a protein food at each meal does it, like yoghurt, eggs, lentils<sup>3,4</sup>, tofu or cheese.</p>
+              <p class="small">I'm not a doctor. With a kidney condition, ask your GP first. Bloom</p>
+            </div>
+
+            <div class="route" aria-label="The route Bloom took">
+              <svg class="path" viewBox="0 0 314 310" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M10 14 H296 C316 14 316 153 296 153 H18 C-2 153 -2 250 18 250 H226" fill="none" stroke="var(--accent-2)" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/>
+              </svg>
+              <span class="dot" style="left:3px;top:7px"></span>
+              <span class="dot" style="left:289px;top:7px"></span>
+              <p class="label" style="left:4px;top:26px;width:140px"><b>Your question</b>How much a day, and from which foods. No warning signs.</p>
+              <p class="label" style="right:24px;top:26px;width:158px;text-align:right"><b>Your profile</b>18 to 30, lifts 3 times a week, mostly vegetarian, <span id="profile-city">lives in Belgium</span>. Weight only for the grams.</p>
+              <div class="src-stamps" id="src-stamps"></div>
+              <p class="label" style="left:20px;top:198px;width:196px"><b>Sources visited</b>Only your four switched-on ones. Tap one for its quote.</p>
+              <p class="label" style="left:20px;top:260px;width:190px"><b>Checks</b>Every quote found word for word. No doses, a doctor note, no pressure.</p>
+              <svg class="check-mark" viewBox="0 0 96 96" style="top:202px" aria-hidden="true">
+                <defs><path id="ck-ring" d="M16 48 a32 32 0 1 1 64 0 a32 32 0 1 1 -64 0"/></defs>
+                <circle cx="48" cy="48" r="36" fill="var(--card)" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="48" cy="48" r="24" fill="none" stroke="currentColor" stroke-width="1"/>
+                <text font-family="Young Serif" font-size="9" fill="currentColor" letter-spacing="1.2"><textPath href="#ck-ring" startOffset="4%">Checked and safe to send</textPath></text>
+                <path d="M37 49 l8 8 15 -17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="passage" id="passage" aria-live="polite"></div>
+            <p class="returned"><b>Returned</b>A WHO passage for ages 5 to 17: wrong age group.</p>
+            <p class="returned"><b>Not visited</b>The ISSN sports stand. You switched it off.</p>
+          </article>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 3. This week's food -->
+    <figure>
+      <figcaption>This week's food</figcaption>
+      <div class="phone">
+        <div class="screen">
+          <div class="screen-title"><h2>This week's food</h2><span id="week-date">Sunday</span></div>
+          <p class="week-intro" id="week-intro">Autumn in Kortrijk. Four ideas for the shops you use, about €€ for the week. Keep the ones you like.</p>
+          <div class="card sheet" id="meals"></div>
+          <section class="card packing" aria-labelledby="pack-title">
+            <h3 id="pack-title">What to look for</h3>
+            <div id="shops"></div>
+          </section>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 4. Gym workout log -->
+    <figure>
+      <figcaption>Gym workout log</figcaption>
+      <div class="phone">
+        <div class="screen">
+          <div class="screen-title"><h2>Push day</h2><span>Last time: Wednesday</span></div>
+
+          <section class="card lift" data-ex="bench" aria-labelledby="ex-bench">
+            <div class="main-part">
+              <h3 id="ex-bench">Bench press</h3>
+              <p class="last">Filled in from last time. Tap a set when it's done.</p>
+              <div class="sets">
+                <button class="set" type="button" aria-pressed="true">8 reps at 40 kg</button>
+                <button class="set" type="button" aria-pressed="true">8 reps at 40 kg</button>
+                <button class="set" type="button" aria-pressed="false">8 reps at 40 kg</button>
+              </div>
+              <div class="journey" aria-label="Your bench press so far: 35, 37.5, 40 kg, next 42.5 kg">
+                <svg viewBox="0 0 220 40" aria-hidden="true">
+                  <path d="M8 14 H212" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="5 4"/>
+                  <g fill="var(--card)" stroke="var(--accent-2)" stroke-width="2.5"><circle cx="10" cy="14" r="5"/><circle cx="76" cy="14" r="5"/><circle cx="142" cy="14" r="5"/></g>
+                  <circle cx="208" cy="14" r="6" fill="var(--accent-2)"/>
+                  <text x="10" y="35" text-anchor="middle">35</text><text x="76" y="35" text-anchor="middle">37.5</text><text x="142" y="35" text-anchor="middle">40</text><text x="204" y="35" text-anchor="middle" id="bench-next-label">42.5</text>
+                </svg>
+              </div>
+              <p class="next" aria-live="polite"><b>Next time:</b> <span class="sugg"></span><button class="why" type="button" aria-expanded="false">Why?</button></p>
+              <p class="rule" hidden></p>
+            </div>
+            <div class="rates" role="group" aria-label="How did bench press feel?"></div>
+          </section>
+
+          <section class="card lift" data-ex="ohp" aria-labelledby="ex-ohp">
+            <div class="main-part">
+              <h3 id="ex-ohp">Overhead press</h3>
+              <div class="sets">
+                <button class="set" type="button" aria-pressed="true">8 reps at 22.5 kg</button>
+                <button class="set" type="button" aria-pressed="false">8 reps at 22.5 kg</button>
+                <button class="set" type="button" aria-pressed="false">8 reps at 22.5 kg</button>
+              </div>
+              <p class="next" aria-live="polite"><b>Next time:</b> <span class="sugg"></span><button class="why" type="button" aria-expanded="false">Why?</button></p>
+              <p class="rule" hidden></p>
+            </div>
+            <div class="rates" role="group" aria-label="How did overhead press feel?"></div>
+          </section>
+
+          <section class="card lift" data-ex="raise" aria-labelledby="ex-raise">
+            <div class="main-part">
+              <h3 id="ex-raise">Lateral raises</h3>
+              <div class="sets">
+                <button class="set" type="button" aria-pressed="false">12 reps at 6 kg</button>
+                <button class="set" type="button" aria-pressed="false">12 reps at 6 kg</button>
+              </div>
+              <p class="next" aria-live="polite"><b>Next time:</b> <span class="sugg"></span><button class="why" type="button" aria-expanded="false">Why?</button></p>
+              <p class="rule" hidden></p>
+            </div>
+            <div class="rates" role="group" aria-label="How did lateral raises feel?"></div>
+          </section>
+
+          <div class="finish">
+            <div class="row"><button class="btn main" type="button" id="finish">Finish workout</button><button class="btn" type="button" id="hurt">Something hurt</button></div>
+            <p id="finish-note">Pain always comes first: Bloom never adds weight after it.</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

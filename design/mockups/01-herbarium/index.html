@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-time="morning" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom mockup 01: Herbarium journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Kalam:wght@400;700&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg id="defs" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="press"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+      <symbol id="stage-seed" viewBox="0 0 24 24"><path d="M4 20 H20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="12" cy="16.5" rx="3.4" ry="2.4" fill="var(--p-brown)" stroke="currentColor" stroke-width="1"/></symbol>
+      <symbol id="stage-sprout" viewBox="0 0 24 24"><path d="M4 20 H20 M12 20 V11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M12 13 C8 13 6 10 6 7 C10 7 12 10 12 13Z M12 11 C15 11 18 9 18 5 C14 5 12 8 12 11Z" fill="var(--p-leaf)" stroke="currentColor" stroke-width="1"/></symbol>
+      <symbol id="stage-bloom" viewBox="0 0 24 24"><path d="M4 20 H20 M12 20 V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/><g fill="var(--p-rose)" stroke="currentColor" stroke-width=".9"><circle cx="12" cy="4.5" r="2.6"/><circle cx="8.6" cy="7.6" r="2.6"/><circle cx="15.4" cy="7.6" r="2.6"/><circle cx="12" cy="10" r="2.4"/></g><circle cx="12" cy="7.2" r="1.6" fill="var(--p-ochre)"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="board-head">
+    <div class="title">
+      <h1>Herbarium journal</h1>
+      <p>Bloom as a naturalist's notebook. Each day is a page with the season's specimens pressed into it, and the coach writes its reasoning in the margin as numbered field notes, right beside the answer.</p>
+    </div>
+    <form class="switches" aria-label="Preview settings">
+      <fieldset>
+        <legend>Time of day</legend>
+        <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+        <label><input type="radio" name="time" value="day"><span>Day</span></label>
+        <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
+        <label><input type="radio" name="time" value="night"><span>Night</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Season</legend>
+        <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+        <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+        <label><input type="radio" name="season" value="autumn"><span>Autumn</span></label>
+        <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Region</legend>
+        <label><input type="radio" name="region" value="kortrijk"><span>Kortrijk</span></label>
+        <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+      </fieldset>
+    </form>
+  </header>
+
+  <main class="phones">
+    <!-- 1. Today -->
+    <figure class="phone">
+      <div class="screen">
+        <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+        <div class="page">
+          <header class="today-head">
+            <p class="hand date"><span data-k="date"></span>, <span data-k="place"></span></p>
+            <h2 class="greet" data-k="greeting"></h2>
+            <p class="weather" data-k="weather"></p>
+            <div class="pressed pressed-top">
+              <svg class="spec" data-spec="a" viewBox="0 0 120 160" aria-hidden="true"><use/></svg>
+              <i class="tape tape-mint" style="left:30px;top:104px;rotate:-14deg"></i>
+            </div>
+            <p class="slip slip-top"><em data-label="a-latin"></em><span data-label="a-name"></span></p>
+          </header>
+
+          <article class="card" aria-labelledby="card-title">
+            <i class="tape tape-dots" style="left:44%;top:-11px;rotate:2deg"></i>
+            <h3 id="card-title" data-k="card-title"></h3>
+            <p data-k="card-body"></p>
+            <div class="actions">
+              <button class="btn ink" type="button">Try it</button>
+              <button class="btn line" type="button">Later</button>
+              <button class="btn quiet" type="button">Not this kind</button>
+            </div>
+          </article>
+
+          <section class="entry">
+            <div class="row"><h3>Today's session</h3><button class="btn line" type="button">Not feeling it</button></div>
+            <p><b>Push day at the gym</b>, about 45 minutes.</p>
+            <p class="hand soft" data-k="session-note"></p>
+          </section>
+
+          <section class="entry">
+            <h3>Next small steps</h3>
+            <ul class="goals">
+              <li><svg class="stage" aria-hidden="true"><use href="#stage-sprout"/></svg><div><b>Run 5 km without stopping</b><span>This week: 3 × 10 minutes of easy jogging <span data-k="river"></span>.</span></div></li>
+              <li><svg class="stage" aria-hidden="true"><use href="#stage-seed"/></svg><div><b>Cook at home more often</b><span>One soup from this week's list is plenty.</span></div></li>
+            </ul>
+          </section>
+
+          <section class="entry food-today">
+            <h3>Food today</h3>
+            <p class="hand">Oats with pear, logged. Tonight, maybe <span data-k="tonight"></span>. Something sweet later fits too.</p>
+            <svg class="spec spec-corner" data-spec="c" viewBox="0 0 120 160" aria-hidden="true"><use/></svg>
+          </section>
+        </div>
+        <nav class="tabs" aria-label="Sections"><a aria-current="page">Today</a><a>Coach</a><a>Food</a><a>Log</a></nav>
+      </div>
+      <figcaption>Today</figcaption>
+    </figure>
+
+    <!-- 2. Ask the coach -->
+    <figure class="phone">
+      <div class="screen">
+        <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+        <div class="page">
+          <p class="hand soft">You asked the coach</p>
+          <h2 class="question">“How much protein do I need if I lift three times a week?”</h2>
+
+          <div class="qa">
+            <div class="answer">
+              <p>About <b>50 g of protein a day</b> covers the EU reference for you: 0.83 g per kilo of body weight <cite>(EFSA)</cite>.</p>
+              <p>Three lifting days fits WHO's advice to strengthen your muscles on two or more days <cite>(WHO 2020)</cite>. Eating a bit more is fine too: up to about twice the reference is considered safe for healthy adults <cite>(EFSA)</cite>.</p>
+              <p>Easy vegetarian wins: yoghurt at breakfast, lentils or beans at lunch, eggs or tofu at dinner <cite>(Superior Health Council)</cite>. No need to count grams.</p>
+              <p class="hand soft small">Bloom isn't a doctor. With a kidney condition, ask your GP first.</p>
+            </div>
+            <ol class="margin" aria-label="Field notes: how Bloom reached this answer">
+              <li><svg class="mk" aria-hidden="true"><use data-mark/></svg><span>Read it as: daily protein for someone who lifts 3× a week. No warning signs.</span></li>
+              <li><svg class="mk" aria-hidden="true"><use data-mark/></svg><span>Used: 22, 62 kg, vegetarian. Left out: cycle, it's off.</span></li>
+              <li><svg class="mk" aria-hidden="true"><use data-mark/></svg><span>Looked only in your 4 switched-on sources. Found 5 passages, kept 3.</span></li>
+              <li><svg class="mk" aria-hidden="true"><use data-mark/></svg><span>Set aside: one on older adults, one on weight loss.</span></li>
+              <li><svg class="mk" aria-hidden="true"><use data-mark/></svg><span>Each figure checked word for word in its source.</span></li>
+              <li><svg class="mk" aria-hidden="true"><use data-mark/></svg><span>Safety: no supplement doses, no diet names. Passed.</span></li>
+            </ol>
+          </div>
+
+          <h3 class="labels-head">Tipped-in sources</h3>
+          <div class="labels">
+            <article class="label">
+              <i class="tape tape-mint" style="left:30%;top:-9px;width:54px;rotate:-3deg"></i>
+              <h4>Dietary reference values for protein</h4>
+              <p class="by">EFSA, 2012</p>
+              <q>Adults: 0.83 g protein per kg body weight per day.</q>
+              <p class="check">checked, used for the amount</p>
+            </article>
+            <article class="label">
+              <i class="tape tape-dots" style="left:26%;top:-9px;width:54px;rotate:4deg"></i>
+              <h4>Guidelines on physical activity</h4>
+              <p class="by">WHO, 2020</p>
+              <q>Muscle-strengthening activities on 2 or more days a week.</q>
+              <p class="check">checked, used for your 3 days</p>
+            </article>
+            <article class="label">
+              <i class="tape tape-lilac" style="left:32%;top:-9px;width:54px;rotate:-2deg"></i>
+              <h4>Food-based dietary guidelines</h4>
+              <p class="by">Superior Health Council, 2019</p>
+              <q>Eat legumes regularly and a handful of nuts daily.</q>
+              <p class="check">checked, used for the foods</p>
+            </article>
+            <article class="label aside">
+              <h4>Protein for older adults</h4>
+              <p class="by">EFSA, 2012</p>
+              <p class="why">Set aside: written for people over 65.</p>
+            </article>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="Sections"><a>Today</a><a aria-current="page">Coach</a><a>Food</a><a>Log</a></nav>
+      </div>
+      <figcaption>Ask the coach</figcaption>
+    </figure>
+
+    <!-- 3. This week's food -->
+    <figure class="phone">
+      <div class="screen">
+        <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+        <div class="page">
+          <header class="food-head">
+            <h2>This week's food</h2>
+            <p><span data-k="season-name"></span> in <span data-k="place"></span>. Picked for your <span class="nw">€€</span> budget and the shops you use. Choose two or three.</p>
+            <div class="pressed pressed-food">
+              <svg class="spec" data-spec="b" viewBox="0 0 120 160" aria-hidden="true"><use/></svg>
+              <i class="tape tape-lilac" style="left:26px;top:96px;width:56px;rotate:18deg"></i>
+            </div>
+          </header>
+          <ol class="meals" data-k="meals"></ol>
+          <p class="treat hand"><svg class="mk" aria-hidden="true"><use data-mark/></svg><span>Room for a treat: <b data-k="treat"></b>. <span data-k="treat-note"></span></span></p>
+
+          <section class="list">
+            <i class="tape tape-dots" style="left:38%;top:-10px;rotate:-2deg"></i>
+            <h3>Shopping list</h3>
+            <div data-k="list"></div>
+            <p class="hand soft small"><svg class="mk" aria-hidden="true"><use data-mark/></svg> in season right now</p>
+          </section>
+        </div>
+        <nav class="tabs" aria-label="Sections"><a>Today</a><a>Coach</a><a aria-current="page">Food</a><a>Log</a></nav>
+      </div>
+      <figcaption>This week's food</figcaption>
+    </figure>
+
+    <!-- 4. Gym workout log -->
+    <figure class="phone">
+      <div class="screen">
+        <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+        <div class="page">
+          <header class="log-head">
+            <h2>Push day</h2>
+            <p class="hand soft">Filled in from last Tuesday. Change only what's different.</p>
+          </header>
+
+          <section class="lift">
+            <h3>Bench press</h3>
+            <table>
+              <tr class="done"><th>Set 1</th><td>8 reps</td><td>40 kg</td><td><span class="tick" aria-label="done"></span></td></tr>
+              <tr class="done"><th>Set 2</th><td>8 reps</td><td>40 kg</td><td><span class="tick" aria-label="done"></span></td></tr>
+              <tr class="done"><th>Set 3</th><td>8 reps</td><td>40 kg</td><td><span class="tick" aria-label="done"></span></td></tr>
+            </table>
+            <div class="rate" role="radiogroup" aria-label="How did it feel?">
+              <span class="on" role="radio" aria-checked="true">Easy</span><span role="radio" aria-checked="false">Good</span><span role="radio" aria-checked="false">Hard</span><span role="radio" aria-checked="false">Too much</span>
+            </div>
+            <aside class="hint">
+              <i class="tape tape-mint" style="left:-14px;top:12px;width:44px;rotate:-70deg"></i>
+              <svg class="mk" aria-hidden="true"><use data-mark/></svg>
+              <p class="hand"><b>Easy two sessions in a row.</b> Next push day, try 42.5 kg? Only if it feels right.</p>
+              <p class="rule"><b>Why:</b> rule E1, easy twice means add a little weight (+2.5 kg for upper body).</p>
+            </aside>
+          </section>
+
+          <section class="lift">
+            <h3>Overhead press</h3>
+            <table>
+              <tr class="done"><th>Set 1</th><td>8 reps</td><td>22.5 kg</td><td><span class="tick" aria-label="done"></span></td></tr>
+              <tr><th>Set 2</th><td>8 reps</td><td>22.5 kg</td><td><span class="open" aria-label="not done yet"></span></td></tr>
+              <tr><th>Set 3</th><td>8 reps</td><td>22.5 kg</td><td><span class="open" aria-label="not done yet"></span></td></tr>
+            </table>
+          </section>
+
+          <section class="lift">
+            <h3>Incline dumbbell press</h3>
+            <table>
+              <tr><th>Set 1</th><td>10 reps</td><td>14 kg</td><td><span class="open" aria-label="not done yet"></span></td></tr>
+              <tr><th>Set 2</th><td>10 reps</td><td>14 kg</td><td><span class="open" aria-label="not done yet"></span></td></tr>
+            </table>
+          </section>
+
+          <div class="actions log-actions">
+            <button class="btn ink" type="button">Finish workout</button>
+            <button class="btn quiet" type="button">Add an exercise</button>
+          </div>
+          <svg class="spec spec-log" data-spec="a" viewBox="0 0 120 160" aria-hidden="true"><use/></svg>
+        </div>
+        <nav class="tabs" aria-label="Sections"><a>Today</a><a>Coach</a><a>Food</a><a aria-current="page">Log</a></nav>
+      </div>
+      <figcaption>Gym workout log</figcaption>
+    </figure>
+  </main>
+
+  <p class="footnote">Mockup content. The passages paraphrase the named guidelines and will be replaced by the retrieved text. Pencil-grey numbers are pre-filled from last session; inked ones are done.</p>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

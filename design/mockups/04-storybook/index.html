@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" data-time="day" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom storybook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="board">
+    <svg class="board-hog" viewBox="-10 -14 160 118" aria-hidden="true" data-art="hog" data-pose="wave"></svg>
+    <div class="intro">
+      <h1>Storybook companion</h1>
+      <p>Bloom is a small hedgehog who lives in a picture book. She shows up on every page, and before she answers she tells you, in four little pictures, how she worked it out.</p>
+    </div>
+    <form class="switches" aria-label="Preview settings">
+      <fieldset>
+        <legend>Time of day</legend>
+        <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+        <label><input type="radio" name="time" value="day" checked><span>Day</span></label>
+        <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
+        <label><input type="radio" name="time" value="night"><span>Night</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Season</legend>
+        <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+        <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+        <label><input type="radio" name="season" value="autumn" checked><span>Autumn</span></label>
+        <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Region</legend>
+        <label><input type="radio" name="region" value="kortrijk" checked><span>Kortrijk</span></label>
+        <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+      </fieldset>
+    </form>
+  </header>
+
+  <main class="phones">
+    <!-- 1. Today -->
+    <figure class="phone">
+      <div class="screen" id="today">
+        <div class="scene">
+          <div class="status"><span class="clock">13:25</span><span class="dots" aria-hidden="true"></span></div>
+          <svg viewBox="0 0 390 300" data-art="scene" aria-hidden="true"></svg>
+          <div class="hello">
+            <h2 id="greeting">Hi, Ada!</h2>
+            <p id="greeting-sub">Halfway through. You're doing fine.</p>
+          </div>
+          <p class="bubble say" id="say">I made you something.</p>
+        </div>
+        <div class="pad">
+          <section class="note" aria-labelledby="idea-title">
+            <svg class="note-art" viewBox="0 0 80 70" data-art="pot" aria-hidden="true"></svg>
+            <h3 id="idea-title">Rainy week ahead</h3>
+            <p id="idea-text">Three cozy soups from your usual shop, each good for two evenings.</p>
+            <div class="actions">
+              <button type="button" class="big">Try it</button>
+              <button type="button">Later</button>
+              <button type="button">Not this kind</button>
+            </div>
+          </section>
+
+          <section class="ticket" aria-labelledby="session-title">
+            <p class="small">Today's session</p>
+            <h3 id="session-title">Upper body, about 40 minutes</h3>
+            <div class="actions">
+              <button type="button" class="big green">Start</button>
+              <button type="button">Not feeling it</button>
+            </div>
+          </section>
+
+          <section class="steps" aria-labelledby="steps-title">
+            <h3 id="steps-title">Your next little steps</h3>
+            <ul id="today-goals"></ul>
+          </section>
+
+          <section class="plates" aria-labelledby="food-title">
+            <h3 id="food-title">Food today</h3>
+            <ul>
+              <li><span class="plate p1" aria-hidden="true"></span><b>Breakfast</b><span id="ft-breakfast">Oats with pear</span></li>
+              <li><span class="plate p2" aria-hidden="true"></span><b>Later</b><span id="ft-later">Something warm tonight?</span></li>
+              <li><span class="plate p3" aria-hidden="true"></span><b>A treat</b><span id="ft-treat">Hot chocolate on Sunday</span></li>
+            </ul>
+          </section>
+        </div>
+        <nav class="tabs" aria-label="Sections"><a aria-current="page">Today</a><a>Ask</a><a>Food</a><a>Goals</a></nav>
+      </div>
+      <figcaption>Today</figcaption>
+    </figure>
+
+    <!-- 2. Ask the coach -->
+    <figure class="phone">
+      <div class="screen" id="ask">
+        <div class="status"><span class="clock">13:25</span><span class="dots" aria-hidden="true"></span></div>
+        <div class="pad">
+          <p class="bubble ada">How much protein do I need if I lift three times a week?</p>
+          <h2 class="story-title">How I worked it out</h2>
+          <ol class="story" aria-label="How Bloom reached this answer">
+            <li>
+              <svg viewBox="-6 -10 176 112" data-art="hog" data-pose="letter" aria-hidden="true"></svg>
+              <h3>I read your question</h3>
+              <p>A daily protein amount for someone who lifts three times a week.</p>
+            </li>
+            <li>
+              <svg viewBox="-6 -10 176 112" data-art="hog" data-pose="notebook" aria-hidden="true"></svg>
+              <h3>I checked what you told me</h3>
+              <p>About 63 kg, lifts 3 times a week, vegetarian. I left your cycle out: not needed.</p>
+            </li>
+            <li>
+              <svg viewBox="-6 -10 176 112" data-art="hog" data-pose="books" aria-hidden="true"></svg>
+              <h3>I looked in these books</h3>
+              <p>Only your 4 switched-on ones. I kept 3 pages and put one back: it was about babies.</p>
+            </li>
+            <li>
+              <svg viewBox="-6 -10 176 112" data-art="hog" data-pose="magnifier" aria-hidden="true"></svg>
+              <h3>I double-checked</h3>
+              <p>Every quote is really in its book, the 52 g is a sum, not a guess, and nothing risky.</p>
+            </li>
+          </ol>
+
+          <div class="reply">
+            <svg class="avatar" viewBox="-6 -10 140 112" data-art="hog" data-pose="plain" aria-hidden="true"></svg>
+            <div class="bubble bloom">
+              <p>About <strong>52 g of protein a day</strong> is your base: 0.83 g for each kilo you weigh <a class="cite" href="#book-1">1</a></p>
+              <p>Lifting three times a week fits the advice to train your muscles on two or more days <a class="cite" href="#book-2">2</a>, so there's nothing extra to count. A protein food at each meal gets you there: yogurt, eggs, lentils, beans or tofu <a class="cite" href="#book-3">3</a></p>
+              <p class="small">I'm not a doctor. A dietitian can tailor this to you.</p>
+            </div>
+          </div>
+
+          <h3 class="pages-title">The pages I used</h3>
+          <ul class="pages">
+            <li id="book-1" class="b1"><span class="cite">1</span><div><b>EFSA, protein reference values</b><q>a Population Reference Intake of 0.83 g protein/kg body weight per day for adults</q></div></li>
+            <li id="book-2" class="b2"><span class="cite">2</span><div><b>WHO 2020 physical activity guidelines</b><q>muscle-strengthening activities ... on 2 or more days a week</q></div></li>
+            <li id="book-3" class="b3"><span class="cite">3</span><div><b>Gezond Leven food triangle</b><q>choose plant-based protein more often, such as legumes and tofu</q> <small>translated</small></div></li>
+            <li class="back"><span class="cite">&minus;</span><div><b>Put back: an EFSA page on infants</b>Not your age group. The Superior Health Council had nothing closer than EFSA.</div></li>
+          </ul>
+        </div>
+        <nav class="tabs" aria-label="Sections"><a>Today</a><a aria-current="page">Ask</a><a>Food</a><a>Goals</a></nav>
+      </div>
+      <figcaption>Ask the coach</figcaption>
+    </figure>
+
+    <!-- 3. This week's food -->
+    <figure class="phone">
+      <div class="screen" id="food">
+        <div class="status"><span class="clock">13:25</span><span class="dots" aria-hidden="true"></span></div>
+        <div class="pad">
+          <div class="food-head">
+            <div>
+              <h2>This week's food</h2>
+              <p id="food-intro">Autumn in Kortrijk, for a €€ budget. Pick two or three.</p>
+            </div>
+            <svg viewBox="-6 -24 176 124" data-art="hog" data-pose="basket" aria-hidden="true"></svg>
+          </div>
+          <ul class="meals" id="meals"></ul>
+          <p class="treat" id="treat">Room for a treat: Hot chocolate on Sunday</p>
+          <h3 class="list-title">What to look for</h3>
+          <div id="shops"></div>
+        </div>
+        <nav class="tabs" aria-label="Sections"><a>Today</a><a>Ask</a><a aria-current="page">Food</a><a>Goals</a></nav>
+      </div>
+      <figcaption>This week's food</figcaption>
+    </figure>
+
+    <!-- 4. Goals -->
+    <figure class="phone">
+      <div class="screen" id="goals">
+        <div class="status"><span class="clock">13:25</span><span class="dots" aria-hidden="true"></span></div>
+        <div class="pad">
+          <h2>Your goals</h2>
+          <p class="lede">Small steps, at your own pace.</p>
+          <div id="goal-cards"></div>
+          <div class="reply">
+            <svg class="avatar" viewBox="-6 -10 140 112" data-art="hog" data-pose="plain" aria-hidden="true"></svg>
+            <p class="bubble bloom">A quiet week just means a smaller step next week. Nothing ever resets.</p>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="Sections"><a>Today</a><a>Ask</a><a>Food</a><a aria-current="page">Goals</a></nav>
+      </div>
+      <figcaption>Goals</figcaption>
+    </figure>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
