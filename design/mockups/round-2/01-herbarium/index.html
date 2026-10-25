@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-time="morning" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herbarium journal, round 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Kalam:wght@400;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg id="defs" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="press"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+    </defs>
+  </svg>
+
+  <header class="board-head">
+    <div class="title">
+      <h1>Herbarium journal</h1>
+      <p>A notebook, not an app: one page per screen, a wide margin for Bloom's field notes, and index tabs on the page edge.</p>
+    </div>
+    <form class="switches" aria-label="Preview settings">
+      <fieldset>
+        <legend>Time of day</legend>
+        <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+        <label><input type="radio" name="time" value="day"><span>Day</span></label>
+        <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
+        <label><input type="radio" name="time" value="night"><span>Night</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Season</legend>
+        <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+        <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+        <label><input type="radio" name="season" value="autumn"><span>Autumn</span></label>
+        <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Region</legend>
+        <label><input type="radio" name="region" value="kortrijk"><span>Kortrijk</span></label>
+        <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+      </fieldset>
+    </form>
+  </header>
+
+  <main class="desk">
+    <svg class="ribbon-across" viewBox="0 0 1700 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 70 C200 20 420 110 640 60 S1060 20 1280 70 S1600 100 1720 50" fill="none" stroke="var(--ribbon)" stroke-width="16" stroke-linecap="round"/>
+      <path d="M-20 70 C200 20 420 110 640 60 S1060 20 1280 70 S1600 100 1720 50" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3" transform="translate(0 -4)"/>
+    </svg>
+
+    <div class="spread spread-left">
+      <!-- 1. Today -->
+      <figure class="phone">
+        <div class="screen">
+          <div class="sheet">
+            <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+            <div class="page today" data-screen="today">
+              <p class="m hand"><span data-k="day"></span><br><span data-k="date"></span><br><span data-k="place"></span></p>
+              <h2 class="greet" data-k="greeting"></h2>
+
+              <article class="slip card span" aria-labelledby="card-title">
+                <i class="tape tape-dots"></i>
+                <h3 id="card-title" data-k="card-title"></h3>
+                <p data-k="card-body"></p>
+                <div class="actions">
+                  <button class="btn ink" type="button">Try it</button>
+                  <button class="btn line" type="button">Later</button>
+                  <button class="btn quiet" type="button">Not this kind</button>
+                </div>
+              </article>
+
+              <p class="m hand">today</p>
+              <div class="session">
+                <p><b>Push day</b>, <span data-k="session"></span></p>
+                <div class="actions">
+                  <button class="btn ink" type="button">Start</button>
+                  <button class="btn line" type="button">Not feeling it</button>
+                </div>
+              </div>
+
+              <div class="m plate" aria-hidden="true">
+                <svg class="spec" data-spec="a" viewBox="0 0 120 160"><use/></svg>
+                <p class="latin" data-k="latin"></p>
+              </div>
+              <p class="quiet hand">This week: three easy 10-minute jogs.</p>
+            </div>
+          </div>
+          <nav class="index" aria-label="Sections"><a aria-current="page">Today</a><a>Coach</a><a>Food</a><a>Log</a></nav>
+        </div>
+        <figcaption>Today</figcaption>
+      </figure>
+
+      <!-- 2. Ask the coach -->
+      <figure class="phone">
+        <div class="screen">
+          <div class="sheet">
+            <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+            <div class="page ask" data-screen="ask">
+              <p class="m hand">you asked</p>
+              <h2 class="question">“How much protein do I need if I lift three times a week?”</h2>
+
+              <ol class="m notes" aria-label="Field notes: how Bloom got here">
+                <li><button type="button" data-note="1">Read your question</button></li>
+                <li><button type="button" data-note="2">Used: 62 kg, lifts 3×/week</button></li>
+                <li><button type="button" data-note="3" aria-pressed="true">Sources: EFSA, WHO 2020</button></li>
+                <li><button type="button" data-note="4">Quotes checked</button></li>
+                <li><button type="button" data-note="5">Safety check passed</button></li>
+              </ol>
+              <div class="answer">
+                <p>About <b>50 g of protein a day</b> covers you.</p>
+                <p>Three lifting days fits WHO advice.</p>
+                <p>A bit more is fine too.</p>
+                <p>Yoghurt, lentils, eggs or tofu get you there.</p>
+              </div>
+
+              <section class="slip opened span" aria-live="polite" data-k="note-open"></section>
+            </div>
+          </div>
+          <nav class="index" aria-label="Sections"><a>Today</a><a aria-current="page">Coach</a><a>Food</a><a>Log</a></nav>
+        </div>
+        <figcaption>Ask the coach, note 3 tapped</figcaption>
+      </figure>
+    </div>
+
+    <div class="spread spread-right">
+      <!-- 3. This week's food -->
+      <figure class="phone">
+        <div class="screen">
+          <div class="sheet">
+            <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+            <div class="page food" data-screen="food">
+              <p class="m hand"><span data-k="season-name"></span><br><span data-k="place"></span><br><span class="nw">€€</span> budget</p>
+              <h2>This week's food</h2>
+
+              <div class="m plate" aria-hidden="true">
+                <svg class="spec" data-spec="b" viewBox="0 0 120 160"><use/></svg>
+                <p class="latin">pick two or three</p>
+              </div>
+              <ol class="meals" data-k="meals"></ol>
+
+              <p class="m hand">and</p>
+              <p class="quiet hand">Room for <span data-k="treat"></span> too.</p>
+
+              <section class="slip list span" aria-labelledby="list-title">
+                <i class="tape tape-mint"></i>
+                <h3 id="list-title">Shopping list</h3>
+                <div data-k="list"></div>
+              </section>
+
+            </div>
+          </div>
+          <nav class="index" aria-label="Sections"><a>Today</a><a>Coach</a><a aria-current="page">Food</a><a>Log</a></nav>
+        </div>
+        <figcaption>This week's food</figcaption>
+      </figure>
+
+      <!-- 4. Gym workout log: one decision, the next weight -->
+      <figure class="phone">
+        <div class="screen">
+          <div class="sheet">
+            <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+            <div class="page log" data-screen="extra">
+              <p class="m hand">push day<br>1 of 3</p>
+              <h2>Bench press</h2>
+
+              <p class="m hand">done</p>
+              <p class="sets"><span class="tick" aria-hidden="true"></span><span class="tick" aria-hidden="true"></span><span class="tick" aria-hidden="true"></span><b>3 × 8 at 40 kg</b></p>
+
+              <p class="m hand">it felt</p>
+              <div class="rate" role="radiogroup" aria-label="How did it feel?">
+                <span class="on" role="radio" aria-checked="true">Easy</span><span role="radio" aria-checked="false">Good</span><span role="radio" aria-checked="false">Hard</span><span role="radio" aria-checked="false">Too much</span>
+              </div>
+
+              <aside class="slip hint span">
+                <i class="tape tape-lilac"></i>
+                <h3>Try 42.5 kg next time?</h3>
+                <p>Easy two sessions in a row. Only if it feels right.</p>
+                <div class="actions">
+                  <button class="btn ink" type="button">Yes, next time</button>
+                  <button class="btn line" type="button">Keep 40 kg</button>
+                </div>
+                <details class="why">
+                  <summary>Why?</summary>
+                  <p>Rule E1: easy twice means +2.5 kg for upper body.</p>
+                </details>
+              </aside>
+
+              <div class="m plate" aria-hidden="true">
+                <svg class="spec" data-spec="c" viewBox="0 0 120 160"><use/></svg>
+              </div>
+            </div>
+          </div>
+          <nav class="index" aria-label="Sections"><a>Today</a><a>Coach</a><a>Food</a><a aria-current="page">Log</a></nav>
+        </div>
+        <figcaption>Gym log, the next weight</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../fit-check.js"></script>
+</body>
+</html>

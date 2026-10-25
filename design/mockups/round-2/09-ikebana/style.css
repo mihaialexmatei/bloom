@@ -1,0 +1,231 @@
+/* Ikebana calm, round 2: rice paper, sumi ink, one seasonal colour used only on flowers.
+   Fewer lines and boxes than round 1: white space carries the layout. */
+:root {
+  --serif: "Shippori Mincho", "Iowan Old Style", Georgia, serif;
+  --sans: "Zen Kaku Gothic New", "Segoe UI", system-ui, sans-serif;
+
+  --paper: #f0f1eb;
+  --card: #f7f8f3;
+  --ink: #262b28;
+  --note: #5c635d;
+  --hair: rgb(38 43 40 / 0.16);
+  --disk: #f1dfbd;
+  --leafink: #4d5f4f;
+  --snow: #ffffff;
+  --sun: #e6c25a;
+  --bloom: #b5523b;
+  --board: #e4e6df;
+  --slow: 2.4s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+[data-time="morning"] { --paper: #f0f1eb; --card: #f7f8f3; --disk: #f1dfbd; --board: #e4e6df; }
+[data-time="day"] { --paper: #f4f5f1; --card: #fbfbf8; --disk: #dde6e3; --board: #e7e9e4; }
+[data-time="evening"] { --paper: #eceaec; --card: #f5f3f4; --ink: #2c2830; --note: #5f5964; --hair: rgb(44 40 48 / 0.16); --disk: #ebcdc6; --board: #dfdce0; }
+[data-time="night"] {
+  --paper: #1b2027; --card: #232a33; --ink: #e8e6df; --note: #a9afb5; --hair: rgb(232 230 223 / 0.18);
+  --disk: #e9e5cf; --leafink: #8fa596; --board: #13171c; --snow: #e8e6df;
+}
+
+[data-season="spring"] { --bloom: #e3a3b4; }
+[data-season="summer"] { --bloom: #7b93cf; }
+[data-season="autumn"] { --bloom: #b5523b; }
+[data-season="winter"] { --bloom: #b23a4a; }
+[data-time="night"][data-season="autumn"] { --bloom: #d27a5e; }
+[data-time="night"][data-season="winter"] { --bloom: #d9606d; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { color-scheme: light; }
+html[data-time="night"] { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--board);
+  color: var(--ink);
+  font: 400 16px/1.7 var(--sans);
+  letter-spacing: 0.01em;
+  transition: background-color var(--slow), color var(--slow);
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; }
+
+/* Presentation board: a gallery wall, one wide row with large gaps */
+.board {
+  max-width: 1680px; margin: 0 auto; padding: 30px 40px 10px;
+  display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: end; justify-content: space-between;
+}
+.board h1 { font-size: 38px; line-height: 1.15; letter-spacing: 0.04em; }
+.board-text p { max-width: 62ch; margin-top: 6px; color: var(--note); }
+.switches { display: flex; flex-wrap: wrap; gap: 16px 36px; }
+.switches fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 4px 14px; flex-wrap: wrap; }
+.switches legend { font-size: 13px; color: var(--note); padding: 0 0 4px; width: 100%; }
+.switches label { cursor: pointer; position: relative; }
+.switches input { position: absolute; opacity: 0; pointer-events: none; }
+.switches span { font-family: var(--serif); font-size: 16px; padding: 2px 0; border-bottom: 1px solid transparent; }
+.switches input:checked + span { border-bottom-color: var(--ink); }
+.switches input:focus-visible + span { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+
+.gallery {
+  margin: 0 auto; padding: 44px 40px 80px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 40px;
+}
+@media (min-width: 1500px) {
+  .gallery { flex-wrap: nowrap; gap: 108px; }
+  .phone { zoom: 0.8; }
+}
+.phone { margin: 0; display: grid; gap: 18px; }
+.phone figcaption { font-family: var(--serif); font-size: 17px; color: var(--note); padding-left: 8px; }
+.phone figcaption span { display: inline-block; min-width: 2.2em; font-size: 15px; color: var(--ink); }
+.screen {
+  position: relative; width: 390px; max-width: calc(100vw - 32px); height: 844px;
+  display: flex; flex-direction: column;
+  overflow: auto; scrollbar-width: none;
+  border: 6px solid color-mix(in srgb, var(--ink) 82%, var(--paper)); border-radius: 46px;
+  background: var(--paper);
+  padding: 0 30px;
+  transition: background-color var(--slow);
+}
+.screen::-webkit-scrollbar { display: none; }
+.status { flex: none; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--note); }
+
+/* Actions are words, not boxes: the main one carries an ink underline */
+.actions { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; }
+.actions button, .soft {
+  border: 0; background: none; padding: 6px 0; font-family: var(--serif); font-size: 17px; letter-spacing: 0.02em;
+}
+.actions .primary { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px; }
+.soft { color: var(--note); }
+
+/* The only navigation: a small gesture hint */
+.hint { flex: none; position: relative; margin: auto 0 26px; padding-left: 16px; font-size: 13px; color: var(--note); }
+.hint::before {
+  content: ""; position: absolute; left: 2px; top: 7px; width: 6px; height: 6px;
+  border-left: 1px solid var(--note); border-top: 1px solid var(--note); rotate: 45deg;
+}
+
+/* Ink motion: the stem grows once, a single petal or leaf drifts */
+.grow { stroke-dasharray: 1; stroke-dashoffset: 1; animation: grow 3.2s 0.3s cubic-bezier(0.3, 0, 0.2, 1) forwards; }
+@keyframes grow { to { stroke-dashoffset: 0; } }
+.scene { opacity: 0; transition: opacity var(--slow); }
+[data-season="spring"] .s-spring, [data-season="summer"] .s-summer,
+[data-season="autumn"] .s-autumn, [data-season="winter"] .s-winter { opacity: 1; }
+.drift, .flake, .hover { transform-box: fill-box; transform-origin: center; }
+.drift { animation: drift 16s ease-in-out infinite; }
+.flake { animation: flake 18s linear infinite; }
+.hover { animation: hover 7s ease-in-out infinite alternate; }
+.late { animation-delay: -7s; }
+.later { animation-delay: -12s; }
+@keyframes drift {
+  0% { translate: 0 -40px; rotate: 0deg; opacity: 0; }
+  15%, 75% { opacity: 1; }
+  100% { translate: -24px 90px; rotate: 120deg; opacity: 0; }
+}
+@keyframes flake { 0% { translate: 0 -30px; opacity: 0; } 15%, 80% { opacity: 1; } 100% { translate: -10px 120px; opacity: 0; } }
+@keyframes hover { to { translate: 10px -6px; } }
+@media (prefers-reduced-motion: reduce) {
+  .grow { animation: none; stroke-dashoffset: 0; }
+  .drift, .flake, .hover { animation: none; }
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* 1. Today: stem high on the right, type set low */
+.disk-stop { stop-color: var(--disk); }
+.arrangement { position: absolute; right: 8px; top: 40px; width: 128px; height: 294px; pointer-events: none; }
+.low { flex: none; margin-top: auto; }
+.place { font-size: 13px; color: var(--note); letter-spacing: 0.04em; }
+.greet { font-size: 40px; line-height: 1.15; margin-top: 8px; letter-spacing: 0.01em; }
+.idea { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--hair); }
+.idea h3 { text-wrap: balance; font-size: 24px; line-height: 1.4; letter-spacing: 0.01em; }
+.idea p { margin-top: 8px; color: var(--note); }
+.idea .actions { margin-top: 12px; }
+.session { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--hair); }
+.session p { font-family: var(--serif); font-size: 19px; line-height: 1.5; }
+.session .actions { margin-top: 6px; }
+.today .hint { margin-top: 28px; }
+
+/* 2. Ask the coach: the stem hangs down the right edge, one bud per step, the answer below it */
+.question { text-wrap: balance; flex: none; margin-top: 18px; max-width: 290px; font-family: var(--serif); font-size: 26px; line-height: 1.4; }
+.cascade { position: relative; flex: none; margin-top: 22px; padding-right: 40px; }
+.stemline { position: absolute; right: 12px; top: -10px; width: 10px; height: calc(100% + 4px); overflow: visible; }
+.stemline path { stroke: var(--ink); stroke-width: 1; fill: none; }
+.trace { list-style: none; margin: 0; padding: 0; }
+.trace > li { position: relative; }
+.trace button {
+  position: relative; display: block; width: 100%; text-align: left; border: 0; background: none;
+  padding: 7px 0; font-size: 16px; line-height: 1.5;
+}
+.trace button::before {
+  content: ""; position: absolute; right: -27.5px; top: 12px; width: 9px; height: 13px;
+  border: 1px solid var(--ink); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: color-mix(in srgb, var(--bloom) 30%, var(--paper));
+}
+.trace button[aria-expanded="true"]::before { background: var(--bloom); border-color: var(--bloom); scale: 1.3; }
+.trace button::after {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 10px; translate: 0 -3px;
+  border-right: 1px solid var(--note); border-bottom: 1px solid var(--note); rotate: 45deg; opacity: 0.7;
+}
+.trace button[aria-expanded="true"]::after { rotate: 225deg; translate: 0 1px; }
+.detail { margin: 0 0 8px; padding: 0; color: var(--note); }
+.detail p { font-size: 15px; line-height: 1.6; }
+.leaves { list-style: none; display: grid; gap: 8px; }
+.leaves li { position: relative; }
+.leaves li::before {
+  content: ""; position: absolute; right: -37px; top: 9px; width: 14px; height: 7px;
+  border: 1px solid var(--ink); border-radius: 0 100% 0 100%; rotate: -18deg;
+  background: color-mix(in srgb, var(--leafink) 45%, var(--paper));
+}
+.leaves q { display: block; text-wrap: balance; font-family: var(--serif); font-size: 16px; line-height: 1.45; color: var(--ink); }
+.leaves cite { display: block; font-style: normal; font-size: 13px; }
+.crown { position: absolute; right: 0; bottom: -34px; width: 34px; height: 34px; }
+.answer { flex: none; margin-top: 30px; padding-right: 30px; }
+.answer h3 { text-wrap: balance; font-size: 25px; line-height: 1.35; }
+.answer p { text-wrap: balance; margin-top: 8px; font-family: var(--serif); font-size: 17px; line-height: 1.65; }
+
+/* 3. This week's food: type high, a sprig low on the right */
+.week h2, .onboard h2 { flex: none; font-size: 40px; line-height: 1.2; letter-spacing: 0.02em; }
+.week h2 { margin-top: 44px; }
+.lede { flex: none; margin-top: 10px; color: var(--note); max-width: 290px; text-wrap: balance; }
+.meals { flex: none; list-style: none; margin: 36px 0 0; padding: 0; }
+.meals li { border-top: 1px solid var(--hair); }
+.meals li:last-child { border-bottom: 1px solid var(--hair); }
+.meals button { width: 100%; text-align: left; border: 0; background: none; padding: 12px 0 12px 24px; position: relative; }
+.meals button::before {
+  content: ""; position: absolute; left: 1px; top: 22px; width: 8px; height: 12px;
+  border: 1px solid var(--ink); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+.meals button[aria-pressed="true"]::before { background: var(--bloom); border-color: var(--bloom); }
+.meals b { text-wrap: balance; display: block; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.45; }
+.meals span { display: block; font-size: 15px; color: var(--note); }
+.list-toggle {
+  flex: none; align-self: start; margin-top: 26px; border: 0; background: none; padding: 6px 0;
+  font-family: var(--serif); font-size: 17px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px;
+}
+.list-toggle::after {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 10px; translate: 0 -3px;
+  border-right: 1px solid var(--note); border-bottom: 1px solid var(--note); rotate: 45deg;
+}
+.list-toggle[aria-expanded="true"]::after { rotate: 225deg; translate: 0 1px; }
+.shops { flex: none; margin-top: 10px; max-width: 220px; display: grid; gap: 6px; }
+.shops p { font-size: 15px; line-height: 1.5; color: var(--note); }
+.shops b { font-family: var(--serif); font-weight: 500; color: var(--ink); margin-right: 6px; }
+.sprig { position: absolute; right: 8px; bottom: 54px; width: 96px; height: 216px; pointer-events: none; }
+
+/* 4. Onboarding: one decision, set low; the stem stands high on the right */
+.ob-top { flex: none; display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 13px; color: var(--note); }
+.ob-top .soft { font-size: 15px; }
+.branch { flex: none; width: 100%; height: 44px; margin-top: 8px; overflow: visible; }
+.ob-stem { position: absolute; right: 8px; top: 96px; width: 98px; height: 220px; pointer-events: none; }
+.onboard h2 { font-size: 34px; max-width: 310px; text-wrap: balance; }
+.onboard .lede { max-width: 280px; }
+.picks { border: 0; padding: 0; margin: 28px 0 0; }
+.picks label {
+  position: relative; display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 2px; cursor: pointer; font-family: var(--serif); font-size: 20px; border-top: 1px solid var(--hair);
+}
+.picks label:last-child { border-bottom: 1px solid var(--hair); }
+.picks input { position: absolute; opacity: 0; }
+.picks label::after { content: ""; width: 10px; height: 14px; border: 1px solid var(--ink); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
+.picks label:has(input:checked)::after { background: var(--bloom); border-color: var(--bloom); }
+.picks label:has(input:focus-visible) { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+.ob-foot { justify-content: space-between; margin: 26px 0 34px; }

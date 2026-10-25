@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-time="night" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom lantern evening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="paper-glow" cx="0.45" cy="0.4" r="0.65">
+        <stop offset="0" stop-color="#fff7e3"/><stop offset="0.55" stop-color="#ffd49c"/><stop offset="1" stop-color="#f3a17f"/>
+      </radialGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ffd49c" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd49c" stop-opacity="0"/></radialGradient>
+      <radialGradient id="moon-halo"><stop offset="0.3" stop-color="#f5efd9" stop-opacity="0.35"/><stop offset="1" stop-color="#f5efd9" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fly-glow"><stop offset="0" stop-color="#f4ffc2"/><stop offset="0.35" stop-color="#e2f39a" stop-opacity="0.8"/><stop offset="1" stop-color="#e2f39a" stop-opacity="0"/></radialGradient>
+      <g id="flower"><circle cx="0" cy="-3" r="2.6"/><circle cx="2.9" cy="-0.9" r="2.6"/><circle cx="1.8" cy="2.4" r="2.6"/><circle cx="-1.8" cy="2.4" r="2.6"/><circle cx="-2.9" cy="-0.9" r="2.6"/></g>
+      <path id="maple" d="M0 -7 l2 4 4 -1 -2 4 4 2 -5 1 1 4 -4 -2 -4 2 1 -4 -5 -1 4 -2 -2 -4 4 1z"/>
+      <!-- Hills along the bottom of every thread, with one small seasonal thing on them -->
+      <g id="hills">
+        <path d="M0 40 C70 14 150 30 220 24 S330 6 374 16 V120 H0Z" fill="var(--hill-2)"/>
+        <path d="M0 66 C90 48 180 74 260 58 S350 48 374 54 V120 H0Z" fill="var(--hill)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="board-head">
+    <div>
+      <h1><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg>Lantern evening</h1>
+      <p>A quiet chat with Bloom under the moon. Each reasoning step is a paper lantern hanging down the side of the answer.</p>
+    </div>
+    <form class="switches" aria-label="Preview settings">
+      <fieldset><legend>Time</legend>
+        <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+        <label><input type="radio" name="time" value="day"><span>Day</span></label>
+        <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
+        <label><input type="radio" name="time" value="night"><span>Night</span></label>
+      </fieldset>
+      <fieldset><legend>Season</legend>
+        <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+        <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+        <label><input type="radio" name="season" value="autumn"><span>Autumn</span></label>
+        <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+      </fieldset>
+      <fieldset><legend>Region</legend>
+        <label><input type="radio" name="region" value="kortrijk"><span>Kortrijk</span></label>
+        <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+      </fieldset>
+    </form>
+  </header>
+
+  <!-- The board: one tall phone in the middle, two smaller ones beside it, the fourth tilted in front. -->
+  <main class="stage">
+    <!-- 1. Home: a quiet chat -->
+    <figure class="phone side left" aria-label="Home screen, a chat with Bloom">
+      <div class="screen" data-screen="today">
+        <div class="sky" data-fit-ignore aria-hidden="true">
+          <svg class="sky-top" viewBox="0 0 374 120" preserveAspectRatio="xMaxYMin slice">
+            <g class="t t-dark" fill="var(--moon)"><circle cx="150" cy="40" r="1.2"/><circle cx="220" cy="70" r="1"/><circle cx="96" cy="86" r="1"/><path class="blink" d="M250 30 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/></g>
+            <g class="t t-night"><circle cx="320" cy="62" r="40" fill="url(#moon-halo)"/><path d="M320 44 a18 18 0 1 0 15 28 a14 14 0 0 1 -15 -28z" fill="var(--moon)"/></g>
+            <g class="t t-evening"><circle cx="320" cy="70" r="40" fill="url(#halo)" opacity="0.6"/><circle cx="320" cy="70" r="15" fill="#ffc9a0"/></g>
+            <g class="t t-morning"><circle cx="320" cy="64" r="46" fill="url(#halo)" opacity="0.7"/><circle cx="320" cy="64" r="16" fill="#ffc48e"/></g>
+            <g class="t t-day"><circle cx="320" cy="56" r="34" fill="url(#halo)" opacity="0.5"/><circle cx="320" cy="56" r="13" fill="var(--moon)"/><path d="M250 60 c0 -8 12 -10 16 -4 c3 -8 20 -7 20 3 c8 0 8 10 0 10 h-32 c-8 0 -8 -9 -4 -9z" fill="#fff" opacity="0.85"/></g>
+          </svg>
+          <svg class="sky-bottom tall" viewBox="0 -70 374 190" preserveAspectRatio="xMidYMax slice">
+            <use href="#hills"/>
+            <g transform="translate(0 -30)">
+            <g class="s s-spring" fill="var(--accent)"><g transform="translate(300 34)"><path d="M0 18 v-14 M12 18 v-20 M24 18 v-12" fill="none" stroke="var(--text-soft)" stroke-width="1.4"/><use href="#flower" x="0" y="2"/><use href="#flower" x="12" y="-4"/><use href="#flower" x="24" y="5"/></g></g>
+            <g class="s s-summer"><path d="M316 60 q2 -30 -4 -46 M326 58 q0 -24 6 -38" fill="none" stroke="var(--text-soft)" stroke-width="1.6" stroke-linecap="round"/><rect x="309" y="8" width="5" height="16" rx="2.5" fill="#a98a73"/><rect x="330" y="16" width="5" height="14" rx="2.5" fill="#a98a73"/></g>
+            <g class="s s-autumn"><path d="M296 56 q10 -18 22 0z" fill="var(--accent)"/><path d="M306 56 v6 M326 58 v4" stroke="var(--text-soft)" stroke-width="2"/><path d="M320 58 q6 -10 12 0z" fill="var(--accent)" opacity="0.8"/><use class="fall" href="#maple" x="250" y="10" fill="var(--accent)"/></g>
+            <g class="s s-winter"><path d="M310 58 l-12 0 12 -18 -8 0 10 -16 -6 0 8 -14 8 14 -6 0 10 16 -8 0 12 18z" fill="var(--hill-2)" stroke="var(--text-soft)" stroke-width="1"/><g fill="#fff"><circle class="fall" cx="250" cy="6" r="2"/><circle class="fall" style="animation-delay:-4s" cx="200" cy="0" r="1.6"/></g></g>
+            <g class="t t-dark"><circle class="fly" cx="230" cy="10" r="7" fill="url(#fly-glow)"/><circle class="fly" cx="120" cy="4" r="6" fill="url(#fly-glow)"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="status"><span class="clock">23:48</span><i></i><span>Bloom</span></div>
+        <header class="who"><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg><b>Bloom</b></header>
+
+        <div class="thread">
+          <p class="msg bloom hello"><span id="greeting">Still up, Ada?</span> <small id="place">A quiet autumn night in Kortrijk.</small></p>
+          <div class="msg bloom">
+            <b id="idea-title">Studying late? Warm oats with pear</b>
+            <p id="idea-text">Oats, milk and half a pear, ready in five minutes.</p>
+          </div>
+          <div class="replies">
+            <button class="chip main" type="button">Try it</button>
+            <button class="chip" type="button">Later</button>
+            <button class="chip quiet" type="button">Not this kind</button>
+          </div>
+          <div class="msg bloom">
+            <p id="session-text">Upper body, 40 min, moved to tomorrow at 16:00.</p>
+          </div>
+          <div class="replies">
+            <button class="chip main" type="button" id="session-go">See you tomorrow</button>
+            <button class="chip" type="button">Not feeling it</button>
+          </div>
+          <p class="aside" id="food-line">Food today: oats and pumpkin soup.</p>
+        </div>
+
+        <form class="ask" onsubmit="return false"><input type="text" placeholder="Ask Bloom…" aria-label="Ask Bloom"><button type="button" aria-label="Send"><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg></button></form>
+      </div>
+    </figure>
+
+    <!-- 2. Ask the coach: the same thread, the trace hangs down the answer -->
+    <figure class="phone mid" aria-label="Ask the coach, in the same thread">
+      <div class="screen" data-screen="ask">
+        <div class="sky" data-fit-ignore aria-hidden="true"><svg class="sky-bottom" viewBox="0 0 374 120" preserveAspectRatio="xMidYMax slice"><use href="#hills"/></svg></div>
+        <div class="status"><span class="clock">23:48</span><i></i><span>Bloom</span></div>
+        <header class="who"><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg><b>Bloom</b><small>4 sources on</small></header>
+
+        <div class="thread">
+          <p class="msg bloom earlier" id="earlier">See you tomorrow at 16:00.</p>
+          <p class="msg me">How much protein do I need if I lift three times a week?</p>
+
+          <div class="msg bloom answer">
+            <ol class="string" aria-label="How Bloom reached the answer">
+              <li><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg>
+                <details name="trace"><summary>Read your question</summary><p>Daily protein for an adult who lifts. Nothing worrying.</p></details></li>
+              <li><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg>
+                <details name="trace"><summary>Used: 62 kg, 3 lifts a week</summary><p>Also 22 years, mostly vegetarian. Left out: cycle, goals.</p></details></li>
+              <li><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg>
+                <details name="trace" open><summary>Sources: EFSA, WHO 2020</summary>
+                  <ul class="quotes">
+                    <li><b>EFSA</b> “0.83 g protein per kg body weight per day”</li>
+                    <li><b>WHO</b> “muscle-strengthening activities on 2 or more days a week”</li>
+                    <li class="dim">Set aside: HGR, same as EFSA</li>
+                  </ul></details></li>
+              <li><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg>
+                <details name="trace"><summary>Quotes checked</summary><p>Both word for word. Child values left out.</p></details></li>
+              <li><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg>
+                <details name="trace"><summary>Safety check</summary><p>No supplement doses. I'm a coach, not a doctor.</p></details></li>
+              <li class="final"><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg>
+                <div class="glow">
+                  <h3>About 50 g of protein a day</h3>
+                  <p>That is 0.83 g per kg for you. A protein food at each meal is enough.</p>
+                </div></li>
+            </ol>
+          </div>
+        </div>
+
+        <form class="ask" onsubmit="return false"><input type="text" placeholder="Ask Bloom…" aria-label="Ask Bloom"><button type="button" aria-label="Send"><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg></button></form>
+      </div>
+    </figure>
+
+    <!-- 3. This week's food, as two messages -->
+    <figure class="phone side right" aria-label="This week's food, in the chat">
+      <div class="screen" data-screen="food">
+        <div class="sky" data-fit-ignore aria-hidden="true"><svg class="sky-bottom" viewBox="0 0 374 120" preserveAspectRatio="xMidYMax slice"><use href="#hills"/></svg></div>
+        <div class="status"><span class="clock">23:48</span><i></i><span>Bloom</span></div>
+        <header class="who"><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg><b>Bloom</b></header>
+
+        <div class="thread">
+          <p class="msg bloom" id="week-lede">Three autumn ideas for this week. The other evenings are yours.</p>
+          <div class="msg bloom wide">
+            <ul class="meals" id="meals"></ul>
+          </div>
+          <div class="msg bloom wide">
+            <b>Shopping list</b>
+            <svg class="bulbs" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3 Q75 18 150 8 T300 3" fill="none" stroke="var(--text-soft)" stroke-width="1"/><g fill="var(--glow)"><circle cx="30" cy="8" r="2.6"/><circle cx="90" cy="11" r="2.6"/><circle cx="150" cy="8" r="2.6"/><circle cx="210" cy="6" r="2.6"/><circle cx="270" cy="4" r="2.6"/></g></svg>
+            <dl class="stalls" id="stalls"></dl>
+          </div>
+          <div class="replies">
+            <button class="chip main" type="button">Looks good</button>
+            <button class="chip" type="button">Swap one</button>
+          </div>
+        </div>
+
+        <form class="ask" onsubmit="return false"><input type="text" placeholder="Ask Bloom…" aria-label="Ask Bloom"><button type="button" aria-label="Send"><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg></button></form>
+      </div>
+    </figure>
+
+    <!-- 4. Log a meal: one photo, one question back -->
+    <figure class="phone front-tilt" aria-label="Log a meal, in the chat">
+      <div class="screen" data-screen="extra">
+        <div class="sky" data-fit-ignore aria-hidden="true"><svg class="sky-bottom" viewBox="0 0 374 120" preserveAspectRatio="xMidYMax slice"><use href="#hills"/></svg></div>
+        <div class="status"><span class="clock">23:48</span><i></i><span>Bloom</span></div>
+        <header class="who"><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg><b>Bloom</b></header>
+
+        <div class="thread">
+          <figure class="msg me photo">
+            <svg viewBox="0 0 240 150" role="img" aria-label="Your photo: pasta with tomato, spinach and feta">
+              <rect width="240" height="150" fill="#5a4a6e"/>
+              <ellipse cx="120" cy="78" rx="92" ry="60" fill="#efe7f2"/><ellipse cx="120" cy="78" rx="70" ry="44" fill="#f9f4f8"/>
+              <g fill="none" stroke="#f1c77f" stroke-width="5" stroke-linecap="round"><path d="M74 76 q12 -16 26 0 t26 0 t26 0"/><path d="M80 90 q12 -14 24 0 t24 0 t24 0"/><path d="M88 62 q10 -12 22 0 t22 0 t20 0"/></g>
+              <g fill="#e2806e"><circle cx="102" cy="72" r="7"/><circle cx="138" cy="86" r="8"/><circle cx="154" cy="66" r="6"/></g>
+              <g fill="#6fa27a"><path d="M90 98 q10 -12 20 0 q-10 6 -20 0z"/><path d="M140 54 q10 -12 20 0 q-10 6 -20 0z"/></g>
+              <g fill="#fffdf6"><rect x="118" y="68" width="8" height="8" rx="1.5"/><rect x="128" y="60" width="7" height="7" rx="1.5"/><rect x="110" y="88" width="7" height="7" rx="1.5"/></g>
+            </svg>
+            <figcaption>Dinner. Location removed before upload.</figcaption>
+          </figure>
+
+          <div class="msg bloom answer">
+            <ol class="string short" aria-label="How Bloom got its estimate">
+              <li><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg><span>Looked at the photo only</span></li>
+              <li><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg><span>Named 4 foods</span></li>
+              <li><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg><span>Guessed the grams</span></li>
+              <li><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg><span>Values from the NEVO table</span></li>
+              <li class="final"><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg>
+                <div class="glow">
+                  <h3>About 440 kcal, 18 g protein</h3>
+                  <p>Pasta 180 g, tomato sauce 120 g, spinach 60 g, feta 30 g.</p>
+                </div></li>
+            </ol>
+          </div>
+          <div class="replies">
+            <button class="chip main" type="button">Save meal</button>
+            <button class="chip" type="button">Change amounts</button>
+          </div>
+        </div>
+
+        <form class="ask" onsubmit="return false"><input type="text" placeholder="Ask Bloom…" aria-label="Ask Bloom"><button type="button" aria-label="Send"><svg viewBox="0 0 34 44" class="lantern lit" data-lantern aria-hidden="true"></svg></button></form>
+      </div>
+    </figure>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="../fit-check.js"></script>
+</body>
+</html>

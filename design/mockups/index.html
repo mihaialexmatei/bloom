@@ -63,6 +63,8 @@
   h2 span { color: var(--soft); font-weight: 500; margin-right: 6px; }
   .text p { margin: 0 0 6px; }
   .text p.meta { color: var(--soft); font-size: 0.92rem; }
+  section > h2 { font: 700 1.6rem/1.2 "Shantell Sans", cursive; margin: 8px 0 6px; }
+  section > p { max-width: 62ch; margin: 0 0 20px; color: var(--soft); }
 </style>
 </head>
 <body>
@@ -72,7 +74,16 @@
   <p>The style lab is direction zero. Pick favourites, then mix: the trace from one, the scenery from another.</p>
 </header>
 <main>
-  <ol id="list"></ol>
+  <section>
+    <h2>Round 2: simpler</h2>
+    <p>The same ten styles with one job per screen, short copy, and the reasoning as one line per step that opens on tap. Every screen fits without scrolling.</p>
+    <ol id="round-2"></ol>
+  </section>
+  <section>
+    <h2>Round 1: first exploration</h2>
+    <p>Kept as it was. Feedback on this round: the styles work, but the screens hold too much text and too much at once.</p>
+    <ol id="round-1"></ol>
+  </section>
 </main>
 <script>
   const directions = [
@@ -88,16 +99,33 @@
     ["09-ikebana", "Ikebana calm", "Radical restraint: one stem, one card, a lot of quiet space.", "Trace as a thin stem with buds for steps and leaves for sources.", "Onboarding"],
     ["10-tea-house", "Tea house menu", "The day as a little café menu with today's drink and dishes.", "Trace as a recipe card: ingredients, method, taste check.", "Weekly review"],
   ];
-  const list = document.getElementById("list");
-  directions.forEach(([dir, name, idea, trace, fourth], i) => {
+  const layouts = {
+    "01-herbarium": "One notebook page per screen, index tabs on the page edge, the reasoning as notes in the margin.",
+    "02-window-seat": "The window view fills the screen; everything else sits in one sheet you pull up.",
+    "03-growing-plant": "One pot dead centre, actions as leaves, the reasoning as roots in the soil below.",
+    "04-storybook": "One picture-book page per screen, Bloom's speech bubble as the interface, page corners to turn.",
+    "05-seed-packets": "A deck of packets you swipe; turn one over to read how the answer grew.",
+    "06-lantern-night": "A quiet chat with Bloom; the reasoning hangs as lanterns down the answer.",
+    "07-paper-cut": "A pile of paper sheets with folder tabs; the answer rests on one thin sheet per step.",
+    "08-postcards": "One postcard to swipe, a mailbox button for the rest; the answer is the back of the card.",
+    "09-ikebana": "Only large type, hairlines and one stem; no boxes and no navigation chrome.",
+    "10-tea-house": "A menu board of tiles in different sizes; the reasoning as a recipe card.",
+  };
+  const card = (href, img, number, name, lines) => {
     const li = document.createElement("li");
-    const href = dir === ".." ? "../index.html" : `${dir}/index.html`;
-    const img = `<img src="${dir === ".." ? "lab-preview.webp" : `${dir}/preview.webp`}" alt="" loading="lazy">`;
-    li.innerHTML = `<a href="${href}">${img}<div class="text">
-      <h2><span>${String(i).padStart(2, "0")}</span>${name}</h2>
-      <p>${idea}</p>
-      <p class="meta">${trace} Fourth screen: ${fourth}.</p></div></a>`;
-    list.append(li);
+    li.innerHTML = `<a href="${href}"><img src="${img}" alt="" loading="lazy"><div class="text">
+      <h2><span>${number}</span>${name}</h2>${lines.map(([cls, text]) => `<p class="${cls}">${text}</p>`).join("")}</div></a>`;
+    return li;
+  };
+  const number = (i) => String(i).padStart(2, "0");
+  directions.forEach(([dir, name, idea, trace, fourth], i) => {
+    const lines = [["", idea], ["meta", `${trace} Fourth screen: ${fourth}.`]];
+    if (dir === "..") {
+      document.getElementById("round-1").append(card("../index.html", "lab-preview.webp", number(i), name, lines));
+      return;
+    }
+    document.getElementById("round-2").append(card(`round-2/${dir}/index.html`, `round-2/${dir}/preview.webp`, number(i), name, [["", layouts[dir]]]));
+    document.getElementById("round-1").append(card(`${dir}/index.html`, `${dir}/preview.webp`, number(i), name, lines));
   });
 </script>
 </body>

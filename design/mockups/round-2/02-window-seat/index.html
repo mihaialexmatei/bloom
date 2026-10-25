@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Window seat, round 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="board">
+    <!-- Hero: Today, sheet resting low so the view leads. -->
+    <figure class="phone hero">
+      <div class="screen">
+        <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+        <div class="room" data-screen="today">
+          <div class="scene" data-scene="today" data-sill="366"></div>
+          <button class="menu" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
+          <div class="view" style="height:366px"></div>
+          <section class="sheet" aria-label="Today">
+            <i class="handle" aria-hidden="true"></i>
+            <h2 data-k="greeting"></h2>
+            <p class="meta" data-k="mug-line"></p>
+            <article class="idea" aria-labelledby="idea-title">
+              <h3 id="idea-title" data-k="card-title"></h3>
+              <p data-k="card-body"></p>
+              <div class="actions">
+                <button class="btn main" type="button">Try it</button>
+                <button class="btn" type="button">Later</button>
+                <button class="btn plain" type="button">Not this kind</button>
+              </div>
+            </article>
+            <div class="session">
+              <p><b>Easy run</b> <span data-k="river"></span>, <span data-k="session-note"></span></p>
+              <div class="actions">
+                <button class="btn main" type="button">Start</button>
+                <button class="btn" type="button">Not feeling it</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <figcaption>Today, sheet resting: the view leads</figcaption>
+    </figure>
+
+    <div class="side">
+      <header class="board-head">
+        <h1>Window seat</h1>
+        <p>Scene first. The window view fills the screen, and everything Bloom says sits in one sheet you pull up over it.</p>
+        <form class="switches" aria-label="Preview settings">
+          <fieldset>
+            <legend>Time of day</legend>
+            <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+            <label><input type="radio" name="time" value="day"><span>Day</span></label>
+            <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
+            <label><input type="radio" name="time" value="night"><span>Night</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Season</legend>
+            <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+            <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+            <label><input type="radio" name="season" value="autumn"><span>Autumn</span></label>
+            <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Region</legend>
+            <label><input type="radio" name="region" value="kortrijk"><span>Kortrijk</span></label>
+            <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+          </fieldset>
+        </form>
+      </header>
+
+      <div class="smalls">
+        <!-- Ask: the sheet grows out of the mug's steam. -->
+        <figure class="phone small">
+          <div class="scaler">
+            <div class="screen">
+              <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+              <div class="room" data-screen="ask">
+                <div class="scene" data-scene="ask" data-sill="772"></div>
+                <button class="menu" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
+                <div class="view" style="height:96px"></div>
+                <section class="sheet grown" aria-label="Ask the coach">
+                  <p class="asked">How much protein do I need if I lift three times a week?</p>
+                  <div class="answer">
+                    <p>About <b>50 g of protein a day</b> covers you.</p>
+                    <p>Lifting 3×/week fits WHO advice, and a bit more is fine.</p>
+                  </div>
+                  <ol class="steam" aria-label="How Bloom got there">
+                    <li><details name="steam"><summary>Read your question</summary><p>Daily protein for someone who lifts. No warning signs.</p></details></li>
+                    <li><details name="steam"><summary>Used: 62 kg, lifts 3×/week</summary><p>Also vegetarian. Cycle left out: it's off.</p></details></li>
+                    <li><details name="steam"><summary>Sources: EFSA, WHO 2020</summary><p>Only your switched-on sources. Set aside one for adults over 65.</p></details></li>
+                    <li><details name="steam" open><summary>Quotes checked</summary>
+                      <ul class="checked">
+                        <li><span>EFSA</span> “0.83 g per kg body weight a day.”</li>
+                        <li><span>WHO</span> “Strength work on 2+ days a week.”</li>
+                      </ul>
+                    </details></li>
+                    <li><details name="steam"><summary>Safety check passed</summary><p>No supplement doses, no diet names.</p></details></li>
+                  </ol>
+                </section>
+                <div class="below" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Ask: a sheet from the mug, step 4 open</figcaption>
+        </figure>
+
+        <!-- Food: the sheet pulled all the way up. -->
+        <figure class="phone small">
+          <div class="scaler">
+            <div class="screen">
+              <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+              <div class="room" data-screen="food">
+                <div class="scene" data-scene="food" data-sill="262"></div>
+                <button class="menu" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
+                <div class="view" style="height:262px"></div>
+                <section class="sheet" aria-labelledby="food-title">
+                  <i class="handle" aria-hidden="true"></i>
+                  <h2 id="food-title">This week's food</h2>
+                  <p class="meta"><span data-k="season-name"></span> in <span data-k="place"></span>, <span class="nw">€€</span> budget</p>
+                  <ul class="meals" data-k="meals"></ul>
+                  <p class="treat"><span class="dot" aria-hidden="true"></span><span>Room for <span data-k="treat"></span> too.</span></p>
+                  <button class="btn list-btn" type="button"><b>Shopping list</b><span data-k="list-count"></span></button>
+                </section>
+              </div>
+            </div>
+          </div>
+          <figcaption>This week's food, sheet pulled up</figcaption>
+        </figure>
+
+        <!-- Onboarding: one decision. -->
+        <figure class="phone small">
+          <div class="scaler">
+            <div class="screen">
+              <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+              <div class="room" data-screen="extra">
+                <div class="scene" data-scene="onboard" data-sill="380"></div>
+                <button class="btn skip" type="button">Skip for now</button>
+                <div class="view" style="height:380px"></div>
+                <section class="sheet" aria-labelledby="hello">
+                  <p class="progress" aria-label="Step 1 of 6"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></p>
+                  <h2 id="hello">Hi Ada, I'm Bloom.</h2>
+                  <p class="meta">Here's how I work.</p>
+                  <ul class="promises">
+                    <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="24" rx="3" fill="var(--n-mint)"/><path d="M20 9 V33" stroke="var(--wood-dark)" stroke-width="2"/><path d="M12 16 H17 M12 21 H17 M23 16 H28 M23 21 H28" stroke="var(--wood-dark)" stroke-width="1.6" stroke-linecap="round"/></svg>Official guidelines, no named diets.</li>
+                    <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="13" fill="var(--n-butter)"/><path d="M20 21 V8 A13 13 0 0 1 32.4 17 Z" fill="var(--cushion)"/></svg>Mostly nourishing, some for fun.</li>
+                    <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30 L32 30 L32 22 L8 14 Z" fill="var(--n-butter)"/><path d="M8 14 L32 22 L32 25 L8 17 Z" fill="var(--cushion)"/><circle cx="25" cy="15" r="3" fill="var(--berry)"/></svg>Cake and fries are part of a good week.</li>
+                    <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 26 C7 16 33 16 33 26 C33 31 7 31 7 26 Z" fill="var(--cushion)"/><path d="M12 22 C16 20 24 20 28 22" stroke="var(--n-blush)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>No streaks, no pressure, ever.</li>
+                  </ul>
+                  <div class="actions">
+                    <button class="btn main big" type="button">Sounds good</button>
+                    <p class="meta">You can change this later.</p>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <figcaption>Onboarding: how Bloom works</figcaption>
+        </figure>
+      </div>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../fit-check.js"></script>
+</body>
+</html>

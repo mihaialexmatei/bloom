@@ -21,6 +21,13 @@ in `diagrams/`: Today, a coach answer with its reasoning trace, this week's food
 Open http://localhost:8766/mockups/ for the gallery. Every board takes a URL hash such as
 `#time=night&season=winter&region=valencia`, and its `preview.webp` is the default view.
 
+Round 1 (the `NN-slug/` folders, tagged `mockups-round-1`) is kept as it was. Feedback: the styles
+work, but the screens hold too much, and the layouts are too alike. Round 2 (`mockups/round-2/`)
+keeps each style but gives every screen one job and every direction its own layout and navigation.
+Each round-2 screen must fit without scrolling: add `check` to the hash (`#check` or
+`#time=night&check`) and `fit-check.js` reports any screen that overflows, cuts text off or uses text
+smaller than 13px.
+
 The mockups are for choosing, not for shipping: the guideline passages in them are paraphrased and
 must be checked against the source documents before they are shown as quotes.
 
