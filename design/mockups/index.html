@@ -75,6 +75,11 @@
 </header>
 <main>
   <section>
+    <h2>Round 3: two families, three ways each</h2>
+    <p>Window seat and Ikebana were kept from round 2. Each now has three variations that change the layout, the navigation and the way the reasoning is drawn. Built by Codex.</p>
+    <ol id="round-3"></ol>
+  </section>
+  <section>
     <h2>Round 2: simpler</h2>
     <p>The same ten styles with one job per screen, short copy, and the reasoning as one line per step that opens on tap. Every screen fits without scrolling.</p>
     <ol id="round-2"></ol>
@@ -118,6 +123,17 @@
     return li;
   };
   const number = (i) => String(i).padStart(2, "0");
+  const round3 = [
+    ["02a-the-room", "02a", "The room", "The whole cozy corner is home; tap the mug, the recipe book or the calendar to go there."],
+    ["02b-on-the-glass", "02b", "On the glass", "Bloom writes on the window pane; each reasoning step is a drop running down the glass."],
+    ["02c-through-the-day", "02c", "Through the day", "The day as four panes from morning to night; the reasoning as quilt patches on the cushion."],
+    ["09a-hanging-scroll", "09a", "Hanging scroll", "Every screen is a hanging scroll; each reasoning step leaves a red seal."],
+    ["09b-vessel-and-colour", "09b", "Vessel and colour", "Warm clay and washi colour fields, a new vessel per screen, the reasoning as pebbles."],
+    ["09c-night-ink", "09c", "Night ink", "Dark ink paper and very large type; the reasoning is painted as brush strokes of the stem."],
+  ];
+  for (const [dir, num, name, text] of round3) {
+    document.getElementById("round-3").append(card(`round-3/${dir}/index.html`, `round-3/${dir}/preview.webp`, num, name, [["", text]]));
+  }
   directions.forEach(([dir, name, idea, trace, fourth], i) => {
     const lines = [["", idea], ["meta", `${trace} Fourth screen: ${fourth}.`]];
     if (dir === "..") {

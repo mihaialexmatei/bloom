@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The room: a quieter corner of Bloom, with object navigation and a visible decision trail in the mug's steam.">
+  <title>Bloom — The room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="board-head">
+    <div class="board-title"><h1>The room</h1></div>
+    <p>A place to land. A mug for a question, a book for dinner, a little room for yourself.</p>
+    <form class="switches" aria-label="Preview settings">
+      <fieldset><legend>Light</legend>
+        <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+        <label><input type="radio" name="time" value="day"><span>Day</span></label>
+        <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
+        <label><input type="radio" name="time" value="night"><span>Night</span></label>
+      </fieldset>
+      <fieldset><legend>Season</legend>
+        <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+        <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+        <label><input type="radio" name="season" value="autumn"><span>Autumn</span></label>
+        <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+      </fieldset>
+      <fieldset><legend>View</legend>
+        <label><input type="radio" name="region" value="kortrijk"><span>Kortrijk</span></label>
+        <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+      </fieldset>
+    </form>
+  </header>
+
+  <main class="board">
+    <figure class="phone home-phone">
+      <div class="device"><section class="screen today" data-screen="today" id="today-screen" aria-label="Today">
+        <div class="scene" data-scene="home" aria-hidden="true"></div>
+        <div class="status"><span data-k="clock"></span><span>Bloom</span><i aria-hidden="true"></i></div>
+        <header class="greeting"><h2 data-k="greeting"></h2><p class="meta"><span data-k="season-name"></span> in <span data-k="place"></span></p></header>
+        <button type="button" class="object calendar" id="calendar-button" aria-expanded="false" aria-controls="week-note">
+          <svg viewBox="0 0 76 88" aria-hidden="true"><rect x="4" y="10" width="68" height="72" rx="4" fill="#fbf8eb"/><path d="M4 14 Q4 10 8 10 H68 Q72 10 72 14 V28 H4Z" fill="#b6abc6"/><rect x="19" y="5" width="5" height="13" rx="2.5" fill="#6c647b"/><rect x="52" y="5" width="5" height="13" rx="2.5" fill="#6c647b"/><g fill="#777085"><circle cx="22" cy="42" r="3"/><circle cx="38" cy="42" r="3"/><circle cx="54" cy="42" r="3"/><circle cx="22" cy="57" r="3"/><circle cx="38" cy="57" r="3"/></g><circle cx="54" cy="57" r="7" fill="#d6c9e4"/><path d="m51 57 2 2 4-5" fill="none" stroke="#51465f" stroke-width="2"/></svg>
+          <span>Week</span>
+        </button>
+        <aside class="week-note paper" id="week-note" hidden><button class="close" type="button" aria-label="Close week">×</button><h3>A little space this week</h3><p>Three lifting days, with rest between.</p><button class="text-button" type="button" id="week-done">Sounds good</button></aside>
+        <article class="idea paper">
+          <i class="pin" aria-hidden="true"></i>
+          <h3 data-k="card-title"></h3><p data-k="card-body"></p>
+          <div class="actions"><button class="primary" type="button" data-action="try">Try it</button><button class="text-button" type="button" data-action="later">Later</button><button class="text-button" type="button" data-action="mute">Not this kind</button></div>
+        </article>
+        <section class="session" aria-label="Today's session"><p><strong data-k="session">Easy run, 25 min</strong></p><div class="actions"><button class="secondary" type="button" data-action="start">Start</button><button class="text-button" type="button" data-action="swap">Not feeling it</button></div></section>
+        <nav class="room-objects" aria-label="Room navigation">
+          <a href="#ask-screen" class="object mug-link" data-go="ask"><span class="mug-drawing" data-mug></span><span>Ask</span></a>
+          <a href="#food-screen" class="object book-link" data-go="food"><span data-book></span><span>Food</span></a>
+        </nav>
+        <p class="room-feedback" role="status" aria-live="polite"></p>
+      </section></div>
+      <figcaption>Today <span>Your cozy corner</span></figcaption>
+    </figure>
+
+    <figure class="phone ask-phone">
+      <div class="device"><section class="screen ask" data-screen="ask" id="ask-screen" aria-label="Ask the coach">
+        <div class="scene" data-scene="ask" aria-hidden="true"></div>
+        <svg class="steam-ribbon" viewBox="0 0 390 844" aria-hidden="true"><path class="steam-haze"/><path class="steam-line"/></svg>
+        <div class="status"><span data-k="clock"></span><span>Bloom</span><i aria-hidden="true"></i></div>
+        <a href="#today-screen" class="back" data-go="today"><span aria-hidden="true">‹</span> Room</a>
+        <header class="ask-header"><p class="meta">Ask the coach</p><h2>How much protein do I need if I lift three times a week?</h2></header>
+        <article class="answer paper" aria-label="Bloom's answer"><p>EFSA's reference at 62 kg: about <strong>51 g/day</strong>. <a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer">[1]</a></p><p>That's a baseline, not a lifting target.</p></article>
+        <section class="reasoning" aria-labelledby="trace-title">
+          <h3 id="trace-title">How Bloom decided</h3>
+          <ol class="steam-trace">
+            <li><details name="trace" data-trace="question"><summary><span class="step">1</span>Read your question</summary><div class="trace-detail"><p>Protein needs for an adult who lifts.</p><p>Find a reference and its limits.</p></div></details></li>
+            <li><details name="trace" data-trace="profile"><summary><span class="step">2</span>Used 62 kg, lifting 3×/week</summary><div class="trace-detail"><p>22, vegetarian, lifts 3×/week.</p><p>Cycle tracking is off; excluded.</p></div></details></li>
+            <li><details name="trace" data-trace="sources"><summary><span class="step">3</span>Picked EFSA, WHO 2020</summary><div class="trace-detail"><p>Enabled: EFSA for protein; WHO for training.</p><p>HGR + Gezond Leven: on, off-topic.</p></div></details></li>
+            <li><details name="trace" data-trace="quotes" open><summary><span class="step">4</span>Verified source passages</summary><div class="trace-detail checkpoints"><p><a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer">EFSA [1]</a> “0.83 g per kg”</p><p><a href="https://www.ncbi.nlm.nih.gov/books/NBK566046/" target="_blank" rel="noreferrer">WHO 2020 [2]</a> “2 or more days a week”</p></div></details></li>
+            <li><details name="trace" data-trace="safety"><summary><span class="step">5</span>Checked safety and limits</summary><div class="trace-detail"><p>No dosing advice.</p><p>General guidance, not medical advice.</p></div></details></li>
+          </ol>
+        </section>
+        <div class="answer-mug" data-mug aria-hidden="true"></div>
+        <button class="primary ask-again" type="button" id="ask-again">Ask another</button>
+        <form class="question-form paper" id="question-form" hidden><button class="close" type="button" aria-label="Close question">×</button><label for="new-question">What's on your mind?</label><textarea id="new-question" rows="2" placeholder="Type a question…"></textarea><button class="primary" type="submit">Save question</button><p class="meta" role="status"></p></form>
+      </section></div>
+      <figcaption>Ask <span>A thought, made visible</span></figcaption>
+    </figure>
+
+    <div class="quiet-pair">
+      <figure class="phone food-phone">
+        <div class="device"><section class="screen food" data-screen="food" id="food-screen" aria-label="This week's food">
+          <div class="scene" data-scene="food" aria-hidden="true"></div>
+          <div class="status"><span data-k="clock"></span><span>Bloom</span><i aria-hidden="true"></i></div>
+          <a href="#today-screen" class="back" data-go="today"><span aria-hidden="true">‹</span> Room</a>
+          <header class="food-header"><h2>This week's food</h2><p class="meta"><span data-k="season-name"></span> in <span data-k="place"></span></p></header>
+          <section class="recipe-note paper" id="meal-note"><i class="tape" aria-hidden="true"></i><p class="meta">Vegetarian, €€ budget</p><ol class="meals" data-k="meals"></ol><p class="treat">Room for <span data-k="treat"></span> too.</p></section>
+          <button class="primary shopping-button" type="button" id="shopping-button" aria-expanded="false" aria-controls="shopping-note">Shopping list <span aria-hidden="true">+</span></button>
+          <section class="shopping-note paper" id="shopping-note" hidden><i class="tape" aria-hidden="true"></i><h3>Your shopping list</h3><p class="meta">Eight things, your usual shops.</p><div data-k="shopping"></div></section>
+          <div class="open-book" data-book aria-hidden="true"></div>
+        </section></div>
+        <figcaption>Food <span>From the recipe book</span></figcaption>
+      </figure>
+
+      <figure class="phone welcome-phone">
+        <div class="device"><section class="screen welcome" data-screen="extra" id="welcome-screen" aria-label="Welcome to Bloom">
+          <div class="scene" data-scene="welcome" aria-hidden="true"></div>
+          <div class="status"><span data-k="clock"></span><span>Bloom</span><i aria-hidden="true"></i></div>
+          <a href="#today-screen" class="skip" data-go="today">Skip for now</a>
+          <article class="welcome-note paper"><i class="pin" aria-hidden="true"></i><p class="meta">A first hello</p><h2>Hi Ada.<br>Come on in.</h2><ul><li>Official guidelines, no named diets.</li><li>Room for cake and fries.</li><li>Your pace. Always.</li></ul><button class="primary" type="button" id="welcome-next">Sounds good</button></article>
+          <p class="welcome-foot meta">Make yourself at home.</p>
+          <section class="welcome-next paper" id="welcome-next-note" hidden><h2>What do you enjoy?</h2><p>You can add tastes and dislikes later.</p><a class="primary" href="#today-screen" data-go="today">Take a look around</a></section>
+        </section></div>
+        <figcaption>Welcome <span>An open invitation</span></figcaption>
+      </figure>
+    </div>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../../round-2/fit-check.js"></script>
+</body>
+</html>

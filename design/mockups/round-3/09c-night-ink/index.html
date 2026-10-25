@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-time="night" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Night ink, a quiet, dark-first Bloom mockup in the Ikebana family.">
+  <title>Bloom — Night ink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="definitions" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="dry-ink" x="-15%" y="-10%" width="130%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".055 .4" numOctaves="2" seed="8" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2"/>
+      </filter>
+      <filter id="paper-grain">
+        <feTurbulence type="fractalNoise" baseFrequency=".018 .48" numOctaves="3" seed="11" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <pattern id="paper-fibres" width="96" height="128" patternUnits="userSpaceOnUse">
+        <path d="m6 17 19-1 m37 12 12 1 M30 46l23-2 M8 76l12 1 m48-17 18 2 M45 96l15-1 M12 118l25 1 m42-7 8-1" fill="none" stroke="currentColor" stroke-width=".6" opacity=".5"/>
+        <path d="m38 8 2 12 m41 22-1 8 M29 67l-1 15 m41 22 1 9" fill="none" stroke="currentColor" stroke-width=".4" opacity=".35"/>
+      </pattern>
+      <symbol id="branch" viewBox="0 0 140 240">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" filter="url(#dry-ink)">
+          <path d="M61 230 C70 190 69 160 77 120 S88 63 102 20" stroke-width="2.5"/>
+          <path d="M74 139 Q49 120 32 91 M82 96 Q107 88 122 67" stroke-width="1.5"/>
+        </g>
+        <g class="season spring">
+          <g transform="translate(102 24) scale(1.2)" fill="var(--petal)"><ellipse cy="-7" rx="5" ry="8"/><ellipse cy="-7" rx="5" ry="8" transform="rotate(72)"/><ellipse cy="-7" rx="5" ry="8" transform="rotate(144)"/><ellipse cy="-7" rx="5" ry="8" transform="rotate(216)"/><ellipse cy="-7" rx="5" ry="8" transform="rotate(288)"/></g>
+          <path d="M31 94 Q21 75 30 72 Q39 80 31 94 M120 70 Q111 50 124 50 Q132 62 120 70" fill="currentColor" opacity=".6"/>
+        </g>
+        <g class="season summer">
+          <path d="M101 23 Q76 -7 89 0 Q104 2 101 23 M102 23 Q103 -8 114 1 Q120 11 102 23 M102 23 Q127 6 128 19 Q119 33 102 23" fill="var(--petal)"/>
+          <path d="M77 121 Q37 108 30 121 Q54 140 77 121 M77 121 Q107 99 114 111 Q104 130 77 121 M64 219 Q36 167 42 153 Q61 168 64 219" fill="currentColor" opacity=".5"/>
+        </g>
+        <g class="season autumn">
+          <g fill="var(--petal)" transform="translate(102 24)">
+            <ellipse cy="-9" rx="3.2" ry="10"/><ellipse cy="-9" rx="3.2" ry="10" transform="rotate(30)"/><ellipse cy="-9" rx="3.2" ry="10" transform="rotate(60)"/><ellipse cy="-9" rx="3.2" ry="10" transform="rotate(90)"/><ellipse cy="-9" rx="3.2" ry="10" transform="rotate(120)"/><ellipse cy="-9" rx="3.2" ry="10" transform="rotate(150)"/><ellipse cy="-9" rx="3.2" ry="10" transform="rotate(180)"/><ellipse cy="-9" rx="3.2" ry="10" transform="rotate(210)"/><ellipse cy="-9" rx="3.2" ry="10" transform="rotate(240)"/><ellipse cy="-9" rx="3.2" ry="10" transform="rotate(270)"/><ellipse cy="-9" rx="3.2" ry="10" transform="rotate(300)"/><ellipse cy="-9" rx="3.2" ry="10" transform="rotate(330)"/>
+            <circle r="4" fill="currentColor" opacity=".55"/>
+          </g>
+          <path d="M31 95 L20 86 22 78 27 81 31 69 36 79 43 76 39 87 46 89Z M120 72 L111 63 117 57 122 44 126 56 135 56 129 66Z" fill="currentColor" opacity=".6"/>
+        </g>
+        <g class="season winter">
+          <path d="M101 25 L97 9 M101 25 L114 17 M32 93 L22 79 M122 69 L131 54" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <g fill="var(--petal)" transform="translate(102 24)"><circle cy="-7" r="8"/><circle cx="7" cy="-2" r="8"/><circle cx="5" cy="6" r="8"/><circle cx="-5" cy="6" r="8"/><circle cx="-7" cy="-2" r="8"/><circle r="3" fill="currentColor"/></g>
+          <path class="frost" d="M22 80 Q24 74 31 78 M99 10 Q102 5 108 10 M127 55 Q132 50 136 54" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <path d="M42 231 Q63 236 84 230" fill="none" stroke="currentColor" stroke-width=".8" opacity=".55"/>
+      </symbol>
+      <symbol id="chevron" viewBox="0 0 16 16"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="board-head">
+    <div class="board-title"><h1>Night ink</h1><p>Pale words on dark paper; a thought becomes a stem.</p></div>
+    <form class="switches" aria-label="Board preview settings">
+      <label>Time<select name="time"><option value="morning">Morning</option><option value="day">Day</option><option value="evening">Evening</option><option value="night" selected>Night</option></select></label>
+      <label>Season<select name="season"><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn" selected>Autumn</option><option value="winter">Winter</option></select></label>
+      <label>Region<select name="region"><option value="kortrijk" selected>Kortrijk</option><option value="valencia">Valencia</option></select></label>
+    </form>
+  </header>
+
+  <main class="board" aria-label="Four Bloom phone screens">
+    <figure class="phone phone-today" id="today-phone">
+      <div class="screen today" data-screen="today" tabindex="-1">
+        <svg class="grain" data-fit-ignore aria-hidden="true"><rect width="100%" height="100%" filter="url(#paper-grain)"/><rect width="100%" height="100%" fill="url(#paper-fibres)"/></svg>
+        <div class="status"><span data-clock>23:10</span><span>Bloom</span></div>
+        <nav class="top-nav" aria-label="Today navigation"><span class="wordmark">bloom</span><button class="text-button explore" aria-expanded="false" aria-controls="explore-menu">Explore <span aria-hidden="true">+</span></button></nav>
+        <nav class="explore-menu" id="explore-menu" aria-label="Explore Bloom" hidden>
+          <button data-go="ask">Ask the coach</button><button data-go="food">This week's food</button><button data-go="extra">Your pace</button>
+        </nav>
+        <header class="greeting brush-line"><p data-greeting>Good night, Ada</p><p class="meta" data-place>Autumn in Kortrijk</p></header>
+        <svg class="today-stem" viewBox="0 0 140 240" aria-hidden="true"><use href="#branch"/></svg>
+        <section class="idea" aria-label="An idea prepared for you">
+          <h2 class="display brush-line" data-idea-title>Soup tonight,<br>lunch tomorrow.</h2>
+          <p class="idea-note brush-line" data-idea-note>Pumpkin, lentils, your € budget.</p>
+          <div class="idea-actions brush-line"><button class="primary" data-try>Try it</button><button class="text-button" data-later>Later</button><button class="text-button" data-mute>Not this kind</button></div>
+        </section>
+        <section class="session brush-line" aria-label="Today's session"><p data-session>Full body, 40 min</p><div class="session-actions"><button class="text-button underlined" data-start>Start</button><button class="text-button muted" data-swap>Not feeling it</button></div></section>
+      </div>
+      <figcaption>Today</figcaption>
+    </figure>
+
+    <figure class="phone phone-ask" id="ask-phone">
+      <div class="screen ask" data-screen="ask" tabindex="-1">
+        <svg class="grain" data-fit-ignore aria-hidden="true"><rect width="100%" height="100%" filter="url(#paper-grain)"/><rect width="100%" height="100%" fill="url(#paper-fibres)"/></svg>
+        <div class="status"><span data-clock>23:10</span><span>Bloom</span></div>
+        <nav class="top-nav" aria-label="Coach navigation"><button class="text-button back" data-go="today"><svg aria-hidden="true"><use href="#chevron"/></svg>Today</button><span>Ask the coach</span></nav>
+        <p class="question brush-line">How much protein do I need if I lift three times a week?</p>
+        <section class="reasoning" aria-labelledby="trace-title">
+          <h2 id="trace-title">How Bloom decided</h2>
+          <svg class="trace-stem" aria-hidden="true"></svg>
+          <ol class="trace">
+            <li>
+              <button aria-expanded="false" aria-controls="trace-1"><span class="step-label">Read: protein for lifting</span><span class="step-mark" aria-hidden="true">+</span></button>
+              <div class="detail" id="trace-1" hidden><p>Daily amount, food options,<br>and limits of the evidence.</p></div>
+            </li>
+            <li>
+              <button aria-expanded="false" aria-controls="trace-2"><span class="step-label">Used: 62 kg, lifts 3×/week</span><span class="step-mark" aria-hidden="true">+</span></button>
+              <div class="detail" id="trace-2" hidden><p>Adult, vegetarian.<br>Only relevant profile facts.</p></div>
+            </li>
+            <li>
+              <button aria-expanded="false" aria-controls="trace-3"><span class="step-label">Searched: 4 enabled sources</span><span class="step-mark" aria-hidden="true">+</span></button>
+              <div class="detail source-choices" id="trace-3" hidden>
+                <p>Kept <a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer" title="EFSA 2012 dietary reference values for protein">EFSA 2012</a>: adult baseline</p>
+                <p>Kept <a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noreferrer" title="WHO 2020 physical activity guidelines">WHO 2020</a>: training context</p>
+                <p><a href="https://www.hgr-css.be/en/report/9805-9807/food-based-dietary-guidelines-for-the-belgian-population-2025" target="_blank" rel="noreferrer" title="Superior Health Council food-based dietary guidelines">Superior Health Council</a>: food guidance</p>
+                <p><a href="https://www.gezondleven.be/themas/voeding/voedingsdriehoek/peulvruchten" target="_blank" rel="noreferrer">Gezond Leven</a>: overlapping food advice</p>
+              </div>
+            </li>
+            <li>
+              <button aria-expanded="true" aria-controls="trace-4"><span class="step-label">Passages checked, 2 of 2</span><span class="step-mark" aria-hidden="true">−</span></button>
+              <div class="detail checkpoints" id="trace-4">
+                <blockquote><q>0.83 g protein per kg body weight per day</q><cite><a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer" title="EFSA 2012 dietary reference values for protein">EFSA 2012, adults</a></cite></blockquote>
+                <blockquote><q>muscle-strengthening on 2 or more days a week</q><cite><a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noreferrer" title="WHO 2020 physical activity guidelines">WHO 2020, physical activity</a></cite></blockquote>
+              </div>
+            </li>
+            <li>
+              <button aria-expanded="false" aria-controls="trace-5"><span class="step-label">Safety: no medical dosing</span><span class="step-mark" aria-hidden="true">+</span></button>
+              <div class="detail" id="trace-5" hidden><p>General guidance, not medical care.</p><p>No supplement or calorie targets.</p></div>
+            </li>
+          </ol>
+        </section>
+        <section class="answer brush-line" aria-label="Bloom's answer"><h3 class="display">51 g is an<br>adult baseline.</h3><p>Your enabled sources don't set a lifting target.</p><p class="meta">62 kg × 0.83 g/kg/day, EFSA</p></section>
+        <button class="primary coach-action" data-go="food">See food ideas</button>
+      </div>
+      <figcaption>Ask the coach</figcaption>
+    </figure>
+
+    <figure class="phone phone-food" id="food-phone">
+      <div class="screen food" data-screen="food" tabindex="-1">
+        <svg class="grain" data-fit-ignore aria-hidden="true"><rect width="100%" height="100%" filter="url(#paper-grain)"/><rect width="100%" height="100%" fill="url(#paper-fibres)"/></svg>
+        <div class="status"><span data-clock>23:10</span><span>Bloom</span></div>
+        <nav class="top-nav" aria-label="Food navigation"><button class="text-button back" data-go="today"><svg aria-hidden="true"><use href="#chevron"/></svg>Today</button><span>This week's food</span></nav>
+        <header class="food-heading brush-line"><h2 class="display" data-food-heading>Three ideas,<br>room for you.</h2><p data-food-place>Autumn in Kortrijk</p><p class="meta">Vegetarian, your € budget</p></header>
+        <ol class="meal-list" data-meals></ol>
+        <div class="shopping" id="shopping" hidden data-shops></div>
+        <svg class="food-stem" viewBox="0 0 140 240" aria-hidden="true"><use href="#branch"/></svg>
+        <button class="primary shopping-toggle" aria-expanded="false" aria-controls="shopping">Shopping list <span aria-hidden="true">+</span></button>
+      </div>
+      <figcaption>This week's food</figcaption>
+    </figure>
+
+    <figure class="phone phone-extra" id="extra-phone">
+      <div class="screen onboard" data-screen="extra" tabindex="-1">
+        <svg class="grain" data-fit-ignore aria-hidden="true"><rect width="100%" height="100%" filter="url(#paper-grain)"/><rect width="100%" height="100%" fill="url(#paper-fibres)"/></svg>
+        <div class="status"><span data-clock>23:10</span><span>Bloom</span></div>
+        <nav class="top-nav" aria-label="Onboarding navigation"><button class="text-button back" data-go="today"><svg aria-hidden="true"><use href="#chevron"/></svg>Back</button><button class="text-button muted" data-skip>Skip for now</button></nav>
+        <p class="meta onboarding-step">Step 5 of 6</p>
+        <svg class="pace-stem" viewBox="0 0 140 240" aria-hidden="true"><use href="#branch"/></svg>
+        <form class="pace-form">
+          <h2 class="display brush-line">How often may<br>Bloom reach out?</h2>
+          <fieldset class="pace-options"><legend class="meta">Your choice, change anytime</legend>
+            <label><input type="radio" name="pace" value="daily"><span>Once a day</span><span class="radio-mark" aria-hidden="true"></span></label>
+            <label><input type="radio" name="pace" value="weekly" checked><span>A few times a week</span><span class="radio-mark" aria-hidden="true"></span></label>
+            <label><input type="radio" name="pace" value="sunday"><span>Only on Sundays</span><span class="radio-mark" aria-hidden="true"></span></label>
+          </fieldset>
+          <button class="primary continue" type="submit">Keep this pace</button>
+        </form>
+        <p class="pace-feedback meta" role="status" aria-live="polite"></p>
+      </div>
+      <figcaption>Onboarding</figcaption>
+    </figure>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../../round-2/fit-check.js"></script>
+</body>
+</html>

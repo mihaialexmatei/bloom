@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Through the day: a Bloom Window seat exploration, round 3.">
+  <title>Bloom — Through the day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="board">
+    <header class="board-head">
+      <div class="intro">
+        <h1>Through the day</h1>
+        <p>Follow the light. A little plan in each pane, a place to pause between.</p>
+      </div>
+      <form class="switches" aria-label="Preview settings">
+        <fieldset><legend>Time</legend>
+          <label><input name="time" type="radio" value="morning"><span>Morning</span></label>
+          <label><input name="time" type="radio" value="day"><span>Midday</span></label>
+          <label><input name="time" type="radio" value="evening"><span>Evening</span></label>
+          <label><input name="time" type="radio" value="night"><span>Night</span></label>
+        </fieldset>
+        <fieldset><legend>Season</legend>
+          <label><input name="season" type="radio" value="spring"><span>Spring</span></label>
+          <label><input name="season" type="radio" value="summer"><span>Summer</span></label>
+          <label><input name="season" type="radio" value="autumn"><span>Autumn</span></label>
+          <label><input name="season" type="radio" value="winter"><span>Winter</span></label>
+        </fieldset>
+        <fieldset><legend>Region</legend>
+          <label><input name="region" type="radio" value="kortrijk"><span>Kortrijk</span></label>
+          <label><input name="region" type="radio" value="valencia"><span>Valencia</span></label>
+        </fieldset>
+      </form>
+    </header>
+
+    <div class="day-board">
+      <figure class="phone today-phone" id="today-phone">
+        <div class="device-wrap"><div class="device">
+          <section class="screen today" data-screen="today" aria-label="Today">
+            <div class="status"><span data-text="clock">19:20</span><span>Bloom</span></div>
+            <header class="today-heading"><h2 data-text="greeting">Good evening, Ada</h2><p class="meta" data-text="place-season">Autumn in Kortrijk</p></header>
+            <nav class="light-nav" aria-label="Your day">
+              <button type="button" data-time-choice="morning"><span class="mini-view" data-scene="morning"></span><span>Morning</span><small>Breakfast</small></button>
+              <button type="button" data-time-choice="day"><span class="mini-view" data-scene="day"></span><span>Midday</span><small>Food</small></button>
+              <button type="button" data-time-choice="evening"><span class="mini-view" data-scene="evening"></span><span>Evening</span><small>Move</small></button>
+              <button type="button" data-time-choice="night"><span class="mini-view" data-scene="night"></span><span>Night</span><small>Unwind</small></button>
+            </nav>
+            <div class="large-window">
+              <div class="landscape" data-scene="current"></div>
+              <p class="pane-plan" data-text="pane-plan">A little movement before dinner.</p>
+              <div class="mug" data-mug aria-hidden="true"></div>
+              <div class="sill" aria-hidden="true"></div>
+            </div>
+            <div class="today-seat">
+              <article class="idea" aria-labelledby="idea-title">
+                <h3 id="idea-title" data-text="idea-title">Rainy week, three cozy soups</h3>
+                <p data-text="idea-body">Pumpkin and lentils can sort tomorrow's lunch.</p>
+                <div class="actions idea-actions">
+                  <button class="primary" id="try-idea" type="button">Try it</button>
+                  <button class="quiet" id="later-idea" type="button">Later</button>
+                  <button class="text-button" id="mute-idea" type="button">Not this kind</button>
+                </div>
+              </article>
+              <section class="session" aria-label="Today's session">
+                <p id="session-name">Easy run · 25 min</p>
+                <div class="actions">
+                  <button class="secondary" id="start-session" type="button">Start</button>
+                  <button class="text-button" id="swap-session" type="button">Not feeling it</button>
+                </div>
+              </section>
+              <nav class="seat-nav" aria-label="Explore Bloom"><a href="#ask-phone" data-jump="ask-phone">Ask Bloom</a><a href="#food-phone" data-jump="food-phone">This week's food</a></nav>
+            </div>
+          </section>
+        </div></div>
+        <figcaption>Today follows the light</figcaption>
+      </figure>
+
+      <figure class="phone ask-phone" id="ask-phone">
+        <div class="device-wrap"><div class="device">
+          <section class="screen ask" data-screen="ask" aria-label="Ask the coach">
+            <div class="status"><span data-text="clock">19:20</span><span>Bloom</span></div>
+            <nav class="screen-nav"><a href="#today-phone" data-jump="today-phone">‹ Today</a><span>Ask the coach</span></nav>
+            <div class="coach-window">
+              <div class="window-view" data-scene="current"></div>
+              <div class="coach-copy">
+                <p class="question">How much protein do I need if I lift three times a week?</p>
+                <div class="answer"><p>Your adult reference is about <b>51 g/day.</b> <a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer">[1]</a></p><p>A lifting target needs sports guidance.</p></div>
+              </div>
+              <div data-mug class="mug" aria-hidden="true"></div>
+              <div class="sill" aria-hidden="true"></div>
+            </div>
+            <section class="cushion" aria-labelledby="trace-title">
+              <h3 id="trace-title">How Bloom decided</h3>
+              <ol class="quilt">
+                <li><details name="trace" data-trace="read"><summary>Read: protein for lifting</summary><p>Daily protein needs for an adult lifting 3×/week.</p></details></li>
+                <li><details name="trace" data-trace="profile"><summary>Used: 62 kg, lifts 3×/week</summary><p>Adult, vegetarian, 62 kg.</p><p>Cycle tracking is off, so it stays out.</p></details></li>
+                <li><details name="trace" data-trace="sources"><summary>Picked: EFSA adult guidance</summary><p>Enabled only: EFSA fits adult protein.</p><p><a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noreferrer">WHO 2020</a>: activity, set aside.</p></details></li>
+                <li><details name="trace" data-trace="checked" open><summary>Checked: quote + calculation</summary><p><a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer">[1] EFSA</a>: “0.83 g per kg of body weight per day.”</p><p>62 × 0.83 = 51 g/day, rounded.</p></details></li>
+                <li><details name="trace" data-trace="safety"><summary>Safety: limits made clear</summary><p>No sports target or supplement doses.</p><p>General guidance, not medical advice.</p></details></li>
+              </ol>
+            </section>
+            <button class="primary follow-up" id="follow-up" type="button">Ask a follow-up</button>
+            <form class="follow-up-form" hidden><label for="follow-up-input">Your question</label><input id="follow-up-input" placeholder="What would you like to know?"><button class="primary" type="submit">Keep as draft</button></form>
+          </section>
+        </div></div>
+        <figcaption>The thinking, stitched together</figcaption>
+      </figure>
+
+      <figure class="phone food-phone" id="food-phone">
+        <div class="device-wrap"><div class="device">
+          <section class="screen food" data-screen="food" aria-label="This week's food">
+            <div class="status"><span data-text="clock">19:20</span><span>Bloom</span></div>
+            <nav class="screen-nav"><a href="#today-phone" data-jump="today-phone">‹ Today</a><span>Food</span></nav>
+            <div class="food-window">
+              <div class="window-view" data-scene="current"></div>
+              <header class="food-heading"><h2 id="food-title">This week's food</h2><p class="meta"><span data-text="place-season">Autumn in Kortrijk</span><br>Vegetarian · €€</p></header>
+              <div data-mug class="mug" aria-hidden="true"></div><div class="sill" aria-hidden="true"></div>
+            </div>
+            <div class="food-content">
+              <div id="meal-view"><ol class="meal-list" id="meals"></ol><p class="treat" data-text="treat">Room for apple crumble, too.</p></div>
+              <div id="shopping-view" hidden><p class="shopping-note">Eight things, in shops you use.</p><div id="shopping-list"></div></div>
+              <button class="primary shopping-button" id="shopping-toggle" type="button">Make a shopping list</button>
+            </div>
+          </section>
+        </div></div>
+        <figcaption>A few ideas for the week</figcaption>
+      </figure>
+
+      <figure class="phone welcome-phone" id="welcome-phone">
+        <div class="device-wrap"><div class="device">
+          <section class="screen welcome" data-screen="extra" aria-label="Welcome to Bloom">
+            <div class="status"><span data-text="clock">19:20</span><span>Bloom</span></div>
+            <div class="welcome-top"><p class="meta">Welcome, Ada</p><a href="#today-phone" data-jump="today-phone">Skip for now</a></div>
+            <div class="welcome-windows" aria-hidden="true"><div data-scene="morning"></div><div data-scene="day"></div><div data-scene="evening"></div><div data-scene="night"></div></div>
+            <div class="welcome-seat"><div data-mug class="mug" aria-hidden="true"></div></div>
+            <div class="welcome-copy">
+              <h2 id="welcome-title">Make yourself<br>at home.</h2>
+              <p class="welcome-line">A little support, at your pace.</p>
+              <ul class="promises"><li>Guidelines, never named diets.</li><li>An 80/20 balance. Room for cake.</li><li>No streaks. No pressure.</li></ul>
+              <button class="primary" id="accept-welcome" type="button">Sounds good</button>
+              <p class="meta">You can change things anytime.</p>
+            </div>
+          </section>
+        </div></div>
+        <figcaption>A warm first hello</figcaption>
+      </figure>
+    </div>
+  </main>
+  <script src="app.js"></script>
+  <script src="../../round-2/fit-check.js"></script>
+</body>
+</html>

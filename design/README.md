@@ -28,6 +28,11 @@ Each round-2 screen must fit without scrolling: add `check` to the hash (`#check
 `#time=night&check`) and `fit-check.js` reports any screen that overflows, cuts text off or uses text
 smaller than 13px.
 
+Round 3 (`mockups/round-3/`) keeps two families from round 2, Window seat and Ikebana, and builds
+three variations of each (02a to 02c, 09a to 09c). Each variation changes the layout, the navigation
+and the way the reasoning trace is drawn. Codex built them; every board was reviewed and sent back
+at least once before it was kept.
+
 The mockups are for choosing, not for shipping: the guideline passages in them are paraphrased and
 must be checked against the source documents before they are shown as quotes.
 

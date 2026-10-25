@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bloom Hanging scroll: an Ikebana family mockup with quiet paper and a visible decision trace.">
+  <title>Bloom — Hanging scroll</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="definitions" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="8" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="1.4"/></filter>
+      <g id="leaf"><path d="M0 0 Q-14-11-11-25 Q4-19 0 0Z" fill="var(--leaf)"/><path d="M0 0-8-20" fill="none" stroke="var(--stem)" stroke-width=".6"/></g>
+      <g id="maple"><path d="m0-19 4 9 9-5-3 10 9 3-12 4-1 9-6-6-6 6-1-9-12-4 9-3-3-10 9 5Z" fill="var(--flower)"/><path d="M0 15V-13M0 1-9-6M0 1 9-6" fill="none" stroke="var(--stem)" stroke-width=".7"/></g>
+      <g id="blossom"><g fill="var(--flower)"><circle cy="-6" r="5"/><circle cx="6" cy="-2" r="5"/><circle cx="4" cy="5" r="5"/><circle cx="-4" cy="5" r="5"/><circle cx="-6" cy="-2" r="5"/></g><circle r="2" fill="var(--stem)"/></g>
+      <symbol id="stem-spring" viewBox="0 0 100 640">
+        <g filter="url(#brush)">
+          <path d="M53 629C41 534 65 476 46 378S36 204 54 125L43 28M47 378Q24 345 17 300M42 247Q73 215 79 167M50 115 19 80M48 482 78 442" fill="none" stroke="var(--stem)" stroke-width="2.8" stroke-linecap="round"/>
+          <use href="#blossom" x="43" y="28" transform="rotate(-12 43 28) scale(1.3 1)"/>
+          <use href="#blossom" x="19" y="80"/><use href="#blossom" x="79" y="167" transform="rotate(20 79 167)"/>
+          <use href="#blossom" x="17" y="300"/><use href="#blossom" x="78" y="442"/>
+          <use href="#leaf" x="43" y="239" transform="rotate(-34 43 239)"/>
+          <use href="#leaf" x="52" y="544" transform="rotate(42 52 544) scale(1.2 1)"/>
+          <g fill="var(--flower)"><circle cx="35" cy="346" r="4"/><circle cx="59" cy="406" r="3"/></g>
+        </g>
+      </symbol>
+      <symbol id="stem-summer" viewBox="0 0 100 640">
+        <g filter="url(#brush)">
+          <path d="M54 629Q40 488 53 353T47 68M48 405Q22 349 20 270M50 510Q75 443 79 366" fill="none" stroke="var(--stem)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M47 78Q21 62 24 33Q45 39 47 78M48 78Q75 58 74 35Q53 39 48 78M47 70Q35 46 49 19Q62 45 47 70" fill="var(--flower)"/>
+          <path d="M51 609Q14 494 13 389Q37 429 51 609M55 613Q82 487 88 450Q93 548 55 613M49 394Q14 347 15 313Q43 339 49 394M52 356Q72 307 76 270Q84 322 52 356" fill="var(--leaf)"/>
+          <path d="M53 355Q48 273 69 196" fill="none" stroke="var(--stem)" stroke-width="1.5"/>
+          <path d="M69 207Q55 190 61 174Q76 184 69 207M69 207Q82 190 85 180Q90 199 69 207" fill="var(--flower)"/>
+        </g>
+      </symbol>
+      <symbol id="stem-autumn" viewBox="0 0 100 640">
+        <g filter="url(#brush)">
+          <path d="M51 629C59 536 35 469 49 375S35 206 47 143L42 36M45 220Q72 185 78 136M44 335Q21 310 17 264M48 464Q74 430 79 387M49 569 21 533" fill="none" stroke="var(--stem)" stroke-width="3" stroke-linecap="round"/>
+          <use href="#maple" x="42" y="36" transform="rotate(-8 42 36) scale(1.25 1)"/>
+          <use href="#maple" x="78" y="132" transform="rotate(25 78 132)"/>
+          <use href="#maple" x="17" y="261" transform="rotate(-20 17 261)"/>
+          <use href="#maple" x="79" y="383" transform="rotate(18 79 383) scale(.9 1)"/>
+          <use href="#maple" x="21" y="530" transform="rotate(-35 21 530) scale(.7 1)"/>
+          <path d="M51 629 47 580M52 606 55 562" stroke="var(--stem)" stroke-width=".8" fill="none"/>
+        </g>
+      </symbol>
+      <symbol id="stem-winter" viewBox="0 0 100 640">
+        <g filter="url(#brush)">
+          <path d="M51 629C33 533 57 469 46 377S37 243 49 170L39 29M45 264 18 224M47 171 78 123M47 408Q76 379 81 341M45 510 19 479M41 67 20 49" fill="none" stroke="var(--stem)" stroke-width="3" stroke-linecap="round"/>
+          <g fill="var(--flower)"><circle cx="39" cy="29" r="7"/><circle cx="78" cy="123" r="6"/><circle cx="18" cy="224" r="6"/><circle cx="81" cy="341" r="6"/><circle cx="19" cy="479" r="5"/></g>
+          <path d="m12 220 14-1M64 132l13-9M66 351l16-9M21 49l11 7" stroke="var(--snow)" stroke-width="4" stroke-linecap="round"/>
+          <use href="#leaf" x="47" y="567" transform="rotate(-35 47 567)"/>
+          <path d="M47 586 50 547" stroke="var(--stem)" stroke-width="1" fill="none"/>
+        </g>
+      </symbol>
+      <!-- Five original carved marks, rather than numerals or borrowed characters. -->
+      <g id="hanko-block">
+        <path d="M3 2.6 14 2 22 2.8 29 2.1 29.6 12 29 22 29.6 29 18 29.6 10 29 2.3 29.5 2.8 20 2 12Z" fill="currentColor"/>
+        <path d="m3 8 1.4-.5M27 24l1.2.3M9 28v1M24 3l.4 1" stroke="var(--paper)" stroke-width=".8"/>
+      </g>
+      <symbol id="hanko-read" viewBox="0 0 32 32"><use href="#hanko-block"/><path d="M8 8h7v17M24 8h-7v17M8 8v15h7M24 8v15h-7M9 13h4m-4 5h4m6-5h3m-3 5h3" fill="none" stroke="var(--paper)" stroke-width="1.8" stroke-linecap="square"/></symbol>
+      <symbol id="hanko-profile" viewBox="0 0 32 32"><use href="#hanko-block"/><path d="M15 7v18M8 10h15M7 19h18M15 12l-6 11M16 14l7 10" fill="none" stroke="var(--paper)" stroke-width="2.2" stroke-linecap="square"/></symbol>
+      <symbol id="hanko-select" viewBox="0 0 32 32"><use href="#hanko-block"/><path d="M9 7v18M9 12h13v-5M9 20h14v5M15 13v7M21 14v5" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="square"/></symbol>
+      <symbol id="hanko-check" viewBox="0 0 32 32"><use href="#hanko-block"/><path d="M7 8h8v8H7v8h8M20 7v17M17 19l4 5 5-12M10 8v8" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="square"/></symbol>
+      <symbol id="hanko-safety" viewBox="0 0 32 32"><use href="#hanko-block"/><path d="M8 10h16v14H8ZM12 6v8M20 6v8M12 19h8M16 15v10" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="square"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="board-header">
+    <div class="board-title">
+      <h1>Hanging scroll</h1>
+      <p>One thought on quiet paper; each decision leaves its seal.</p>
+    </div>
+    <form class="switches" aria-label="Preview settings">
+      <label>Time of day<select name="time"><option value="morning">Morning</option><option value="day">Day</option><option value="evening" selected>Evening</option><option value="night">Night</option></select></label>
+      <label>Season<select name="season"><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn" selected>Autumn</option><option value="winter">Winter</option></select></label>
+      <label>Region<select name="region"><option value="kortrijk" selected>Kortrijk</option><option value="valencia">Valencia</option></select></label>
+    </form>
+  </header>
+
+  <main class="gallery" aria-label="Four Bloom screen studies">
+    <figure class="phone today-phone" id="today">
+      <div class="suspension" aria-hidden="true"></div>
+      <div class="screen" data-screen="today">
+        <div class="status" aria-hidden="true"><span data-clock>19:40</span><span class="signal">▂▄▆ <span class="battery"></span></span></div>
+        <header class="appbar"><span class="wordmark">bloom</span></header>
+        <div class="scroll today-scroll">
+          <svg class="hanging-cord" viewBox="0 0 260 44" aria-hidden="true"><path d="M8 42 130 4 252 42M126 5q-4-8 3-4t4 5"/></svg>
+          <div class="scroll-paper">
+          <svg class="paint" viewBox="0 0 100 640" preserveAspectRatio="none" aria-hidden="true"><use data-stem href="#stem-autumn"/></svg>
+          <div class="scroll-content today-content">
+            <p class="meta" data-place>Autumn in Kortrijk</p>
+            <h2 class="display" data-greeting>Good evening,<br>Ada.</h2>
+            <section class="idea" aria-label="Prepared for you">
+              <h3 data-idea-title>Three soups for rainy evenings</h3>
+              <p data-idea-body>Pumpkin and leeks, picked for your €€ budget.</p>
+              <button type="button" class="primary" data-try>Try it</button>
+              <div class="quiet-actions"><button type="button" data-later>Later</button><button type="button" data-mute>Not this kind</button></div>
+            </section>
+            <section class="session" aria-label="Today’s session">
+              <p data-session>Full body strength, 40 min</p>
+              <div class="quiet-actions"><button class="secondary" type="button" data-start>Start</button><button type="button" data-swap>Not feeling it</button></div>
+            </section>
+          </div>
+          </div>
+          <nav class="scroll-nav" aria-label="Bloom scrolls"><a href="#screen=today" data-nav="today" aria-current="page">Today</a><a href="#screen=ask" data-nav="ask">Ask</a><a href="#screen=food" data-nav="food">Food</a><a href="#screen=extra" data-nav="extra">Pace</a></nav>
+        </div>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </div>
+      <figcaption>Today</figcaption>
+    </figure>
+
+    <figure class="phone ask-phone" id="ask">
+      <div class="suspension" aria-hidden="true"></div>
+      <div class="screen" data-screen="ask">
+        <div class="status" aria-hidden="true"><span data-clock>19:40</span><span class="signal">▂▄▆ <span class="battery"></span></span></div>
+        <header class="appbar"><span class="wordmark">bloom</span></header>
+        <div class="scroll ask-scroll">
+          <svg class="hanging-cord" viewBox="0 0 260 44" aria-hidden="true"><path d="M8 42 130 4 252 42M126 5q-4-8 3-4t4 5"/></svg>
+          <div class="scroll-paper">
+          <svg class="paint faint" viewBox="0 0 100 640" preserveAspectRatio="none" aria-hidden="true"><use data-stem href="#stem-autumn"/></svg>
+          <div class="scroll-content ask-content">
+            <p class="question">How much protein do I need if I lift three times a week?</p>
+            <section class="answer" aria-label="Bloom’s answer">
+              <h2>51 g/day</h2>
+              <p><a href="https://www.efsa.europa.eu/en/efsajournal/pub/2557" target="_blank" rel="noreferrer">EFSA gives an adult reference.</a> It isn’t a lifting target.</p>
+            </section>
+            <section class="reasoning" aria-labelledby="trace-heading">
+              <h3 id="trace-heading">How Bloom decided</h3>
+              <ol class="trace">
+                <li><button type="button" aria-expanded="false" aria-controls="step-1"><svg class="seal" viewBox="0 0 32 32" aria-hidden="true"><use href="#hanko-read"/></svg><span>Read your question</span><span class="expand" aria-hidden="true">+</span></button><div class="detail" id="step-1" hidden><p>Check a daily reference for lifting.</p></div></li>
+                <li><button type="button" aria-expanded="false" aria-controls="step-2"><svg class="seal" viewBox="0 0 32 32" aria-hidden="true"><use href="#hanko-profile"/></svg><span>62 kg; 3 lifts/week</span><span class="expand" aria-hidden="true">+</span></button><div class="detail" id="step-2" hidden><p>Adult profile; 62 kg sets the reference.</p></div></li>
+                <li><button type="button" aria-expanded="false" aria-controls="step-3"><svg class="seal" viewBox="0 0 32 32" aria-hidden="true"><use href="#hanko-select"/></svg><span>Picked 1 of 4 enabled</span><span class="expand" aria-hidden="true">+</span></button><div class="detail source-detail" id="step-3" hidden><p><a href="https://www.efsa.europa.eu/en/efsajournal/pub/2557" target="_blank" rel="noreferrer">EFSA</a>: adult protein reference.</p><p><a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noreferrer">WHO 2020</a>: activity, set aside.</p><p><a href="https://www.hgr-css.be/en/report/9805-9807/food-based-dietary-guidelines-for-the-belgian-population-2025" target="_blank" rel="noreferrer">HGR</a> / <a href="https://www.gezondleven.be/themas/voeding/voedingsdriehoek/peulvruchten" target="_blank" rel="noreferrer">Gezond Leven</a>: food guidance, set aside.</p></div></li>
+                <li><button type="button" aria-expanded="true" aria-controls="step-4"><svg class="seal" viewBox="0 0 32 32" aria-hidden="true"><use href="#hanko-check"/></svg><span>Passage verified</span><span class="expand" aria-hidden="true">−</span></button><div class="detail" id="step-4"><q>0.83 g protein/kg body weight per day</q><a class="citation" href="https://www.efsa.europa.eu/en/efsajournal/pub/2557" target="_blank" rel="noreferrer">EFSA, 2012 · abstract</a><p class="calculation">0.83 × 62 = 51.46 g/day</p></div></li>
+                <li><button type="button" aria-expanded="false" aria-controls="step-5"><svg class="seal" viewBox="0 0 32 32" aria-hidden="true"><use href="#hanko-safety"/></svg><span>Safety checked</span><span class="expand" aria-hidden="true">+</span></button><div class="detail" id="step-5" hidden><p>General guidance, not medical advice.</p></div></li>
+              </ol>
+            </section>
+            <button type="button" class="primary follow-up" data-follow-up>Ask a follow-up</button>
+          </div>
+          </div>
+          <nav class="scroll-nav" aria-label="Bloom scrolls"><a href="#screen=today" data-nav="today">Today</a><a href="#screen=ask" data-nav="ask" aria-current="page">Ask</a><a href="#screen=food" data-nav="food">Food</a><a href="#screen=extra" data-nav="extra">Pace</a></nav>
+        </div>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </div>
+      <figcaption>Ask the coach</figcaption>
+    </figure>
+
+    <figure class="phone food-phone" id="food">
+      <div class="suspension" aria-hidden="true"></div>
+      <div class="screen" data-screen="food">
+        <div class="status" aria-hidden="true"><span data-clock>19:40</span><span class="signal">▂▄▆ <span class="battery"></span></span></div>
+        <header class="appbar"><span class="wordmark">bloom</span></header>
+        <div class="scroll food-scroll">
+          <svg class="hanging-cord" viewBox="0 0 260 44" aria-hidden="true"><path d="M8 42 130 4 252 42M126 5q-4-8 3-4t4 5"/></svg>
+          <div class="scroll-paper">
+          <svg class="paint food-paint" viewBox="0 0 100 640" preserveAspectRatio="none" aria-hidden="true"><use data-stem href="#stem-autumn"/></svg>
+          <div class="scroll-content food-content">
+            <p class="meta" data-week-place>Autumn in Kortrijk</p>
+            <h2 class="display" data-food-heading>Food for<br>the week.</h2>
+            <p class="food-note">Vegetarian, within €€.</p>
+            <div class="meal-view" id="meal-view"><ul class="meals" data-meals></ul><p class="meta treat-note">Room for something sweet, too.</p></div>
+            <div class="shopping-view" id="shopping-view" hidden><div class="shop-groups" data-shops></div></div>
+            <button class="primary shopping-toggle" type="button" aria-expanded="false" aria-controls="shopping-view" data-shopping>Shopping list</button>
+          </div>
+          </div>
+          <nav class="scroll-nav" aria-label="Bloom scrolls"><a href="#screen=today" data-nav="today">Today</a><a href="#screen=ask" data-nav="ask">Ask</a><a href="#screen=food" data-nav="food" aria-current="page">Food</a><a href="#screen=extra" data-nav="extra">Pace</a></nav>
+        </div>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </div>
+      <figcaption>This week’s food</figcaption>
+    </figure>
+
+    <figure class="phone extra-phone" id="extra">
+      <div class="suspension" aria-hidden="true"></div>
+      <div class="screen" data-screen="extra">
+        <div class="status" aria-hidden="true"><span data-clock>19:40</span><span class="signal">▂▄▆ <span class="battery"></span></span></div>
+        <header class="appbar"><span class="wordmark">bloom</span></header>
+        <div class="scroll extra-scroll">
+          <svg class="hanging-cord" viewBox="0 0 260 44" aria-hidden="true"><path d="M8 42 130 4 252 42M126 5q-4-8 3-4t4 5"/></svg>
+          <div class="scroll-paper">
+          <svg class="paint extra-paint" viewBox="0 0 100 640" preserveAspectRatio="none" aria-hidden="true"><use data-stem href="#stem-autumn"/></svg>
+          <div class="scroll-content extra-content">
+            <p class="meta">Getting to know you, 5 of 6</p>
+            <h2 class="display">At your<br>own pace.</h2>
+            <p class="onboard-question">How often may Bloom reach out?</p>
+            <fieldset class="pace" aria-label="How often may Bloom reach out?">
+              <label><input type="radio" name="pace" value="A few times a week"><span>A few times a week</span></label>
+              <label><input type="radio" name="pace" value="Only on Sundays"><span>Only on Sundays</span></label>
+              <label><input type="radio" name="pace" value="Keep ideas off" checked><span>Keep ideas off</span></label>
+            </fieldset>
+            <p class="meta consent-note">Nothing arrives until you choose.</p>
+            <button class="primary" type="button" data-continue>Continue</button>
+            <button class="text-button skip" type="button" data-skip>Skip for now</button>
+          </div>
+          </div>
+          <nav class="scroll-nav" aria-label="Bloom scrolls"><a href="#screen=today" data-nav="today">Today</a><a href="#screen=ask" data-nav="ask">Ask</a><a href="#screen=food" data-nav="food">Food</a><a href="#screen=extra" data-nav="extra" aria-current="page">Pace</a></nav>
+        </div>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </div>
+      <figcaption>Onboarding</figcaption>
+    </figure>
+  </main>
+  <div class="toast" role="status" hidden></div>
+  <dialog class="action-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><div data-dialog-content></div></dialog>
+  <script src="app.js"></script>
+  <script src="../../round-2/fit-check.js"></script>
+</body>
+</html>
