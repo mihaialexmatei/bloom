@@ -1,0 +1,156 @@
+id,name_en,name_nl,food_group,triangle_zone,nova_group,season_months,store_types,price_tier,kcal_100g,protein_g_100g,carbs_g_100g,fat_g_100g,fibre_g_100g,iron_mg_100g,calcium_mg_100g,vitamin_c_mg_100g,portion_g,diet_tags,allergens,storage,nutrient_source
+pumpkin,Pumpkin,Pompoen,vegetables,dark_green,1,1;2;7;8;9;10;11;12,discounter;supermarket;market,1,14,0.7,2,0.2,1,0.4,29,14,200,vegetarian;vegan,,fresh,NEVO 2025 code 682
+leek,Leek,Prei,vegetables,dark_green,1,1;2;3;4;7;8;9;10;11;12,discounter;supermarket;market,1,28,1.5,3.5,0.2,3,0.4,39,7,150,vegetarian;vegan,,fresh,NEVO 2025 code 562
+carrot,Carrots,Wortelen,vegetables,dark_green,1,1;5;6;7;8;9;10;11;12,discounter;supermarket;market,1,32,0.8,5.3,0.3,2.8,0.2,25,4,150,vegetarian;vegan,,fresh,NEVO 2025 code 71
+red_cabbage,Red cabbage,Rode kool,vegetables,dark_green,1,7;8;9;10;11;12,discounter;supermarket;market,1,27,2,3,0,3.6,0.4,50,60,150,vegetarian;vegan,,fresh,NEVO 2025 code 41
+white_cabbage,White cabbage,Witte kool,vegetables,dark_green,1,6;7;8;9;10;11;12,discounter;supermarket;market,1,30,2,4,0,2.8,0.5,30,29,150,vegetarian;vegan,,fresh,NEVO 2025 code 69
+brussels_sprouts,Brussels sprouts,Spruitjes,vegetables,dark_green,1,1;2;3;9;10;11;12,discounter;supermarket;market,1,46,2.3,5.6,0.7,4.1,0.6,30,150,150,vegetarian;vegan,,fresh,NEVO 2025 code 564
+spinach,Spinach,Spinazie,vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket;market,2,26,3.2,0.9,0.6,2,2,105,1,150,vegetarian;vegan,,fresh,NEVO 2025 code 51
+tomato,Tomatoes,Tomaten,vegetables,dark_green,1,7;8;9;10,discounter;supermarket;market,1,25,0.8,3.4,0.6,1.6,0.3,8,20,100,vegetarian;vegan,,fresh,NEVO 2025 code 2734
+courgette,Courgette,Courgette,vegetables,dark_green,1,6;7;8;9;10,discounter;supermarket;market,1,18,1.3,2.3,0.2,0.9,0.8,30,16,150,vegetarian;vegan,,fresh,NEVO 2025 code 922
+onion,Onions,Uien,vegetables,dark_green,1,1;2;3;4;7;8;9;10;11;12,discounter;supermarket;market,1,37,1.3,6.3,0.2,2.7,0.3,29,5,75,vegetarian;vegan,,fresh,NEVO 2025 code 63
+red_pepper,Red bell pepper,Rode paprika,vegetables,dark_green,1,8;9;10,discounter;supermarket;market,2,25,0.8,4.3,0.1,1.8,0.4,7,150,120,vegetarian;vegan,,fresh,NEVO 2025 code 884
+broccoli,Broccoli,Broccoli,vegetables,dark_green,1,5;6;7;8;9;10;11,discounter;supermarket;market,1,27,2.9,0.7,0.7,3.1,0.6,38,47,150,vegetarian;vegan,,fresh,NEVO 2025 code 921
+cauliflower,Cauliflower,Bloemkool,vegetables,dark_green,1,3;4;5;6;7;8;9;10;11,discounter;supermarket;market,1,25,1.9,3,0.2,2.2,0.3,28,25,150,vegetarian;vegan,,fresh,NEVO 2025 code 14
+mushrooms,Mushrooms,Champignons,vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,18,2.3,0.4,0.5,1.5,0.2,6,4,100,vegetarian;vegan,,fresh,NEVO 2025 code 19
+chicory,Chicory (Belgian endive),Witloof,vegetables,dark_green,1,1;2;3;4;5;10;11;12,discounter;supermarket;market,2,19,1.3,2.4,0.2,1.2,0.2,22,0,150,vegetarian;vegan,,fresh,NEVO 2025 code 67
+cucumber,Cucumber,Komkommer,vegetables,dark_green,1,6;7;8;9;10,discounter;supermarket;market,1,13,0.7,1.3,0.4,0.6,1.1,20,4,100,vegetarian;vegan,,fresh,NEVO 2025 code 2739
+beetroot,Beetroot,Rode biet,vegetables,dark_green,1,1;2;7;8;9;10;11;12,discounter;supermarket;market,1,38,1.7,6,0.1,2.9,0.4,10,2,100,vegetarian;vegan,,fresh,NEVO 2025 code 12
+frozen_spinach,Frozen spinach (chopped),Diepvriesspinazie,vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,20,2.3,1.1,0.3,2.1,1.5,125,15,150,vegetarian;vegan,,frozen,NEVO 2025 code 1146
+frozen_peas_carrots,Frozen peas and carrots,Diepvries erwtjes en wortelen,vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,58,3.8,7.1,0.4,5.2,1,29,10,150,vegetarian;vegan,,frozen,NEVO 2025 code 1139
+canned_tomatoes,Canned tomatoes,Tomaten in blik,vegetables,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,24,1.1,3.7,0.4,0.7,0.5,11,11,200,vegetarian;vegan,,pantry,NEVO 2025 code 2293
+apple,Apple,Appel,fruit,dark_green,1,8;9;10;11;12,discounter;supermarket;market,1,56,0.3,12,0.2,2,0.1,4,5,150,vegetarian;vegan,,fresh,NEVO 2025 code 875
+pear,Pear,Peer,fruit,dark_green,1,8;9;10;11;12,discounter;supermarket;market,1,55,0.2,11.7,0.3,2.2,0.2,6,3,150,vegetarian;vegan,,fresh,NEVO 2025 code 2748
+banana,Banana,Banaan,fruit,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket;market,1,92,1.1,20,0.3,1.9,0.3,6,8,120,vegetarian;vegan,,fresh,NEVO 2025 code 151
+strawberries,Strawberries,Aardbeien,fruit,dark_green,1,4;5;6;7;8;9,discounter;supermarket;market,2,29,0.7,5.1,0,1.1,0.5,15,60,125,vegetarian;vegan,,fresh,NEVO 2025 code 148
+raspberries,Raspberries,Frambozen,fruit,dark_green,1,6;7;8;9;10,supermarket;market,3,37,1.4,4.5,0.3,2.5,1.5,15,32,125,vegetarian;vegan,,fresh,NEVO 2025 code 161
+orange,Orange,Sinaasappel,fruit,dark_green,1,11;12;1;2;3;4;5,discounter;supermarket;market,1,48,0.8,7.9,1,2,0.1,23,51,150,vegetarian;vegan,,fresh,NEVO 2025 code 171
+mandarin,Mandarin,Mandarijn,fruit,dark_green,1,10;11;12;1;2,discounter;supermarket;market,1,46,0.7,9.9,0.1,0.9,0.1,25,40,80,vegetarian;vegan,,fresh,NEVO 2025 code 165
+kiwi,Kiwi,Kiwi,fruit,dark_green,1,11;12;1;2;3;4;5,discounter;supermarket;market,1,64,1,11.4,0.6,2,0.4,26,98,75,vegetarian;vegan,,fresh,NEVO 2025 code 5120
+lemon,Lemon,Citroen,fruit,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket;market,1,36,0.8,3,0.3,2,0.1,10,40,15,vegetarian;vegan,,fresh,NEVO 2025 code 158
+frozen_berries,Frozen mixed berries,Diepvries bosvruchten,fruit,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,39,0.9,6,0.1,2.6,0.9,20,43,100,vegetarian;vegan,,frozen,NEVO 2025 code 5279
+raisins,Raisins,Rozijnen,fruit,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,325,3.1,71.7,0.5,3.7,2,50,0,25,vegetarian;vegan,,pantry,NEVO 2025 code 33
+oats,Oats,Havermout,grains_potatoes,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,366,12.8,59.2,6.2,11.1,3.5,49,0,50,vegetarian;vegan,gluten,pantry,NEVO 2025 code 213
+wholemeal_bread,Wholemeal bread,Volkorenbrood,grains_potatoes,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,235,11.1,39,2.3,6.7,2,35,0,70,vegetarian;vegan,gluten,fresh,NEVO 2025 code 246
+brown_rice,Brown rice,Volkoren rijst,grains_potatoes,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,357,8.3,73.5,2.6,3,1.3,12,0,75,vegetarian;vegan,,pantry,NEVO 2025 code 712
+wholewheat_pasta,Wholewheat pasta,Volkorenpasta,grains_potatoes,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,344,13.3,64,2.2,7.5,3.2,32,0,80,vegetarian;vegan,gluten,pantry,NEVO 2025 code 811
+pasta,Pasta (white),Pasta (wit),grains_potatoes,grey,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,356,12.3,72,1.5,3,2,15,0,80,vegetarian;vegan,gluten,pantry,NEVO 2025 code 4
+potatoes,Potatoes,Aardappelen,grains_potatoes,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket;market,1,88,2,19,0,1.8,0.5,6,14,250,vegetarian;vegan,,fresh,NEVO 2025 code 1
+couscous,Couscous,Couscous,grains_potatoes,grey,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,363,12,72.1,2.1,3.7,2,28,0,70,vegetarian;vegan,gluten,pantry,NEVO 2025 code 1889
+wholewheat_couscous,Wholewheat couscous,Volkoren couscous,grains_potatoes,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,supermarket,2,342,12.1,65,1.9,8.4,1,19,0,70,vegetarian;vegan,gluten,pantry,NEVO 2025 code 5518
+bulgur,Bulgur,Bulgur,grains_potatoes,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,340,12.3,63.4,1.3,12.5,2.5,35,0,70,vegetarian;vegan,gluten,pantry,NEVO 2025 code 1015
+fortified_cereal,Fortified breakfast cereal (cornflakes type),Verrijkte ontbijtgranen (cornflakes),grains_potatoes,grey,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,375,7.8,83,0.5,3.8,7,3,0,30,vegetarian;vegan,gluten,pantry,NEVO 2025 code 5126
+dried_lentils,Dried lentils (green/brown),Gedroogde linzen (groen/bruin),legumes,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,306,21,43,1.5,18,5,80,0,60,vegetarian;vegan,,pantry,NEVO 2025 code 120
+canned_lentils,Canned lentils (drained),Linzen in blik (uitgelekt),legumes,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,112,7.6,15.6,0.8,5.8,2.3,39,6,125,vegetarian;vegan,,pantry,NEVO 2025 code 5169
+canned_chickpeas,Canned chickpeas (drained),Kikkererwten in blik (uitgelekt),legumes,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,140,7.9,17.9,2.5,7.2,1.7,53,6,125,vegetarian;vegan,,pantry,NEVO 2025 code 3185
+canned_black_beans,Canned black beans (drained),Zwarte bonen in blik (uitgelekt),legumes,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,113,7.9,14.1,1,8,2.2,74,0,125,vegetarian;vegan,,pantry,NEVO 2025 code 5176
+canned_kidney_beans,Canned red kidney beans (drained),Rode kidneybonen in blik (uitgelekt),legumes,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,116,8.2,15.1,0.7,8.5,1.9,61,0,125,vegetarian;vegan,,pantry,NEVO 2025 code 3184
+dried_split_peas,Dried split peas,Gedroogde spliterwten,legumes,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,359,22,61,2,4.7,5.8,80,0,60,vegetarian;vegan,,pantry,NEVO 2025 code 686
+tofu,Tofu (plain),Tofu (naturel),legumes,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,119,12.4,1.5,6.6,2,2.4,100,0,100,vegetarian;vegan,soy,fresh,NEVO 2025 code 5519
+tempeh,Tempeh,Tempeh,legumes,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,supermarket;organic_shop,2,128,17.6,0.4,4.7,6.2,1.7,88,0,100,vegetarian;vegan,soy,fresh,NEVO 2025 code 5573
+pumpkin_seeds,Pumpkin seeds,Pompoenpitten,nuts_seeds,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,574,30.3,2.7,47.2,8.5,8,42,0,20,vegetarian;vegan,,pantry,NEVO 2025 code 2806
+sunflower_seeds,Sunflower seeds,Zonnebloempitten,nuts_seeds,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,647,18,13,56.5,7.4,4.9,79,0,20,vegetarian;vegan,,pantry,NEVO 2025 code 872
+walnuts,Walnuts (unsalted),Walnoten (ongezouten),nuts_seeds,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,3,706,15.9,5.1,68.1,4.6,3.4,117,0,20,vegetarian;vegan,nuts,pantry,NEVO 2025 code 206
+almonds,Almonds (unsalted with skin),Amandelen (ongezouten met vlies),nuts_seeds,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,3,622,25.4,5,53.4,10.2,3,248,0,20,vegetarian;vegan,nuts,pantry,NEVO 2025 code 5049
+peanut_butter,Peanut butter (100% peanuts),Pindakaas (100% pinda's),nuts_seeds,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,611,26.5,11.6,49.1,8.6,1.9,56,0,15,vegetarian;vegan,peanuts,pantry,NEVO 2025 code 5275
+linseed,Linseed (flaxseed),Lijnzaad,nuts_seeds,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,supermarket;organic_shop,2,477,19,13,31,34.8,5.7,255,0,10,vegetarian;vegan,,pantry,NEVO 2025 code 867
+chia_seeds,Chia seeds,Chiazaad,nuts_seeds,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,supermarket;organic_shop,3,443,16.5,7.7,30.7,34.4,7.7,631,2,10,vegetarian;vegan,,pantry,NEVO 2025 code 3447
+milk,Semi-skimmed milk,Halfvolle melk,milk_alternatives,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,45,3.4,4.7,1.4,0,0,123,1,250,vegetarian,milk,fresh,NEVO 2025 code 286
+yoghurt,Plain yoghurt (semi-skimmed),Halfvolle yoghurt (natuur),milk_alternatives,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,50,4.2,4.3,1.5,0,0.1,139,2,150,vegetarian,milk,fresh,NEVO 2025 code 1502
+skyr,Skyr (plain),Skyr (natuur),milk_alternatives,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,60,10.6,3.7,0,0,0,139,0,150,vegetarian,milk,fresh,NEVO 2025 code 5295
+quark,Quark (low fat plain),Magere platte kaas (kwark),milk_alternatives,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,51,8.4,3.8,0,0,0,139,0,150,vegetarian,milk,fresh,NEVO 2025 code 305
+soy_drink,Soy drink (unsweetened calcium-enriched),Sojadrink (ongezoet verrijkt met calcium),milk_alternatives,light_green,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,34,3.4,0.6,1.8,0.6,0.5,120,0,250,vegetarian;vegan,soy,pantry,NEVO 2025 code 3180
+soy_yoghurt,Soy yoghurt alternative (unsweetened calcium-enriched),Sojayoghurt (ongezoet verrijkt met calcium),milk_alternatives,light_green,4,1;2;3;4;5;6;7;8;9;10;11;12,supermarket,2,39,4,0,2.3,0.9,0.5,120,0,150,vegetarian;vegan,soy,fresh,NEVO 2025 code 5247
+gouda_cheese,Gouda-type cheese,Goudse kaas,cheese,light_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,370,22.9,0,30.6,0,0.2,819,0,30,,milk,fresh,NEVO 2025 code 513
+mozzarella,Mozzarella,Mozzarella,cheese,light_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,253,18.7,0.7,19.5,0,0.4,160,0,60,,milk,fresh,NEVO 2025 code 1955
+eggs,Eggs,Eieren,eggs,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket;market,1,132,12.3,0.2,9.1,0,2.3,57,0,120,vegetarian,eggs,fresh,NEVO 2025 code 83
+chicken_breast,Chicken breast fillet,Kipfilet,meat,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,109,23.3,0,1.8,0,0.6,6,0,125,,,fresh,NEVO 2025 code 1634
+turkey_fillet,Turkey breast fillet,Kalkoenfilet,meat,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,110,24.8,0,1.2,0,1,4,2,125,,,fresh,NEVO 2025 code 1936
+canned_tuna,Canned tuna in water (drained),Tonijn in water uit blik (uitgelekt),fish,light_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,109,24.9,0,1,0,1.5,10,0,80,,fish,pantry,NEVO 2025 code 1590
+salmon,Salmon fillet (farmed),Zalmfilet (kweek),fish,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,3,179,20,0,11,0,0.3,7,0,125,,fish,fresh,NEVO 2025 code 1587
+smoked_mackerel,Smoked mackerel fillet,Gerookte makreelfilet,fish,grey,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,301,21.1,0,24.1,0,1.2,33,0,75,,fish,fresh,NEVO 2025 code 1586
+frozen_white_fish,Frozen white fish (Alaska pollock),Diepvries witvis (Alaska koolvis),fish,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,72,16.4,0,0.7,0,0.2,12,0,125,,fish,frozen,NEVO 2025 code 3318
+minced_beef,Minced beef,Rundergehakt,meat,orange,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,225,18.9,0.2,16.5,0.3,2,8,8,100,,,fresh,NEVO 2025 code 1405
+mixed_mince,Mixed minced meat (beef and pork),Gemengd gehakt (varken en rund),meat,orange,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,233,19.2,0.3,17.2,0.3,1.3,9,8,100,,,fresh,NEVO 2025 code 1434
+olive_oil,Olive oil,Olijfolie,fats_oils,dark_green,2,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,900,0,0,100,0,0,0,0,10,vegetarian;vegan,,pantry,NEVO 2025 code 601
+rapeseed_oil,Rapeseed oil,Koolzaadolie,fats_oils,dark_green,2,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,899,0,0,99.9,0,0.1,0,0,10,vegetarian;vegan,,pantry,NEVO 2025 code 3449
+sunflower_oil,Sunflower oil,Zonnebloemolie,fats_oils,dark_green,2,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,897,0.3,0,99.5,0,0,0,0,10,vegetarian;vegan,,pantry,NEVO 2025 code 317
+soft_margarine,Soft spread / low-fat margarine,Halvarine (smeervet),fats_oils,dark_green,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,360,0,0,40,0.1,0.1,10,0,5,vegetarian,,fresh,NEVO 2025 code 2566
+butter,Butter,Boter,fats_oils,orange,2,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,737,0.7,1.1,81.2,0,0.1,17,0,5,vegetarian,milk,fresh,NEVO 2025 code 310
+dark_chocolate,Dark chocolate,Pure chocolade,rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,531,6.5,46.7,33.7,7.2,3.2,50,1,20,vegetarian,soy,pantry,NEVO 2025 code 432
+milk_chocolate,Milk chocolate,Melkchocolade,rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,548,7,52,34.1,2.8,3.2,162,1,20,vegetarian,milk;soy,pantry,NEVO 2025 code 431
+crisps,Potato crisps (plain salted),Chips (naturel),rest_group,red,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,541,6.4,51.3,33.5,4.1,2.3,27,11,30,vegetarian;vegan,,pantry,NEVO 2025 code 2923
+speculoos,Speculoos biscuits,Speculoos,rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,469,5,65.1,20.3,3,1.2,35,0,15,vegetarian,gluten;soy,pantry,NEVO 2025 code 261
+ice_cream,Vanilla ice cream,Vanille-ijs,rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,216,2.9,25.3,11.3,0.5,0.1,94,0,75,vegetarian,milk,frozen,NEVO 2025 code 303
+liege_waffle,Liège waffle,Luikse wafel,rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,446,5.7,57.1,21.3,1.5,0.8,18,0,90,vegetarian,gluten;eggs;milk,pantry,NEVO 2025 code 2661
+parsnip,Parsnip,Pastinaak,vegetables,dark_green,1,1;2;3;9;10;11;12,discounter;supermarket;market,1,71,1.8,11,1.1,4.7,0.6,41,17,150,vegetarian;vegan,,fresh,NEVO 2025 code 3127
+celeriac,Celeriac,Knolselder,vegetables,dark_green,1,1;8;9;10;11;12,discounter;supermarket;market,1,38,2,5,0,4.9,1,80,12,150,vegetarian;vegan,celery,fresh,NEVO 2025 code 558
+fennel,Fennel,Venkel,vegetables,dark_green,1,6;7;8;9;10;11,discounter;supermarket;market,2,17,1,2,0,2.4,1.4,70,5,150,vegetarian;vegan,,fresh,NEVO 2025 code 849
+green_beans,Green beans,Sperziebonen (boontjes),vegetables,dark_green,1,6;7;8;9;10,discounter;supermarket;market,2,25,2.3,1.8,0.2,3.6,0.8,70,1,150,vegetarian;vegan,,fresh,NEVO 2025 code 50
+sweet_potato,Sweet potato,Zoete aardappel,vegetables,dark_green,1,9;10,discounter;supermarket,2,91,1.2,19.7,0.3,2.4,0.7,24,23,200,vegetarian;vegan,,fresh,NEVO 2025 code 671
+garlic,Garlic,Look,vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket;market,1,158,6.4,31,0.5,2.1,1.7,11,0,5,vegetarian;vegan,,fresh,NEVO 2025 code 830
+celery,Celery,Selder (bleekselder),vegetables,dark_green,1,7;8;9;10;11,discounter;supermarket;market,1,14,1,2,0,1.1,0.5,80,25,100,vegetarian;vegan,celery,fresh,NEVO 2025 code 557
+lambs_lettuce,Lamb's lettuce,Veldsla,vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket;market,2,18,2.6,0.5,0.2,1.7,1.1,79,8,50,vegetarian;vegan,,fresh,NEVO 2025 code 65
+iceberg_lettuce,Iceberg lettuce,IJsbergsla,vegetables,dark_green,1,4;5;6;7;8;9;10;11,discounter;supermarket;market,1,14,1,1.4,0.2,1.2,0.3,21,0,75,vegetarian;vegan,,fresh,NEVO 2025 code 1399
+white_asparagus,White asparagus,Witte asperges,vegetables,dark_green,1,4;5;6,supermarket;market,3,22,1,3,0.3,1.7,1,20,30,200,vegetarian;vegan,,fresh,NEVO 2025 code 9
+radish,Radishes,Radijsjes,vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket;market,1,22,1,4,0,0.9,2,30,20,50,vegetarian;vegan,,fresh,NEVO 2025 code 124
+chinese_cabbage,Chinese cabbage,Chinese kool,vegetables,dark_green,1,5;6;7;8;9;10;11,discounter;supermarket;market,1,17,1,2,0,2.5,1,125,23,150,vegetarian;vegan,,fresh,NEVO 2025 code 21
+swiss_chard,Swiss chard,Snijbiet (warmoes),vegetables,dark_green,1,5;6;7;8;9;10;11;12,supermarket;market,2,29,3,3,0,2.5,4,90,35,150,vegetarian;vegan,,fresh,NEVO 2025 code 563
+sauerkraut,Sauerkraut,Zuurkool,vegetables,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,13,1.1,0.6,0,3.2,0.3,62,25,150,vegetarian;vegan,,fresh,NEVO 2025 code 73
+frozen_runner_beans,Frozen sliced runner beans,Diepvries snijbonen,vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,28,1.9,3.6,0.1,2.7,1,40,15,150,vegetarian;vegan,,frozen,NEVO 2025 code 1143
+frozen_broad_beans,Frozen broad beans,Diepvries tuinbonen,vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,87,7.5,9.3,0.6,7.3,1,20,20,150,vegetarian;vegan,,frozen,NEVO 2025 code 1148
+canned_sweetcorn,Canned sweetcorn (drained),Maïs uit blik (uitgelekt),vegetables,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,91,2.9,14.8,1.5,3.2,0.5,11,7,75,vegetarian;vegan,,pantry,NEVO 2025 code 2900
+tomato_passata,Tomato passata,Gezeefde tomaten (passata),vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,39,1.8,6.3,0.3,2,0.5,11,11,150,vegetarian;vegan,,pantry,NEVO 2025 code 2498
+grapes,Grapes,Druiven,fruit,dark_green,1,7;8;9;10,discounter;supermarket;market,2,78,0.6,16.8,0.2,1.8,0.2,17,2,125,vegetarian;vegan,,fresh,NEVO 2025 code 160
+plums,Plums,Pruimen,fruit,dark_green,1,7;8;9,discounter;supermarket;market,2,40,0.8,7.3,0,2.2,0.3,8,5,125,vegetarian;vegan,,fresh,NEVO 2025 code 170
+cherries,Cherries,Kersen,fruit,dark_green,1,6;7;8,supermarket;market,3,57,0.9,11.5,0.4,0.9,0.5,20,10,125,vegetarian;vegan,,fresh,NEVO 2025 code 163
+blueberries,Blueberries,Blauwe bessen,fruit,dark_green,1,6;7;8;9,discounter;supermarket;market,3,52,0.7,11,0,2.4,0.3,5,10,125,vegetarian;vegan,,fresh,NEVO 2025 code 152
+blackberries,Blackberries,Bramen,fruit,dark_green,1,7;8;9;10,supermarket;market,3,37,0.9,5.1,0.2,3.1,1,41,12,125,vegetarian;vegan,,fresh,NEVO 2025 code 157
+melon,Melon,Meloen,fruit,dark_green,1,5;6;7;8;9,discounter;supermarket;market,2,31,0.5,6.9,0,0.5,0.6,13,11,200,vegetarian;vegan,,fresh,NEVO 2025 code 5369
+pineapple,Pineapple,Ananas,fruit,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket;market,2,54,0.5,12,0.1,1.6,0.2,12,43,150,vegetarian;vegan,,fresh,NEVO 2025 code 150
+mango,Mango,Mango,fruit,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket;market,2,66,0.6,14.3,0.2,1.6,0.2,14,23,150,vegetarian;vegan,,fresh,NEVO 2025 code 692
+grapefruit,Grapefruit,Pompelmoes,fruit,dark_green,1,11;12;1;2;3;4,discounter;supermarket;market,1,37,0.9,6.6,0,1.4,0.1,21,40,150,vegetarian;vegan,,fresh,NEVO 2025 code 162
+dried_apricots,Dried apricots,Gedroogde abrikozen,fruit,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,285,5,59,0,14.4,4,90,0,30,vegetarian;vegan,sulphites,pantry,NEVO 2025 code 175
+dates,Dates (dried),Dadels (gedroogd),fruit,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,305,2,70.5,0,7.5,1.5,70,0,30,vegetarian;vegan,,pantry,NEVO 2025 code 181
+prunes,Prunes,Gedroogde pruimen,fruit,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,199,1.6,47.9,0.4,5.1,0.4,50,0,30,vegetarian;vegan,,pantry,NEVO 2025 code 190
+dried_figs,Dried figs,Gedroogde vijgen,fruit,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,259,3.3,54.1,0.9,9.8,2,162,1,30,vegetarian;vegan,,pantry,NEVO 2025 code 193
+apple_sauce,Apple sauce (no added sugar),Appelmoes (zonder suiker),fruit,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,48,0.2,10.7,0,1.4,0.1,4,3,100,vegetarian;vegan,,pantry,NEVO 2025 code 1182
+orange_juice,Orange juice (pasteurised),Sinaasappelsap,fruit,grey,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,45,0.6,9.5,0.1,0.3,0.1,12,31,150,vegetarian;vegan,,pantry,NEVO 2025 code 410
+white_rice,White rice,Witte rijst,grains_potatoes,grey,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,352,7,78,1,1.3,0.4,10,0,75,vegetarian;vegan,,pantry,NEVO 2025 code 5
+white_bread,White bread,Wit brood,grains_potatoes,grey,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,250,9.1,48.1,1.7,2.6,0.8,44,0,70,vegetarian;vegan,gluten,fresh,NEVO 2025 code 2351
+rye_bread,Wholemeal rye bread,Volkoren roggebrood,grains_potatoes,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,193,5.6,35.6,1.3,8.3,2.7,33,0,70,vegetarian;vegan,gluten,fresh,NEVO 2025 code 242
+wholemeal_wrap,Wholemeal wraps,Volkoren wraps,grains_potatoes,dark_green,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,277,8.8,44.1,5.3,7.9,2.1,69,1,60,vegetarian;vegan,gluten,pantry,NEVO 2025 code 5482
+rice_cakes,Rice cakes (unsalted),Rijstwafels (zonder zout),grains_potatoes,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,390,6.6,81.8,3,4.7,0.9,18,0,20,vegetarian;vegan,,pantry,NEVO 2025 code 3325
+muesli,Muesli with fruit (not crunchy),Muesli met fruit (niet krokant),grains_potatoes,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,341,10.7,56.6,5.3,12,3.1,39,0,50,vegetarian;vegan,gluten,pantry,NEVO 2025 code 2809
+quinoa,Quinoa,Quinoa,grains_potatoes,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,3,354,14.1,57.2,6.1,7,4.6,47,0,70,vegetarian;vegan,,pantry,NEVO 2025 code 3153
+canned_white_beans,Canned white beans (drained),Witte bonen in blik (uitgelekt),legumes,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,105,6.9,14,0.8,7.1,2.2,65,5,125,vegetarian;vegan,,pantry,NEVO 2025 code 3049
+canned_brown_beans,Canned brown beans (drained),Bruine bonen in blik (uitgelekt),legumes,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,120,6.5,18,0.7,7.9,1.6,50,0,125,vegetarian;vegan,,pantry,NEVO 2025 code 660
+baked_beans,White beans in tomato sauce (canned),Witte bonen in tomatensaus (blik),legumes,grey,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,101,5.7,15.2,0.6,6.1,1.6,56,0,200,vegetarian;vegan,,pantry,NEVO 2025 code 197
+hummus,Hummus (plain),Hummus (naturel),legumes,grey,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,320,7.7,11.3,25.8,5.4,2,29,2,50,vegetarian;vegan,sesame,fresh,NEVO 2025 code 3207
+falafel,Falafel (chilled or frozen),Falafel (koel of diepvries),legumes,grey,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,231,9.1,24,9,8.8,2.3,69,0,100,vegetarian;vegan,gluten,fresh,NEVO 2025 code 5547
+veggie_mince,Vegetarian soy mince (iron-fortified),Vegetarisch gehakt op basis van soja (verrijkt met ijzer),legumes,grey,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,110,21.8,1.2,0.2,8.4,5.9,140,0,100,vegetarian;vegan,soy,fresh,NEVO 2025 code 5561
+peanuts,Peanuts (unsalted),Pinda's (ongezouten),nuts_seeds,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,627,25.2,11.8,51.7,6.8,1.9,56,0,20,vegetarian;vegan,peanuts,pantry,NEVO 2025 code 204
+hazelnuts,Hazelnuts (unsalted),Hazelnoten (ongezouten),nuts_seeds,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,3,670,16.4,4.8,63,9,3.6,160,4,20,vegetarian;vegan,nuts,pantry,NEVO 2025 code 200
+cashews,Cashew nuts (unsalted),Cashewnoten (ongezouten),nuts_seeds,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,3,615,21.2,20.8,48.9,3.8,6.7,44,0,20,vegetarian;vegan,nuts,pantry,NEVO 2025 code 199
+sesame_seeds,Sesame seeds,Sesamzaad,nuts_seeds,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,632,22.7,1.8,57.4,8.9,5.8,37,0,10,vegetarian;vegan,sesame,pantry,NEVO 2025 code 838
+tahini,Tahini (sesame paste),Tahin (sesampasta),nuts_seeds,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,supermarket;organic_shop,2,585,21.9,1.8,51.7,12.4,9,37,0,15,vegetarian;vegan,sesame,pantry,NEVO 2025 code 1461
+buttermilk,Buttermilk,Karnemelk,milk_alternatives,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,30,3,3.6,0.2,0,0,109,0,250,vegetarian,milk,fresh,NEVO 2025 code 289
+kefir,Kefir (plain),Kefir (natuur),milk_alternatives,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,supermarket,2,40,3.5,3.1,1.5,0,0,120,1,200,vegetarian,milk,fresh,NEVO 2025 code 1076
+oat_drink,Oat drink (unsweetened calcium-enriched),Haverdrink (ongezoet verrijkt met calcium),milk_alternatives,light_green,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,44,0.5,6.7,1.5,1,0,119,0,250,vegetarian;vegan,gluten,pantry,NEVO 2025 code 5427
+cottage_cheese,Cottage cheese,Hüttenkäse (cottage cheese),cheese,light_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,92,11.2,2.3,3.9,0,0.3,75,0,100,vegetarian,milk,fresh,NEVO 2025 code 654
+cheese_spread,Cheese spread (40+),Smeerkaas (40+),cheese,light_green,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,227,16,2,17,0,0.1,500,1,20,,milk,fresh,NEVO 2025 code 516
+feta,Feta,Feta,cheese,light_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,274,16.6,0.6,22.8,0,0.2,360,0,40,,milk,fresh,NEVO 2025 code 3362
+parmesan,Parmesan,Parmezaanse kaas,cheese,light_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,3,404,40,0,27,0,0.7,1000,0,10,,milk,fresh,NEVO 2025 code 718
+canned_sardines,Canned sardines in oil (drained),Sardines in olie uit blik (uitgelekt),fish,light_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,231,21.7,0,16,0,3.1,500,0,90,,fish,pantry,NEVO 2025 code 355
+canned_salmon,Canned salmon (drained),Zalm uit blik (uitgelekt),fish,light_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,146,20.4,0,7.2,0,0.9,91,0,90,,fish,pantry,NEVO 2025 code 602
+grey_shrimps,Grey shrimps (peeled cooked),Grijze garnalen (gepeld gekookt),fish,light_green,3,1;2;3;4;5;6;7;8;9;10;11;12,supermarket;market,3,94,19.8,0.1,1.6,0,0.2,134,0,75,,crustaceans,fresh,NEVO 2025 code 348
+chicken_drumsticks,Chicken drumsticks (with skin),Kippenboutjes (met vel),meat,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,147,19.1,0,7.9,0,0.9,8,0,150,,,fresh,NEVO 2025 code 2090
+pork_chop,Pork loin chop,Varkenskotelet (haaskarbonade),meat,orange,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,156,23.2,0,7,0,0.5,10,0,125,,,fresh,NEVO 2025 code 1424
+cooked_ham,Cooked ham (lean),Gekookte ham (mager),meat,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,134,18,2.5,5.7,0.1,0.7,8,25,30,,,fresh,NEVO 2025 code 784
+frozen_fries,Frozen oven fries (pre-fried),Diepvries frieten (voorgebakken),rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,146,2.3,24.4,3.8,2.5,0.5,9,17,200,vegetarian;vegan,,frozen,NEVO 2025 code 1456
+cookies,Biscuits / cookies (assorted),Koekjes (gemiddeld),rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,475,5.7,65.2,20.7,2.6,1.3,41,0,20,vegetarian,gluten;milk;eggs,pantry,NEVO 2025 code 258
+cake,Plain cake (pound-cake type),Cake (naturel),rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,398,5.7,42.8,22.5,1,0.9,25,0,50,vegetarian,gluten;eggs;milk,pantry,NEVO 2025 code 5237
+chocolate_spread,Chocolate hazelnut spread,Chocopasta (hazelnoot),rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,562,5.7,53.9,35.3,2.9,4.5,116,1,15,vegetarian,nuts;milk;soy,pantry,NEVO 2025 code 436
+instant_noodles,Instant noodles,Instantnoedels,rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,461,10.2,64.6,17.2,3.6,1.8,17,1,75,,gluten,pantry,NEVO 2025 code 5397
+soft_drink,Cola-type soft drink (with sugar),Frisdrank cola (met suiker),rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,41,0,10.4,0,0,0,5,0,330,vegetarian;vegan,,pantry,NEVO 2025 code 395
+beer,Pilsner beer,Pils (bier),rest_group,red,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,44,0.4,3,0,0.3,0,3,0,250,vegetarian;vegan,gluten,pantry,NEVO 2025 code 390
