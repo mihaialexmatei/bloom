@@ -8,3 +8,7 @@ class MigrationError(BloomError):
 
 class CatalogError(BloomError):
     pass
+
+
+class ParserError(BloomError):
+    pass
