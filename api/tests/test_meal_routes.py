@@ -1,0 +1,127 @@
+from collections.abc import Sequence
+from typing import Any
+
+import psycopg
+from fastapi.testclient import TestClient
+
+from bloom.errors import ParserError
+from bloom.food_catalog import FoodItem
+from bloom.main import create_app
+from bloom.meal_parser import FakeMealParser, MealParser, ParseResult
+from bloom.settings import Settings
+
+MEAL = "pasta with chicken and a yoghurt"
+
+
+class BrokenParser:
+    async def parse(self, text: str, catalog: Sequence[FoodItem]) -> ParseResult:
+        raise ParserError("model unreachable")
+
+
+def client(database_url: str, parser: MealParser | None = None, **settings: Any) -> TestClient:
+    settings.setdefault("dev_routes", True)
+    app = create_app(Settings(database_url=database_url, **settings), parser or FakeMealParser())
+    return TestClient(app)
+
+
+def one(database_url: str, sql: str, params: Sequence[Any] = ()) -> Any:
+    with psycopg.connect(database_url) as conn:
+        row = conn.execute(sql, params).fetchone()
+    assert row
+    return row[0]
+
+
+def test_meal_routes_are_off_by_default(database_url: str) -> None:
+    with client(database_url, dev_routes=False) as c:
+        assert c.post("/meals/parse", json={"text": MEAL}).status_code == 404
+
+
+def test_parse_returns_a_card_and_a_trace(database_url: str) -> None:
+    with client(database_url) as c:
+        response = c.post("/meals/parse", json={"text": MEAL})
+    assert response.status_code == 200
+    body = response.json()
+    assert len(body["card"]["items"]) == 3
+    trace_id = body["trace_id"]
+    assert one(database_url, "select kind from trace where id = %s", (trace_id,)) == "log"
+    outputs = one(
+        database_url,
+        "select string_agg(output::text, ' ') from trace_step where trace_id = %s",
+        (trace_id,),
+    )
+    assert (
+        one(database_url, "select count(*) from trace_step where trace_id = %s", (trace_id,)) == 4
+    )
+    assert "with" not in outputs
+    assert '"chicken"' not in outputs
+
+
+def test_parse_without_food_gives_an_empty_card(database_url: str) -> None:
+    with client(database_url) as c:
+        card = c.post("/meals/parse", json={"text": "hello there"}).json()["card"]
+    assert card["items"] == [] or all(item["catalog_id"] is None for item in card["items"])
+    assert card["line"] is None
+
+
+def test_parser_failure_is_503_and_saves_nothing(database_url: str) -> None:
+    before = one(database_url, "select count(*) from trace")
+    with client(database_url, BrokenParser()) as c:
+        response = c.post("/meals/parse", json={"text": MEAL})
+    assert response.status_code == 503
+    assert response.json() == {"detail": "parser_unavailable"}
+    assert one(database_url, "select count(*) from trace") == before
+
+
+def confirm(database_url: str, items: list[dict[str, Any]]) -> Any:
+    with client(database_url) as c:
+        return c.post("/meals", json={"items": items})
+
+
+def test_confirm_recomputes_numbers(database_url: str) -> None:
+    item = {"catalog_id": "pasta", "grams": 80, "amount_source": "assumed", "kcal": 1}
+    response = confirm(database_url, [item])
+    assert response.status_code == 201
+    log_id = response.json()["id"]
+    payload = one(database_url, "select payload from log_entry where id = %s", (log_id,))
+    assert payload["items"][0]["kcal"] == 285
+    assert one(database_url, "select kind from log_entry where id = %s", (log_id,)) == "meal"
+
+
+def test_confirm_rejects_unknown_catalog_id(database_url: str) -> None:
+    item = {"catalog_id": "unicorn_steak", "grams": 80, "amount_source": "said"}
+    assert confirm(database_url, [item]).status_code == 422
+
+
+def test_confirm_needs_grams_for_known_food(database_url: str) -> None:
+    item = {"catalog_id": "pasta", "grams": None, "amount_source": "assumed"}
+    assert confirm(database_url, [item]).status_code == 422
+
+
+def test_unknown_food_keeps_only_its_name(database_url: str) -> None:
+    long_name = {"catalog_id": None, "name": "  " + "k" * 80, "amount_source": "assumed"}
+    response = confirm(database_url, [long_name])
+    assert response.status_code == 201
+    payload = one(
+        database_url, "select payload from log_entry where id = %s", (response.json()["id"],)
+    )
+    assert payload["items"][0]["name"] == "k" * 60
+    blank = {"catalog_id": None, "name": "   ", "amount_source": "assumed"}
+    assert confirm(database_url, [blank]).status_code == 422
+
+
+def test_confirm_does_not_store_the_sentence(database_url: str) -> None:
+    with client(database_url) as c:
+        parsed = c.post("/meals/parse", json={"text": MEAL + ", kapsalon"}).json()
+        items = [
+            {**item, "name": item["name"] if item["catalog_id"] is None else None}
+            for item in parsed["card"]["items"]
+        ]
+        response = c.post("/meals", json={"items": items, "trace_id": parsed["trace_id"]})
+    assert response.status_code == 201
+    payload = one(
+        database_url, "select payload from log_entry where id = %s", (response.json()["id"],)
+    )
+    assert set(payload) == {"items"}
+    for item in payload["items"]:
+        assert (item["name"] is None) == (item["catalog_id"] is not None)
+    assert MEAL not in str(payload)

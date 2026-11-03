@@ -31,6 +31,10 @@ docker compose up -d --build api            # API on http://127.0.0.1:8000
 
 `/health` is liveness (no database), `/ready` checks the database, `/version` reports the build.
 
+`BLOOM_DEV_ROUTES=true` turns on meal logging (`/meals/parse`, `/meals`) and the test page `/dev/meal`
+for local work only; it stays off everywhere else until sign-in exists. Without `BLOOM_OPENAI_ENDPOINT` a
+free fake parser reads the meals instead of the model.
+
 ## Verification
 
 1. `cd api && uv run ruff check && uv run ruff format --check && uv run mypy src tests && uv run pytest`
