@@ -36,6 +36,12 @@ class ParsedMeal(BaseModel):
     foods: list[ParsedFood]
 
 
+class Suggestion(BaseModel):
+    catalog_id: str
+    name: str
+    portion_g: int
+
+
 class CardItem(BaseModel):
     catalog_id: str | None
     name: str
@@ -43,7 +49,9 @@ class CardItem(BaseModel):
     amount_source: AmountSource
     kcal: float | None
     protein_g: float | None
-    suggestions: list[str] = []
+    # The normal portion lets a screen offer small, normal and big.
+    portion_g: int | None = None
+    suggestions: list[Suggestion] = []
 
 
 class MealCard(BaseModel):
@@ -94,7 +102,14 @@ def build_card(parsed: ParsedMeal, catalog: Mapping[str, FoodItem], lang: Lang) 
     for food in parsed.foods:
         item = catalog.get(food.catalog_id) if food.catalog_id else None
         if item is None:
-            suggestions = [match.id for match in closest(food.words, list(catalog.values()))]
+            suggestions = [
+                Suggestion(
+                    catalog_id=match.id,
+                    name=match.name_nl if lang == "nl" else match.name_en,
+                    portion_g=match.portion_g,
+                )
+                for match in closest(food.words, list(catalog.values()))
+            ]
             items.append(
                 CardItem(
                     catalog_id=None,
@@ -119,6 +134,7 @@ def build_card(parsed: ParsedMeal, catalog: Mapping[str, FoodItem], lang: Lang) 
                 amount_source=source,
                 kcal=kcal,
                 protein_g=protein,
+                portion_g=item.portion_g,
             )
         )
     title = ", ".join(food.words for food in parsed.foods)

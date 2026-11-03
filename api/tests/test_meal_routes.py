@@ -125,3 +125,13 @@ def test_confirm_does_not_store_the_sentence(database_url: str) -> None:
     for item in payload["items"]:
         assert (item["name"] is None) == (item["catalog_id"] is not None)
     assert MEAL not in str(payload)
+
+
+def test_dev_page_is_served(database_url: str) -> None:
+    with client(database_url) as c:
+        response = c.get("/dev/meal")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/html")
+    assert "/meals/parse" in response.text
+    with client(database_url, dev_routes=False) as c:
+        assert c.get("/dev/meal").status_code == 404

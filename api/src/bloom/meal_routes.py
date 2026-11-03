@@ -2,10 +2,12 @@
 
 from collections.abc import Mapping
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import HTMLResponse
 from psycopg import AsyncConnection
 from psycopg.types.json import Jsonb
 from psycopg_pool import AsyncConnectionPool
@@ -21,6 +23,7 @@ from bloom.traces import TraceStep, ensure_release, write_trace
 DEV_SUBJECT = "dev-local"
 POLICY_VERSION = "meal-parse-v1"
 NAME_MAX = 60
+DEV_PAGE = Path(__file__).parent / "static" / "dev_meal.html"
 
 
 class ParseRequest(BaseModel):
@@ -209,5 +212,9 @@ def meal_router(
             row = await cur.fetchone()
             assert row is not None
         return ConfirmResponse(id=row[0], items=payload.items)
+
+    @router.get("/dev/meal", response_class=HTMLResponse)
+    async def dev_page() -> str:
+        return DEV_PAGE.read_text(encoding="utf-8")
 
     return router

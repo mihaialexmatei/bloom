@@ -47,6 +47,9 @@ def test_unknown_id_from_model_becomes_unknown() -> None:
     assert item.grams is None
     assert item.name == "unicorn steak"
     assert len(item.suggestions) == 3
+    first = item.suggestions[0]
+    assert first.portion_g == CATALOG[first.catalog_id].portion_g
+    assert first.name == CATALOG[first.catalog_id].name_en
 
 
 def test_card_example() -> None:
@@ -61,6 +64,7 @@ def test_card_example() -> None:
     assert card.title == "Pasta, chicken, yogurt"
     assert card.line_rule == "protein"
     assert [item.amount_source for item in card.items] == ["assumed"] * 3
+    assert card.items[0].portion_g == 80
 
 
 def test_no_line_for_a_light_meal() -> None:

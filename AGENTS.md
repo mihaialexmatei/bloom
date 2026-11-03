@@ -33,7 +33,10 @@ docker compose up -d --build api            # API on http://127.0.0.1:8000
 
 `BLOOM_DEV_ROUTES=true` turns on meal logging (`/meals/parse`, `/meals`) and the test page `/dev/meal`
 for local work only; it stays off everywhere else until sign-in exists. Without `BLOOM_OPENAI_ENDPOINT` a
-free fake parser reads the meals instead of the model.
+free fake parser reads the meals instead of the model. Try it with
+`BLOOM_DEV_ROUTES=true docker compose up -d --build api` (PowerShell: `$env:BLOOM_DEV_ROUTES="true"` first)
+and open http://127.0.0.1:8000/dev/meal. Running uvicorn directly on Windows fails: async psycopg can't use
+Windows' default event loop.
 
 ## Verification
 
