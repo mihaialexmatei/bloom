@@ -1,3 +1,5 @@
+import asyncio
+import sys
 from collections.abc import Iterator
 
 import psycopg
@@ -8,6 +10,10 @@ from bloom.migrate import migrate
 from bloom.settings import Settings
 
 TEST_DB = "bloom_test"
+
+if sys.platform == "win32":
+    # psycopg's async connections can't run on Windows' default event loop.
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
 
 @pytest.fixture(scope="session")
