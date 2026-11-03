@@ -1,5 +1,6 @@
 from collections.abc import Sequence
 from typing import Any
+from uuid import uuid4
 
 import psycopg
 from fastapi.testclient import TestClient
@@ -135,3 +136,11 @@ def test_dev_page_is_served(database_url: str) -> None:
     assert "/meals/parse" in response.text
     with client(database_url, dev_routes=False) as c:
         assert c.get("/dev/meal").status_code == 404
+
+
+def test_a_failed_first_request_does_not_break_later_ones(database_url: str) -> None:
+    # A new build means a new release row, created inside the failing request's transaction.
+    with client(database_url, git_commit=f"build-{uuid4()}") as c:
+        bogus = {"items": [{"catalog_id": None, "name": "x", "amount_source": "assumed"}]}
+        assert c.post("/meals", json={**bogus, "trace_id": str(uuid4())}).status_code == 422
+        assert c.post("/meals/parse", json={"text": MEAL}).status_code == 200

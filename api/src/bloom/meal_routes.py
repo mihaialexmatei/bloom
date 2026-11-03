@@ -8,7 +8,6 @@ from uuid import UUID
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import HTMLResponse
-from psycopg import AsyncConnection
 from psycopg.types.json import Jsonb
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, Field
@@ -109,19 +108,22 @@ def meal_router(
     foods = list(catalog.values())
     ids: dict[str, UUID] = {}
 
-    async def dev_user_and_release(conn: AsyncConnection[Any]) -> tuple[UUID, UUID]:
-        # Looked up on first use, not at startup, so /health never needs the database.
+    async def dev_user_and_release() -> tuple[UUID, UUID]:
+        # Looked up on first use, not at startup, so /health never needs the database. Its own
+        # transaction commits before the ids are cached, so a request that fails later can't
+        # roll back rows the cache still points at.
         if not ids:
-            cur = await conn.execute(
-                "insert into app_user (entra_subject) values (%s)"
-                " on conflict (entra_subject) do update set entra_subject = excluded.entra_subject"
-                " returning id",
-                (DEV_SUBJECT,),
-            )
-            row = await cur.fetchone()
-            assert row is not None
-            ids["user"] = row[0]
-            ids["release"] = await ensure_release(conn, settings.git_commit, settings.image_digest)
+            async with pool.connection() as conn:
+                cur = await conn.execute(
+                    "insert into app_user (entra_subject) values (%s)"
+                    " on conflict (entra_subject) do update"
+                    " set entra_subject = excluded.entra_subject returning id",
+                    (DEV_SUBJECT,),
+                )
+                row = await cur.fetchone()
+                assert row is not None
+                release_id = await ensure_release(conn, settings.git_commit, settings.image_digest)
+            ids["user"], ids["release"] = row[0], release_id
         return ids["user"], ids["release"]
 
     @router.post("/meals/parse", response_model=ParseResponse)
@@ -175,8 +177,8 @@ def meal_router(
             ),
             TraceStep(step="line", output={"rule": card.line_rule}),
         ]
+        user_id, release_id = await dev_user_and_release()
         async with pool.connection() as conn:
-            user_id, release_id = await dev_user_and_release(conn)
             trace_id = await write_trace(
                 conn,
                 user_id=user_id,
@@ -190,8 +192,8 @@ def meal_router(
     @router.post("/meals", response_model=ConfirmResponse, status_code=201)
     async def confirm_meal(request: ConfirmRequest) -> ConfirmResponse:
         payload = MealPayload(items=[stored_item(item, catalog) for item in request.items])
+        user_id, _ = await dev_user_and_release()
         async with pool.connection() as conn:
-            user_id, _ = await dev_user_and_release(conn)
             trace_id = request.trace_id
             if trace_id is not None:
                 cur = await conn.execute(

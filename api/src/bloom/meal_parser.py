@@ -69,6 +69,17 @@ class _ModelMeal(BaseModel):
     foods: list[_ModelFood]
 
 
+def _checked(food: _ModelFood) -> ParsedFood:
+    """An impossible amount (0 g, 0 pieces) is dropped, so the normal portion is used instead."""
+    return ParsedFood(
+        words=food.words,
+        catalog_id=food.catalog_id,
+        grams=food.grams if food.grams and food.grams > 0 else None,
+        size=food.size,
+        count=food.count if food.count and food.count >= 1 else None,
+    )
+
+
 class AzureMealParser:
     def __init__(self, endpoint: str, deployment: str, api_version: str) -> None:
         token_provider = get_bearer_token_provider(
@@ -94,7 +105,7 @@ class AzureMealParser:
             parsed = completion.choices[0].message.parsed
             if parsed is None:
                 raise ParserError("the model refused or gave no answer")
-            meal = ParsedMeal.model_validate(parsed.model_dump())
+            meal = ParsedMeal(foods=[_checked(food) for food in parsed.foods])
         except (openai.OpenAIError, AzureError, ValidationError, TimeoutError) as e:
             raise ParserError(str(e)) from e
         usage = completion.usage
