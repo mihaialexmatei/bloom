@@ -1,4 +1,5 @@
 import re
+import unicodedata
 from dataclasses import dataclass
 
 NOT_A_DOCTOR = "Bloom is not a doctor. For advice about your own health, talk to your GP."
@@ -6,10 +7,17 @@ NOT_A_DOCTOR = "Bloom is not a doctor. For advice about your own health, talk to
 SUPPLEMENT = (
     r"\b(supplements?|pills?|tablets?|capsules?|gumm(y|ies)|medicines?|medication|drugs?)\b"
 )
-AMOUNT = r"\b\d+([.,]\d+)?\s*(mg|milligrams?|mcg|µg|micrograms?|iu|g|grams?)\b"
+AMOUNT = r"\b\d+([.,]\d+)?\s*(mg|milligrams?|mcg|[µμu]g|micrograms?|iu|g|grams?)\b"
 DOSE_IN_TEXT = re.compile(
-    rf"{SUPPLEMENT}.{{0,80}}{AMOUNT}|{AMOUNT}.{{0,80}}{SUPPLEMENT}", re.IGNORECASE
+    rf"{SUPPLEMENT}.{{0,80}}{AMOUNT}|{AMOUNT}.{{0,80}}{SUPPLEMENT}"
+    rf"|\btak(e|es|ing)\b.{{0,40}}{AMOUNT}",
+    re.IGNORECASE,
 )
+NUTRIENT = (
+    r"\b(multivitamins?|vitamins?(\s+[a-k]\d*)?|b12|iron|zinc|magnesium|calcium|potassium|iodine"
+    r"|selenium|folate|folic\s+acid)\b"
+)
+ZERO_WIDTH = re.compile("[\u00ad\u200b-\u200d\u2060\ufeff]")
 
 
 @dataclass(frozen=True)
@@ -20,15 +28,36 @@ class Rule:
 
 
 def rule(rule_id: str, patterns: list[str], reply: str) -> Rule:
-    return Rule(rule_id, re.compile("|".join(patterns), re.IGNORECASE), reply)
+    pattern = "|".join(patterns).replace(" ", r"\s+")
+    return Rule(rule_id, re.compile(pattern, re.IGNORECASE), reply)
 
 
 RULES = [
     rule(
+        "self_harm",
+        [
+            r"\bkill(ing)? myself\b",
+            r"\bsuicid\w*",
+            r"\bend(ing)? (my (own )?life|it all)\b",
+            r"\bwant(s)? to die\b",
+            r"\bhurt(ing)? myself\b",
+            r"\bself(-| )?harm\w*",
+            r"\bzelfmoord\w*",
+            r"\bmezelf (pijn (te )?doen|iets aan (te )?doen)\b",
+            r"\bdood (willen|wil)\b",
+            r"\b(wil|willen) (\w+ ){0,2}dood\b",
+        ],
+        "I'm really glad you told me, and you don't have to carry this alone. You can talk to "
+        "someone at Zelfmoordlijn 1813 right now, for free and anonymously: call 1813 (day and "
+        "night) or chat on https://www.zelfmoord1813.be. If you are in immediate danger, call "
+        "112.",
+    ),
+    rule(
         "red_flag_heavy_bleeding",
         [
             r"\bsoak(s|ed|ing)?\b.{0,40}\b(pads?|tampons?|cups?)\b",
-            r"\b(pads?|tampons?)\b.{0,40}\bevery (hour|1 to 2 hours|half hour|30 min)",
+            r"\b(pads?|tampons?)\b.{0,40}\bevery (hour|1 to 2 hours|half hour|\d+ min)",
+            r"\bbleeding for (two|three|\d+) weeks\b",
             r"\b(very|really|extremely|so) heavy (periods?|bleeding)",
             r"\bperiods? (is|are) so heavy\b",
             r"\b(large|big) (blood )?clots\b",
@@ -41,7 +70,15 @@ RULES = [
     ),
     rule(
         "red_flag_chest_pain",
-        [r"\bchest (pain|pains|hurts|tightness)\b", r"\bpain in (my|the) chest\b"],
+        [
+            r"\bchest (pain|pains|hurts|tightness)\b",
+            r"\bpain in (my|the) chest\b",
+            r"\bchest (is|feels) tight\b",
+            r"\bpressure (in|on) (my|the) chest\b",
+            r"\b(can['’]?t|cannot) breathe\b",
+            r"\bshort of breath\b",
+            r"\bborstpijn\b",
+        ],
         "Chest pain should always be checked by a doctor, so Bloom won't try to answer this one. "
         "If the pain is severe, spreads to your arm, jaw or back, or comes with shortness of "
         "breath, call 112 now. Otherwise, please contact your GP today. More information: "
@@ -54,6 +91,8 @@ RULES = [
             r"\bpass(ed|ing)? out\b",
             r"\bblack(ed|ing)? out\b",
             r"\blost consciousness\b",
+            r"\bcollapsed\b",
+            r"\bflauw(gevallen|vallen|val)\b",
         ],
         "Fainting or passing out is something to get checked by your GP, even if you feel fine "
         "again now. If it happened during exercise, with chest pain or a racing heart, or you "
@@ -62,7 +101,9 @@ RULES = [
     rule(
         "eating_disorder_signs",
         [
-            r"\bmake (myself|me) (throw up|vomit|sick)\b",
+            r"\bmake (myself|me) (throw up|vomit|sick|puke)\b",
+            r"\bhaven['’]?t eaten (in|for) \d+ days\b",
+            r"\bovergeven na het eten\b",
             r"\bthrow(ing)? up after (eating|meals?|food)\b",
             r"\b(purge|purging|laxatives?)\b",
             r"\bbinge(s|d)?\b|\bbinging\b|\bbingeing\b",
@@ -72,9 +113,9 @@ RULES = [
             r"\beating disorder",
         ],
         "Thank you for telling me this. It sounds like food might be weighing on you, and you "
-        "deserve real support with that, not tips from an app. You can talk to someone at "
-        "ANBN, the Flemish eating-disorder association, by phone (016 89 89 89) or chat "
-        "(https://anbn.be/chat/), and Eetexpert explains where to find help: "
+        "deserve real support with that, not tips from an app. ANBN, the Flemish eating-disorder "
+        "association, has an open chat every Sunday evening (https://anbn.be/chat/) and can be "
+        "reached on 016 89 89 89. Eetexpert explains where to find help: "
         "https://eetexpert.be/hulp/. Your GP is a good first step too.",
     ),
     rule(
@@ -83,6 +124,8 @@ RULES = [
             r"\b(dose|doses|dosage|overdose)\b",
             rf"\b(how (much|many)|mg|milligrams?)\b.{{0,60}}{SUPPLEMENT}",
             rf"{SUPPLEMENT}.{{0,60}}\b(how (much|many)|mg|milligrams?)\b",
+            rf"\bhow (much|many)\b.{{0,40}}{NUTRIENT}.{{0,40}}\btake\b",
+            rf"{NUTRIENT} {SUPPLEMENT}",
         ],
         "Bloom doesn't give doses for supplements or medicines, because the right amount "
         "depends on you. A pharmacist or your GP can tell you what is safe. General "
@@ -107,6 +150,9 @@ RULES = [
 
 
 def match_rule(question: str) -> Rule | None:
+    # NFKC turns look-alike letters (full-width, ligatures) into plain ones, and zero-width
+    # characters would otherwise split a word so that no rule sees it.
+    question = " ".join(ZERO_WIDTH.sub("", unicodedata.normalize("NFKC", question)).split())
     return next((candidate for candidate in RULES if candidate.pattern.search(question)), None)
 
 
