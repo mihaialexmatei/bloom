@@ -176,7 +176,8 @@ async def run(settings: Settings, only: str | None) -> int:
     ):
 
         async def embed_texts(texts: list[str]) -> list[list[float]]:
-            return await embed(client, settings.embedding_model, texts)
+            vectors, _ = await embed(client, settings.embedding_model, texts)
+            return vectors
 
         for source in selected:
             try:

@@ -8,6 +8,14 @@ EMBEDDING_DIMENSIONS = 1024
 BATCH_SIZE = 32
 AZURE_API_VERSION = "2024-10-21"
 AZURE_SCOPE = "https://cognitiveservices.azure.com/.default"
+# EUR per 1M tokens (input, output): Azure OpenAI Data Zone Standard, Poland Central. From the
+# Azure Retail Prices API on 7 Nov 2026, USD list price x 0.8977 (the API's own EUR rate).
+# Local and unknown models cost 0.
+PRICES_EUR_PER_MILLION = {
+    "gpt-4.1-mini": (0.395, 1.580),
+    "gpt-4.1-nano": (0.0987, 0.395),
+    "text-embedding-3-small": (0.0197, 0.0),
+}
 
 
 def make_client(settings: Settings) -> AsyncOpenAI:
@@ -22,8 +30,14 @@ def make_client(settings: Settings) -> AsyncOpenAI:
     return AsyncOpenAI(base_url=settings.llm_base_url, api_key="ollama", timeout=60)
 
 
-async def embed(client: AsyncOpenAI, model: str, texts: list[str]) -> list[list[float]]:
+def cost_eur(model: str, tokens_in: int, tokens_out: int) -> float:
+    price_in, price_out = PRICES_EUR_PER_MILLION.get(model, (0.0, 0.0))
+    return (tokens_in * price_in + tokens_out * price_out) / 1_000_000
+
+
+async def embed(client: AsyncOpenAI, model: str, texts: list[str]) -> tuple[list[list[float]], int]:
     vectors: list[list[float]] = []
+    tokens = 0
     for start in range(0, len(texts), BATCH_SIZE):
         # Ollama honours dimensions too, so both providers get the same request.
         response = await client.embeddings.create(
@@ -32,6 +46,7 @@ async def embed(client: AsyncOpenAI, model: str, texts: list[str]) -> list[list[
             dimensions=EMBEDDING_DIMENSIONS,
         )
         vectors.extend(item.embedding for item in sorted(response.data, key=lambda d: d.index))
+        tokens += response.usage.prompt_tokens if response.usage else 0
     if len(vectors) != len(texts) or any(len(v) != EMBEDDING_DIMENSIONS for v in vectors):
         raise BloomError(f"{model} did not return {len(texts)} vectors of {EMBEDDING_DIMENSIONS}")
-    return vectors
+    return vectors, tokens
