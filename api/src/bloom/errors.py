@@ -8,3 +8,7 @@ class MigrationError(BloomError):
 
 class IngestError(BloomError):
     pass
+
+
+class ModelError(BloomError):
+    pass

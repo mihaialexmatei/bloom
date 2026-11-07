@@ -9,10 +9,13 @@ import jwt
 import psycopg
 from fastapi import Depends, FastAPI
 from fastapi.responses import JSONResponse
+from openai import AsyncOpenAI
 from psycopg_pool import AsyncConnectionPool, PoolTimeout
 from pydantic import BaseModel
 
 from bloom.auth import User, current_user
+from bloom.coach_api import router as coach_router
+from bloom.llm import make_client
 from bloom.settings import Settings
 
 log = logging.getLogger(__name__)
@@ -31,8 +34,9 @@ class Me(BaseModel):
     id: UUID
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, llm: AsyncOpenAI | None = None) -> FastAPI:
     settings = settings or Settings()
+    llm = llm or make_client(settings)
     pool = AsyncConnectionPool(
         settings.database_url,
         min_size=1,
@@ -48,10 +52,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             yield
         finally:
             await pool.close()
+            await llm.close()
 
     app = FastAPI(title="Bloom", lifespan=lifespan)
     app.state.settings = settings
     app.state.pool = pool
+    app.state.llm = llm
     app.state.jwks = (
         jwt.PyJWKClient(settings.auth_jwks_url, timeout=5) if settings.auth_jwks_url else None
     )
@@ -80,6 +86,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def me(user: Annotated[User, Depends(current_user)]) -> Me:
         return Me(id=user.id)
 
+    app.include_router(coach_router)
     return app
 
 

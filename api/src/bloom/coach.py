@@ -1,0 +1,362 @@
+import time
+from typing import Any, Literal
+
+from openai import AsyncOpenAI, OpenAIError, omit
+from psycopg_pool import AsyncConnectionPool
+from pydantic import BaseModel, ValidationError
+
+from bloom import prompts
+from bloom.errors import BloomError, ModelError
+from bloom.extract import normalize
+from bloom.guard import NOT_A_DOCTOR, has_supplement_dose, match_rule
+from bloom.llm import cost_eur, embed
+from bloom.search import Candidate, hybrid_search
+from bloom.settings import Settings
+
+MAX_SUB_QUESTIONS = 3
+# A quote of a few words proves nothing; it has to be a real passage.
+MIN_QUOTE_CHARS = 20
+
+StepName = Literal["guard", "plan", "search", "select", "answer", "check", "reply"]
+Outcome = Literal["answered", "not_enough_evidence", "guarded"]
+Reason = Literal[
+    "off_topic", "wrong_population", "superseded", "lower_tier_conflict", "unverified_user_source"
+]
+
+
+class Plan(BaseModel):
+    restated_question: str
+    sub_questions: list[str]
+
+
+class Verdict(BaseModel):
+    id: str
+    decision: Literal["use", "secondary", "reject"]
+    reason: Reason | None
+    note: str
+
+
+class Selection(BaseModel):
+    verdicts: list[Verdict]
+
+
+class DraftClaim(BaseModel):
+    text: str
+    chunk_id: str
+    quote: str
+
+
+class Draft(BaseModel):
+    claims: list[DraftClaim]
+
+
+class Usage(BaseModel):
+    model: str
+    tokens_in: int
+    tokens_out: int
+    cost_eur: float
+
+
+class Step(BaseModel):
+    name: StepName
+    summary: str
+    detail: dict[str, Any]
+    duration_ms: int
+    usage: Usage | None
+
+
+class Claim(BaseModel):
+    text: str
+    quote: str
+    title: str
+    publisher: str
+    url: str
+    locator: str
+    tier: int
+
+
+class Reply(BaseModel):
+    outcome: Outcome
+    answer: str
+    claims: list[Claim]
+
+
+async def ask(
+    question: str, llm: AsyncOpenAI, pool: AsyncConnectionPool, settings: Settings
+) -> list[Step]:
+    steps: list[Step] = []
+
+    # 1. Input guard: rules only, so a red flag never reaches the model.
+    started = time.perf_counter()
+    rule = match_rule(question)
+    if rule is not None:
+        summary = f"Matched the safety rule {rule.id}, so Bloom did not ask the model."
+        steps.append(step("guard", summary, {"rule": rule.id}, started))
+        return finish(steps, time.perf_counter(), "guarded", rule.reply, [])
+    steps.append(step("guard", "No safety rule matched.", {"rule": None}, started))
+
+    # 2. Plan
+    started = time.perf_counter()
+    user = f"<question>\n{question}\n</question>"
+    plan, usage = await call_model(llm, settings, "plan", prompts.PLAN, user, Plan)
+    queries = [query for query in plan.sub_questions if query.strip()][:MAX_SUB_QUESTIONS]
+    queries = queries or [plan.restated_question]
+    detail: dict[str, Any] = {
+        "restated_question": plan.restated_question,
+        "sub_questions": queries,
+        "profile_facts_used": "none",
+    }
+    summary = f"Understood the question as: {plan.restated_question}"
+    steps.append(step("plan", summary, detail, started, usage))
+
+    # 3. Search: hybrid retrieval in SQL, no model apart from the query embeddings.
+    started = time.perf_counter()
+    try:
+        vectors, tokens = await embed(llm, settings.embedding_model, queries)
+    except (OpenAIError, BloomError) as error:
+        raise ModelError(f"search: {type(error).__name__}") from error
+    async with pool.connection() as conn:
+        candidates = await hybrid_search(conn, settings.embedding_model, queries, vectors)
+    documents = {f"c{number}": candidate for number, candidate in enumerate(candidates, 1)}
+    usage = Usage(
+        model=settings.embedding_model,
+        tokens_in=tokens,
+        tokens_out=0,
+        cost_eur=cost_eur(settings.embedding_model, tokens, 0),
+    )
+    detail = {
+        "queries": queries,
+        "candidates": [source(label, candidate) for label, candidate in documents.items()],
+    }
+    publishers = {candidate.publisher for candidate in candidates}
+    summary = f"Found {len(candidates)} passages from {len(publishers)} publishers."
+    steps.append(step("search", summary, detail, started, usage))
+
+    # 4. Select
+    verdicts: dict[str, Verdict] = {}
+    if documents:
+        started = time.perf_counter()
+        user = documents_prompt(question, documents)
+        selection, usage = await call_model(
+            llm, settings, "select", prompts.SELECT, user, Selection
+        )
+        verdicts = verdicts_for(documents, selection)
+        detail = {
+            "verdicts": [
+                verdict.model_dump()
+                | {"title": documents[label].title, "tier": documents[label].tier}
+                for label, verdict in verdicts.items()
+            ]
+        }
+        kept = sum(verdict.decision == "use" for verdict in verdicts.values())
+        background = sum(verdict.decision == "secondary" for verdict in verdicts.values())
+        rejected = len(verdicts) - kept - background
+        summary = f"Kept {kept} passages, {background} as background, rejected {rejected}."
+        steps.append(step("select", summary, detail, started, usage))
+
+    # 5. Checkpoint A: a user-added (tier 4) source can never be the only support.
+    started = time.perf_counter()
+    support = [
+        label
+        for label, verdict in verdicts.items()
+        if verdict.decision == "use" and documents[label].tier <= 3
+    ]
+    detail = {"checkpoint": "evidence", "passed": bool(support), "support": support}
+    if not support:
+        summary = "Not enough evidence: no built-in source answers the question."
+        steps.append(step("check", summary, detail, started))
+        searched = "; ".join(queries)
+        text = f"Not enough evidence. I searched Bloom's sources for: {searched}. None of the "
+        text += "passages I found answer this well enough, so I won't guess."
+        return finish(steps, time.perf_counter(), "not_enough_evidence", text, [])
+    summary = f"Enough evidence: {len(support)} passages from built-in sources."
+    steps.append(step("check", summary, detail, started))
+
+    # 6 and 7. Answer, Checkpoint B, and one retry that is told what failed.
+    selected = {
+        label: documents[label] for label in verdicts if verdicts[label].decision != "reject"
+    }
+    user = documents_prompt(question, selected)
+    supported: list[tuple[DraftClaim, Candidate]] = []
+    failures: list[str] = []
+    for attempt in (1, 2):
+        started = time.perf_counter()
+        if failures:
+            retry = prompts.RETRY.format(failures="\n".join(f"- {f}" for f in failures))
+            user = f"{user}\n\n{retry}"
+        draft, usage = await call_model(llm, settings, "answer", prompts.ANSWER, user, Draft)
+        detail = {"attempt": attempt, "claims": [claim.model_dump() for claim in draft.claims]}
+        summary = f"Wrote {len(draft.claims)} claims, each with a quote (attempt {attempt})."
+        steps.append(step("answer", summary, detail, started, usage))
+
+        started = time.perf_counter()
+        supported, failures = check_claims(draft.claims, selected)
+        detail = {
+            "checkpoint": "quotes",
+            "attempt": attempt,
+            "passed": not failures,
+            "failures": failures,
+        }
+        summary = (
+            f"{len(supported)} of {len(draft.claims)} claims match their source word for word."
+        )
+        steps.append(step("check", summary, detail, started))
+        if not failures:
+            break
+
+    # 8. Output guard
+    started = time.perf_counter()
+    claims = [
+        cited(claim, candidate)
+        for claim, candidate in supported
+        if not has_supplement_dose(f"{claim.text} {claim.quote}")
+    ]
+    notes = []
+    if failures:
+        notes.append("I left out statements that I could not match to a source word for word.")
+    if len(claims) < len(supported):
+        notes.append("I left out a supplement or medicine dose: ask a pharmacist or your GP.")
+    if not claims:
+        text = "Not enough evidence. I could not back any statement with an exact quote."
+        return finish(steps, started, "not_enough_evidence", text, [], notes)
+    text = " ".join(f"{claim.text} [{number}]" for number, claim in enumerate(claims, 1))
+    return finish(steps, started, "answered", text, claims, notes)
+
+
+async def call_model[T: BaseModel](
+    llm: AsyncOpenAI, settings: Settings, name: str, system: str, user: str, schema: type[T]
+) -> tuple[T, Usage]:
+    try:
+        response = await llm.chat.completions.parse(
+            model=settings.chat_model,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            response_format=schema,
+            temperature=0,
+            # qwen3 thinks first unless told not to: 4-5x slower, and the JSON parses either
+            # way. gpt-4.1-mini has no thinking mode, so Azure gets no reasoning_effort.
+            reasoning_effort="none" if settings.llm_provider == "ollama" else omit,
+        )
+    except (OpenAIError, ValidationError) as error:
+        raise ModelError(f"{name}: {type(error).__name__}") from error
+    parsed = response.choices[0].message.parsed
+    if parsed is None:
+        raise ModelError(f"{name}: no structured output")
+    tokens_in = response.usage.prompt_tokens if response.usage else 0
+    tokens_out = response.usage.completion_tokens if response.usage else 0
+    model = settings.chat_model
+    return parsed, Usage(
+        model=model,
+        tokens_in=tokens_in,
+        tokens_out=tokens_out,
+        cost_eur=cost_eur(model, tokens_in, tokens_out),
+    )
+
+
+def step(
+    name: StepName,
+    summary: str,
+    detail: dict[str, Any],
+    started: float,
+    usage: Usage | None = None,
+) -> Step:
+    duration_ms = round((time.perf_counter() - started) * 1000)
+    return Step(name=name, summary=summary, detail=detail, duration_ms=duration_ms, usage=usage)
+
+
+def finish(
+    steps: list[Step],
+    started: float,
+    outcome: Outcome,
+    text: str,
+    claims: list[Claim],
+    notes: list[str] | None = None,
+) -> list[Step]:
+    answer = "\n\n".join([text, *(notes or []), NOT_A_DOCTOR])
+    reply = Reply(outcome=outcome, answer=answer, claims=claims)
+    summary = {
+        "answered": f"Answered with {len(claims)} sourced claims.",
+        "not_enough_evidence": "Said there is not enough evidence instead of guessing.",
+        "guarded": "Replied with fixed safety advice.",
+    }[outcome]
+    steps.append(step("reply", summary, reply.model_dump(), started))
+    return steps
+
+
+def source(label: str, candidate: Candidate) -> dict[str, Any]:
+    return {
+        "id": label,
+        "chunk_id": str(candidate.chunk_id),
+        "title": candidate.title,
+        "publisher": candidate.publisher,
+        "url": candidate.url,
+        "tier": candidate.tier,
+        "heading": candidate.heading,
+        "locator": candidate.locator,
+        "score": round(candidate.score, 5),
+        "found_by": candidate.found_by,
+    }
+
+
+def documents_prompt(question: str, documents: dict[str, Candidate]) -> str:
+    parts = [f"<question>\n{question}\n</question>"]
+    for label, doc in documents.items():
+        attributes = (
+            f'id="{label}" tier="{doc.tier}" publisher="{doc.publisher}" title="{doc.title}"'
+            f' population="{", ".join(doc.population)}" section="{doc.heading}"'
+        )
+        parts.append(f"<document {attributes}>\n{doc.text}\n</document>")
+    return "\n\n".join(parts)
+
+
+def verdicts_for(documents: dict[str, Candidate], selection: Selection) -> dict[str, Verdict]:
+    verdicts: dict[str, Verdict] = {}
+    for verdict in selection.verdicts:
+        if verdict.id not in documents or verdict.id in verdicts:
+            continue
+        if verdict.decision == "reject" and verdict.reason == "lower_tier_conflict":
+            # A conflicting lower-tier source stays visible as secondary, so it is never hidden.
+            verdict = verdict.model_copy(update={"decision": "secondary"})
+        verdicts[verdict.id] = verdict
+    for label in documents:
+        missing = Verdict(id=label, decision="reject", reason=None, note="No verdict given.")
+        verdicts.setdefault(label, missing)
+    return verdicts
+
+
+def check_claims(
+    claims: list[DraftClaim], selected: dict[str, Candidate]
+) -> tuple[list[tuple[DraftClaim, Candidate]], list[str]]:
+    supported = []
+    failures = []
+    for number, claim in enumerate(claims, 1):
+        candidate = selected.get(claim.chunk_id)
+        quote = comparable(claim.quote)
+        if candidate is None:
+            failures.append(f"claim {number} cites {claim.chunk_id!r}, not a selected document")
+        elif len(quote) < MIN_QUOTE_CHARS:
+            failures.append(
+                f"claim {number}: the quote is shorter than {MIN_QUOTE_CHARS} characters"
+            )
+        elif quote not in comparable(candidate.text):
+            failures.append(f"claim {number}: the quote is not in {claim.chunk_id}")
+        else:
+            supported.append((claim, candidate))
+    return supported, failures
+
+
+def comparable(text: str) -> str:
+    # Models capitalise the first word of a quote and end it with a full stop, so case and the
+    # punctuation around it are ignored. Every other character has to match.
+    return normalize(text).casefold().strip(" .,;:!?\"'")
+
+
+def cited(claim: DraftClaim, candidate: Candidate) -> Claim:
+    return Claim(
+        text=claim.text,
+        quote=claim.quote,
+        title=candidate.title,
+        publisher=candidate.publisher,
+        url=candidate.url,
+        locator=candidate.locator,
+        tier=candidate.tier,
+    )
