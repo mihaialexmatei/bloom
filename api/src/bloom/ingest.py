@@ -70,10 +70,10 @@ async def fetch(http: httpx.AsyncClient, source: Source) -> bytes:
     return bytes(body)
 
 
-def content_hash(chunks: list[Chunk]) -> str:
-    # The hash covers the extracted chunks, not the raw bytes: pages that only change
+def content_hash(title: str, chunks: list[Chunk]) -> str:
+    # The hash covers what gets embedded, not the raw bytes: pages that only change
     # a nonce or a timestamp are not embedded again.
-    rows = [[chunk.heading, chunk.locator, chunk.text] for chunk in chunks]
+    rows = [[title, chunk.heading, chunk.locator, chunk.text] for chunk in chunks]
     return hashlib.sha256(json.dumps(rows).encode()).hexdigest()
 
 
@@ -86,11 +86,6 @@ async def ingest_source(
     snapshot_dir: Path,
 ) -> tuple[str, int]:
     data = await fetch(http, source)
-    snapshot_sha256 = hashlib.sha256(data).hexdigest()
-    snapshot = snapshot_dir / source.id / f"{snapshot_sha256}.{source.kind}"
-    snapshot.parent.mkdir(parents=True, exist_ok=True)
-    snapshot.write_bytes(data)
-
     if source.kind == "pdf":
         sections = extract_pdf(data)
     else:
@@ -98,7 +93,11 @@ async def ingest_source(
     chunks = chunk_sections(sections)
     if not chunks:
         raise IngestError("no text extracted")
-    digest = content_hash(chunks)
+    digest = content_hash(source.title, chunks)
+    snapshot_sha256 = hashlib.sha256(data).hexdigest()
+    snapshot = snapshot_dir / source.id / f"{snapshot_sha256}.{source.kind}"
+    snapshot.parent.mkdir(parents=True, exist_ok=True)
+    snapshot.write_bytes(data)
     metadata = (source.title, source.publisher, source.url, source.tier, source.population)
 
     cursor = await conn.execute(
@@ -129,7 +128,8 @@ async def ingest_source(
             (*metadata, source.id, digest, snapshot_sha256, datetime.now(UTC)),
         )
         row = await cursor.fetchone()
-        assert row is not None
+        if row is None:
+            raise IngestError("document upsert returned no row")
         await conn.execute("delete from chunk where document_id = %s", (row[0],))
         async with conn.cursor() as insert:
             await insert.executemany(

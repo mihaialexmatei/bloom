@@ -39,14 +39,16 @@ async def embed(client: AsyncOpenAI, model: str, texts: list[str]) -> tuple[list
     vectors: list[list[float]] = []
     tokens = 0
     for start in range(0, len(texts), BATCH_SIZE):
+        inputs = texts[start : start + BATCH_SIZE]
         # Ollama honours dimensions too, so both providers get the same request.
         response = await client.embeddings.create(
-            model=model,
-            input=texts[start : start + BATCH_SIZE],
-            dimensions=EMBEDDING_DIMENSIONS,
+            model=model, input=inputs, dimensions=EMBEDDING_DIMENSIONS
         )
-        vectors.extend(item.embedding for item in sorted(response.data, key=lambda d: d.index))
+        batch = [item.embedding for item in sorted(response.data, key=lambda d: d.index)]
+        if len(batch) != len(inputs) or any(len(v) != EMBEDDING_DIMENSIONS for v in batch):
+            raise BloomError(
+                f"{model} did not return {len(inputs)} vectors of {EMBEDDING_DIMENSIONS}"
+            )
+        vectors.extend(batch)
         tokens += response.usage.prompt_tokens if response.usage else 0
-    if len(vectors) != len(texts) or any(len(v) != EMBEDDING_DIMENSIONS for v in vectors):
-        raise BloomError(f"{model} did not return {len(texts)} vectors of {EMBEDDING_DIMENSIONS}")
     return vectors, tokens
