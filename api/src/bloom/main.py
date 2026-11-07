@@ -2,13 +2,17 @@ import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from typing import Annotated
+from uuid import UUID
 
+import jwt
 import psycopg
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.responses import JSONResponse
 from psycopg_pool import AsyncConnectionPool, PoolTimeout
 from pydantic import BaseModel
 
+from bloom.auth import User, current_user
 from bloom.settings import Settings
 
 log = logging.getLogger(__name__)
@@ -21,6 +25,10 @@ class Status(BaseModel):
 class Version(BaseModel):
     git_commit: str
     image_digest: str | None
+
+
+class Me(BaseModel):
+    id: UUID
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -42,6 +50,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             await pool.close()
 
     app = FastAPI(title="Bloom", lifespan=lifespan)
+    app.state.settings = settings
+    app.state.pool = pool
+    app.state.jwks = (
+        jwt.PyJWKClient(settings.auth_jwks_url, timeout=5) if settings.auth_jwks_url else None
+    )
 
     @app.get("/health", response_model=Status)
     async def health() -> Status:
@@ -62,6 +75,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/version", response_model=Version)
     async def version() -> Version:
         return Version(git_commit=settings.git_commit, image_digest=settings.image_digest)
+
+    @app.get("/me", response_model=Me)
+    async def me(user: Annotated[User, Depends(current_user)]) -> Me:
+        return Me(id=user.id)
 
     return app
 
