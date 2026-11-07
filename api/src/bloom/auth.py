@@ -15,7 +15,6 @@ bearer = HTTPBearer()
 
 class User(BaseModel):
     id: UUID
-    subject: str
 
 
 def unauthorized() -> HTTPException:
@@ -43,7 +42,10 @@ async def current_user(
             issuer=settings.auth_issuer,
             audience=settings.auth_audience,
             options={"require": ["exp", "sub", "iss", "aud"]},
+            leeway=30,
         )
+    except jwt.PyJWKClientConnectionError:
+        raise HTTPException(status_code=503, detail="Sign-in is unavailable") from None
     except jwt.PyJWTError:
         raise unauthorized() from None
     async with pool.connection() as conn:
@@ -54,5 +56,6 @@ async def current_user(
             (claims["sub"],),
         )
         row = await cur.fetchone()
-    assert row is not None
-    return User(id=row[0], subject=claims["sub"])
+    if row is None:
+        raise RuntimeError("upsert returned no row")
+    return User(id=row[0])

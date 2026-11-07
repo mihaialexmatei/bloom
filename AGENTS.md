@@ -38,7 +38,11 @@ TOKEN=$(uv run python -m bloom.devtoken alice)     # creates the key pair once; 
 uv run python -m http.server 8001 --bind 127.0.0.1 --directory .dev-auth/public &
 BLOOM_AUTH_ISSUER=bloom-dev BLOOM_AUTH_AUDIENCE=bloom-api BLOOM_AUTH_JWKS_URL=http://127.0.0.1:8001/jwks.json uv run uvicorn bloom.main:app
 curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8000/me
+kill %1                                           # stop the key server
 ```
+
+Users are keyed on the token `sub`, which is only unique per issuer. The dev issuer is for local
+databases only; switching or adding a real issuer needs a migration to `unique (issuer, subject)`.
 
 ## Verification
 

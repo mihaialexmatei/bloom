@@ -106,3 +106,15 @@ def test_unconfigured_auth_rejects_valid_tokens(database_url: str) -> None:
         response = c.get("/me", headers={"Authorization": f"Bearer {sign(claims())}"})
     assert response.status_code == 401
     assert response.headers["WWW-Authenticate"] == "Bearer"
+
+
+def test_unreachable_key_server_is_unavailable_not_unauthorized(database_url: str) -> None:
+    settings = Settings(
+        database_url=database_url,
+        auth_issuer=ISSUER,
+        auth_audience=AUDIENCE,
+        auth_jwks_url="http://127.0.0.1:1/jwks.json",
+    )
+    with TestClient(create_app(settings)) as c:
+        response = c.get("/me", headers={"Authorization": f"Bearer {sign(claims())}"})
+    assert response.status_code == 503
