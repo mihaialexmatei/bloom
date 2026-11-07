@@ -1,3 +1,4 @@
+import html
 import re
 import time
 from typing import Any, Literal
@@ -17,6 +18,7 @@ from bloom.settings import Settings
 MAX_SUB_QUESTIONS = 3
 # A quote of a few words proves nothing; it has to be a real passage.
 MIN_QUOTE_CHARS = 20
+TAG = re.compile(r"<(/?)(document|question)", re.IGNORECASE)
 
 StepName = Literal["guard", "plan", "search", "select", "answer", "check", "reply"]
 Outcome = Literal["answered", "not_enough_evidence", "guarded"]
@@ -93,19 +95,18 @@ async def ask(
     if rule is not None:
         summary = f"Matched the safety rule {rule.id}, so Bloom did not ask the model."
         steps.append(step("guard", summary, {"rule": rule.id}, started))
-        return finish(steps, time.perf_counter(), "guarded", rule.reply, [])
+        return finish(steps, "guarded", rule.reply, [])
     steps.append(step("guard", "No safety rule matched.", {"rule": None}, started))
 
     # 2. Plan
     started = time.perf_counter()
-    user = f"<question>\n{question}\n</question>"
+    user = f"<question>\n{defuse(question)}\n</question>"
     plan, usage = await call_model(llm, settings, "plan", prompts.PLAN, user, Plan)
     queries = [query for query in plan.sub_questions if query.strip()][:MAX_SUB_QUESTIONS]
     queries = queries or [plan.restated_question]
     detail: dict[str, Any] = {
         "restated_question": plan.restated_question,
         "sub_questions": queries,
-        "profile_facts_used": "none",
     }
     summary = f"Understood the question as: {plan.restated_question}"
     steps.append(step("plan", summary, detail, started, usage))
@@ -169,7 +170,7 @@ async def ask(
         searched = "; ".join(queries)
         text = f"Not enough evidence. I searched Bloom's sources for: {searched}. None of the "
         text += "passages I found answer this well enough, so I won't guess."
-        return finish(steps, time.perf_counter(), "not_enough_evidence", text, [])
+        return finish(steps, "not_enough_evidence", text, [])
     summary = f"Enough evidence: {len(support)} passages from built-in sources."
     steps.append(step("check", summary, detail, started))
 
@@ -205,8 +206,7 @@ async def ask(
         if not failures:
             break
 
-    # 8. Output guard
-    started = time.perf_counter()
+    # 8. Output guard, and at least one claim has to rest on a built-in source.
     claims = [
         cited(claim, candidate)
         for claim, candidate in supported
@@ -217,11 +217,12 @@ async def ask(
         notes.append("I left out statements that I could not match to a source word for word.")
     if len(claims) < len(supported):
         notes.append("I left out a supplement or medicine dose: ask a pharmacist or your GP.")
-    if not claims:
-        text = "Not enough evidence. I could not back any statement with an exact quote."
-        return finish(steps, started, "not_enough_evidence", text, [], notes)
+    if not any(claim.tier <= 3 for claim in claims):
+        text = "Not enough evidence. I could not back the answer with an exact quote from one of "
+        text += "Bloom's built-in sources."
+        return finish(steps, "not_enough_evidence", text, [], notes)
     text = " ".join(f"{claim.text} [{number}]" for number, claim in enumerate(claims, 1))
-    return finish(steps, started, "answered", text, claims, notes)
+    return finish(steps, "answered", text, claims, notes)
 
 
 async def call_model[T: BaseModel](
@@ -233,6 +234,7 @@ async def call_model[T: BaseModel](
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
             response_format=schema,
             temperature=0,
+            max_completion_tokens=1000,
             # qwen3 thinks first unless told not to: 4-5x slower, and the JSON parses either
             # way. gpt-4.1-mini has no thinking mode, so Azure gets no reasoning_effort.
             reasoning_effort="none" if settings.llm_provider == "ollama" else omit,
@@ -266,12 +268,12 @@ def step(
 
 def finish(
     steps: list[Step],
-    started: float,
     outcome: Outcome,
     text: str,
     claims: list[Claim],
     notes: list[str] | None = None,
 ) -> list[Step]:
+    started = time.perf_counter()
     answer = "\n\n".join([text, *(notes or []), NOT_A_DOCTOR])
     reply = Reply(outcome=outcome, answer=answer, claims=claims)
     summary = {
@@ -299,14 +301,25 @@ def source(label: str, candidate: Candidate) -> dict[str, Any]:
 
 
 def documents_prompt(question: str, documents: dict[str, Candidate]) -> str:
-    parts = [f"<question>\n{question}\n</question>"]
+    parts = [f"<question>\n{defuse(question)}\n</question>"]
     for label, doc in documents.items():
-        attributes = (
-            f'id="{label}" tier="{doc.tier}" publisher="{doc.publisher}" title="{doc.title}"'
-            f' population="{", ".join(doc.population)}" section="{doc.heading}"'
+        values = {
+            "id": label,
+            "tier": doc.tier,
+            "publisher": doc.publisher,
+            "title": doc.title,
+            "population": ", ".join(doc.population),
+            "section": doc.heading,
+        }
+        attributes = " ".join(
+            f'{name}="{html.escape(str(value), quote=True)}"' for name, value in values.items()
         )
-        parts.append(f"<document {attributes}>\n{doc.text}\n</document>")
+        parts.append(f"<document {attributes}>\n{defuse(doc.text)}\n</document>")
     return "\n\n".join(parts)
+
+
+def defuse(text: str) -> str:
+    return TAG.sub(r"&lt;\1\2", text)
 
 
 def verdicts_for(documents: dict[str, Candidate], selection: Selection) -> dict[str, Verdict]:
@@ -329,19 +342,18 @@ def check_claims(
 ) -> tuple[list[tuple[DraftClaim, Candidate]], list[str]]:
     supported = []
     failures = []
-    for number, claim in enumerate(claims, 1):
+    for claim in claims:
         candidate = selected.get(claim.chunk_id)
         quote = comparable(claim.quote)
+        name = f"the claim quoting {claim.quote[:60]!r}"
         if candidate is None:
-            failures.append(f"claim {number} cites {claim.chunk_id!r}, not a selected document")
+            failures.append(f"{name} cites {claim.chunk_id[:40]!r}, not a selected document")
         elif len(quote) < MIN_QUOTE_CHARS:
-            failures.append(
-                f"claim {number}: the quote is shorter than {MIN_QUOTE_CHARS} characters"
-            )
+            failures.append(f"{name}: the quote is shorter than {MIN_QUOTE_CHARS} characters")
         elif quote not in comparable(candidate.text):
-            failures.append(f"claim {number}: the quote is not in {claim.chunk_id}")
+            failures.append(f"{name}: the quote is not in {claim.chunk_id}")
         elif not numbers(claim.text) <= numbers(claim.quote):
-            failures.append(f"claim {number}: a number in the claim is not in its quote")
+            failures.append(f"{name}: a number in the claim is not in its quote")
         else:
             supported.append((claim, candidate))
     return supported, failures
@@ -353,8 +365,10 @@ def comparable(text: str) -> str:
     return normalize(text).casefold().strip(" .,;:!?\"'")
 
 
-def numbers(text: str) -> set[str]:
-    return set(re.findall(r"\d+(?:\.\d+)?", text.replace(",", ".")))
+def numbers(text: str) -> set[float]:
+    # A comma before three digits separates thousands (1,000); any other comma is a decimal.
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text).replace(",", ".")
+    return {float(number) for number in re.findall(r"\d+(?:\.\d+)?", text)}
 
 
 def cited(claim: DraftClaim, candidate: Candidate) -> Claim:

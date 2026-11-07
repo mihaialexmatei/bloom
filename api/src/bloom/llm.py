@@ -26,13 +26,15 @@ def make_client(settings: Settings) -> AsyncOpenAI:
             azure_ad_token_provider=token_provider,
             api_version=AZURE_API_VERSION,
             timeout=60,
+            max_retries=1,
         )
-    return AsyncOpenAI(base_url=settings.llm_base_url, api_key="ollama", timeout=60)
+    return AsyncOpenAI(base_url=settings.llm_base_url, api_key="ollama", timeout=60, max_retries=1)
 
 
 def cost_eur(model: str, tokens_in: int, tokens_out: int) -> float:
     price_in, price_out = PRICES_EUR_PER_MILLION.get(model, (0.0, 0.0))
-    return (tokens_in * price_in + tokens_out * price_out) / 1_000_000
+    # Six decimals, like the trace_step.cost_eur column, so a stored trace reads back the same.
+    return round((tokens_in * price_in + tokens_out * price_out) / 1_000_000, 6)
 
 
 async def embed(client: AsyncOpenAI, model: str, texts: list[str]) -> tuple[list[list[float]], int]:

@@ -7,7 +7,8 @@ import pytest
 from openai import AsyncOpenAI
 
 from bloom.errors import BloomError
-from bloom.llm import BATCH_SIZE, embed
+from bloom.llm import BATCH_SIZE, embed, make_client
+from bloom.settings import Settings
 
 # openai talks HTTP through httpx2, so the fake server is an httpx2 transport.
 
@@ -50,3 +51,9 @@ def test_texts_are_embedded_in_batches_and_in_order() -> None:
 def test_vectors_of_the_wrong_size_are_refused() -> None:
     with pytest.raises(BloomError, match="1024"):
         embed_with(768, ["iron"])
+
+
+@pytest.mark.parametrize("provider", ["ollama", "azure"])
+def test_a_failed_model_call_is_retried_once(provider: str) -> None:
+    settings = Settings(llm_provider=provider, llm_base_url="https://llm.test")
+    assert make_client(settings).max_retries == 1
