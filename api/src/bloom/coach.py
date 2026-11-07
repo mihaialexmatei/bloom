@@ -1,3 +1,4 @@
+import re
 import time
 from typing import Any, Literal
 
@@ -339,6 +340,8 @@ def check_claims(
             )
         elif quote not in comparable(candidate.text):
             failures.append(f"claim {number}: the quote is not in {claim.chunk_id}")
+        elif not numbers(claim.text) <= numbers(claim.quote):
+            failures.append(f"claim {number}: a number in the claim is not in its quote")
         else:
             supported.append((claim, candidate))
     return supported, failures
@@ -348,6 +351,10 @@ def comparable(text: str) -> str:
     # Models capitalise the first word of a quote and end it with a full stop, so case and the
     # punctuation around it are ignored. Every other character has to match.
     return normalize(text).casefold().strip(" .,;:!?\"'")
+
+
+def numbers(text: str) -> set[str]:
+    return set(re.findall(r"\d+(?:\.\d+)?", text.replace(",", ".")))
 
 
 def cited(claim: DraftClaim, candidate: Candidate) -> Claim:
