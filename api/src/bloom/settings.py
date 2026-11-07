@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -12,3 +13,4 @@ class Settings(BaseSettings):
     llm_provider: Literal["ollama", "azure"] = "ollama"
     llm_base_url: str = "http://127.0.0.1:11434/v1"
     embedding_model: str = "qwen3-embedding:0.6b"
+    snapshot_dir: Path = Path("snapshots")

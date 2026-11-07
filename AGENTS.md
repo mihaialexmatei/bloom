@@ -15,6 +15,10 @@ coaching. ChatGPT / Claude over MCP is an add-on.
 - `api/`: the FastAPI service (Python 3.13, uv). SQL migrations live in `api/src/bloom/migrations/`,
   numbered, and are never edited once applied (the runner refuses a changed checksum).
 - `compose.yaml`: local Postgres 17 + pgvector and the API.
+- `api/src/bloom/sources.yaml`: the guideline documents in the knowledge base, with tier and
+  population tags. `uv run python -m bloom.ingest` (or `--only <id>`) fetches them, keeps raw
+  snapshots in the gitignored `api/snapshots/`, and embeds the chunks through Ollama
+  (`BLOOM_LLM_BASE_URL`, default `http://127.0.0.1:11434/v1`).
 
 ## Develop
 
