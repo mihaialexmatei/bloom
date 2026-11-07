@@ -4,3 +4,7 @@ class BloomError(Exception):
 
 class MigrationError(BloomError):
     pass
+
+
+class IngestError(BloomError):
+    pass
