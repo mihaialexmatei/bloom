@@ -28,6 +28,18 @@ docker compose up -d --build api            # API on http://127.0.0.1:8000
 
 `/health` is liveness (no database), `/ready` checks the database, `/version` reports the build.
 
+Every other route needs `Authorization: Bearer <token>`: an RS256 token whose issuer and audience match
+`BLOOM_AUTH_ISSUER` and `BLOOM_AUTH_AUDIENCE`, signed by a key from `BLOOM_AUTH_JWKS_URL` (http or https
+only; PyJWT refuses `file://`). Without those three settings every protected route answers 401. Local
+tokens come from a dev issuer (keys in the gitignored `api/.dev-auth/`; only `public/` is served):
+
+```sh
+TOKEN=$(uv run python -m bloom.devtoken alice)     # creates the key pair once; 12 h token for sub "alice"
+uv run python -m http.server 8001 --bind 127.0.0.1 --directory .dev-auth/public &
+BLOOM_AUTH_ISSUER=bloom-dev BLOOM_AUTH_AUDIENCE=bloom-api BLOOM_AUTH_JWKS_URL=http://127.0.0.1:8001/jwks.json uv run uvicorn bloom.main:app
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8000/me
+```
+
 ## Verification
 
 1. `cd api && uv run ruff check && uv run ruff format --check && uv run mypy src tests && uv run pytest`
