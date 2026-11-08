@@ -1,0 +1,89 @@
+# Tiers: 1 EU/BE official, 2 WHO/NIH/NHS, 3 professional societies, 4 user-added.
+sources:
+  - id: efsa-drv-summary
+    title: "Dietary Reference Values for nutrients: Summary report"
+    publisher: European Food Safety Authority (EFSA)
+    url: https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf
+    kind: pdf
+    tier: 1
+    population: [adults, children, women, men, pregnancy]
+
+  - id: shc-dietary-recommendations-2025
+    title: Dietary recommendations for the Belgian population - 2025 (report 9805-9807)
+    publisher: Superior Health Council of Belgium (HGR/CSS)
+    url: https://www.hgr-css.be/file/download/3077bef7-c91c-47a5-8b08-fc80b8e09fe0/1joVF6RgHzYoNdn3tAd6YXywa73kSneEhnZM9Q0I3d.pdf
+    kind: pdf
+    tier: 1
+    population: [adults]
+
+  - id: who-physical-activity-guidelines-2020
+    title: WHO guidelines on physical activity and sedentary behaviour
+    publisher: World Health Organization (WHO)
+    url: https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content
+    kind: pdf
+    tier: 2
+    population: [children, adults, older-adults, pregnancy]
+
+  - id: who-physical-activity-fact-sheet
+    title: Physical activity (fact sheet)
+    publisher: World Health Organization (WHO)
+    url: https://www.who.int/news-room/fact-sheets/detail/physical-activity
+    kind: html
+    tier: 2
+    population: [children, adults, older-adults]
+
+  - id: who-healthy-diet-fact-sheet
+    title: Healthy diet (fact sheet)
+    publisher: World Health Organization (WHO)
+    url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+    kind: html
+    tier: 2
+    population: [children, adults]
+
+  - id: who-anaemia-fact-sheet
+    title: Anaemia (fact sheet)
+    publisher: World Health Organization (WHO)
+    url: https://www.who.int/news-room/fact-sheets/detail/anaemia
+    kind: html
+    tier: 2
+    population: [women, children, pregnancy]
+
+  - id: nhs-heavy-periods
+    title: Heavy periods
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/heavy-periods/
+    kind: html
+    tier: 2
+    population: [women]
+
+  - id: acsm-resistance-training-2026
+    title: "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews"
+    publisher: American College of Sports Medicine (ACSM)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/
+    kind: html
+    tier: 3
+    population: [adults]
+
+  - id: issn-protein-and-exercise-2017
+    title: "International Society of Sports Nutrition Position Stand: protein and exercise"
+    publisher: International Society of Sports Nutrition (ISSN)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/
+    kind: html
+    tier: 3
+    population: [adults, athletes]
+
+  - id: issn-nutrient-timing-2017
+    title: "International society of sports nutrition position stand: nutrient timing"
+    publisher: International Society of Sports Nutrition (ISSN)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471/
+    kind: html
+    tier: 3
+    population: [athletes]
+
+  - id: issn-female-athlete-2023
+    title: "International society of sports nutrition position stand: nutritional concerns of the female athlete"
+    publisher: International Society of Sports Nutrition (ISSN)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10210857/
+    kind: html
+    tier: 3
+    population: [women, athletes]

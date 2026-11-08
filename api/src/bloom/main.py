@@ -2,14 +2,21 @@ import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from typing import Annotated
+from uuid import UUID
 
+import jwt
 import psycopg
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.responses import JSONResponse
+from openai import AsyncOpenAI
 from psycopg_pool import AsyncConnectionPool, PoolTimeout
 from pydantic import BaseModel
 
+from bloom.auth import User, current_user
+from bloom.coach_api import router as coach_router
 from bloom.food_catalog import load_catalog
+from bloom.llm import make_client
 from bloom.meal_parser import AzureMealParser, FakeMealParser, MealParser
 from bloom.meal_routes import meal_router
 from bloom.settings import Settings
@@ -34,8 +41,17 @@ def default_parser(settings: Settings) -> MealParser:
     return FakeMealParser()
 
 
-def create_app(settings: Settings | None = None, parser: MealParser | None = None) -> FastAPI:
+class Me(BaseModel):
+    id: UUID
+
+
+def create_app(
+    settings: Settings | None = None,
+    llm: AsyncOpenAI | None = None,
+    parser: MealParser | None = None,
+) -> FastAPI:
     settings = settings or Settings()
+    llm = llm or make_client(settings)
     pool = AsyncConnectionPool(
         settings.database_url,
         min_size=1,
@@ -51,8 +67,15 @@ def create_app(settings: Settings | None = None, parser: MealParser | None = Non
             yield
         finally:
             await pool.close()
+            await llm.close()
 
     app = FastAPI(title="Bloom", lifespan=lifespan)
+    app.state.settings = settings
+    app.state.pool = pool
+    app.state.llm = llm
+    app.state.jwks = (
+        jwt.PyJWKClient(settings.auth_jwks_url, timeout=5) if settings.auth_jwks_url else None
+    )
 
     @app.get("/health", response_model=Status)
     async def health() -> Status:
@@ -73,6 +96,12 @@ def create_app(settings: Settings | None = None, parser: MealParser | None = Non
     @app.get("/version", response_model=Version)
     async def version() -> Version:
         return Version(git_commit=settings.git_commit, image_digest=settings.image_digest)
+
+    @app.get("/me", response_model=Me)
+    async def me(user: Annotated[User, Depends(current_user)]) -> Me:
+        return Me(id=user.id)
+
+    app.include_router(coach_router)
 
     if settings.dev_routes:
         catalog = {item.id: item for item in load_catalog()}

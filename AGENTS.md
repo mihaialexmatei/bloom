@@ -18,6 +18,16 @@ coaching. ChatGPT / Claude over MCP is an add-on.
 - Food catalog: `api/src/bloom/data/food_catalog.csv` (≈ 150 generic foods, nutrients from NEVO),
   validated by `api/src/bloom/food_catalog.py` in the tests. Built by `data/food_catalog/`, whose
   README lists the sources.
+- `api/src/bloom/sources.yaml`: the guideline documents in the knowledge base, with tier and
+  population tags. `uv run python -m bloom.ingest` (or `--only <id>`) fetches them, keeps raw
+  snapshots in the gitignored `api/snapshots/`, and embeds the chunks through Ollama
+  (`BLOOM_LLM_BASE_URL`, default `http://127.0.0.1:11434/v1`).
+- `POST /coach/ask` runs the answer pipeline in `api/src/bloom/coach.py` (guard, plan, search,
+  select, answer, checks) and stores a decision trace; `GET /coach/traces/{id}` returns it to its
+  owner only. Prompts and `POLICY_VERSION` live in `prompts.py`.
+- The local chat model is `qwen3:8b-ctx8k` (`BLOOM_CHAT_MODEL`). Ollama's OpenAI endpoint ignores
+  `num_ctx` and cuts prompts above 4096 tokens from the front, so create the alias once:
+  `curl http://127.0.0.1:11434/api/create -d '{"model":"qwen3:8b-ctx8k","from":"qwen3:8b","parameters":{"num_ctx":8192}}'`.
 
 ## Develop
 
@@ -30,6 +40,22 @@ docker compose up -d --build api            # API on http://127.0.0.1:8000
 ```
 
 `/health` is liveness (no database), `/ready` checks the database, `/version` reports the build.
+
+Every other route needs `Authorization: Bearer <token>`: an RS256 token whose issuer and audience match
+`BLOOM_AUTH_ISSUER` and `BLOOM_AUTH_AUDIENCE`, signed by a key from `BLOOM_AUTH_JWKS_URL` (http or https
+only; PyJWT refuses `file://`). Without those three settings every protected route answers 401. Local
+tokens come from a dev issuer (keys in the gitignored `api/.dev-auth/`; only `public/` is served):
+
+```sh
+TOKEN=$(uv run python -m bloom.devtoken alice)     # creates the key pair once; 12 h token for sub "alice"
+uv run python -m http.server 8001 --bind 127.0.0.1 --directory .dev-auth/public &
+BLOOM_AUTH_ISSUER=bloom-dev BLOOM_AUTH_AUDIENCE=bloom-api BLOOM_AUTH_JWKS_URL=http://127.0.0.1:8001/jwks.json uv run uvicorn bloom.main:app
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8000/me
+kill %1                                           # stop the key server
+```
+
+Users are keyed on the token `sub`, which is only unique per issuer. The dev issuer is for local
+databases only; switching or adding a real issuer needs a migration to `unique (issuer, subject)`.
 
 `BLOOM_DEV_ROUTES=true` turns on meal logging (`/meals/parse`, `/meals`) and the test page `/dev/meal`
 for local work only; it stays off everywhere else until sign-in exists. Without `BLOOM_OPENAI_ENDPOINT` a

@@ -4,3 +4,5 @@
 .ruff_cache
 .mypy_cache
 tests
+snapshots
+.dev-auth

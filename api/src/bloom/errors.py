@@ -12,3 +12,11 @@ class CatalogError(BloomError):
 
 class ParserError(BloomError):
     pass
+
+
+class IngestError(BloomError):
+    pass
+
+
+class ModelError(BloomError):
+    pass

@@ -28,13 +28,9 @@ def test_deleting_a_user_deletes_their_traces(db: psycopg.Connection) -> None:
         (trace_id,),
     )
     db.execute("delete from app_user where id = %s", (user_id,))
-    # Other tests leave committed rows behind, so only this user's rows count.
-    assert db.execute("select count(*) from trace where user_id = %s", (user_id,)).fetchone() == (
-        0,
-    )
-    assert db.execute(
-        "select count(*) from trace_step where trace_id = %s", (trace_id,)
-    ).fetchone() == (0,)
+    assert db.execute("select count(*) from trace where id = %s", (trace_id,)).fetchone() == (0,)
+    steps = db.execute("select count(*) from trace_step where trace_id = %s", (trace_id,))
+    assert steps.fetchone() == (0,)
 
 
 def test_unknown_trace_kind_is_rejected(db: psycopg.Connection) -> None:

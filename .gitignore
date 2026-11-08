@@ -12,5 +12,7 @@ dist/
 .pytest_cache/
 .ruff_cache/
 .verification/
+snapshots/
+.dev-auth/
 
 .superpowers/
