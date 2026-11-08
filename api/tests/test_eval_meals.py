@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 
-from bloom.eval_meals import Case, load_cases, main, run, score_case
+from bloom.eval_meals import DEV_SET, Case, load_cases, main, run, score_case
 from bloom.food_catalog import load_catalog
 from bloom.meal_card import MealCard, ParsedFood, ParsedMeal, build_card
 from bloom.meal_parser import FakeMealParser
@@ -20,6 +20,16 @@ def test_the_test_set_is_valid() -> None:
     assert len({case.text for case in cases}) == 50
     assert {case.lang for case in cases} == {"en", "nl"}
     for case in cases:
+        for slot in case.foods:
+            assert all(food_id in CATALOG for food_id in slot.split("|")), (case.text, slot)
+
+
+def test_the_dev_set_is_valid_and_separate() -> None:
+    dev = load_cases(DEV_SET)
+    assert len(dev) >= 10
+    # Prompt changes are tried on the dev set only, so the test set stays an honest score.
+    assert not {case.text for case in dev} & {case.text for case in load_cases()}
+    for case in dev:
         for slot in case.foods:
             assert all(food_id in CATALOG for food_id in slot.split("|")), (case.text, slot)
 

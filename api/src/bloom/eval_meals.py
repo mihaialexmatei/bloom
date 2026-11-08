@@ -26,6 +26,8 @@ from bloom.settings import Settings
 
 EVALS = Path(__file__).resolve().parents[2] / "evals"
 TEST_SET = EVALS / "meals_v1.yaml"
+# For trying prompt changes. Its runs are printed, not saved.
+DEV_SET = EVALS / "meals_dev.yaml"
 RESULTS = EVALS / "results"
 # Said grams count as right within 5 %, so 200 g read as 199 g still passes.
 GRAMS_TOLERANCE = 0.05
@@ -194,6 +196,7 @@ def estimate_eur(settings: Settings, cases: Sequence[Case], catalog: Sequence[Fo
 def main(argv: Sequence[str] | None = None) -> int:
     parser_arg = argparse.ArgumentParser(description=__doc__)
     parser_arg.add_argument("--parser", choices=["fake", "model"], default="fake")
+    parser_arg.add_argument("--set", choices=["test", "dev"], default="test")
     parser_arg.add_argument("--only", type=int, help="run only the first N cases")
     parser_arg.add_argument(
         "--approved", action="store_true", help="the cost estimate was approved (paid models)"
@@ -201,7 +204,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser_arg.parse_args(argv)
     settings = Settings()
     catalog = {item.id: item for item in load_catalog()}
-    cases = load_cases()[: args.only]
+    test_set = DEV_SET if args.set == "dev" else TEST_SET
+    cases = load_cases(test_set)[: args.only]
     kind: Literal["fake", "model"] = args.parser
     if kind == "model" and settings.llm_provider == "azure" and not args.approved:
         estimate = estimate_eur(settings, cases, list(catalog.values()))
@@ -218,7 +222,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     started_at = datetime.now(UTC)
     scored = asyncio.run(run(parser, cases, catalog))
     result = Run(
-        test_set=TEST_SET.name,
+        test_set=test_set.name,
         parser=kind,
         model=model,
         git_commit=settings.git_commit,
@@ -226,9 +230,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         summary=scored.summary,
         cases=scored.cases,
     )
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    name = f"{started_at:%Y%m%d-%H%M%S}-{model.replace(':', '_').replace('/', '_')}.json"
-    (RESULTS / name).write_text(result.model_dump_json(indent=2) + "\n", encoding="utf-8")
     print(json.dumps(scored.summary.model_dump(), indent=2))
     for score in scored.cases:
         if not score.exact:
@@ -236,7 +237,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f", unknown {score.unknown_kept}/{score.unknown_expected}", end="")
             print(f", amounts {score.amounts_ok}/{score.amounts_checked}", end="")
             print(f" ({score.error})" if score.error else "")
-    print(f"saved {RESULTS / name}")
+    if test_set == TEST_SET:
+        RESULTS.mkdir(parents=True, exist_ok=True)
+        name = f"{started_at:%Y%m%d-%H%M%S}-{model.replace(':', '_').replace('/', '_')}.json"
+        (RESULTS / name).write_text(result.model_dump_json(indent=2) + "\n", encoding="utf-8")
+        print(f"saved {RESULTS / name}")
     return 0
 
 
