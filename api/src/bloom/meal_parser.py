@@ -17,9 +17,14 @@ PROMPT = """You read what a student says they ate and list each food they mentio
 For each food:
 - words: the student's own words for that food, copied exactly.
 - catalog_id: the id of the best matching food from the catalog below, or null if none fits.
+  Match by meaning, not spelling: "ground beef" is minced_beef, "coke" is soft_drink,
+  "veggies" or "groenten" is mixed_vegetables.
 - grams, size (small, normal or big) and count: only if the student said an amount. Otherwise null.
+A dish made of catalog foods becomes one entry per main ingredient, each with the dish's words:
+"spaghetti bolognese" is pasta, minced_beef and tomato_passata.
+A food or dish with no catalog match still gets an entry, with catalog_id null: never drop it.
 Never give nutrition: no calories, protein or other numbers beyond the amounts the student said.
-Ignore anything that is not a food. If no food is mentioned, return an empty list.
+Leave out only words that are not food at all. If no food is mentioned, return an empty list.
 
 Catalog (id: English name / Dutch name):
 {catalog}"""

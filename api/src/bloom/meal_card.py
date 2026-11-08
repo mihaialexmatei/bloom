@@ -137,7 +137,8 @@ def build_card(parsed: ParsedMeal, catalog: Mapping[str, FoodItem], lang: Lang) 
                 portion_g=item.portion_g,
             )
         )
-    title = ", ".join(food.words for food in parsed.foods)
+    # A dish split into ingredients repeats its words, but the title names it once.
+    title = ", ".join(dict.fromkeys(food.words for food in parsed.foods))
     line = gentle_line(known, lang)
     return MealCard(
         title=title[:1].upper() + title[1:],
