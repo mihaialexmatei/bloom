@@ -1,0 +1,61 @@
+"""Save the decision trace of a meal log, in the same step shape as the coach's answer traces."""
+
+from typing import Any, Literal
+from uuid import UUID
+
+import psycopg
+from psycopg.types.json import Jsonb
+from pydantic import BaseModel
+
+from bloom.coach import Usage
+from bloom.settings import Settings
+from bloom.traces import release_id
+
+POLICY_VERSION = "meal-parse-v1"
+
+LogStepName = Literal["parse", "match", "amounts", "line"]
+
+
+class LogStep(BaseModel):
+    name: LogStepName
+    summary: str
+    # Catalog ids and numbers only, never the user's words (decision D20).
+    detail: dict[str, Any]
+    duration_ms: int = 0
+    usage: Usage | None = None
+
+
+async def save_log_trace(
+    conn: psycopg.AsyncConnection, user_id: UUID, settings: Settings, steps: list[LogStep]
+) -> UUID:
+    async with conn.transaction():
+        release = await release_id(conn, settings)
+        cursor = await conn.execute(
+            "insert into trace (user_id, release_id, kind, policy_version)"
+            " values (%s, %s, 'log', %s) returning id",
+            (user_id, release, POLICY_VERSION),
+        )
+        row = await cursor.fetchone()
+        if row is None:
+            raise RuntimeError("insert returned no row")
+        trace_id: UUID = row[0]
+        async with conn.cursor() as insert:
+            await insert.executemany(
+                "insert into trace_step (trace_id, seq, step, output, model, tokens_in,"
+                " tokens_out, cost_eur, duration_ms) values (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                [
+                    (
+                        trace_id,
+                        seq,
+                        step.name,
+                        Jsonb({"summary": step.summary, "detail": step.detail}),
+                        step.usage.model if step.usage else None,
+                        step.usage.tokens_in if step.usage else None,
+                        step.usage.tokens_out if step.usage else None,
+                        step.usage.cost_eur if step.usage else None,
+                        step.duration_ms,
+                    )
+                    for seq, step in enumerate(steps)
+                ],
+            )
+    return trace_id

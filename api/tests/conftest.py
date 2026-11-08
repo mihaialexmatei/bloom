@@ -36,6 +36,7 @@ def claims(**changes: Any) -> dict[str, Any]:
 def sign(payload: dict[str, Any], key: Any = KEY, algorithm: str = "RS256", kid: str = KID) -> str:
     return jwt.encode(payload, key, algorithm=algorithm, headers={"kid": kid})
 
+
 if sys.platform == "win32":
     # psycopg's async connections can't run on Windows' default event loop.
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())

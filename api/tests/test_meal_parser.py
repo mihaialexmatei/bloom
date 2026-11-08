@@ -1,21 +1,15 @@
 import asyncio
-from types import SimpleNamespace
-from typing import Any, cast
+import json
+from typing import Any
 
 import httpx2
-import openai
 import pytest
-from azure.core.exceptions import AzureError
+from openai import AsyncOpenAI
 
-from bloom.errors import ParserError
+from bloom.errors import ModelError
 from bloom.food_catalog import load_catalog
-from bloom.meal_parser import (
-    AzureMealParser,
-    FakeMealParser,
-    _ModelFood,
-    _ModelMeal,
-    build_messages,
-)
+from bloom.meal_parser import FakeMealParser, LlmMealParser, system_prompt
+from bloom.settings import Settings
 
 CATALOG = load_catalog()
 
@@ -25,6 +19,7 @@ def test_fake_parser_splits_and_matches() -> None:
     foods = result.meal.foods
     assert [food.catalog_id for food in foods] == ["pasta", "chicken_breast", "yoghurt"]
     assert [food.words for food in foods] == ["pasta", "chicken", "yoghurt"]
+    assert result.usage is None
 
 
 def test_fake_parser_leaves_unknown_food_unmatched() -> None:
@@ -34,51 +29,51 @@ def test_fake_parser_leaves_unknown_food_unmatched() -> None:
 
 
 def test_prompt_lists_every_catalog_id() -> None:
-    system = build_messages("pasta", CATALOG)[0].get("content")
-    assert isinstance(system, str)
+    system = system_prompt(CATALOG)
     assert all(item.id in system for item in CATALOG)
     assert "never give nutrition" in system.lower()
 
 
-def stub_parser(answer: Any) -> AzureMealParser:
-    async def parse(**_: Any) -> Any:
-        if isinstance(answer, Exception):
-            raise answer
-        return answer
+# A fake OpenAI-compatible server that answers every chat call with the same JSON.
+def model_parser(answer: dict[str, Any] | None, requests: list[dict[str, Any]]) -> LlmMealParser:
+    def respond(request: httpx2.Request) -> httpx2.Response:
+        requests.append(json.loads(request.content))
+        if answer is None:
+            return httpx2.Response(500, json={"error": {"message": "model crashed"}})
+        message = {"role": "assistant", "content": json.dumps(answer)}
+        return httpx2.Response(
+            200,
+            json={
+                "id": "fake",
+                "object": "chat.completion",
+                "created": 0,
+                "model": "fake-chat",
+                "choices": [{"index": 0, "finish_reason": "stop", "message": message}],
+                "usage": {"prompt_tokens": 1000, "completion_tokens": 100, "total_tokens": 1100},
+            },
+        )
 
-    parser = AzureMealParser("https://example.invalid", "gpt-4.1-mini", "2024-10-21")
-    parser._client = cast(
-        Any, SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(parse=parse)))
-    )
-    return parser
-
-
-def completion(parsed: _ModelMeal | None) -> SimpleNamespace:
-    return SimpleNamespace(
-        choices=[SimpleNamespace(message=SimpleNamespace(parsed=parsed))],
-        usage=SimpleNamespace(prompt_tokens=1000, completion_tokens=100),
-        model="gpt-4.1-mini",
-    )
-
-
-@pytest.mark.parametrize(
-    "answer",
-    [
-        openai.APITimeoutError(request=httpx2.Request("POST", "https://example.invalid")),
-        AzureError("no credential"),
-        completion(None),
-    ],
-    ids=["timeout", "credential", "refusal"],
-)
-def test_azure_parser_failures_become_parser_errors(answer: Any) -> None:
-    with pytest.raises(ParserError):
-        asyncio.run(stub_parser(answer).parse("pasta", CATALOG))
+    http = httpx2.AsyncClient(transport=httpx2.MockTransport(respond))
+    llm = AsyncOpenAI(base_url="http://llm.test/v1", api_key="x", http_client=http, max_retries=0)
+    return LlmMealParser(llm, Settings(llm_provider="azure", chat_model="gpt-4.1-mini"))
 
 
-def test_azure_parser_drops_impossible_amounts() -> None:
-    food = _ModelFood(words="pasta", catalog_id="pasta", grams=0, size=None, count=0)
-    result = asyncio.run(stub_parser(completion(_ModelMeal(foods=[food]))).parse("pasta", CATALOG))
+def test_model_parser_reads_foods_and_counts_the_cost() -> None:
+    requests: list[dict[str, Any]] = []
+    pasta = {"words": "pasta", "catalog_id": "pasta", "grams": 0, "size": None, "count": 0}
+    answer = {"foods": [pasta]}
+    result = asyncio.run(model_parser(answer, requests).parse("pasta", CATALOG))
     [parsed] = result.meal.foods
+    # An impossible amount is dropped, so the card falls back to the normal portion.
     assert (parsed.catalog_id, parsed.grams, parsed.count) == ("pasta", None, None)
-    assert result.tokens_in == 1000
-    assert result.cost_eur > 0
+    assert result.usage is not None
+    assert (result.usage.model, result.usage.tokens_in) == ("gpt-4.1-mini", 1000)
+    assert result.usage.cost_eur > 0
+    [request] = requests
+    assert request["messages"][-1] == {"role": "user", "content": "pasta"}
+    assert request["response_format"]["json_schema"]["name"] == "MealFoods"
+
+
+def test_model_failure_is_a_model_error() -> None:
+    with pytest.raises(ModelError):
+        asyncio.run(model_parser(None, []).parse("pasta", CATALOG))

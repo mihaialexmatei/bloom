@@ -5,21 +5,13 @@ import time
 from collections.abc import Sequence
 from typing import Protocol
 
-import openai
-from azure.core.exceptions import AzureError
-from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
-from openai.types.chat import ChatCompletionMessageParam
-from pydantic import BaseModel, ValidationError
+from openai import AsyncOpenAI
+from pydantic import BaseModel
 
-from bloom.errors import ParserError
+from bloom.coach import Usage, call_model
 from bloom.food_catalog import FoodItem
 from bloom.meal_card import ParsedFood, ParsedMeal, SizeWord
-
-# GPT-4.1 mini, Data Zone standard (EU), per million tokens. Listed in USD by azurespeed.com on
-# 3 Nov 2026 ($0.44 in, $1.76 out); the EUR price is close but unverified. Check the Azure pricing
-# calculator in euros before relying on these for a cost estimate.
-PRICE_EUR_PER_MILLION_IN = 0.44
-PRICE_EUR_PER_MILLION_OUT = 1.76
+from bloom.settings import Settings
 
 PROMPT = """You read what a student says they ate and list each food they mention.
 For each food:
@@ -35,28 +27,23 @@ Catalog (id: English name / Dutch name):
 
 class ParseResult(BaseModel):
     meal: ParsedMeal
-    model: str
-    tokens_in: int
-    tokens_out: int
-    cost_eur: float
+    # None when no model ran (the fake parser).
+    usage: Usage | None
     duration_ms: int
 
 
 class MealParser(Protocol):
     async def parse(self, text: str, catalog: Sequence[FoodItem]) -> ParseResult:
-        """Raises ParserError when the model can't be reached or answers badly."""
+        """Raises ModelError when the model can't be reached or answers badly."""
         ...
 
 
-def build_messages(text: str, catalog: Sequence[FoodItem]) -> list[ChatCompletionMessageParam]:
+def system_prompt(catalog: Sequence[FoodItem]) -> str:
     lines = "\n".join(f"{item.id}: {item.name_en} / {item.name_nl}" for item in catalog)
-    return [
-        {"role": "system", "content": PROMPT.format(catalog=lines)},
-        {"role": "user", "content": text},
-    ]
+    return PROMPT.format(catalog=lines)
 
 
-class _ModelFood(BaseModel):
+class MealFood(BaseModel):
     # Plain fields only: strict structured outputs reject range limits. ParsedMeal checks them.
     words: str
     catalog_id: str | None
@@ -65,11 +52,11 @@ class _ModelFood(BaseModel):
     count: int | None
 
 
-class _ModelMeal(BaseModel):
-    foods: list[_ModelFood]
+class MealFoods(BaseModel):
+    foods: list[MealFood]
 
 
-def _checked(food: _ModelFood) -> ParsedFood:
+def _checked(food: MealFood) -> ParsedFood:
     """An impossible amount (0 g, 0 pieces) is dropped, so the normal portion is used instead."""
     return ParsedFood(
         words=food.words,
@@ -80,45 +67,22 @@ def _checked(food: _ModelFood) -> ParsedFood:
     )
 
 
-class AzureMealParser:
-    def __init__(self, endpoint: str, deployment: str, api_version: str) -> None:
-        token_provider = get_bearer_token_provider(
-            DefaultAzureCredential(), "https://cognitiveservices.azure.com/.default"
-        )
-        self._client = openai.AsyncAzureOpenAI(
-            azure_endpoint=endpoint,
-            azure_ad_token_provider=token_provider,
-            api_version=api_version,
-        )
-        self._deployment = deployment
+class LlmMealParser:
+    """Reads the meal with the shared chat model: Ollama locally, Azure OpenAI when deployed."""
+
+    def __init__(self, llm: AsyncOpenAI, settings: Settings) -> None:
+        self._llm = llm
+        self._settings = settings
 
     async def parse(self, text: str, catalog: Sequence[FoodItem]) -> ParseResult:
-        start = time.perf_counter()
-        try:
-            completion = await self._client.chat.completions.parse(
-                model=self._deployment,
-                messages=build_messages(text, catalog),
-                response_format=_ModelMeal,
-                temperature=0,
-                timeout=15,
-            )
-            parsed = completion.choices[0].message.parsed
-            if parsed is None:
-                raise ParserError("the model refused or gave no answer")
-            meal = ParsedMeal(foods=[_checked(food) for food in parsed.foods])
-        except (openai.OpenAIError, AzureError, ValidationError, TimeoutError) as e:
-            raise ParserError(str(e)) from e
-        usage = completion.usage
-        tokens_in = usage.prompt_tokens if usage else 0
-        tokens_out = usage.completion_tokens if usage else 0
+        started = time.perf_counter()
+        foods, usage = await call_model(
+            self._llm, self._settings, "meal_parse", system_prompt(catalog), text, MealFoods
+        )
         return ParseResult(
-            meal=meal,
-            model=completion.model,
-            tokens_in=tokens_in,
-            tokens_out=tokens_out,
-            cost_eur=(tokens_in * PRICE_EUR_PER_MILLION_IN + tokens_out * PRICE_EUR_PER_MILLION_OUT)
-            / 1_000_000,
-            duration_ms=round((time.perf_counter() - start) * 1000),
+            meal=ParsedMeal(foods=[_checked(food) for food in foods.foods]),
+            usage=usage,
+            duration_ms=round((time.perf_counter() - started) * 1000),
         )
 
 
@@ -135,14 +99,7 @@ class FakeMealParser:
             words = ARTICLES.sub("", part.strip())
             if words:
                 foods.append(ParsedFood(words=words, catalog_id=_match(words.lower(), catalog)))
-        return ParseResult(
-            meal=ParsedMeal(foods=foods),
-            model="fake",
-            tokens_in=0,
-            tokens_out=0,
-            cost_eur=0,
-            duration_ms=0,
-        )
+        return ParseResult(meal=ParsedMeal(foods=foods), usage=None, duration_ms=0)
 
 
 def _match(words: str, catalog: Sequence[FoodItem]) -> str | None:

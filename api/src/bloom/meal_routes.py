@@ -1,26 +1,29 @@
 """Log a meal from a sentence: parse it into a card, then save what the user confirms."""
 
+import logging
 from collections.abc import Mapping
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from psycopg.types.json import Jsonb
-from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, Field
 
-from bloom.errors import ParserError
+from bloom.auth import User, current_user
+from bloom.errors import ModelError
 from bloom.food_catalog import FoodItem
 from bloom.meal_card import AmountSource, Lang, MealCard, build_card, nutrition
-from bloom.meal_parser import MealParser
-from bloom.settings import Settings
-from bloom.traces import TraceStep, ensure_release, write_trace
+from bloom.meal_parser import MealParser, ParseResult
+from bloom.meal_trace import LogStep, save_log_trace
 
-DEV_SUBJECT = "dev-local"
-POLICY_VERSION = "meal-parse-v1"
+log = logging.getLogger(__name__)
+router = APIRouter()
+# Only included with BLOOM_DEV_ROUTES: a plain page to try the routes by hand.
+dev_router = APIRouter()
+
 NAME_MAX = 60
 DEV_PAGE = Path(__file__).parent / "static" / "dev_meal.html"
 
@@ -98,125 +101,118 @@ def stored_item(item: ConfirmItem, catalog: Mapping[str, FoodItem]) -> StoredIte
     )
 
 
-def meal_router(
-    settings: Settings,
-    pool: AsyncConnectionPool[Any],
-    parser: MealParser,
-    catalog: Mapping[str, FoodItem],
-) -> APIRouter:
-    router = APIRouter()
-    foods = list(catalog.values())
-    ids: dict[str, UUID] = {}
+def plural(count: int, word: str) -> str:
+    return f"{count} {word}" if count == 1 else f"{count} {word}s"
 
-    async def dev_user_and_release() -> tuple[UUID, UUID]:
-        # Looked up on first use, not at startup, so /health never needs the database. Its own
-        # transaction commits before the ids are cached, so a request that fails later can't
-        # roll back rows the cache still points at.
-        if not ids:
-            async with pool.connection() as conn:
-                cur = await conn.execute(
-                    "insert into app_user (entra_subject) values (%s)"
-                    " on conflict (entra_subject) do update"
-                    " set entra_subject = excluded.entra_subject returning id",
-                    (DEV_SUBJECT,),
-                )
-                row = await cur.fetchone()
-                assert row is not None
-                release_id = await ensure_release(conn, settings.git_commit, settings.image_digest)
-            ids["user"], ids["release"] = row[0], release_id
-        return ids["user"], ids["release"]
 
-    @router.post("/meals/parse", response_model=ParseResponse)
-    async def parse_meal(request: ParseRequest) -> ParseResponse:
-        try:
-            result = await parser.parse(request.text, foods)
-        except ParserError as e:
-            raise HTTPException(503, "parser_unavailable") from e
-        card = build_card(result.meal, catalog, request.lang)
-        # Steps keep catalog ids and numbers only, never the user's words (decision D20).
-        steps = [
-            TraceStep(
-                step="parse",
-                output={
-                    "foods": [
-                        {
-                            "catalog_id": food.catalog_id if food.catalog_id in catalog else None,
-                            "amount_given": any(
-                                value is not None for value in (food.grams, food.size, food.count)
-                            ),
-                        }
-                        for food in result.meal.foods
-                    ]
-                },
-                model=result.model,
-                tokens_in=result.tokens_in,
-                tokens_out=result.tokens_out,
-                cost_eur=result.cost_eur,
-                duration_ms=result.duration_ms,
-            ),
-            TraceStep(
-                step="match",
-                output={
-                    "matched": [item.catalog_id for item in card.items if item.catalog_id],
-                    "unknown": sum(item.catalog_id is None for item in card.items),
-                },
-            ),
-            TraceStep(
-                step="amounts",
-                output={
-                    "items": [
-                        {
-                            "catalog_id": item.catalog_id,
-                            "grams": item.grams,
-                            "amount_source": item.amount_source,
-                        }
-                        for item in card.items
-                        if item.catalog_id
-                    ]
-                },
-            ),
-            TraceStep(step="line", output={"rule": card.line_rule}),
-        ]
-        user_id, release_id = await dev_user_and_release()
-        async with pool.connection() as conn:
-            trace_id = await write_trace(
-                conn,
-                user_id=user_id,
-                release_id=release_id,
-                kind="log",
-                policy_version=POLICY_VERSION,
-                steps=steps,
-            )
-        return ParseResponse(card=card, trace_id=trace_id)
+def log_steps(
+    result: ParseResult, card: MealCard, catalog: Mapping[str, FoodItem]
+) -> list[LogStep]:
+    foods = result.meal.foods
+    known = [item for item in card.items if item.catalog_id]
+    unknown = len(card.items) - len(known)
+    said = sum(item.amount_source == "said" for item in known)
+    matched = f"Matched {plural(len(known), 'food')}" + (f", {unknown} unknown" if unknown else "")
+    return [
+        LogStep(
+            name="parse",
+            summary=f"Read {plural(len(foods), 'food')}",
+            detail={
+                "foods": [
+                    {
+                        "catalog_id": food.catalog_id if food.catalog_id in catalog else None,
+                        "amount_given": any(
+                            value is not None for value in (food.grams, food.size, food.count)
+                        ),
+                    }
+                    for food in foods
+                ]
+            },
+            duration_ms=result.duration_ms,
+            usage=result.usage,
+        ),
+        LogStep(
+            name="match",
+            summary=matched,
+            detail={"matched": [item.catalog_id for item in known], "unknown": unknown},
+        ),
+        LogStep(
+            name="amounts",
+            summary=f"{said} said, {len(known) - said} assumed",
+            detail={
+                "items": [
+                    {
+                        "catalog_id": item.catalog_id,
+                        "grams": item.grams,
+                        "amount_source": item.amount_source,
+                    }
+                    for item in known
+                ]
+            },
+        ),
+        LogStep(
+            name="line",
+            summary=f"Line: {card.line_rule}" if card.line_rule else "No line",
+            detail={"rule": card.line_rule},
+        ),
+    ]
 
-    @router.post("/meals", response_model=ConfirmResponse, status_code=201)
-    async def confirm_meal(request: ConfirmRequest) -> ConfirmResponse:
-        payload = MealPayload(items=[stored_item(item, catalog) for item in request.items])
-        user_id, _ = await dev_user_and_release()
-        async with pool.connection() as conn:
-            trace_id = request.trace_id
-            if trace_id is not None:
-                cur = await conn.execute(
-                    "select 1 from trace where id = %s and user_id = %s", (trace_id, user_id)
-                )
-                if await cur.fetchone() is None:
-                    raise HTTPException(422, "unknown trace_id")
+
+@router.post(
+    "/meals/parse",
+    response_model=ParseResponse,
+    responses={503: {"description": "Model unavailable"}},
+)
+async def parse_meal(
+    body: ParseRequest, request: Request, user: Annotated[User, Depends(current_user)]
+) -> ParseResponse:
+    state = request.app.state
+    catalog: Mapping[str, FoodItem] = state.catalog
+    parser: MealParser = state.meal_parser
+    try:
+        result = await parser.parse(body.text, list(catalog.values()))
+    except ModelError as error:
+        # The message names the error type, never the user's words.
+        log.warning("meal parse failed: %s", error)
+        raise HTTPException(503, "Bloom can't read that meal right now") from None
+    card = build_card(result.meal, catalog, body.lang)
+    async with state.pool.connection() as conn:
+        trace_id = await save_log_trace(
+            conn, user.id, state.settings, log_steps(result, card, catalog)
+        )
+    return ParseResponse(card=card, trace_id=trace_id)
+
+
+@router.post("/meals", response_model=ConfirmResponse, status_code=201)
+async def confirm_meal(
+    body: ConfirmRequest, request: Request, user: Annotated[User, Depends(current_user)]
+) -> ConfirmResponse:
+    state = request.app.state
+    payload = MealPayload(items=[stored_item(item, state.catalog) for item in body.items])
+    async with state.pool.connection() as conn:
+        if body.trace_id is not None:
+            # Someone else's trace looks exactly like a missing one.
             cur = await conn.execute(
-                "insert into log_entry (user_id, kind, occurred_at, payload, trace_id)"
-                " values (%s, 'meal', %s, %s, %s) returning id",
-                (
-                    user_id,
-                    request.occurred_at or datetime.now(UTC),
-                    Jsonb(payload.model_dump()),
-                    trace_id,
-                ),
+                "select 1 from trace where id = %s and user_id = %s", (body.trace_id, user.id)
             )
-            row = await cur.fetchone()
-            assert row is not None
-        return ConfirmResponse(id=row[0], items=payload.items)
+            if await cur.fetchone() is None:
+                raise HTTPException(422, "unknown trace_id")
+        cur = await conn.execute(
+            "insert into log_entry (user_id, kind, occurred_at, payload, trace_id)"
+            " values (%s, 'meal', %s, %s, %s) returning id",
+            (
+                user.id,
+                body.occurred_at or datetime.now(UTC),
+                Jsonb(payload.model_dump()),
+                body.trace_id,
+            ),
+        )
+        row = await cur.fetchone()
+    if row is None:
+        raise RuntimeError("insert returned no row")
+    return ConfirmResponse(id=row[0], items=payload.items)
 
-    @router.get("/dev/meal", response_class=HTMLResponse)
-    async def dev_page() -> str:
-        return DEV_PAGE.read_text(encoding="utf-8")
 
-    return router
+@dev_router.get("/dev/meal", response_class=HTMLResponse)
+async def dev_page() -> str:
+    return DEV_PAGE.read_text(encoding="utf-8")

@@ -8,6 +8,7 @@
 <body>
 <h1>Log a meal (dev)</h1>
 <form id="form">
+  <label>Dev token <input id="token" size="40" placeholder="uv run python -m bloom.devtoken ada"></label><br>
   <textarea id="text" rows="2" cols="50" placeholder="pasta with chicken and a yoghurt"></textarea><br>
   <select id="lang"><option value="en">English</option><option value="nl">Nederlands</option></select>
   <button>Read my meal</button>
@@ -28,6 +29,10 @@ const SIZES = { small: 0.5, normal: 1, big: 1.5 };
 let state = null;
 
 const $ = (id) => document.getElementById(id);
+const headers = () => ({
+  "Content-Type": "application/json",
+  Authorization: `Bearer ${$("token").value.trim()}`,
+});
 const el = (tag, text) => {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -39,7 +44,7 @@ $("form").addEventListener("submit", async (event) => {
   $("message").textContent = "";
   const response = await fetch("/meals/parse", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: headers(),
     body: JSON.stringify({ text: $("text").value, lang: $("lang").value }),
   });
   if (!response.ok) return showError(response);
@@ -109,7 +114,7 @@ $("save").addEventListener("click", async () => {
   }));
   const response = await fetch("/meals", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: headers(),
     body: JSON.stringify({ items, trace_id: state.traceId }),
   });
   if (!response.ok) return showError(response);
@@ -120,6 +125,10 @@ $("save").addEventListener("click", async () => {
 });
 
 async function showError(response) {
+  if (response.status === 401) {
+    $("message").textContent = "Paste a dev token first (see AGENTS.md).";
+    return;
+  }
   if (response.status === 503) {
     $("message").textContent = "Bloom can't read that right now, try again in a moment.";
     return;

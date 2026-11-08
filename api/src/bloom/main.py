@@ -17,8 +17,9 @@ from bloom.auth import User, current_user
 from bloom.coach_api import router as coach_router
 from bloom.food_catalog import load_catalog
 from bloom.llm import make_client
-from bloom.meal_parser import AzureMealParser, FakeMealParser, MealParser
-from bloom.meal_routes import meal_router
+from bloom.meal_parser import FakeMealParser, LlmMealParser, MealParser
+from bloom.meal_routes import dev_router
+from bloom.meal_routes import router as meal_router
 from bloom.settings import Settings
 
 log = logging.getLogger(__name__)
@@ -33,14 +34,6 @@ class Version(BaseModel):
     image_digest: str | None
 
 
-def default_parser(settings: Settings) -> MealParser:
-    if settings.openai_endpoint:
-        return AzureMealParser(
-            settings.openai_endpoint, settings.openai_deployment, settings.openai_api_version
-        )
-    return FakeMealParser()
-
-
 class Me(BaseModel):
     id: UUID
 
@@ -48,7 +41,7 @@ class Me(BaseModel):
 def create_app(
     settings: Settings | None = None,
     llm: AsyncOpenAI | None = None,
-    parser: MealParser | None = None,
+    meal_parser: MealParser | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
     llm = llm or make_client(settings)
@@ -73,6 +66,10 @@ def create_app(
     app.state.settings = settings
     app.state.pool = pool
     app.state.llm = llm
+    app.state.catalog = {item.id: item for item in load_catalog()}
+    app.state.meal_parser = meal_parser or (
+        LlmMealParser(llm, settings) if settings.meal_parser == "model" else FakeMealParser()
+    )
     app.state.jwks = (
         jwt.PyJWKClient(settings.auth_jwks_url, timeout=5) if settings.auth_jwks_url else None
     )
@@ -102,10 +99,9 @@ def create_app(
         return Me(id=user.id)
 
     app.include_router(coach_router)
-
+    app.include_router(meal_router)
     if settings.dev_routes:
-        catalog = {item.id: item for item in load_catalog()}
-        app.include_router(meal_router(settings, pool, parser or default_parser(settings), catalog))
+        app.include_router(dev_router)
 
     return app
 

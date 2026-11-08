@@ -10,10 +10,6 @@ class CatalogError(BloomError):
     pass
 
 
-class ParserError(BloomError):
-    pass
-
-
 class IngestError(BloomError):
     pass
 

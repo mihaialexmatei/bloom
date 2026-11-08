@@ -3,9 +3,10 @@ from typing import Any
 from uuid import uuid4
 
 import psycopg
+from conftest import AUDIENCE, ISSUER, claims, sign
 from fastapi.testclient import TestClient
 
-from bloom.errors import ParserError
+from bloom.errors import ModelError
 from bloom.food_catalog import FoodItem
 from bloom.main import create_app
 from bloom.meal_parser import FakeMealParser, MealParser, ParseResult
@@ -16,13 +17,28 @@ MEAL = "pasta with chicken and a yoghurt"
 
 class BrokenParser:
     async def parse(self, text: str, catalog: Sequence[FoodItem]) -> ParseResult:
-        raise ParserError("model unreachable")
+        raise ModelError("meal_parse: APIConnectionError")
 
 
-def client(database_url: str, parser: MealParser | None = None, **settings: Any) -> TestClient:
-    settings.setdefault("dev_routes", True)
-    app = create_app(Settings(database_url=database_url, **settings), parser or FakeMealParser())
+def client(
+    database_url: str, jwks_url: str, parser: MealParser | None = None, **settings: Any
+) -> TestClient:
+    settings = {"dev_routes": True} | settings
+    app = create_app(
+        Settings(
+            database_url=database_url,
+            auth_issuer=ISSUER,
+            auth_audience=AUDIENCE,
+            auth_jwks_url=jwks_url,
+            **settings,
+        ),
+        meal_parser=parser or FakeMealParser(),
+    )
     return TestClient(app)
+
+
+def auth(subject: str | None = None) -> dict[str, str]:
+    return {"Authorization": f"Bearer {sign(claims(sub=subject or str(uuid4())))}"}
 
 
 def one(database_url: str, sql: str, params: Sequence[Any] = ()) -> Any:
@@ -32,55 +48,58 @@ def one(database_url: str, sql: str, params: Sequence[Any] = ()) -> Any:
     return row[0]
 
 
-def test_meal_routes_are_off_by_default(database_url: str) -> None:
-    with client(database_url, dev_routes=False) as c:
-        assert c.post("/meals/parse", json={"text": MEAL}).status_code == 404
+def test_meal_routes_need_a_token(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        assert c.post("/meals/parse", json={"text": MEAL}).status_code == 401
+        item = {"catalog_id": "pasta", "grams": 80, "amount_source": "assumed"}
+        assert c.post("/meals", json={"items": [item]}).status_code == 401
 
 
-def test_parse_returns_a_card_and_a_trace(database_url: str) -> None:
-    with client(database_url) as c:
-        response = c.post("/meals/parse", json={"text": MEAL})
+def test_parse_returns_a_card_and_a_trace(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        response = c.post("/meals/parse", json={"text": MEAL}, headers=auth())
     assert response.status_code == 200
     body = response.json()
     assert len(body["card"]["items"]) == 3
     trace_id = body["trace_id"]
     assert one(database_url, "select kind from trace where id = %s", (trace_id,)) == "log"
-    outputs = one(
-        database_url,
-        "select string_agg(output::text, ' ') from trace_step where trace_id = %s",
-        (trace_id,),
-    )
-    assert (
-        one(database_url, "select count(*) from trace_step where trace_id = %s", (trace_id,)) == 4
-    )
+    with psycopg.connect(database_url) as conn:
+        rows = conn.execute(
+            "select step, output from trace_step where trace_id = %s order by seq", (trace_id,)
+        ).fetchall()
+    assert [step for step, _ in rows] == ["parse", "match", "amounts", "line"]
+    # Same shape as the coach's steps, so one trace panel can show both.
+    assert all(set(output) == {"summary", "detail"} for _, output in rows)
+    assert rows[1][1]["summary"] == "Matched 3 foods"
+    outputs = " ".join(str(output) for _, output in rows)
     assert "with" not in outputs
-    assert '"chicken"' not in outputs
+    assert "'chicken'" not in outputs
 
 
-def test_parse_without_food_gives_an_empty_card(database_url: str) -> None:
-    with client(database_url) as c:
-        card = c.post("/meals/parse", json={"text": "hello there"}).json()["card"]
+def test_parse_without_food_gives_an_empty_card(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        card = c.post("/meals/parse", json={"text": "hello there"}, headers=auth()).json()["card"]
     assert card["items"] == [] or all(item["catalog_id"] is None for item in card["items"])
     assert card["line"] is None
 
 
-def test_parser_failure_is_503_and_saves_nothing(database_url: str) -> None:
+def test_parser_failure_is_503_and_saves_nothing(database_url: str, jwks_url: str) -> None:
     before = one(database_url, "select count(*) from trace")
-    with client(database_url, BrokenParser()) as c:
-        response = c.post("/meals/parse", json={"text": MEAL})
+    with client(database_url, jwks_url, BrokenParser()) as c:
+        response = c.post("/meals/parse", json={"text": MEAL}, headers=auth())
     assert response.status_code == 503
-    assert response.json() == {"detail": "parser_unavailable"}
+    assert response.json() == {"detail": "Bloom can't read that meal right now"}
     assert one(database_url, "select count(*) from trace") == before
 
 
-def confirm(database_url: str, items: list[dict[str, Any]]) -> Any:
-    with client(database_url) as c:
-        return c.post("/meals", json={"items": items})
+def confirm(database_url: str, jwks_url: str, items: list[dict[str, Any]]) -> Any:
+    with client(database_url, jwks_url) as c:
+        return c.post("/meals", json={"items": items}, headers=auth())
 
 
-def test_confirm_recomputes_numbers(database_url: str) -> None:
+def test_confirm_recomputes_numbers(database_url: str, jwks_url: str) -> None:
     item = {"catalog_id": "pasta", "grams": 80, "amount_source": "assumed", "kcal": 1}
-    response = confirm(database_url, [item])
+    response = confirm(database_url, jwks_url, [item])
     assert response.status_code == 201
     log_id = response.json()["id"]
     payload = one(database_url, "select payload from log_entry where id = %s", (log_id,))
@@ -88,59 +107,73 @@ def test_confirm_recomputes_numbers(database_url: str) -> None:
     assert one(database_url, "select kind from log_entry where id = %s", (log_id,)) == "meal"
 
 
-def test_confirm_rejects_unknown_catalog_id(database_url: str) -> None:
+def test_confirm_rejects_unknown_catalog_id(database_url: str, jwks_url: str) -> None:
     item = {"catalog_id": "unicorn_steak", "grams": 80, "amount_source": "said"}
-    assert confirm(database_url, [item]).status_code == 422
+    assert confirm(database_url, jwks_url, [item]).status_code == 422
 
 
-def test_confirm_needs_grams_for_known_food(database_url: str) -> None:
+def test_confirm_needs_grams_for_known_food(database_url: str, jwks_url: str) -> None:
     item = {"catalog_id": "pasta", "grams": None, "amount_source": "assumed"}
-    assert confirm(database_url, [item]).status_code == 422
+    assert confirm(database_url, jwks_url, [item]).status_code == 422
 
 
-def test_unknown_food_keeps_only_its_name(database_url: str) -> None:
+def test_unknown_food_keeps_only_its_name(database_url: str, jwks_url: str) -> None:
     long_name = {"catalog_id": None, "name": "  " + "k" * 80, "amount_source": "assumed"}
-    response = confirm(database_url, [long_name])
+    response = confirm(database_url, jwks_url, [long_name])
     assert response.status_code == 201
     payload = one(
         database_url, "select payload from log_entry where id = %s", (response.json()["id"],)
     )
     assert payload["items"][0]["name"] == "k" * 60
     blank = {"catalog_id": None, "name": "   ", "amount_source": "assumed"}
-    assert confirm(database_url, [blank]).status_code == 422
+    assert confirm(database_url, jwks_url, [blank]).status_code == 422
 
 
-def test_confirm_does_not_store_the_sentence(database_url: str) -> None:
-    with client(database_url) as c:
-        parsed = c.post("/meals/parse", json={"text": MEAL + ", kapsalon"}).json()
+def test_confirm_does_not_store_the_sentence(database_url: str, jwks_url: str) -> None:
+    headers = auth()
+    with client(database_url, jwks_url) as c:
+        parsed = c.post("/meals/parse", json={"text": MEAL + ", kapsalon"}, headers=headers).json()
         items = [
             {**item, "name": item["name"] if item["catalog_id"] is None else None}
             for item in parsed["card"]["items"]
         ]
-        response = c.post("/meals", json={"items": items, "trace_id": parsed["trace_id"]})
+        body = {"items": items, "trace_id": parsed["trace_id"]}
+        response = c.post("/meals", json=body, headers=headers)
     assert response.status_code == 201
-    payload = one(
-        database_url, "select payload from log_entry where id = %s", (response.json()["id"],)
-    )
+    log_id = response.json()["id"]
+    payload = one(database_url, "select payload from log_entry where id = %s", (log_id,))
     assert set(payload) == {"items"}
     for item in payload["items"]:
         assert (item["name"] is None) == (item["catalog_id"] is not None)
     assert MEAL not in str(payload)
 
 
-def test_dev_page_is_served(database_url: str) -> None:
-    with client(database_url) as c:
+def test_meals_belong_to_the_signed_in_user(database_url: str, jwks_url: str) -> None:
+    subject = str(uuid4())
+    with client(database_url, jwks_url) as c:
+        user_id = c.get("/me", headers=auth(subject)).json()["id"]
+        item = {"catalog_id": "pasta", "grams": 80, "amount_source": "assumed"}
+        log_id = c.post("/meals", json={"items": [item]}, headers=auth(subject)).json()["id"]
+    owner = one(database_url, "select user_id from log_entry where id = %s", (log_id,))
+    assert str(owner) == user_id
+
+
+def test_someone_elses_trace_is_rejected(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        trace_id = c.post("/meals/parse", json={"text": MEAL}, headers=auth()).json()["trace_id"]
+        item = {"catalog_id": "pasta", "grams": 80, "amount_source": "assumed"}
+        body = {"items": [item], "trace_id": trace_id}
+        assert c.post("/meals", json=body, headers=auth()).status_code == 422
+
+
+def test_dev_page_is_served(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
         response = c.get("/dev/meal")
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/html")
     assert "/meals/parse" in response.text
-    with client(database_url, dev_routes=False) as c:
+    assert "Authorization" in response.text
+    with client(database_url, jwks_url, dev_routes=False) as c:
         assert c.get("/dev/meal").status_code == 404
-
-
-def test_a_failed_first_request_does_not_break_later_ones(database_url: str) -> None:
-    # A new build means a new release row, created inside the failing request's transaction.
-    with client(database_url, git_commit=f"build-{uuid4()}") as c:
-        bogus = {"items": [{"catalog_id": None, "name": "x", "amount_source": "assumed"}]}
-        assert c.post("/meals", json={**bogus, "trace_id": str(uuid4())}).status_code == 422
-        assert c.post("/meals/parse", json={"text": MEAL}).status_code == 200
+        # The routes themselves are always there; only the page is dev-only.
+        assert c.post("/meals/parse", json={"text": MEAL}, headers=auth()).status_code == 200

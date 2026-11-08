@@ -18,8 +18,7 @@ class Settings(BaseSettings):
     auth_issuer: str | None = None
     auth_audience: str | None = None
     auth_jwks_url: str | None = None
-    # Meal routes and the dev page have no sign-in yet: only on for local work.
+    # The /dev/meal test page: only on for local work.
     dev_routes: bool = False
-    openai_endpoint: str | None = None
-    openai_deployment: str = "gpt-4.1-mini"
-    openai_api_version: str = "2024-10-21"
+    # "fake" reads meals without a model, for local work without Ollama; "model" uses chat_model.
+    meal_parser: Literal["fake", "model"] = "fake"

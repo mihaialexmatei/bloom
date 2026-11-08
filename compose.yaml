@@ -21,8 +21,13 @@ services:
     restart: unless-stopped
     environment:
       BLOOM_DATABASE_URL: postgresql://bloom@db:5432/bloom
-      # Meal logging and /dev/meal, local only: BLOOM_DEV_ROUTES=true docker compose up -d api
+      # The /dev/meal test page, local only: BLOOM_DEV_ROUTES=true docker compose up -d api
       BLOOM_DEV_ROUTES: ${BLOOM_DEV_ROUTES:-false}
+      BLOOM_MEAL_PARSER: ${BLOOM_MEAL_PARSER:-fake}
+      # Empty means sign-in is off and every protected route answers 401 (see AGENTS.md).
+      BLOOM_AUTH_ISSUER: ${BLOOM_AUTH_ISSUER:-}
+      BLOOM_AUTH_AUDIENCE: ${BLOOM_AUTH_AUDIENCE:-}
+      BLOOM_AUTH_JWKS_URL: ${BLOOM_AUTH_JWKS_URL:-}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

@@ -57,12 +57,20 @@ kill %1                                           # stop the key server
 Users are keyed on the token `sub`, which is only unique per issuer. The dev issuer is for local
 databases only; switching or adding a real issuer needs a migration to `unique (issuer, subject)`.
 
-`BLOOM_DEV_ROUTES=true` turns on meal logging (`/meals/parse`, `/meals`) and the test page `/dev/meal`
-for local work only; it stays off everywhere else until sign-in exists. Without `BLOOM_OPENAI_ENDPOINT` a
-free fake parser reads the meals instead of the model. Try it with
-`BLOOM_DEV_ROUTES=true docker compose up -d --build api` (PowerShell: `$env:BLOOM_DEV_ROUTES="true"` first)
-and open http://127.0.0.1:8000/dev/meal. Running uvicorn directly on Windows fails: async psycopg can't use
-Windows' default event loop.
+Meal logging: `POST /meals/parse` turns a sentence into a card (and a `log` trace), `POST /meals` saves
+what the user confirms in `log_entry`. Both need a token. `BLOOM_MEAL_PARSER=fake` (the default) reads
+meals without a model; `model` uses the chat model above. `BLOOM_DEV_ROUTES=true` adds the test page
+`/dev/meal`, where you paste a dev token. Running uvicorn directly on Windows fails (async psycopg can't
+use Windows' default event loop), so on Windows run the API in Docker; the container reaches the key
+server through `host.docker.internal`:
+
+```powershell
+cd api; uv run python -m bloom.devtoken ada            # copy the token it prints
+uv run python -m http.server 8001 --bind 127.0.0.1 --directory .dev-auth/public   # second terminal
+$env:BLOOM_DEV_ROUTES="true"; $env:BLOOM_AUTH_ISSUER="bloom-dev"; $env:BLOOM_AUTH_AUDIENCE="bloom-api"
+$env:BLOOM_AUTH_JWKS_URL="http://host.docker.internal:8001/jwks.json"
+docker compose up -d --build api                       # then open http://127.0.0.1:8000/dev/meal
+```
 
 ## Verification
 
