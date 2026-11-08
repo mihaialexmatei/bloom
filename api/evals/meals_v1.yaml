@@ -1,0 +1,127 @@
+# Meal logging test set, version 1: 50 messages a Belgian student might type.
+#
+# foods:   the catalog foods the card should show. "a|b" means either one is right
+#          ("rice" can be white or brown rice).
+# unknown: how many foods have no catalog match and must still be kept by name.
+# said:    foods whose amount the message gives, so the card must mark it "said".
+# grams:   foods whose grams the message gives exactly.
+#
+# Never edit a case once a run has used it: add meals_v2.yaml instead, so results stay comparable.
+version: 1
+cases:
+  # --- English: one or two simple foods ---
+  - {text: "a banana", lang: en, foods: [banana]}
+  - {text: "an apple and a pear", lang: en, foods: [apple, pear]}
+  - {text: "a liège waffle", lang: en, foods: [liege_waffle]}
+  - {text: "quark with strawberries", lang: en, foods: [quark, strawberries]}
+  - {text: "instant noodles with an egg", lang: en, foods: [instant_noodles, eggs]}
+  - {text: "a handful of almonds", lang: en, foods: [almonds]}
+
+  # --- English: whole meals ---
+  - text: "pasta with chicken and a yoghurt"
+    lang: en
+    foods: [pasta|wholewheat_pasta, chicken_breast|chicken_drumsticks, yoghurt]
+  - {text: "ground beef with vegetables", lang: en, foods: [minced_beef|mixed_mince, mixed_vegetables]}
+  - text: "oatmeal with blueberries and peanut butter"
+    lang: en
+    foods: [oats, blueberries, peanut_butter]
+  - text: "salmon with sweet potato and green beans"
+    lang: en
+    foods: [salmon, sweet_potato, green_beans]
+  - text: "tofu stir fry with veggies and rice"
+    lang: en
+    foods: [tofu, mixed_vegetables, white_rice|brown_rice]
+  - {text: "a tuna sandwich", lang: en, foods: [canned_tuna, white_bread|wholemeal_bread]}
+  - {text: "cereal with milk", lang: en, foods: [fortified_cereal|muesli, milk]}
+  - text: "hummus with carrots and a wrap"
+    lang: en
+    foods: [hummus, carrot, wholemeal_wrap]
+  - text: "a burrito with black beans, rice and cheese"
+    lang: en
+    foods: [wholemeal_wrap, canned_black_beans, white_rice|brown_rice, gouda_cheese|mozzarella]
+  - text: "chicken curry with rice"
+    lang: en
+    foods: [chicken_breast|chicken_drumsticks, white_rice|brown_rice]
+  - text: "eggs, toast and baked beans"
+    lang: en
+    foods: [eggs, white_bread|wholemeal_bread, baked_beans]
+  - text: "greek salad with feta, tomato and cucumber"
+    lang: en
+    foods: [feta, tomato, cucumber]
+
+  # --- English: amounts ---
+  - text: "two eggs and a slice of wholemeal bread"
+    lang: en
+    foods: [eggs, wholemeal_bread]
+    said: [eggs]
+  - text: "200g of rice with salmon and broccoli"
+    lang: en
+    foods: [white_rice|brown_rice, salmon, broccoli]
+    grams: {white_rice|brown_rice: 200}
+  - {text: "a big plate of fries", lang: en, foods: [frozen_fries], said: [frozen_fries]}
+  - {text: "two pints of beer", lang: en, foods: [beer], said: [beer]}
+  - {text: "three speculoos", lang: en, foods: [speculoos], said: [speculoos]}
+  - text: "150 g skyr with frozen berries"
+    lang: en
+    foods: [skyr, frozen_berries]
+    grams: {skyr: 150}
+
+  # --- English: dishes to split into ingredients ---
+  - text: "a big bowl of spaghetti bolognese and a coke"
+    lang: en
+    foods: [pasta|wholewheat_pasta, minced_beef|mixed_mince, tomato_passata|canned_tomatoes, soft_drink]
+    said: [pasta|wholewheat_pasta]
+  - text: "a croque monsieur"
+    lang: en
+    foods: [white_bread|wholemeal_bread, cooked_ham, gouda_cheese]
+
+  # --- English: foods that are not in the catalog ---
+  - {text: "kapsalon", lang: en, unknown: 1}
+  - {text: "a protein shake", lang: en, unknown: 1}
+  - {text: "greek yoghurt with honey and walnuts", lang: en, foods: [yoghurt|skyr, walnuts], unknown: 1}
+  - {text: "a slice of cake and a coffee", lang: en, foods: [cake], unknown: 1}
+
+  # --- Dutch: simple ---
+  - {text: "een appel en een banaan", lang: nl, foods: [apple, banana]}
+  - {text: "een pintje", lang: nl, foods: [beer]}
+  - {text: "een pak chips", lang: nl, foods: [crisps]}
+
+  # --- Dutch: whole meals ---
+  - {text: "boterham met kaas", lang: nl, foods: [white_bread|wholemeal_bread, gouda_cheese]}
+  - text: "kip met rijst en broccoli"
+    lang: nl
+    foods: [chicken_breast|chicken_drumsticks, white_rice|brown_rice, broccoli]
+  - {text: "havermout met melk en een banaan", lang: nl, foods: [oats, milk, banana]}
+  - {text: "witloof met ham en kaas", lang: nl, foods: [chicory, cooked_ham, gouda_cheese]}
+  - text: "wortelen en erwtjes met aardappelen"
+    lang: nl
+    foods: [frozen_peas_carrots|carrot, potatoes]
+  - {text: "zalm met spinazie en puree", lang: nl, foods: [salmon, spinach|frozen_spinach, potatoes]}
+  - {text: "falafel met hummus in een wrap", lang: nl, foods: [falafel, hummus, wholemeal_wrap]}
+  - text: "grijze garnalen op een boterham"
+    lang: nl
+    foods: [grey_shrimps, white_bread|wholemeal_bread]
+  - text: "linzen met couscous en feta"
+    lang: nl
+    foods: [dried_lentils|canned_lentils, couscous|wholewheat_couscous, feta]
+
+  # --- Dutch: amounts ---
+  - text: "twee boterhammen met choco"
+    lang: nl
+    foods: [white_bread|wholemeal_bread, chocolate_spread]
+    said: [white_bread|wholemeal_bread]
+  - {text: "300 gram yoghurt met muesli", lang: nl, foods: [yoghurt, muesli], grams: {yoghurt: 300}}
+
+  # --- Dutch: dishes to split ---
+  - text: "spaghetti met gehakt en tomatensaus"
+    lang: nl
+    foods: [pasta|wholewheat_pasta, minced_beef|mixed_mince, tomato_passata|canned_tomatoes]
+
+  # --- Dutch: foods that are not in the catalog ---
+  - {text: "stoofvlees met frietjes", lang: nl, foods: [frozen_fries], unknown: 1}
+  - {text: "een broodje kaas en een appelsap", lang: nl, foods: [white_bread|wholemeal_bread, gouda_cheese], unknown: 1}
+  - {text: "een kom soep", lang: nl, unknown: 1}
+
+  # --- No food at all ---
+  - {text: "I skipped lunch today", lang: en}
+  - {text: "hallo, hoe gaat het?", lang: nl}

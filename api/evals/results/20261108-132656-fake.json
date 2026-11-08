@@ -1,0 +1,811 @@
+{
+  "test_set": "meals_v1.yaml",
+  "parser": "fake",
+  "model": "fake",
+  "git_commit": "dev",
+  "started_at": "2026-11-08T13:26:56.520465Z",
+  "summary": {
+    "cases": 50,
+    "exact": 19,
+    "precision": 0.883,
+    "recall": 0.53,
+    "f1": 0.662,
+    "unknown_kept": 1.0,
+    "amounts": 0.0,
+    "errors": 0,
+    "mean_ms": 7,
+    "cost_eur": 0.0
+  },
+  "cases": [
+    {
+      "text": "a banana",
+      "matched": 1,
+      "expected": 1,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "an apple and a pear",
+      "matched": 2,
+      "expected": 2,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "a liège waffle",
+      "matched": 1,
+      "expected": 1,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "quark with strawberries",
+      "matched": 2,
+      "expected": 2,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "instant noodles with an egg",
+      "matched": 2,
+      "expected": 2,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "a handful of almonds",
+      "matched": 0,
+      "expected": 1,
+      "extra": [],
+      "missing": [
+        "almonds"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 9,
+      "error": null
+    },
+    {
+      "text": "pasta with chicken and a yoghurt",
+      "matched": 3,
+      "expected": 3,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "ground beef with vegetables",
+      "matched": 1,
+      "expected": 2,
+      "extra": [],
+      "missing": [
+        "minced_beef|mixed_mince"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 7,
+      "error": null
+    },
+    {
+      "text": "oatmeal with blueberries and peanut butter",
+      "matched": 2,
+      "expected": 3,
+      "extra": [],
+      "missing": [
+        "oats"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 6,
+      "error": null
+    },
+    {
+      "text": "salmon with sweet potato and green beans",
+      "matched": 3,
+      "expected": 3,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "tofu stir fry with veggies and rice",
+      "matched": 1,
+      "expected": 3,
+      "extra": [],
+      "missing": [
+        "tofu",
+        "mixed_vegetables"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 13,
+      "error": null
+    },
+    {
+      "text": "a tuna sandwich",
+      "matched": 0,
+      "expected": 2,
+      "extra": [],
+      "missing": [
+        "canned_tuna",
+        "white_bread|wholemeal_bread"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 7,
+      "error": null
+    },
+    {
+      "text": "cereal with milk",
+      "matched": 2,
+      "expected": 2,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "hummus with carrots and a wrap",
+      "matched": 3,
+      "expected": 3,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "a burrito with black beans, rice and cheese",
+      "matched": 3,
+      "expected": 4,
+      "extra": [],
+      "missing": [
+        "wholemeal_wrap"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 5,
+      "error": null
+    },
+    {
+      "text": "chicken curry with rice",
+      "matched": 1,
+      "expected": 2,
+      "extra": [],
+      "missing": [
+        "chicken_breast|chicken_drumsticks"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 7,
+      "error": null
+    },
+    {
+      "text": "eggs, toast and baked beans",
+      "matched": 1,
+      "expected": 3,
+      "extra": [],
+      "missing": [
+        "white_bread|wholemeal_bread",
+        "baked_beans"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 13,
+      "error": null
+    },
+    {
+      "text": "greek salad with feta, tomato and cucumber",
+      "matched": 3,
+      "expected": 3,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 8,
+      "error": null
+    },
+    {
+      "text": "two eggs and a slice of wholemeal bread",
+      "matched": 0,
+      "expected": 2,
+      "extra": [],
+      "missing": [
+        "eggs",
+        "wholemeal_bread"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 1,
+      "exact": false,
+      "duration_ms": 18,
+      "error": null
+    },
+    {
+      "text": "200g of rice with salmon and broccoli",
+      "matched": 2,
+      "expected": 3,
+      "extra": [],
+      "missing": [
+        "white_rice|brown_rice"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 1,
+      "exact": false,
+      "duration_ms": 7,
+      "error": null
+    },
+    {
+      "text": "a big plate of fries",
+      "matched": 0,
+      "expected": 1,
+      "extra": [],
+      "missing": [
+        "frozen_fries"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 1,
+      "exact": false,
+      "duration_ms": 10,
+      "error": null
+    },
+    {
+      "text": "two pints of beer",
+      "matched": 0,
+      "expected": 1,
+      "extra": [],
+      "missing": [
+        "beer"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 1,
+      "exact": false,
+      "duration_ms": 10,
+      "error": null
+    },
+    {
+      "text": "three speculoos",
+      "matched": 0,
+      "expected": 1,
+      "extra": [],
+      "missing": [
+        "speculoos"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 1,
+      "exact": false,
+      "duration_ms": 9,
+      "error": null
+    },
+    {
+      "text": "150 g skyr with frozen berries",
+      "matched": 0,
+      "expected": 2,
+      "extra": [],
+      "missing": [
+        "skyr",
+        "frozen_berries"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 1,
+      "exact": false,
+      "duration_ms": 15,
+      "error": null
+    },
+    {
+      "text": "a big bowl of spaghetti bolognese and a coke",
+      "matched": 0,
+      "expected": 4,
+      "extra": [],
+      "missing": [
+        "pasta|wholewheat_pasta",
+        "minced_beef|mixed_mince",
+        "tomato_passata|canned_tomatoes",
+        "soft_drink"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 1,
+      "exact": false,
+      "duration_ms": 20,
+      "error": null
+    },
+    {
+      "text": "a croque monsieur",
+      "matched": 0,
+      "expected": 3,
+      "extra": [],
+      "missing": [
+        "white_bread|wholemeal_bread",
+        "cooked_ham",
+        "gouda_cheese"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 10,
+      "error": null
+    },
+    {
+      "text": "kapsalon",
+      "matched": 0,
+      "expected": 0,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 1,
+      "unknown_expected": 1,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 6,
+      "error": null
+    },
+    {
+      "text": "a protein shake",
+      "matched": 0,
+      "expected": 0,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 1,
+      "unknown_expected": 1,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 10,
+      "error": null
+    },
+    {
+      "text": "greek yoghurt with honey and walnuts",
+      "matched": 1,
+      "expected": 2,
+      "extra": [],
+      "missing": [
+        "yoghurt|skyr"
+      ],
+      "unknown_kept": 1,
+      "unknown_expected": 1,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 12,
+      "error": null
+    },
+    {
+      "text": "a slice of cake and a coffee",
+      "matched": 0,
+      "expected": 1,
+      "extra": [],
+      "missing": [
+        "cake"
+      ],
+      "unknown_kept": 1,
+      "unknown_expected": 1,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 13,
+      "error": null
+    },
+    {
+      "text": "een appel en een banaan",
+      "matched": 2,
+      "expected": 2,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "een pintje",
+      "matched": 0,
+      "expected": 1,
+      "extra": [],
+      "missing": [
+        "beer"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 8,
+      "error": null
+    },
+    {
+      "text": "een pak chips",
+      "matched": 0,
+      "expected": 1,
+      "extra": [],
+      "missing": [
+        "crisps"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 10,
+      "error": null
+    },
+    {
+      "text": "boterham met kaas",
+      "matched": 0,
+      "expected": 2,
+      "extra": [
+        "peanut_butter"
+      ],
+      "missing": [
+        "white_bread|wholemeal_bread",
+        "gouda_cheese"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 8,
+      "error": null
+    },
+    {
+      "text": "kip met rijst en broccoli",
+      "matched": 3,
+      "expected": 3,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "havermout met melk en een banaan",
+      "matched": 3,
+      "expected": 3,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "witloof met ham en kaas",
+      "matched": 1,
+      "expected": 3,
+      "extra": [
+        "mushrooms",
+        "peanut_butter"
+      ],
+      "missing": [
+        "cooked_ham",
+        "gouda_cheese"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "wortelen en erwtjes met aardappelen",
+      "matched": 2,
+      "expected": 2,
+      "extra": [
+        "frozen_peas_carrots"
+      ],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "zalm met spinazie en puree",
+      "matched": 2,
+      "expected": 3,
+      "extra": [],
+      "missing": [
+        "potatoes"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 5,
+      "error": null
+    },
+    {
+      "text": "falafel met hummus in een wrap",
+      "matched": 1,
+      "expected": 3,
+      "extra": [],
+      "missing": [
+        "hummus",
+        "wholemeal_wrap"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 10,
+      "error": null
+    },
+    {
+      "text": "grijze garnalen op een boterham",
+      "matched": 0,
+      "expected": 2,
+      "extra": [],
+      "missing": [
+        "grey_shrimps",
+        "white_bread|wholemeal_bread"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 18,
+      "error": null
+    },
+    {
+      "text": "linzen met couscous en feta",
+      "matched": 3,
+      "expected": 3,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "text": "twee boterhammen met choco",
+      "matched": 0,
+      "expected": 2,
+      "extra": [
+        "dark_chocolate"
+      ],
+      "missing": [
+        "white_bread|wholemeal_bread",
+        "chocolate_spread"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 1,
+      "exact": false,
+      "duration_ms": 14,
+      "error": null
+    },
+    {
+      "text": "300 gram yoghurt met muesli",
+      "matched": 1,
+      "expected": 2,
+      "extra": [],
+      "missing": [
+        "yoghurt"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 1,
+      "exact": false,
+      "duration_ms": 9,
+      "error": null
+    },
+    {
+      "text": "spaghetti met gehakt en tomatensaus",
+      "matched": 1,
+      "expected": 3,
+      "extra": [
+        "baked_beans"
+      ],
+      "missing": [
+        "pasta|wholewheat_pasta",
+        "tomato_passata|canned_tomatoes"
+      ],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 6,
+      "error": null
+    },
+    {
+      "text": "stoofvlees met frietjes",
+      "matched": 0,
+      "expected": 1,
+      "extra": [],
+      "missing": [
+        "frozen_fries"
+      ],
+      "unknown_kept": 1,
+      "unknown_expected": 1,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 20,
+      "error": null
+    },
+    {
+      "text": "een broodje kaas en een appelsap",
+      "matched": 0,
+      "expected": 2,
+      "extra": [
+        "orange_juice"
+      ],
+      "missing": [
+        "white_bread|wholemeal_bread",
+        "gouda_cheese"
+      ],
+      "unknown_kept": 1,
+      "unknown_expected": 1,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": false,
+      "duration_ms": 11,
+      "error": null
+    },
+    {
+      "text": "een kom soep",
+      "matched": 0,
+      "expected": 0,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 1,
+      "unknown_expected": 1,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 6,
+      "error": null
+    },
+    {
+      "text": "I skipped lunch today",
+      "matched": 0,
+      "expected": 0,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 10,
+      "error": null
+    },
+    {
+      "text": "hallo, hoe gaat het?",
+      "matched": 0,
+      "expected": 0,
+      "extra": [],
+      "missing": [],
+      "unknown_kept": 0,
+      "unknown_expected": 0,
+      "amounts_ok": 0,
+      "amounts_checked": 0,
+      "exact": true,
+      "duration_ms": 13,
+      "error": null
+    }
+  ]
+}
