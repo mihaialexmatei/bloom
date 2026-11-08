@@ -60,7 +60,14 @@ databases only; switching or adding a real issuer needs a migration to `unique (
 Meal logging: `POST /meals/parse` turns a sentence into a card (and a `log` trace), `POST /meals` saves
 what the user confirms in `log_entry`. Both need a token. `BLOOM_MEAL_PARSER=fake` (the default) reads
 meals without a model; `model` uses the chat model above. `BLOOM_DEV_ROUTES=true` adds the test page
-`/dev/meal`, where you paste a dev token. Running uvicorn directly on Windows fails (async psycopg can't
+`/dev/meal`, where you paste a dev token.
+
+Sport logging (UC3) works the same way: `POST /sport/parse` and `POST /sport`, `BLOOM_SPORT_PARSER=fake|model`,
+test page `/dev/sport`. MET values come from `api/src/bloom/data/sport_catalog.csv` (2024 Adult Compendium
+codes per intensity, validated by `sport_catalog.py`); kcal needs the optional `weight_kg` on the request.
+
+On Windows, point tests at `BLOOM_DATABASE_URL=postgresql://bloom@127.0.0.1:5432/bloom`: `localhost` costs
+about 5 s per connection, which makes the test suite look stuck. Running uvicorn directly on Windows fails (async psycopg can't
 use Windows' default event loop), so on Windows run the API in Docker; the container reaches the key
 server through `host.docker.internal`:
 

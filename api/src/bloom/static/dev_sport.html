@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloom dev: log sport</title>
+<!-- A plain page to try sport logging by hand. Not the app: Alex builds the real screen. -->
+</head>
+<body>
+<h1>Log sport (dev)</h1>
+<form id="form">
+  <label>Dev token <input id="token" size="40" placeholder="uv run python -m bloom.devtoken ada"></label><br>
+  <textarea id="text" rows="2" cols="50" placeholder="football match, 45 min, hard"></textarea><br>
+  <label>Weight (kg, optional) <input id="weight" type="number" min="25" max="350" style="width:5em"></label>
+  <select id="lang"><option value="en">English</option><option value="nl">Nederlands</option></select>
+  <button>Read my sport</button>
+</form>
+<p id="message"></p>
+<div id="card" hidden>
+  <h2 id="title"></h2>
+  <details>
+    <summary>Show details</summary>
+    <ul id="items"></ul>
+  </details>
+  <button id="save">Save</button>
+</div>
+
+<script>
+const INTENSITIES = ["light", "moderate", "vigorous"];
+let state = null;
+
+const $ = (id) => document.getElementById(id);
+const headers = () => ({
+  "Content-Type": "application/json",
+  Authorization: `Bearer ${$("token").value.trim()}`,
+});
+const el = (tag, text) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const weight = () => ($("weight").value ? Number($("weight").value) : null);
+
+$("form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  $("message").textContent = "";
+  const response = await fetch("/sport/parse", {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify({ text: $("text").value, lang: $("lang").value, weight_kg: weight() }),
+  });
+  if (!response.ok) return showError(response);
+  const body = await response.json();
+  state = { traceId: body.trace_id, activities: body.card.activities.map((a) => ({ ...a })) };
+  $("title").textContent = body.card.title || "No sport found";
+  render();
+  $("card").hidden = false;
+});
+
+function render() {
+  const list = $("items");
+  list.replaceChildren();
+  state.activities.forEach((activity, index) => {
+    const li = el("li");
+    if (!activity.sport_id) {
+      li.append(el("span", `I don't know "${activity.name}" yet. Is it one of these? `));
+      for (const suggestion of activity.suggestions) {
+        const button = el("button", suggestion.name);
+        button.onclick = () => {
+          Object.assign(state.activities[index], {
+            sport_id: suggestion.sport_id,
+            name: suggestion.name,
+            suggestions: [],
+          });
+          render();
+        };
+        li.append(button, " ");
+      }
+      li.append(el("em", "(otherwise saved without numbers) "));
+    } else {
+      li.append(el("span", `${activity.name}: `));
+    }
+    const minutes = el("input");
+    minutes.type = "number";
+    minutes.min = "1";
+    minutes.max = "600";
+    minutes.value = activity.duration_min;
+    minutes.style.width = "4em";
+    minutes.onchange = () => {
+      if (!(Number(minutes.value) >= 1)) return;
+      activity.duration_min = Number(minutes.value);
+      activity.duration_source = "edited";
+    };
+    li.append(minutes, ` min (${activity.duration_source}) `);
+    for (const intensity of INTENSITIES) {
+      const button = el("button", intensity === activity.intensity ? `[${intensity}]` : intensity);
+      button.onclick = () => {
+        activity.intensity = intensity;
+        activity.intensity_source = "edited";
+        render();
+      };
+      li.append(button, " ");
+    }
+    li.append(` (${activity.intensity_source})`);
+    if (activity.compendium_code) {
+      const kcal = activity.kcal === null ? "no weight, no kcal" : `≈ ${activity.kcal} kcal`;
+      li.append(el("div", `Compendium ${activity.compendium_code}, MET ${activity.met}, ${kcal}`));
+    }
+    list.append(li);
+  });
+}
+
+$("save").addEventListener("click", async () => {
+  const activities = state.activities.map((a) => ({
+    sport_id: a.sport_id,
+    name: a.sport_id ? null : a.name,
+    duration_min: a.duration_min,
+    duration_source: a.duration_source,
+    intensity: a.intensity,
+    intensity_source: a.intensity_source,
+  }));
+  const response = await fetch("/sport", {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify({ activities, trace_id: state.traceId, weight_kg: weight() }),
+  });
+  if (!response.ok) return showError(response);
+  const saved = await response.json();
+  const kcal = saved.activities.reduce((sum, a) => sum + (a.kcal || 0), 0);
+  $("message").textContent = kcal ? `Saved (about ${kcal} kcal).` : "Saved.";
+  $("card").hidden = true;
+});
+
+async function showError(response) {
+  if (response.status === 401) {
+    $("message").textContent = "Paste a dev token first (see AGENTS.md).";
+    return;
+  }
+  if (response.status === 503) {
+    $("message").textContent = "Bloom can't read that right now, try again in a moment.";
+    return;
+  }
+  const body = await response.json().catch(() => ({}));
+  $("message").textContent = `Error ${response.status}: ${JSON.stringify(body.detail ?? body)}`;
+}
+</script>
+</body>
+</html>

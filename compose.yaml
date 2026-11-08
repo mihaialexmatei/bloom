@@ -21,9 +21,10 @@ services:
     restart: unless-stopped
     environment:
       BLOOM_DATABASE_URL: postgresql://bloom@db:5432/bloom
-      # The /dev/meal test page, local only: BLOOM_DEV_ROUTES=true docker compose up -d api
+      # The /dev/meal and /dev/sport test pages, local only: BLOOM_DEV_ROUTES=true docker compose up -d api
       BLOOM_DEV_ROUTES: ${BLOOM_DEV_ROUTES:-false}
       BLOOM_MEAL_PARSER: ${BLOOM_MEAL_PARSER:-fake}
+      BLOOM_SPORT_PARSER: ${BLOOM_SPORT_PARSER:-fake}
       # Ollama runs on the host, not in a container.
       BLOOM_LLM_BASE_URL: ${BLOOM_LLM_BASE_URL:-http://host.docker.internal:11434/v1}
       # Empty means sign-in is off and every protected route answers 401 (see AGENTS.md).
