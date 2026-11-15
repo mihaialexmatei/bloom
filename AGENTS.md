@@ -25,6 +25,11 @@ coaching. ChatGPT / Claude over MCP is an add-on.
 - `POST /coach/ask` runs the answer pipeline in `api/src/bloom/coach.py` (guard, plan, search,
   select, answer, checks) and stores a decision trace; `GET /coach/traces/{id}` returns it to its
   owner only. Prompts and `POLICY_VERSION` live in `prompts.py`.
+- `POST /proactive/today` runs the Today card engine in `api/src/bloom/proactive/` (triggers,
+  gentleness gate, context, candidates, template wording, tone guard). It calls no model. Each card
+  made is stored as a `card` trace. Try it at a chosen time with
+  `uv run python -m bloom.proactive --now 2026-10-25T19:20`; score it with
+  `uv run python -m bloom.proactive.evaluate` (sets in `api/evals/`).
 - The local chat model is `qwen3:8b-ctx8k` (`BLOOM_CHAT_MODEL`). Ollama's OpenAI endpoint ignores
   `num_ctx` and cuts prompts above 4096 tokens from the front, so create the alias once:
   `curl http://127.0.0.1:11434/api/create -d '{"model":"qwen3:8b-ctx8k","from":"qwen3:8b","parameters":{"num_ctx":8192}}'`.
