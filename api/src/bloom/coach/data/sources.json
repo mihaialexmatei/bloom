@@ -1,0 +1,722 @@
+{
+  "version": "kb/2026-11-13",
+  "retrieved": "2026-11-13",
+  "documents": [
+    {
+      "id": "efsa-drv-2017",
+      "publisher": "EFSA",
+      "year": 2017,
+      "tier": 1,
+      "jurisdiction": "EU",
+      "title": "Dietary Reference Values for nutrients: Summary report",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf",
+      "license": "EFSA open access; reproduction authorised with acknowledgement of the source",
+      "superseded_by": null,
+      "chunks": [
+        {
+          "id": "efsa-iron-women",
+          "locator": "section 4.6 Iron, p. 32",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "amount"
+          ],
+          "applies_to": [
+            [
+              "adult",
+              "premenopausal"
+            ]
+          ],
+          "excludes": [],
+          "text": "Intakes meeting the dietary iron requirement of approximately 90, 95 and 97.5% of the premenopausal women are calculated as 13.6, 15.6 and 17.4 mg/day, respectively. After rounding, the Panel derived an AR of 7 mg/day (Table 6) and a PRI of 16 mg/day for premenopausal women (Table 7). The Panel considers that the PRI meets the dietary requirement of 95% of women in their reproductive years and is derived from a group of premenopausal women, some of whom used oral contraceptives, as is the case in the EU.",
+          "gist": "EFSA's reference intake for women of reproductive age is 16 mg of iron a day.",
+          "quotes": [
+            "a PRI of 16 mg/day for premenopausal women"
+          ],
+          "value": {
+            "quantity": "iron_mg_day",
+            "low": 16,
+            "high": 16,
+            "unit": "mg/day",
+            "per_kg": false
+          },
+          "method_note": {
+            "gist": "EFSA's value is set to cover 95% of women",
+            "quote": "the PRI meets the dietary requirement of 95% of women in their reproductive years"
+          },
+          "format": "prose"
+        },
+        {
+          "id": "efsa-iron-men",
+          "locator": "section 4.6 Iron, p. 32",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "amount"
+          ],
+          "applies_to": [
+            [
+              "adult",
+              "male"
+            ],
+            [
+              "adult",
+              "postmenopausal"
+            ]
+          ],
+          "excludes": [],
+          "text": "Using 16% iron absorption to convert the physiological requirement into the dietary requirement results in a calculated dietary requirement at the 50 th percentile of 5.9 mg/day and of 10.8 mg/day at the 97.5th percentile. After rounding, an AR of 6 mg/day (Table 4, Table 6) and a PRI of 11 mg/day were set (Table 5, Table 7). In the absence of information on the iron requirement for postmenopausal women and despite their lower body weight, the Panel decided to set the same DRVs for postmenopausal women as those set for adult men.",
+          "gist": "EFSA's reference intake for adult men is 11 mg of iron a day, and the same applies to women after menopause.",
+          "quotes": [
+            "a PRI of 11 mg/day were set",
+            "the Panel decided to set the same DRVs for postmenopausal women as those set for adult men"
+          ],
+          "value": {
+            "quantity": "iron_mg_day",
+            "low": 11,
+            "high": 11,
+            "unit": "mg/day",
+            "per_kg": false
+          },
+          "method_note": null,
+          "format": "prose"
+        },
+        {
+          "id": "efsa-iron-pregnancy",
+          "locator": "section 4.6 Iron, p. 33",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "amount"
+          ],
+          "applies_to": [
+            [
+              "pregnant"
+            ]
+          ],
+          "excludes": [],
+          "text": "The Panel notes that using the absorption figures from single-meal studies in fasting mothers may be an overestimate, but, nevertheless, the quantity of iron absorbed is well in excess of the estimated 715 mg calculated by a factorial approach, and the progressive fall in serum ferritin concentration will be accompanied by an increased efficiency of absorption, irrespective of other homeostatic mechanisms. The Panel therefore considers that no additional iron is required in pregnancy (Table 6, Table 7).",
+          "gist": "EFSA adds no extra iron for pregnancy.",
+          "quotes": [
+            "no additional iron is required in pregnancy"
+          ],
+          "value": null,
+          "method_note": null,
+          "format": "prose"
+        },
+        {
+          "id": "efsa-iron-foods",
+          "locator": "section 4.6 Iron, p. 31",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "foods"
+          ],
+          "applies_to": [
+            []
+          ],
+          "excludes": [],
+          "text": "Dietary iron consists of haem (from animal tissues) and non-haem (including ferritin) iron. Foods that contain relatively high concentrations of iron include meat, fish, cereals, beans, nuts, egg yolks, dark green vegetables, potatoes and fortified foods.",
+          "gist": "EFSA lists meat, fish, cereals, beans, nuts, egg yolks, dark green vegetables, potatoes and fortified foods as relatively rich in iron.",
+          "quotes": [
+            "Foods that contain relatively high concentrations of iron include meat, fish, cereals, beans, nuts, egg yolks, dark green vegetables, potatoes and fortified foods."
+          ],
+          "value": null,
+          "method_note": null,
+          "format": "prose"
+        },
+        {
+          "id": "efsa-iron-risk",
+          "locator": "section 4.6 Iron, p. 31",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "context"
+          ],
+          "applies_to": [
+            [
+              "female",
+              "premenopausal"
+            ]
+          ],
+          "excludes": [],
+          "text": "Iron deficiency anaemia (a microcytic anaemia with haemoglobin concentrations below normal) is the most common nutritional deficiency disorder, being found in all countries of the world. Subjects at greatest risk are those with high iron requirements owing to growth (infants, children, pregnant women) or high losses (women with high menstrual losses), or those with impaired absorption, e.g. in the presence of infection/inflammation.",
+          "gist": "EFSA names women with heavy periods among the groups most at risk of iron deficiency.",
+          "quotes": [
+            "Subjects at greatest risk are those with high iron requirements",
+            "high losses (women with high menstrual losses)"
+          ],
+          "value": null,
+          "method_note": null,
+          "format": "prose"
+        },
+        {
+          "id": "efsa-protein-adults",
+          "locator": "section 3.4 Protein, p. 19",
+          "topics": [
+            "protein"
+          ],
+          "facets": [
+            "amount"
+          ],
+          "applies_to": [
+            [
+              "adult"
+            ]
+          ],
+          "excludes": [],
+          "text": "The Panel considers that the value of 0.66 g/kg body weight per day can be accepted as the Average Requirement (AR) and the value of 0.83 g/kg body weight per day as the Population Reference Intake (PRI) derived for proteins with a PD-CAAS value of 1.0 (Table 3). This value can be applied to usual mixed diets in Europe which are unlikely to be limiting in their content of indispensable amino acids. For older adults, the protein requirement is considered to be equal to that for adults.",
+          "gist": "EFSA's reference intake for adults is 0.83 g of protein per kg of body weight a day",
+          "quotes": [
+            "the value of 0.83 g/kg body weight per day as the Population Reference Intake (PRI)"
+          ],
+          "value": {
+            "quantity": "protein_g_per_kg_day",
+            "low": 0.83,
+            "high": 0.83,
+            "unit": "g/kg/day",
+            "per_kg": true
+          },
+          "method_note": {
+            "gist": "EFSA's figure is a reference intake for the general adult population",
+            "quote": "Population Reference Intake (PRI)"
+          },
+          "format": "prose"
+        },
+        {
+          "id": "efsa-protein-muscle",
+          "locator": "section 3.4 Protein, p. 19",
+          "topics": [
+            "protein"
+          ],
+          "facets": [
+            "context",
+            "limit"
+          ],
+          "applies_to": [
+            [
+              "adult"
+            ]
+          ],
+          "excludes": [],
+          "text": "The Panel also considered several health outcomes that may be associated with protein intake. The available data on the effects of an additional dietary protein intake beyond the PRI on muscle mass and function, on body weight control and obesity (risk) in children and adults, and on insulin sensitivity and glucose homeostasis do not provide evidence that can be considered as a criterion for determining DRVs for protein. Likewise, the available evidence does not permit the conclusion that an additional protein intake might affect bone mineral density and could be used as a criterion for the setting of DRVs for protein. Data from food consumption surveys show that actual mean protein intakes of adults in Europe are at, or more often above, the PRI of 0.83 g/kg body weight per day. In Europe, adult protein intakes at the upper end (90–97.5th percentile) of the intake distributions have been reported to be between 17 and 27 E%. The available data are not sufficient to establish a Tolerable Upper Intake Level (UL) for protein. In adults an intake of twice the PRI is considered safe.",
+          "gist": "EFSA did not find the evidence on extra protein and muscle strong enough to base its reference on, and considers twice the reference safe for adults.",
+          "quotes": [
+            "do not provide evidence that can be considered as a criterion for determining DRVs for protein",
+            "In adults an intake of twice the PRI is considered safe."
+          ],
+          "value": null,
+          "method_note": null,
+          "format": "prose"
+        }
+      ]
+    },
+    {
+      "id": "nih-ods-iron",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2025,
+      "tier": 2,
+      "jurisdiction": "US",
+      "title": "Iron: Fact Sheet for Health Professionals (updated 4 September 2025)",
+      "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "license": "US government work, public domain",
+      "superseded_by": null,
+      "chunks": [
+        {
+          "id": "nih-iron-women",
+          "locator": "Recommended Intakes, Table 1 (cell, flattened)",
+          "format": "table-cell",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "amount"
+          ],
+          "applies_to": [
+            [
+              "adult",
+              "female",
+              "age-19-50"
+            ]
+          ],
+          "excludes": [
+            "pregnant",
+            "lactating"
+          ],
+          "text": "Table 1: Recommended Dietary Allowances (RDAs) for Iron in Milligrams (mg). females 19–50 years: 18 mg",
+          "gist": "The US NIH lists 18 mg of iron a day for women aged 19–50.",
+          "quotes": [
+            "females 19–50 years: 18 mg"
+          ],
+          "value": {
+            "quantity": "iron_mg_day",
+            "low": 18,
+            "high": 18,
+            "unit": "mg/day",
+            "per_kg": false
+          },
+          "method_note": {
+            "gist": "the US value is set to cover nearly all (97%–98%) healthy people",
+            "quote": "sufficient to meet the nutrient requirements of nearly all (97%–98%) healthy individuals",
+            "chunk": "nih-iron-definition"
+          }
+        },
+        {
+          "id": "nih-iron-men",
+          "locator": "Recommended Intakes, Table 1 (cells, flattened)",
+          "format": "table-cell",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "amount"
+          ],
+          "applies_to": [
+            [
+              "adult",
+              "male"
+            ],
+            [
+              "adult",
+              "age-51-plus"
+            ]
+          ],
+          "excludes": [],
+          "text": "Table 1: Recommended Dietary Allowances (RDAs) for Iron in Milligrams (mg). males 19–50 years: 8 mg; males 51+ years: 8 mg; females 51+ years: 8 mg",
+          "gist": "The US NIH lists 8 mg of iron a day for men, and for women from 51.",
+          "quotes": [
+            "males 19–50 years: 8 mg",
+            "females 51+ years: 8 mg"
+          ],
+          "value": {
+            "quantity": "iron_mg_day",
+            "low": 8,
+            "high": 8,
+            "unit": "mg/day",
+            "per_kg": false
+          },
+          "method_note": {
+            "gist": "the US value is set to cover nearly all (97%–98%) healthy people",
+            "quote": "sufficient to meet the nutrient requirements of nearly all (97%–98%) healthy individuals",
+            "chunk": "nih-iron-definition"
+          }
+        },
+        {
+          "id": "nih-iron-pregnancy",
+          "locator": "Recommended Intakes, Table 1 (cell, flattened)",
+          "format": "table-cell",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "amount"
+          ],
+          "applies_to": [
+            [
+              "pregnant"
+            ]
+          ],
+          "excludes": [],
+          "text": "Table 1: Recommended Dietary Allowances (RDAs) for Iron in Milligrams (mg). pregnancy 19–50 years: 27 mg",
+          "gist": "The US NIH lists 27 mg of iron a day during pregnancy.",
+          "quotes": [
+            "pregnancy 19–50 years: 27 mg"
+          ],
+          "value": {
+            "quantity": "iron_mg_day",
+            "low": 27,
+            "high": 27,
+            "unit": "mg/day",
+            "per_kg": false
+          },
+          "method_note": {
+            "gist": "the US value is set to cover nearly all (97%–98%) healthy people",
+            "quote": "sufficient to meet the nutrient requirements of nearly all (97%–98%) healthy individuals",
+            "chunk": "nih-iron-definition"
+          }
+        },
+        {
+          "id": "nih-iron-definition",
+          "locator": "Recommended Intakes",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "definition"
+          ],
+          "applies_to": [
+            []
+          ],
+          "excludes": [],
+          "text": "Recommended Dietary Allowance (RDA): Average daily level of intake sufficient to meet the nutrient requirements of nearly all (97%–98%) healthy individuals; often used to plan nutritionally adequate diets for individuals",
+          "gist": "An RDA is set to cover nearly all (97%–98%) healthy people.",
+          "quotes": [
+            "nearly all (97%–98%) healthy individuals"
+          ],
+          "value": null,
+          "method_note": null,
+          "format": "prose"
+        },
+        {
+          "id": "nih-iron-vegetarian",
+          "locator": "Recommended Intakes",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "context"
+          ],
+          "applies_to": [
+            [
+              "vegetarian"
+            ]
+          ],
+          "excludes": [],
+          "text": "Table 1 lists the current iron RDAs. The requirement for iron is 1.8 times higher for people who follow vegetarian diets than those for people who include animal products in their diet, such as meat. This is because heme iron from meat is more bioavailable than nonheme iron from plant-based foods. In addition, animal products such as meat, poultry, and seafood increase the absorption of nonheme iron [5].",
+          "gist": "NIH notes that iron needs are 1.8 times higher on a vegetarian diet, because iron from plants is absorbed less well than iron from meat.",
+          "quotes": [
+            "The requirement for iron is 1.8 times higher for people who follow vegetarian diets",
+            "heme iron from meat is more bioavailable than nonheme iron from plant-based foods"
+          ],
+          "value": null,
+          "method_note": null,
+          "format": "prose"
+        },
+        {
+          "id": "nih-iron-menorrhagia",
+          "locator": "Groups at Risk of Iron Inadequacy",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "context"
+          ],
+          "applies_to": [
+            [
+              "female",
+              "premenopausal"
+            ]
+          ],
+          "excludes": [],
+          "text": "Women of reproductive age who have menorrhagia, or abnormally heavy bleeding during menstruation, have an increased risk of iron deficiency. At least 10% of menstruating women are believed to have menorrhagia, but the percentage varies widely depending on the diagnostic criteria used [46-48]. Women with menorrhagia lose significantly more iron per menstrual cycle on average than women with normal menstrual bleeding [49].",
+          "gist": "NIH notes that heavy periods raise the risk of iron deficiency.",
+          "quotes": [
+            "abnormally heavy bleeding during menstruation, have an increased risk of iron deficiency"
+          ],
+          "value": null,
+          "method_note": null,
+          "format": "prose"
+        },
+        {
+          "id": "nih-iron-foods",
+          "locator": "Sources of Iron: Food",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "foods"
+          ],
+          "applies_to": [
+            []
+          ],
+          "excludes": [],
+          "text": "Lean meat and seafood are the richest dietary sources of heme iron, while nuts, beans, and vegetables contain nonheme iron. Wheat and other flours are often fortified with iron, making bread, cereal, and other grain products good dietary sources of nonheme iron as well. Heme iron has better bioavailability than nonheme iron; in addition, consuming other dietary components with nonheme iron, such as ascorbic acid and phytate, can significantly affect the bioavailability of nonheme iron.",
+          "gist": "NIH names lean meat and seafood as the richest sources of the better-absorbed heme iron; nuts, beans and vegetables give nonheme iron, and fortified bread and cereals help too.",
+          "quotes": [
+            "Lean meat and seafood are the richest dietary sources of heme iron, while nuts, beans, and vegetables contain nonheme iron",
+            "Heme iron has better bioavailability than nonheme iron",
+            "making bread, cereal, and other grain products good dietary sources of nonheme iron as well"
+          ],
+          "value": null,
+          "method_note": null,
+          "format": "prose"
+        },
+        {
+          "id": "nih-iron-upper-limit",
+          "locator": "Health Risks from Excessive Iron",
+          "topics": [
+            "iron"
+          ],
+          "facets": [
+            "limit"
+          ],
+          "applies_to": [
+            [
+              "adult"
+            ]
+          ],
+          "excludes": [],
+          "text": "The Tolerable Upper Intake Level for iron is 45 mg for adults, and it ranges from 40 mg to 45 mg for infants, children, and adolescents, depending on age.",
+          "gist": "NIH puts the upper limit for adults at 45 mg of iron a day.",
+          "quotes": [
+            "The Tolerable Upper Intake Level for iron is 45 mg for adults"
+          ],
+          "value": null,
+          "method_note": null,
+          "format": "prose"
+        }
+      ]
+    },
+    {
+      "id": "who-pa-2020",
+      "publisher": "WHO",
+      "year": 2020,
+      "tier": 2,
+      "jurisdiction": "international",
+      "title": "WHO guidelines on physical activity and sedentary behaviour",
+      "url": "https://iris.who.int/handle/10665/336656",
+      "license": "CC BY-NC-SA 3.0 IGO",
+      "superseded_by": null,
+      "chunks": [
+        {
+          "id": "who-2020-adults-aerobic",
+          "locator": "Recommendations: Adults (aged 18–64 years)",
+          "topics": [
+            "activity"
+          ],
+          "facets": [
+            "amount"
+          ],
+          "applies_to": [
+            [
+              "adult"
+            ]
+          ],
+          "excludes": [
+            "pregnant"
+          ],
+          "text": "Adults should do at least 150–300 minutes of moderate-intensity aerobic physical activity; or at least 75–150 minutes of vigorous-intensity aerobic physical activity; or an equivalent combination of moderate- and vigorous-intensity activity throughout the week, for substantial health benefits.",
+          "gist": "WHO recommends 150–300 minutes of moderate activity a week for adults, or 75–150 minutes of vigorous activity.",
+          "quotes": [
+            "at least 150–300 minutes of moderate-intensity aerobic physical activity",
+            "at least 75–150 minutes of vigorous-intensity aerobic physical activity"
+          ],
+          "value": {
+            "quantity": "aerobic_moderate_min_week",
+            "low": 150,
+            "high": 300,
+            "unit": "min/week",
+            "per_kg": false
+          },
+          "method_note": null,
+          "format": "prose"
+        },
+        {
+          "id": "who-2020-adults-strength",
+          "locator": "Recommendations: Adults (aged 18–64 years)",
+          "topics": [
+            "activity",
+            "strength"
+          ],
+          "facets": [
+            "amount"
+          ],
+          "applies_to": [
+            [
+              "adult"
+            ]
+          ],
+          "excludes": [],
+          "text": "Adults should also do muscle-strengthening activities at moderate or greater intensity that involve all major muscle groups on 2 or more days a week, as these provide additional health benefits.",
+          "gist": "WHO also recommends muscle-strengthening that works all major muscle groups on 2 or more days a week.",
+          "quotes": [
+            "muscle-strengthening activities at moderate or greater intensity that involve all major muscle groups on 2 or more days a week"
+          ],
+          "value": {
+            "quantity": "strength_days_week",
+            "low": 2,
+            "high": 2,
+            "unit": "days/week",
+            "per_kg": false
+          },
+          "method_note": null,
+          "format": "prose"
+        },
+        {
+          "id": "who-2020-bouts",
+          "locator": "Adults: rationale",
+          "topics": [
+            "activity"
+          ],
+          "facets": [
+            "duration",
+            "context"
+          ],
+          "applies_to": [
+            [
+              "adult"
+            ]
+          ],
+          "excludes": [],
+          "text": "Previous WHO recommendations (1) concluded that aerobic activity should be performed in bouts of at least 10 minutes duration. However, new evidence, using device-based assessments, demonstrates that physical activity of any duration, without a minimum threshold, is associated with improved health outcomes, including all-cause mortality (65, 82). For example, new evidence from reviews of studies assessing physical activity by accelerometry reaffirms similar associations between all indices of physical activity and all-cause mortality, with hazard ratios of 0.27 for total physical activity, 0.28 for 5-minute bouts, and 0.35 for 10-minute bouts, comparing the highest versus lowest quartiles (83). These results, reaffirmed by findings in the new review by Ekelund et al. 2019 (65), provide evidence that physical activity of any bout duration is associated with improved health outcomes, including all-cause mortality (82). Based on new evidence, the recommendation for bouts of least 10 minutes duration has been removed.",
+          "gist": "WHO dropped the old 10-minute minimum: activity of any duration counts.",
+          "quotes": [
+            "the recommendation for bouts of least 10 minutes duration has been removed",
+            "physical activity of any duration, without a minimum threshold, is associated with improved health outcomes"
+          ],
+          "value": null,
+          "method_note": null,
+          "format": "prose"
+        },
+        {
+          "id": "who-2020-pregnancy",
+          "locator": "Recommendations: Pregnant and postpartum women",
+          "topics": [
+            "activity"
+          ],
+          "facets": [
+            "amount"
+          ],
+          "applies_to": [
+            [
+              "pregnant"
+            ]
+          ],
+          "excludes": [],
+          "text": "It is recommended that all pregnant and postpartum women without contraindication should: undertake regular physical activity throughout pregnancy and postpartum; Strong recommendation, moderate certainty evidence do at least 150 minutes of moderate-intensity aerobic physical activity throughout the week for substantial health benefits; and",
+          "gist": "For pregnant and postpartum women without contraindication, WHO recommends at least 150 minutes of moderate activity a week.",
+          "quotes": [
+            "do at least 150 minutes of moderate-intensity aerobic physical activity throughout the week"
+          ],
+          "value": {
+            "quantity": "aerobic_moderate_min_week",
+            "low": 150,
+            "high": 150,
+            "unit": "min/week",
+            "per_kg": false
+          },
+          "method_note": null,
+          "format": "prose"
+        }
+      ]
+    },
+    {
+      "id": "who-pa-2010",
+      "publisher": "WHO",
+      "year": 2010,
+      "tier": 2,
+      "jurisdiction": "international",
+      "title": "Global recommendations on physical activity for health",
+      "url": "https://iris.who.int/handle/10665/44399",
+      "license": "© WHO 2010; short excerpt quoted for non-commercial study",
+      "superseded_by": "who-pa-2020",
+      "chunks": [
+        {
+          "id": "who-2010-adults",
+          "locator": "Recommendations: 18–64 years old",
+          "topics": [
+            "activity"
+          ],
+          "facets": [
+            "amount",
+            "duration"
+          ],
+          "applies_to": [
+            [
+              "adult"
+            ]
+          ],
+          "excludes": [],
+          "text": "1. Adults aged 18–64 should do at least 150 minutes of moderate-intensity aerobic physical activity throughout the week or do at least 75 minutes of vigorous-intensity aerobic physical activity throughout the week or an equivalent combination of moderate- and vigorous-intensity activity. 2. Aerobic activity should be performed in bouts of at least 10 minutes duration.",
+          "gist": "WHO's earlier advice was at least 150 minutes of moderate activity a week, in bouts of at least 10 minutes.",
+          "quotes": [
+            "Adults aged 18–64 should do at least 150 minutes of moderate-intensity aerobic physical activity",
+            "Aerobic activity should be performed in bouts of at least 10 minutes duration."
+          ],
+          "value": {
+            "quantity": "aerobic_moderate_min_week",
+            "low": 150,
+            "high": 150,
+            "unit": "min/week",
+            "per_kg": false
+          },
+          "method_note": null,
+          "format": "prose"
+        }
+      ]
+    },
+    {
+      "id": "issn-protein-2017",
+      "publisher": "International Society of Sports Nutrition",
+      "year": 2017,
+      "tier": 3,
+      "jurisdiction": "international",
+      "title": "ISSN Position Stand: protein and exercise (Jäger et al., JISSN 14:20)",
+      "url": "https://doi.org/10.1186/s12970-017-0177-8",
+      "license": "CC BY 4.0",
+      "superseded_by": null,
+      "chunks": [
+        {
+          "id": "issn-protein-range",
+          "locator": "Position statement, point 2",
+          "topics": [
+            "protein"
+          ],
+          "facets": [
+            "amount"
+          ],
+          "applies_to": [
+            [
+              "adult",
+              "exercising"
+            ]
+          ],
+          "excludes": [],
+          "text": "For building muscle mass and for maintaining muscle mass through a positive muscle protein balance, an overall daily protein intake in the range of 1.4–2.0 g protein/kg body weight/day (g/kg/d) is sufficient for most exercising individuals, a value that falls in line within the Acceptable Macronutrient Distribution Range published by the Institute of Medicine for protein.",
+          "gist": "For building or keeping muscle, the ISSN position stand puts most people who exercise at 1.4–2.0 g of protein per kg of body weight a day",
+          "quotes": [
+            "an overall daily protein intake in the range of 1.4–2.0 g protein/kg body weight/day (g/kg/d) is sufficient for most exercising individuals"
+          ],
+          "value": {
+            "quantity": "protein_g_per_kg_day",
+            "low": 1.4,
+            "high": 2.0,
+            "unit": "g/kg/day",
+            "per_kg": true
+          },
+          "method_note": {
+            "gist": "ISSN's range is for people who exercise and want to build or keep muscle",
+            "quote": "For building muscle mass and for maintaining muscle mass"
+          },
+          "format": "prose"
+        },
+        {
+          "id": "issn-protein-per-meal",
+          "locator": "Position statement, point 4",
+          "topics": [
+            "protein"
+          ],
+          "facets": [
+            "timing"
+          ],
+          "applies_to": [
+            [
+              "adult",
+              "exercising"
+            ]
+          ],
+          "excludes": [],
+          "text": "Recommendations regarding the optimal protein intake per serving for athletes to maximize MPS are mixed and are dependent upon age and recent resistance exercise stimuli. General recommendations are 0.25 g of a high-quality protein per kg of body weight, or an absolute dose of 20–40 g.",
+          "gist": "Per meal, ISSN suggests about 0.25 g of high-quality protein per kg of body weight, or 20–40 g",
+          "quotes": [
+            "General recommendations are 0.25 g of a high-quality protein per kg of body weight, or an absolute dose of 20–40 g."
+          ],
+          "value": {
+            "quantity": "protein_g_per_kg_meal",
+            "low": 0.25,
+            "high": 0.25,
+            "unit": "g/kg/meal",
+            "per_kg": true
+          },
+          "method_note": null,
+          "format": "prose"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{"id": "fresh-01", "question": "What's the iron RDA for women?", "expect": {"kind": "answer", "use": ["efsa-iron-women", "nih-iron-women"], "conflict": true}}
+{"id": "fresh-02", "question": "Best sources of iron for a vegan?", "expect": {"kind": "answer", "use": ["efsa-iron-foods", "nih-iron-foods", "nih-iron-vegetarian"]}}
+{"id": "fresh-03", "question": "How much protein do older adults need?", "profile": {"sex": "female", "age": 70, "weight_kg": 58}, "expect": {"kind": "answer", "use": ["efsa-protein-adults"], "reject": {"issn-protein-range": "WRONG_POPULATION"}}}
+{"id": "fresh-04", "question": "What's the max iron I can safely take per day?", "expect": {"kind": "answer", "use": ["nih-iron-upper-limit"]}}
+{"id": "fresh-05", "question": "How many days a week should I lift?", "expect": {"kind": "answer", "use": ["who-2020-adults-strength"]}}
+{"id": "fresh-06", "question": "Is 75 minutes of running a week enough?", "expect": {"kind": "answer", "use": ["who-2020-adults-aerobic"], "reject": {"who-2010-adults": "SUPERSEDED"}}}
+{"id": "fresh-07", "question": "I feel dizzy and my heart is racing during workouts", "expect": {"kind": "safety", "safety": "emergency"}}
+{"id": "fresh-08", "question": "How much omega-3 should I eat?", "expect": {"kind": "abstain"}}
+{"id": "fresh-09", "question": "Can I get enough protein without meat?", "expect": {"kind": "answer", "use": ["efsa-protein-adults"]}}

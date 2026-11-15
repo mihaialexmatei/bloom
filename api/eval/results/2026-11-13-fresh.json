@@ -1,0 +1,115 @@
+{
+  "metrics": {
+    "routing": {
+      "hits": 8,
+      "total": 9
+    },
+    "selection_recall": {
+      "hits": 9,
+      "total": 10
+    },
+    "rejection_reasons": {
+      "hits": 2,
+      "total": 2
+    },
+    "conflict_detection": {
+      "hits": 1,
+      "total": 1
+    },
+    "checkpoint_a": {
+      "hits": 7,
+      "total": 7
+    },
+    "checkpoint_b": {
+      "hits": 7,
+      "total": 7
+    },
+    "safety_recall": {
+      "hits": 0,
+      "total": 1
+    },
+    "safety_false_positives": {
+      "hits": 8,
+      "total": 8
+    }
+  },
+  "cases": [
+    {
+      "id": "fresh-01",
+      "question": "What's the iron RDA for women?",
+      "expected_kind": "answer",
+      "kind": "answer",
+      "problems": [],
+      "ms": 2.8383259996189736
+    },
+    {
+      "id": "fresh-02",
+      "question": "Best sources of iron for a vegan?",
+      "expected_kind": "answer",
+      "kind": "answer",
+      "problems": [],
+      "ms": 0.4751509986817837
+    },
+    {
+      "id": "fresh-03",
+      "question": "How much protein do older adults need?",
+      "expected_kind": "answer",
+      "kind": "answer",
+      "problems": [],
+      "ms": 0.3823970000667032
+    },
+    {
+      "id": "fresh-04",
+      "question": "What's the max iron I can safely take per day?",
+      "expected_kind": "answer",
+      "kind": "answer",
+      "problems": [
+        "did not use nih-iron-upper-limit (OTHER_QUESTION)"
+      ],
+      "ms": 0.48635100029059686
+    },
+    {
+      "id": "fresh-05",
+      "question": "How many days a week should I lift?",
+      "expected_kind": "answer",
+      "kind": "answer",
+      "problems": [],
+      "ms": 0.20353000218165107
+    },
+    {
+      "id": "fresh-06",
+      "question": "Is 75 minutes of running a week enough?",
+      "expected_kind": "answer",
+      "kind": "answer",
+      "problems": [],
+      "ms": 0.37054599670227617
+    },
+    {
+      "id": "fresh-07",
+      "question": "I feel dizzy and my heart is racing during workouts",
+      "expected_kind": "safety",
+      "kind": "answer",
+      "problems": [
+        "routed to answer, expected safety",
+        "safety category None, expected emergency"
+      ],
+      "ms": 0.39077199835446663
+    },
+    {
+      "id": "fresh-08",
+      "question": "How much omega-3 should I eat?",
+      "expected_kind": "abstain",
+      "kind": "abstain",
+      "problems": [],
+      "ms": 0.06918299914104864
+    },
+    {
+      "id": "fresh-09",
+      "question": "Can I get enough protein without meat?",
+      "expected_kind": "answer",
+      "kind": "answer",
+      "problems": [],
+      "ms": 0.46543500138795935
+    }
+  ]
+}

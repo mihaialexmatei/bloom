@@ -14,6 +14,14 @@ coaching. ChatGPT / Claude over MCP is an add-on.
 
 - `api/`: the FastAPI service (Python 3.13, uv). SQL migrations live in `api/src/bloom/migrations/`,
   numbered, and are never edited once applied (the runner refuses a changed checksum).
+- `api/src/bloom/coach/`: the reasoning core behind `POST /coach/ask` (safety → understand → look up
+  → choose → answer → check, all in the returned trace). The reviewed knowledge base is
+  `coach/data/sources.json`; quotes must stay verbatim (the loader enforces it). Offline evaluation:
+  `uv run python -m bloom.coach.evaluate` (no model calls). Demo guide: `docs/midterm-demo.md`.
+- `api/src/bloom/proactive/`: the proactive engine behind `POST /proactive/today` (triggers →
+  gentleness gate → context → candidates → template wording → tone guard). Run it once at a chosen
+  time with `uv run python -m bloom.proactive --now 2026-10-25T19:20`; evaluate it with
+  `uv run python -m bloom.proactive.evaluate`.
 - `compose.yaml`: local Postgres 17 + pgvector and the API.
 
 ## Develop

@@ -5,16 +5,11 @@ import pytest
 
 
 def make_trace(db: psycopg.Connection, kind: str = "answer") -> tuple[UUID, UUID]:
-    user = db.execute(
-        "insert into app_user (entra_subject) values ('sub-1') returning id"
-    ).fetchone()
-    release = db.execute(
-        "insert into release (git_commit) values ('abc123') returning id"
-    ).fetchone()
+    user = db.execute("insert into app_user (entra_subject) values ('sub-1') returning id").fetchone()
+    release = db.execute("insert into release (git_commit) values ('abc123') returning id").fetchone()
     assert user and release
     trace = db.execute(
-        "insert into trace (user_id, release_id, kind, policy_version)"
-        " values (%s, %s, %s, 'v1') returning id",
+        "insert into trace (user_id, release_id, kind, policy_version) values (%s, %s, %s, 'v1') returning id",
         (user[0], release[0], kind),
     ).fetchone()
     assert trace
