@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Big pane: a Bloom Window seat mockup, round 4.">
+  <title>Bloom — Big pane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="board">
+    <header class="board-head">
+      <div class="intro"><p class="family">Window seat / 02c1</p><h1>Big pane</h1><p>A wider view of your day, with familiar things within reach.</p></div>
+      <form class="switches" aria-label="Preview settings">
+        <fieldset><legend>Time of day</legend>
+          <label><input name="time" type="radio" value="morning"><span>Morning</span></label>
+          <label><input name="time" type="radio" value="day"><span>Midday</span></label>
+          <label><input name="time" type="radio" value="evening"><span>Evening</span></label>
+          <label><input name="time" type="radio" value="night"><span>Night</span></label>
+        </fieldset>
+        <fieldset><legend>Season</legend>
+          <label><input name="season" type="radio" value="spring"><span>Spring</span></label>
+          <label><input name="season" type="radio" value="summer"><span>Summer</span></label>
+          <label><input name="season" type="radio" value="autumn"><span>Autumn</span></label>
+          <label><input name="season" type="radio" value="winter"><span>Winter</span></label>
+        </fieldset>
+        <fieldset><legend>Region</legend>
+          <label><input name="region" type="radio" value="kortrijk"><span>Kortrijk</span></label>
+          <label><input name="region" type="radio" value="valencia"><span>Valencia</span></label>
+        </fieldset>
+      </form>
+    </header>
+
+    <div class="day-board">
+      <figure class="phone today-phone" id="today-phone">
+        <div class="device-wrap"><div class="device">
+          <section class="screen today" data-screen="today" aria-label="Today">
+            <div class="status"><span data-text="clock">19:20</span><span>Bloom</span></div>
+            <header class="today-heading"><h2 data-text="greeting">Good evening, Ada</h2><p class="meta" data-text="weather">Kortrijk, a little autumn rain</p></header>
+            <nav class="other-panes" aria-label="Other parts of your day"></nav>
+            <div class="big-window">
+              <div class="view" data-scene="current" role="img" aria-label="The view outside"></div>
+              <p class="pane-plan" data-text="plan">A little movement before dinner.</p>
+              <span class="window-latch" aria-hidden="true"></span>
+            </div>
+            <nav class="object-sill" aria-label="Explore Bloom">
+              <a href="#ask-phone" data-jump="ask-phone"><span class="object" data-object="mug" aria-hidden="true"></span><span>Ask Bloom</span></a>
+              <a href="#food-phone" data-jump="food-phone"><span class="object" data-object="book" aria-hidden="true"></span><span>Food</span></a>
+              <button type="button" id="week-toggle" aria-expanded="false" aria-controls="week-note"><span class="object" data-object="calendar" aria-hidden="true"></span><span>My week</span></button>
+            </nav>
+            <div class="today-seat">
+              <div id="daily-note">
+                <article class="idea" aria-labelledby="idea-title">
+                  <h3 id="idea-title" data-text="idea-title">Three soups for the rain</h3>
+                  <p data-text="idea-body">Pumpkin and lentils, from your usual shops.</p>
+                  <div class="actions idea-actions">
+                    <button class="primary" id="try-idea" type="button">Try it</button>
+                    <button class="quiet" id="later-idea" type="button">Later</button>
+                    <button class="text-button" id="mute-idea" type="button">Not this kind</button>
+                  </div>
+                </article>
+                <section class="session" aria-label="Today's session">
+                  <p id="session-name">Easy run, 25 min</p>
+                  <div class="actions"><button class="secondary" id="start-session" type="button">Start</button><button class="text-button" id="swap-session" type="button">Not feeling it</button></div>
+                </section>
+              </div>
+              <section class="week-note" id="week-note" hidden aria-label="Your week">
+                <h3>Your week, with room to rest</h3>
+                <ul><li><span>Monday</span> Strength</li><li><span>Wednesday</span> Strength</li><li><span>Friday</span> Strength</li></ul>
+                <button class="text-button" id="close-week" type="button">Back to today</button>
+              </section>
+              <section class="swap-note" id="swap-note" hidden aria-label="A smaller day">
+                <h3>What's going on today?</h3><p>A smaller plan is always an option.</p>
+                <div class="swap-options"><button class="secondary" data-reason="tired" type="button">Tired</button><button class="secondary" data-reason="sore" type="button">Sore</button><button class="secondary" data-reason="busy" type="button">Busy</button><button class="secondary" data-reason="ill" type="button">Ill / pain</button></div>
+                <button class="text-button" id="cancel-swap" type="button">Keep today's plan</button>
+              </section>
+            </div>
+          </section>
+        </div></div>
+        <figcaption>A view first. Your day within reach.</figcaption>
+      </figure>
+
+      <figure class="phone ask-phone" id="ask-phone">
+        <div class="device-wrap"><div class="device">
+          <section class="screen ask" data-screen="ask" aria-label="Ask the coach">
+            <div class="status"><span data-text="clock">19:20</span><span>Bloom</span></div>
+            <nav class="screen-nav"><a href="#today-phone" data-jump="today-phone">‹ Today</a><span>Ask the coach</span></nav>
+            <div class="ask-window framed-window">
+              <div class="view" data-scene="current" aria-hidden="true"></div>
+              <div class="question-note"><p id="question">How much protein do I need if I lift three times a week?</p><div id="compose-view" hidden><label for="draft">Your next question</label><textarea id="draft" rows="2" placeholder="What would you like to know?"></textarea></div></div>
+              <span class="window-object" data-object="mug" aria-hidden="true"></span>
+            </div>
+            <div class="coach-answer"><p>Your adult reference is about <b>51 g/day.</b> <a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer">[1]</a></p><p>A lifting target needs sports guidance.</p></div>
+            <section class="cushion" aria-labelledby="trace-title">
+              <h3 id="trace-title">How Bloom decided</h3>
+              <ol class="quilt">
+                <li><details name="trace" data-trace="read"><summary>Read: protein for lifting</summary><div class="trace-detail"><p>Daily protein for an adult lifting three times a week.</p></div></details></li>
+                <li><details name="trace" data-trace="profile"><summary>Used: 62 kg, lifts 3×/week</summary><div class="trace-detail"><p>Adult, vegetarian, 62 kg.</p><p>Cycle tracking is off, so it stays out.</p></div></details></li>
+                <li><details name="trace" data-trace="sources"><summary>Picked: EFSA for adult protein</summary><div class="trace-detail"><p>Enabled sources only.</p><p><a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer">[1] EFSA</a>: adult protein, used.</p><p><a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noreferrer">[2] WHO 2020</a>: activity, set aside.</p></div></details></li>
+                <li><details name="trace" data-trace="checked" open><summary>Verified: passage + calculation</summary><div class="trace-detail"><p><a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer">[1] EFSA</a>: “0.83 g per kg of body weight per day.”</p><p>62 × 0.83 ≈ 51 g/day.</p></div></details></li>
+                <li><details name="trace" data-trace="safety"><summary>Safety: limits made clear</summary><div class="trace-detail"><p>No sports target or supplement doses.</p><p>General guidance, not medical advice.</p></div></details></li>
+              </ol>
+            </section>
+            <button class="primary follow-up" id="follow-up" type="button">Ask a follow-up</button>
+          </section>
+        </div></div>
+        <figcaption>The decision, five stitches long.</figcaption>
+      </figure>
+
+      <figure class="phone food-phone" id="food-phone">
+        <div class="device-wrap"><div class="device">
+          <section class="screen food" data-screen="food" aria-label="This week's food">
+            <div class="status"><span data-text="clock">19:20</span><span>Bloom</span></div>
+            <nav class="screen-nav"><a href="#today-phone" data-jump="today-phone">‹ Today</a><span>Food</span></nav>
+            <div class="food-window framed-window"><div class="view" data-scene="current" aria-hidden="true"></div><span class="window-object" data-object="book" aria-hidden="true"></span></div>
+            <div class="recipe-page">
+              <header><h2 id="food-title">This week's food</h2><p class="meta"><span data-text="place-season">Autumn in Kortrijk</span><br>Vegetarian, €€ budget</p></header>
+              <div id="meal-view"><ol class="meal-list" id="meals"></ol><p class="treat" data-text="treat">Room for apple crumble, too.</p></div>
+              <div id="shopping-view" hidden><p class="shopping-note">Eight things, in shops you use.</p><div id="shopping-list"></div></div>
+              <button class="primary shopping-button" id="shopping-toggle" type="button" aria-expanded="false">Make a shopping list</button>
+            </div>
+          </section>
+        </div></div>
+        <figcaption>Open the book. Leave room for cake.</figcaption>
+      </figure>
+
+      <figure class="phone welcome-phone" id="welcome-phone">
+        <div class="device-wrap"><div class="device">
+          <section class="screen welcome" data-screen="extra" aria-label="Welcome to Bloom">
+            <div class="status"><span data-text="clock">19:20</span><span>Bloom</span></div>
+            <div class="welcome-top"><span class="meta">Welcome, Ada</span><a href="#today-phone" data-jump="today-phone">Skip for now</a></div>
+            <div class="welcome-window framed-window"><div class="view" data-scene="current" aria-hidden="true"></div><span class="window-object" data-object="mug" aria-hidden="true"></span></div>
+            <div class="welcome-copy"><h2 id="welcome-title">Make yourself<br>at home.</h2><p>A little support, at your pace.</p><ul class="promises"><li>Guidelines, never named diets.</li><li>An 80/20 balance. Room for cake.</li><li>No streaks. No pressure.</li></ul><button class="primary" id="accept-welcome" type="button">Sounds good</button><p class="meta">You can change things anytime.</p></div>
+          </section>
+        </div></div>
+        <figcaption>A seat saved for you.</figcaption>
+      </figure>
+    </div>
+  </main>
+  <script src="app.js"></script>
+  <script src="../../round-2/fit-check.js"></script>
+</body>
+</html>

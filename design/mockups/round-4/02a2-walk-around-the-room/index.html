@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Bloom room study: a generous bay window, useful objects, and five little notes showing how the coach decided.">
+  <title>Bloom — Walk around the room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="board-head">
+    <div><p class="family">Bloom / The room / 02a2</p><h1>Walk around<br>the room</h1></div>
+    <p class="board-intro">A window to linger by. A mug for questions, an open book for dinner.</p>
+    <form class="switches" aria-label="Preview settings">
+      <fieldset><legend>Light</legend>
+        <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+        <label><input type="radio" name="time" value="day"><span>Day</span></label>
+        <label><input type="radio" name="time" value="evening" checked><span>Evening</span></label>
+        <label><input type="radio" name="time" value="night"><span>Night</span></label>
+      </fieldset>
+      <fieldset><legend>Season</legend>
+        <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+        <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+        <label><input type="radio" name="season" value="autumn" checked><span>Autumn</span></label>
+        <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+      </fieldset>
+      <fieldset><legend>Outside</legend>
+        <label><input type="radio" name="region" value="kortrijk" checked><span>Kortrijk</span></label>
+        <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+      </fieldset>
+    </form>
+  </header>
+  <main class="board" aria-label="Four Bloom screen studies">
+    <figure class="phone home-phone"><div class="device"><section class="screen" data-screen="today" data-view="home" aria-label="Today"></section></div><figcaption>01 <b>The whole room</b><span>Tap an object. Settle in.</span></figcaption></figure>
+    <figure class="phone ask-phone"><div class="device"><section class="screen" data-screen="ask" data-view="ask" aria-label="Ask the coach"></section></div><figcaption>02 <b>By the mug</b><span>Five notes behind an answer</span></figcaption></figure>
+    <figure class="phone food-phone"><div class="device"><section class="screen" data-screen="food" data-view="food" aria-label="This week's food"></section></div><figcaption>03 <b>At the recipe book</b><span>Three ideas, room for a treat</span></figcaption></figure>
+    <figure class="phone welcome-phone"><div class="device"><section class="screen" data-screen="extra" data-view="welcome" aria-label="Welcome to Bloom"></section></div><figcaption>04 <b>A first hello</b><span>An invitation at the door</span></figcaption></figure>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../../round-2/fit-check.js"></script>
+</body>
+</html>

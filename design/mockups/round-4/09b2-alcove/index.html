@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alcove: a quiet Bloom study in seasonal ceramics, paper doors and stepping-stone decisions.">
+  <title>Bloom — Alcove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <filter id="soft-ink" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="8" result="grain"/>
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.2"/>
+      </filter>
+      <linearGradient id="clay-glaze" x1="0" y1="0" x2="1" y2=".3"><stop stop-color="#965c40"/><stop offset=".35" stop-color="#cd9368"/><stop offset=".7" stop-color="#bb7d54"/><stop offset="1" stop-color="#92583e"/></linearGradient>
+      <linearGradient id="moss-glaze" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#657858"/><stop offset=".4" stop-color="#b4c09a"/><stop offset="1" stop-color="#788f69"/></linearGradient>
+      <linearGradient id="honey-glaze" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#ac8047"/><stop offset=".4" stop-color="#e3c28c"/><stop offset="1" stop-color="#bd945b"/></linearGradient>
+      <linearGradient id="celadon-glaze" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#5c787b"/><stop offset=".38" stop-color="#bdcfbf"/><stop offset=".65" stop-color="#94b1ac"/><stop offset="1" stop-color="#6d8b8d"/></linearGradient>
+      <radialGradient id="river-light" cx=".3" cy=".2" r=".85"><stop stop-color="#d3d1c5"/><stop offset=".5" stop-color="#b0b2a6"/><stop offset="1" stop-color="#7f8a7d"/></radialGradient>
+      <radialGradient id="river-dark" cx=".3" cy=".2" r=".85"><stop stop-color="#788074"/><stop offset=".45" stop-color="#4d5b50"/><stop offset="1" stop-color="#29382f"/></radialGradient>
+      <symbol id="river-1" viewBox="0 0 64 48"><ellipse cx="32" cy="40" rx="25" ry="4" fill="#273429" opacity=".14"/><path class="rock" d="M7 25C9 15 18 8 30 8 40 7 53 12 57 23 61 33 51 39 37 40 23 42 4 37 7 25Z"/><path d="M15 20Q29 8 46 17" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width="2" stroke-linecap="round"/><path d="m18 31 7 2m14-8 4 1" stroke="#374337" stroke-opacity=".15" stroke-linecap="round"/></symbol>
+      <symbol id="river-2" viewBox="0 0 64 48"><ellipse cx="31" cy="42" rx="19" ry="3" fill="#273429" opacity=".14"/><path class="rock" d="M15 29C13 19 20 6 31 5 40 3 51 14 50 24 50 33 44 42 32 42 22 43 17 37 15 29Z"/><path d="M21 18Q25 8 35 10" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/><path d="m27 31 2 1m11-7 3-1" stroke="#374337" stroke-opacity=".18" stroke-linecap="round"/></symbol>
+      <symbol id="river-3" viewBox="0 0 64 48"><ellipse cx="32" cy="40" rx="26" ry="4" fill="#273429" opacity=".14"/><path class="rock" d="M5 29C4 19 14 17 23 12 34 5 46 7 53 15 59 21 61 32 50 37 35 43 21 40 11 38 6 37 4 34 5 29Z"/><path d="M16 22Q34 8 47 16" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/><path d="m18 31 5 1m21-5 2 1" stroke="#374337" stroke-opacity=".18" stroke-linecap="round"/></symbol>
+      <symbol id="river-4" viewBox="0 0 64 48"><ellipse cx="33" cy="41" rx="24" ry="4" fill="#273429" opacity=".14"/><path class="rock" d="M9 24C9 15 19 7 32 8 40 6 45 12 50 17 56 21 59 31 52 37 45 43 34 39 24 40 13 40 6 33 9 24Z"/><path d="M17 20Q27 10 40 14" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/><path d="m24 30 3 1m16-7 3 1" stroke="#374337" stroke-opacity=".15" stroke-linecap="round"/></symbol>
+      <symbol id="river-5" viewBox="0 0 64 48"><ellipse cx="32" cy="40" rx="23" ry="3" fill="#273429" opacity=".14"/><path class="rock" d="M9 26C10 16 22 14 31 10 42 7 51 15 54 25 59 36 47 40 35 39 21 43 7 37 9 26Z"/><path d="M18 21Q30 12 42 17" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><path d="m20 31 3 1m18-7 2 1" stroke="#374337" stroke-opacity=".16" stroke-linecap="round"/></symbol>
+      <g id="maple">
+        <path d="m0-15 4 9 7-4-2 9 8 3-10 4-1 9-6-6-6 6-1-9-10-4 8-3-2-9 7 4Z" fill="var(--petal)"/>
+        <path d="M0 19V-10m0 14-8-6m8 6 8-6" fill="none" stroke="var(--stem)" stroke-width=".7"/>
+      </g>
+      <g id="blossom" fill="var(--petal)">
+        <ellipse cy="-6" rx="5" ry="7"/><ellipse cy="-6" rx="5" ry="7" transform="rotate(72)"/>
+        <ellipse cy="-6" rx="5" ry="7" transform="rotate(144)"/><ellipse cy="-6" rx="5" ry="7" transform="rotate(216)"/>
+        <ellipse cy="-6" rx="5" ry="7" transform="rotate(288)"/><circle r="2.5" fill="var(--stem)"/>
+      </g>
+      <symbol id="stem-autumn" viewBox="0 0 160 220">
+        <g fill="none" stroke="var(--stem)" stroke-linecap="round" filter="url(#soft-ink)">
+          <path stroke-width="2.6" d="M89 218C86 169 78 125 56 38"/>
+          <path stroke-width="1.6" d="M79 155Q104 124 121 89M64 79 34 61"/>
+        </g>
+        <use href="#maple" transform="translate(54 35) rotate(-18)"/>
+        <use href="#maple" transform="translate(121 84) rotate(28) scale(.83)"/>
+        <use href="#maple" transform="translate(32 60) rotate(-50) scale(.67)"/>
+      </symbol>
+      <symbol id="stem-spring" viewBox="0 0 160 220">
+        <g fill="none" stroke="var(--stem)" stroke-linecap="round" filter="url(#soft-ink)">
+          <path stroke-width="2.4" d="M89 218C91 150 71 92 55 36"/>
+          <path stroke-width="1.4" d="M80 132Q109 110 126 73M65 72Q45 60 31 61"/>
+        </g>
+        <use href="#blossom" transform="translate(55 34)"/><use href="#blossom" transform="translate(127 71) scale(.8)"/>
+        <use href="#blossom" transform="translate(30 60) scale(.65)"/>
+        <path d="M83 147Q105 129 107 146Q97 158 83 147" fill="var(--leaf)"/>
+      </symbol>
+      <symbol id="stem-summer" viewBox="0 0 160 220">
+        <path d="M88 218Q78 136 72 47M91 218Q119 137 132 112" fill="none" stroke="var(--stem)" stroke-width="2"/>
+        <path d="M85 190Q41 132 39 94Q70 112 85 190M91 203Q115 162 124 151Q119 189 91 203" fill="var(--leaf)"/>
+        <g fill="var(--petal)" transform="translate(71 44)">
+          <ellipse cy="-11" rx="5" ry="13"/><ellipse cy="-11" rx="5" ry="13" transform="rotate(60)"/>
+          <ellipse cy="-11" rx="5" ry="13" transform="rotate(120)"/><ellipse cy="-11" rx="5" ry="13" transform="rotate(180)"/>
+          <ellipse cy="-11" rx="5" ry="13" transform="rotate(240)"/><ellipse cy="-11" rx="5" ry="13" transform="rotate(300)"/>
+          <circle r="7" fill="#897343"/>
+        </g>
+        <path d="M128 112Q119 99 131 95Q145 99 128 112" fill="var(--petal)"/>
+      </symbol>
+      <symbol id="stem-winter" viewBox="0 0 160 220">
+        <g fill="none" stroke="var(--stem)" stroke-linecap="round" filter="url(#soft-ink)">
+          <path stroke-width="2.8" d="M89 218 84 156 66 104 73 43 59 25"/>
+          <path stroke-width="1.3" d="m67 94-31-23-8-24m51 95 34-44 1-23M70 64l26-23"/>
+        </g>
+        <g fill="var(--petal)"><circle cx="29" cy="48" r="6"/><circle cx="40" cy="53" r="5"/><circle cx="35" cy="41" r="5"/>
+          <circle cx="116" cy="72" r="6"/><circle cx="105" cy="78" r="5"/><circle cx="122" cy="82" r="5"/>
+        </g>
+        <path d="M95 43Q103 23 114 24Q113 38 95 43" fill="var(--leaf)"/>
+      </symbol>
+      <symbol id="vessel-round" viewBox="0 0 160 94">
+        <ellipse cx="81" cy="91" rx="41" ry="3" fill="#3f3f31" opacity=".16"/>
+        <path d="M53 82 51 89Q80 96 109 88L108 82" fill="#81553b"/><path d="M54 89Q81 94 107 88" stroke="#c69368" stroke-width="2" fill="none"/>
+        <path d="M59 7Q80 2 101 8L99 25C143 33 145 78 111 86Q80 93 47 85C18 75 20 36 59 25Z" fill="url(#clay-glaze)" filter="url(#soft-ink)"/>
+        <path d="M30 54Q57 64 74 59T134 52L132 70Q118 80 107 77T81 80Q62 85 39 72Z" fill="#e1b483" opacity=".62"/>
+        <path d="M47 33Q32 48 41 68" fill="none" stroke="#f4d3a7" stroke-width="5" stroke-linecap="round" opacity=".42"/>
+        <ellipse cx="80" cy="8" rx="21" ry="4" fill="#73503b"/><path d="M60 7Q80 1 101 8" fill="none" stroke="#e5b88a" stroke-width="2.5"/>
+        <g fill="#79533c" opacity=".35"><circle cx="51" cy="62" r=".9"/><circle cx="66" cy="72" r="1.1"/><circle cx="109" cy="59" r=".8"/><circle cx="97" cy="80" r=".7"/></g>
+      </symbol>
+      <symbol id="vessel-cup" viewBox="0 0 160 94">
+        <ellipse cx="81" cy="90" rx="37" ry="3" fill="#3f3f31" opacity=".16"/>
+        <path d="m51 79-1 8Q80 94 112 86L111 78" fill="#526448"/><path d="M52 87Q82 92 110 85" stroke="#a7b18b" stroke-width="2" fill="none"/>
+        <path d="M34 17Q77 10 126 19L119 79Q78 91 44 80Z" fill="url(#moss-glaze)" filter="url(#soft-ink)"/>
+        <path d="M38 42Q63 55 86 46T123 44L120 69Q108 78 93 73T69 79Q54 84 43 72Z" fill="#c4c99e" opacity=".56"/>
+        <path d="m51 29 3 37" fill="none" stroke="#e5e4bc" stroke-width="4" stroke-linecap="round" opacity=".48"/>
+        <ellipse cx="80" cy="18" rx="44" ry="7" fill="#506347"/><path d="M36 17Q78 8 125 19" fill="none" stroke="#c2cba5" stroke-width="3"/>
+        <g fill="#526448" opacity=".4"><circle cx="65" cy="63" r="1"/><circle cx="96" cy="69" r=".8"/><circle cx="106" cy="54" r="1.1"/></g>
+      </symbol>
+      <symbol id="vessel-bowl" viewBox="0 0 160 94">
+        <ellipse cx="80" cy="91" rx="33" ry="3" fill="#3f3f31" opacity=".16"/>
+        <path d="m57 79-2 10Q80 96 104 89L101 79" fill="#987145"/><path d="M58 89Q81 94 102 89" fill="none" stroke="#d3ad74" stroke-width="2"/>
+        <path d="M5 33Q79 25 154 35Q141 82 82 85Q23 84 5 33Z" fill="url(#honey-glaze)" filter="url(#soft-ink)"/>
+        <path d="M17 51Q44 65 66 61T144 54Q139 69 126 74T95 78Q69 88 34 72Z" fill="#f0d49d" opacity=".6"/>
+        <ellipse cx="80" cy="34" rx="73" ry="9" fill="#8e7049"/><ellipse cx="79" cy="33" rx="67" ry="5" fill="#b5935f"/>
+        <path d="M7 32Q79 23 153 34" stroke="#edcc91" stroke-width="3" fill="none"/>
+        <path d="M23 49Q32 61 45 65" fill="none" stroke="#fff0cb" stroke-width="4" stroke-linecap="round" opacity=".42"/>
+        <g fill="#8a6a42" opacity=".4"><circle cx="65" cy="67" r=".9"/><circle cx="87" cy="73" r="1.1"/><circle cx="110" cy="61" r=".8"/></g>
+      </symbol>
+      <symbol id="vessel-tall" viewBox="0 0 160 130">
+        <ellipse cx="80" cy="126" rx="36" ry="3" fill="#3f3f31" opacity=".16"/>
+        <path d="M53 114 51 123Q80 131 108 123L107 113" fill="#506d6e"/><path d="M54 123Q81 129 106 122" stroke="#b2c4b5" stroke-width="2" fill="none"/>
+        <path d="m57 6 47 1-5 33 22 18-11 58Q82 127 47 117L40 57l20-17Z" fill="url(#celadon-glaze)" filter="url(#soft-ink)"/>
+        <path d="M42 69Q60 82 82 72T118 70L113 100Q103 110 90 106T64 112Q54 116 46 106Z" fill="#dae0c8" opacity=".5"/>
+        <ellipse cx="80" cy="6" rx="23" ry="4" fill="#4f6a6c"/><path d="M58 5Q81 0 104 7" stroke="#cbd6bf" stroke-width="2.5" fill="none"/>
+        <path d="m66 16-3 27-12 20 4 37" fill="none" stroke="#edf0d9" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+        <g fill="#547270" opacity=".4"><circle cx="65" cy="89" r="1"/><circle cx="95" cy="98" r=".8"/><circle cx="102" cy="81" r="1.2"/></g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="board-header">
+    <div class="board-title"><p class="edition">Bloom / 09b2</p><h1>Alcove</h1><p>A seasonal stem, a paper door, a little space for you.</p></div>
+    <form class="switches" aria-label="Board preview settings">
+      <label>Time of day<select name="time"><option value="morning">Morning</option><option value="day">Day</option><option value="evening" selected>Evening</option><option value="night">Night</option></select></label>
+      <label>Season<select name="season"><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn" selected>Autumn</option><option value="winter">Winter</option></select></label>
+      <label>Region<select name="region"><option value="kortrijk" selected>Kortrijk</option><option value="valencia">Valencia</option></select></label>
+    </form>
+  </header>
+
+  <main class="gallery" aria-label="Four Bloom screen studies">
+    <figure class="phone" id="today-phone"><div class="device">
+      <section class="screen today" data-screen="today" aria-label="Today">
+        <header class="app-bar"><span class="wordmark">bloom</span><span>Today</span></header>
+        <div class="wall today-wall">
+          <div class="wall-copy"><p class="meta" data-place>Autumn in Kortrijk</p><h2 data-greeting>Good evening,<br>Ada.</h2><p class="light-note" data-light>The light is slowing down.</p></div>
+          <svg class="arrangement" viewBox="0 0 160 300" aria-hidden="true"><g class="sway"><use data-stem href="#stem-autumn" width="160" height="220"/></g><use href="#vessel-round" y="205" width="160" height="94"/></svg>
+          <div class="plinth" aria-hidden="true"></div>
+        </div>
+        <section class="idea" aria-label="Prepared before you asked">
+          <h3 data-idea-title>Rainy week, a cozy soup</h3><p data-idea-body>Pumpkin and leeks, from your shops and within €€.</p>
+          <div class="idea-actions"><button class="primary" type="button" data-action="try">Try it</button><button class="quiet" type="button" data-action="later">Later</button><button class="quiet" type="button" data-action="dismiss">Not this kind</button></div>
+        </section>
+        <section class="session" aria-label="Today's session"><p class="meta">Today’s session</p><h3>Full body, 40 min</h3><div class="session-actions"><button class="quiet" type="button" data-session="start">Start session</button><button class="quiet" type="button" data-session="swap">Not feeling it</button></div></section>
+        <nav class="shoji" aria-label="Explore Bloom"></nav>
+      </section>
+    </div><figcaption><span>01</span> Today, with room to breathe</figcaption></figure>
+
+    <figure class="phone" id="ask-phone"><div class="device">
+      <section class="screen ask" data-screen="ask" aria-label="Ask the coach">
+        <header class="app-bar"><span class="wordmark">bloom</span><span>Ask the coach</span></header>
+        <div class="wall ask-wall">
+          <h2 class="question">How much protein do I need if I lift three times a week?</h2>
+          <section class="answer" aria-label="Bloom's answer"><h3>51 g is a baseline.</h3><p>EFSA’s adult reference for 62 kg <a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer" aria-label="Source 1: EFSA protein reference">[1]</a>.</p><p>It doesn’t set a lifting target.</p></section>
+          <section class="reasoning" aria-labelledby="trace-title"><h3 id="trace-title">How Bloom decided</h3>
+            <ol class="stepping-stones">
+              <li><button type="button" data-step="1" aria-expanded="false" aria-controls="trace-detail"><span class="stone"><svg aria-hidden="true"><use href="#river-1"/></svg><b>1</b></span><span>Read your question</span></button></li>
+              <li><button type="button" data-step="2" aria-expanded="false" aria-controls="trace-detail"><span class="stone"><svg aria-hidden="true"><use href="#river-2"/></svg><b>2</b></span><span>62 kg, lifts 3×/week</span></button></li>
+              <li><button type="button" data-step="3" aria-expanded="false" aria-controls="trace-detail"><span class="stone"><svg aria-hidden="true"><use href="#river-3"/></svg><b>3</b></span><span>EFSA + WHO selected</span></button></li>
+              <li><button type="button" data-step="4" aria-expanded="true" aria-controls="trace-detail"><span class="stone"><svg aria-hidden="true"><use href="#river-4"/></svg><b>4</b></span><span>Protein quote checked</span></button></li>
+              <li><button type="button" data-step="5" aria-expanded="false" aria-controls="trace-detail"><span class="stone"><svg aria-hidden="true"><use href="#river-5"/></svg><b>5</b></span><span>Safety &amp; limits</span></button></li>
+            </ol>
+          </section>
+          <svg class="arrangement" viewBox="0 0 160 300" aria-hidden="true"><use data-stem href="#stem-autumn" width="160" height="220"/><use href="#vessel-cup" y="205" width="160" height="94"/></svg>
+          <div class="plinth" aria-hidden="true"></div>
+        </div>
+        <div class="trace-detail" id="trace-detail" aria-live="polite"></div>
+        <button class="primary follow-up" type="button" data-follow-up>Ask a follow-up</button>
+        <form class="follow-up-form" hidden><label for="follow-up">Your next question</label><div><input id="follow-up" placeholder="What could I eat?" maxlength="120"><button type="submit" class="quiet">Close</button></div></form>
+        <nav class="shoji" aria-label="Explore Bloom"></nav>
+      </section>
+    </div><figcaption><span>02</span> Follow the stones to the answer</figcaption></figure>
+
+    <figure class="phone" id="food-phone"><div class="device">
+      <section class="screen food" data-screen="food" aria-label="This week's food">
+        <header class="app-bar"><span class="wordmark">bloom</span><span>Food</span></header>
+        <div class="wall food-wall"><div class="wall-copy"><p class="meta" data-place>Autumn in Kortrijk</p><h2 data-food-title>This week’s<br>food.</h2><p class="light-note">Veggie ideas within €€.</p></div>
+          <svg class="arrangement" viewBox="0 0 160 300" aria-hidden="true"><g transform="translate(0 20) rotate(8 85 210)"><use data-stem href="#stem-autumn" width="160" height="220"/></g><use href="#vessel-bowl" y="205" width="160" height="94"/></svg><div class="plinth" aria-hidden="true"></div>
+        </div>
+        <ol class="meals" data-meals></ol><div class="shopping" id="shopping" data-shopping hidden></div>
+        <div class="food-action"><button class="primary" type="button" data-list aria-expanded="false" aria-controls="shopping">Make my shopping list</button></div>
+        <nav class="shoji" aria-label="Explore Bloom"></nav>
+      </section>
+    </div><figcaption><span>03</span> A few ideas for your week</figcaption></figure>
+
+    <figure class="phone" id="extra-phone"><div class="device">
+      <section class="screen pace" data-screen="extra" aria-label="Onboarding: your pace">
+        <header class="app-bar"><button type="button" class="quiet back" data-go="today">‹ Back</button><span>Step 5 of 6</span></header>
+        <div class="wall pace-wall"><div class="wall-copy"><p class="meta">Your pace</p><h2>How often may<br>Bloom reach out?</h2><p class="light-note">You choose.<br>Change it any time.</p></div>
+          <svg class="arrangement" viewBox="0 0 160 330" aria-hidden="true"><g class="sway"><use data-stem href="#stem-autumn" width="160" height="220"/></g><use href="#vessel-tall" y="195" width="160" height="130"/></svg><div class="plinth" aria-hidden="true"></div>
+        </div>
+        <fieldset class="pace-options" aria-label="How often Bloom may reach out">
+          <label><span>A few times a week</span><input type="radio" name="pace" value="few"></label>
+          <label><span>Only on Sundays</span><input type="radio" name="pace" value="sunday"></label>
+          <label><span>Only when I ask</span><input type="radio" name="pace" value="off" checked></label>
+        </fieldset>
+        <div class="pace-action"><button class="primary" type="button" data-continue>Continue</button><button class="quiet" type="button" data-skip>Skip for now</button></div>
+        <p class="pace-status meta" data-pace-status role="status">Nothing arrives until you choose.</p>
+        <nav class="shoji" aria-label="Explore Bloom"></nav>
+      </section>
+    </div><figcaption><span>04</span> Care, at your own pace</figcaption></figure>
+  </main>
+  <script src="app.js"></script>
+  <script src="../../round-2/fit-check.js"></script>
+</body>
+</html>

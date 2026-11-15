@@ -1,0 +1,66 @@
+Final render verification
+All listed states rendered and visually inspected at 1680 x 1100.
+Each phone content area is 390 x 844 CSS pixels.
+
+Core states
+state 1 []
+FIT OK
+
+state 2 [time=night&season=winter&region=valencia]
+FIT OK
+
+state 3 [time=morning&season=summer]
+FIT OK
+
+state 4 [open=1]
+FIT OK
+
+state 5 [open=2]
+FIT OK
+
+state 6 [open=3]
+FIT OK
+
+state 7 [open=5]
+FIT OK
+
+state 8 [list=open]
+FIT OK
+
+state 9 [follow=open]
+FIT OK
+
+state 10 [session=gentle]
+FIT OK
+
+state 11 [pace=few]
+FIT OK
+
+state 12 [idea=muted]
+FIT OK
+
+
+Additional states
+state 1 []
+FIT OK
+
+state 2 [time=day&season=spring&region=valencia]
+FIT OK
+
+state 3 [idea=later]
+FIT OK
+
+state 4 [pace=sunday]
+FIT OK
+
+state 5 [pace=off]
+FIT OK
+
+state 6 [follow=open&open=5]
+FIT OK
+
+state 7 [follow=open&open=3]
+FIT OK
+
+state 8 [list=open&time=night&season=winter&region=valencia]
+FIT OK
