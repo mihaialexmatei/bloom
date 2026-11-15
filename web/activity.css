@@ -1,0 +1,82 @@
+/* Movement is recorded in plain words, with a review before anything is saved. */
+.activity-view { max-width: 680px; }
+/* Keep two choices per row, falling to one when enlarged text needs the room. */
+.activity-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 45%)), 1fr)); gap: 14px; }
+.activity-choice { position: relative; display: grid; grid-template-columns: 1fr; justify-items: start; padding: 22px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); text-align: left; transition: background-color .2s, border-color .2s, transform .22s var(--ease); }
+.activity-choice:hover { background: color-mix(in srgb, var(--tint) 32%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.activity-choice:active { transform: scale(.98); }
+.activity-choice-title { display: block; margin-top: 16px; font: 400 1.25rem/1.3 var(--head); letter-spacing: -.025em; }
+.activity-choice-note { display: block; margin-top: 8px; color: var(--muted); font-size: .8125rem; line-height: 1.5; }
+.activity-choice-arrow { position: absolute; top: 20px; right: 22px; color: var(--muted); font-size: 1.1rem; }
+.activity-recent { margin-top: 40px; }
+.activity-recent > h2 { font-size: 1.25rem; margin-bottom: 20px; }
+.activity-empty { display: flex; align-items: center; gap: 18px; padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted); }
+.activity-empty > span { width: 44px; flex: 0 0 44px; color: var(--accent); }
+.activity-empty p { font-size: .875rem; }
+.activity-empty p span { font-size: .8125rem; }
+.activity-privacy { margin-top: 22px; font-size: .75rem; color: var(--muted); }
+.activity-status { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: .8125rem; color: var(--muted); margin: 0 0 16px; }
+.activity-status:empty { display: none; }
+.activity-sheet { width: min(560px, calc(100% - 32px)); }
+.activity-intro { margin: -8px 0 24px; color: var(--muted); font-size: .875rem; }
+.activity-form > .activity-field, .activity-form > .activity-fields { margin-top: 18px; }
+.activity-form > :first-child { margin-top: 0; }
+.activity-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+.activity-field { display: flex; flex-direction: column; gap: 8px; font-size: .8125rem; min-width: 0; }
+.activity-field input, .activity-field select, .activity-field textarea { width: 100%; min-width: 0; min-height: 48px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.5; }
+.activity-field input:focus, .activity-field select:focus, .activity-field textarea:focus { border-color: var(--accent); }
+.activity-field textarea { min-height: 90px; resize: vertical; }
+.activity-fields > .activity-field:has(textarea), .activity-fields > .activity-field:has(#activity-name) { grid-column: 1 / -1; }
+.activity-field input[type="date"] { appearance: none; }
+.activity-field input::placeholder, .activity-field textarea::placeholder { color: var(--muted); opacity: .8; }
+.activity-optional { margin-top: 24px; border-block: 1px solid var(--line); }
+.activity-optional > summary { padding: 14px 0; min-height: 48px; font-size: .875rem; }
+.activity-optional > summary::after { content: '+'; float: right; color: var(--muted); }
+.activity-optional[open] > summary::after { content: '−'; }
+.exercise-list { display: grid; gap: 16px; }
+.exercise-row { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 16px; }
+.exercise-row legend { font-size: .8125rem; padding-inline: 6px; color: var(--muted); }
+.exercise-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.exercise-row > .activity-field { margin-bottom: 12px; }
+.exercise-grid input { padding-inline: 8px; }
+#activity-add-exercise { margin: 12px 0 16px; }
+.activity-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+.activity-form-actions .primary { flex: 1; }
+.activity-sheet .form-status { margin-block: 16px; }
+.activity-review-list { margin: 24px 0; padding: 0; }
+.activity-review-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-bottom: 1px solid var(--line); padding: 12px 0; font-size: .875rem; }
+.activity-review-list dt { color: var(--muted); }
+.activity-review-list dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.activity-review-exercises { font-size: .875rem; padding-left: 20px; }
+.activity-review-exercises li { margin-top: 10px; }
+.activity-review-name { font-size: 1.25rem; }
+.activity-review-note { margin-top: 20px; padding: 16px; border-radius: 14px; background: var(--bg); font-size: .875rem; white-space: pre-wrap; }
+.activity-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+.activity-entry-main { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1 1 220px; }
+.activity-entry-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 15px; background: var(--tint); color: var(--accent); }
+.activity-entry-icon svg { width: 30px; height: 30px; }
+.activity-entry-copy { min-width: 0; }
+.activity-entry-copy h3 { font-family: var(--body); font-size: .9375rem; font-weight: 500; line-height: 1.5; letter-spacing: -.02em; }
+.activity-entry-copy p, .activity-entry-copy time { display: block; color: var(--muted); font-size: .8125rem; margin-top: 4px; }
+.activity-entry-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.activity-entry-actions { display: flex; gap: 4px; margin-left: auto; }
+.activity-entry-actions button { min-width: 44px; }
+@media (max-width: 760px) {
+  .activity-view .page-heading { margin-bottom: 26px; }
+  .activity-types { gap: 12px; }
+  .activity-choice { padding: 18px; border-radius: 20px; }
+  .activity-choice-title { font-size: 1.15rem; }
+  .activity-choice-note { font-size: .75rem; }
+  .activity-choice-arrow { top: 16px; right: 16px; }
+}
+@media (max-width: 380px) {
+  .activity-choice { padding: 15px; }
+  .activity-choice-title { font-size: 1.05rem; }
+  .activity-choice-note { font-size: .75rem; }
+  .activity-fields { grid-template-columns: 1fr; }
+  .activity-entry-main { flex-basis: 100%; }
+  .exercise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-choice { transition: none; }
+}

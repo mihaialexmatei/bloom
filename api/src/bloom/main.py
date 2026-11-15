@@ -9,12 +9,14 @@ import jwt
 import psycopg
 from fastapi import Depends, FastAPI
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from openai import AsyncOpenAI
 from psycopg_pool import AsyncConnectionPool, PoolTimeout
 from pydantic import BaseModel
 
 from bloom.auth import User, current_user
 from bloom.coach_api import router as coach_router
+from bloom.dev_routes import router as dev_router
 from bloom.food_catalog import load_catalog
 from bloom.llm import make_client
 from bloom.meal_parser import FakeMealParser, LlmMealParser, MealParser
@@ -115,6 +117,9 @@ def create_app(
     if settings.dev_routes:
         app.include_router(meal_dev_router)
         app.include_router(sport_dev_router)
+        app.include_router(dev_router)
+    if settings.web_dir is not None:
+        app.mount("/app", StaticFiles(directory=settings.web_dir, html=True), name="web")
 
     return app
 

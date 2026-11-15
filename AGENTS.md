@@ -84,6 +84,22 @@ $env:BLOOM_AUTH_JWKS_URL="http://host.docker.internal:8001/jwks.json"
 docker compose up -d --build api                       # then open http://127.0.0.1:8000/dev/meal
 ```
 
+## Run the web app
+
+`web/` is the app (Today, Ask, Food, Log). The API serves it under `/app/` and, for local work,
+signs the browser in with a dev token:
+
+```sh
+cd api
+BLOOM_DEV_ROUTES=true BLOOM_AUTH_ISSUER=bloom-dev BLOOM_AUTH_AUDIENCE=bloom-api \
+BLOOM_AUTH_JWKS_URL=http://127.0.0.1:8000/dev/jwks.json BLOOM_WEB_DIR=../web \
+uv run uvicorn bloom.main:app                # then open http://127.0.0.1:8000/app/
+```
+
+`/dev/token` and `/dev/jwks.json` exist only with `BLOOM_DEV_ROUTES` and only while the issuer is
+`bloom-dev`. Today cards need no model. Ask needs the chat and embedding models (Ollama locally,
+or Azure once the infrastructure is applied) and an ingested knowledge base.
+
 ## Verification
 
 1. `cd api && uv run ruff check && uv run ruff format --check && uv run mypy src tests && uv run pytest`
