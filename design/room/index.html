@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk" data-motion="living" data-ambient="paused">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2eb">
+  <meta name="description" content="A little room for you. Bloom's calm, interactive design preview.">
+  <title>Bloom — a little room for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="ripple.css">
+  <link rel="stylesheet" href="details.css">
+  <link rel="stylesheet" href="icons.css">
+  <link rel="stylesheet" href="activity.css">
+  <link rel="stylesheet" href="coach.css">
+  <link rel="stylesheet" href="tour.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="wordmark" href="#view=today" data-route="today" aria-label="Bloom home"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 32V16M16 24C4 25 3 14 4 9c9-1 14 6 12 15ZM16 17C15 5 22 2 28 3c1 9-5 15-12 14Z"/></svg>bloom</a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#view=today" data-route="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 12 3l8 7v10H4ZM9 20v-7h6v7"/></svg><span>Today</span></a>
+        <a href="#view=ask" data-route="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H5l-3 2 2-6a8 8 0 1 1 16-4Z"/><path d="M8 11h8"/></svg><span>Ask</span></a>
+        <a href="#view=food" data-route="food"><span class="nav-icon" data-icon="food" aria-hidden="true"></span><span>Food</span></a>
+        <a href="#view=log" data-route="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 3v18M11 9h5M13.5 6.5v5M11 15h5"/></svg><span>Log</span></a>
+      </nav>
+      <div class="header-actions">
+        <button id="tour-button" class="avatar tour-button" type="button" aria-label="Take a quick tour of Bloom" aria-haspopup="dialog">?</button>
+        <button id="preferences-button" class="avatar" aria-label="Your preferences" aria-haspopup="dialog">A</button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="view today-view" data-view="today" aria-labelledby="today-title">
+        <header class="greeting"><p class="eyebrow" data-copy="place">Autumn in Kortrijk</p><h1 id="today-title" data-copy="greeting" tabindex="-1">Good evening, Ada.</h1></header>
+        <div class="room-art" role="group" aria-label="Your room">
+          <div data-room-art aria-hidden="true"></div>
+          <button id="ambient-toggle" class="ambient-toggle" type="button" aria-label="Pause scene motion" aria-pressed="false"><svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg><svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 5 8 5-8 5Z"/></svg></button>
+          <button id="water-button" type="button" class="scene-hotspot water-hotspot" aria-label="Make a ripple in the water"></button>
+          <button id="mug-button" type="button" class="scene-hotspot mug-hotspot" aria-label="Ask Bloom — the coffee cup"><span class="hotspot-label">Ask Bloom</span></button>
+          <button id="diary-button" type="button" class="scene-hotspot diary-hotspot" aria-label="Open your diary" aria-haspopup="dialog"><span class="hotspot-label">Diary <span aria-hidden="true">↗</span></span></button>
+          <span class="touch-ripple" aria-hidden="true"></span>
+        </div>
+        <div class="today-content">
+          <article id="daily-idea" class="daily-idea">
+            <h2 data-copy="idea-title">Something warm<br>for an autumn evening.</h2>
+            <p class="description" data-copy="idea-body">Three simple soups. A little extra for tomorrow.</p>
+            <p class="idea-context" data-copy="idea-context">Autumn ingredients · vegetarian</p>
+            <a href="#view=food" data-route="food" class="primary">See meal ideas <span aria-hidden="true">↗</span></a>
+            <button class="quiet-link" id="why-button" aria-haspopup="dialog">Why this idea?</button>
+          </article>
+          <div id="idea-rest" class="rest-state" hidden><p class="eyebrow">All quiet here</p><h2>Room to just be.</h2><p id="idea-rest-message">Your idea is tucked away.</p><button id="undo-idea" class="quiet-link">Bring it back</button><button id="why-quiet" class="quiet-link" aria-haspopup="dialog" hidden>Why so quiet?</button></div>
+        </div>
+      </section>
+
+      <section class="view reading-view" data-view="ask" aria-labelledby="ask-title" hidden>
+        <header class="page-heading"><p class="eyebrow">A moment with Bloom</p><h1 id="ask-title" tabindex="-1">What's on your mind?</h1><p>Food, movement, or finding your own pace.</p></header>
+        <form id="question-form" class="composer">
+          <label class="sr-only" for="question">Your question</label>
+          <textarea id="question" name="question" rows="3" maxlength="2000" placeholder="Ask me something…" aria-describedby="preview-note"></textarea>
+          <div class="composer-bottom"><span id="preview-note">Design preview · questions stay in this tab</span><button class="send-button" type="submit" aria-label="Keep question">↑</button></div>
+        </form>
+        <p id="question-status" class="form-status" role="status"></p>
+        <button id="example-button" class="example-button">Explore a sample answer <span aria-hidden="true">↗</span></button>
+        <article id="example-answer" class="example-answer" hidden>
+          <p class="eyebrow">Sample conversation</p>
+          <p class="sample-question">How much protein do I need if I lift three times a week?</p>
+          <h2>A starting point.</h2>
+          <p>At 62 kg, EFSA's adult reference works out to about <strong>51 g of protein a day</strong>. <a class="source-link" href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer" aria-label="EFSA protein reference, opens in a new tab">[1]</a></p>
+          <p>This is a general adult reference. This source doesn't establish a personal lifting target.</p>
+          <button id="trace-toggle" class="disclosure-row" aria-expanded="true" aria-controls="trace-panel"><span><svg class="little-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20 17 6M6 17C0 5 12 2 21 3c1 10-5 19-15 14Z"/></svg>How Bloom decided</span><span class="chevron" aria-hidden="true">⌄</span></button>
+          <div id="trace-panel">
+            <p class="trace-note">An illustrated example, using a reviewed source.</p>
+            <ol class="trace-list">
+              <li><details><summary><span class="step">1</span><span class="trace-copy"><strong>Understand</strong><span>A protein starting point for a 62 kg adult.</span></span></summary><p>The sample question mentions lifting three times a week. A useful answer must distinguish a general adult reference from a training target. No cycle information is used.</p></details></li>
+              <li><details><summary><span class="step">2</span><span class="trace-copy"><strong>Look up</strong><span>One reviewed source: EFSA’s adult reference.</span></span></summary><p>This example uses the linked EFSA publication. It does not run a live search or retrieve personal records.</p><a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer">Read the source ↗</a></details></li>
+              <li><details><summary><span class="step">3</span><span class="trace-copy"><strong>Choose</strong><span>Use the adult reference within its limits.</span></span></summary><p>The reference applies to adults. No sports-specific source is included in this sample, so a personal lifting target is not inferred. No source rejections are claimed.</p></details></li>
+              <li><details><summary><span class="step">4</span><span class="trace-copy"><strong>Answer</strong><span>62 × 0.83 ≈ 51 g a day.</span></span></summary><p>EFSA’s adult reference is 0.83 g per kilogram of body weight per day. For the sample profile: 62 × 0.83 = 51.46 g/day, rounded to about 51 g.</p></details></li>
+              <li><details><summary><span class="step">5</span><span class="trace-copy"><strong>Check</strong><span>Keep the source and limitation visible.</span></span></summary><p>The answer links its source and states that this is not an individual sports target. These are the checks illustrated by this authored sample; automated verification is not running in this preview.</p></details></li>
+            </ol>
+          </div>
+          <button id="back-to-question" class="quiet-link">Ask another question</button>
+        </article>
+        <article id="live-answer" class="example-answer live-answer" hidden aria-labelledby="live-title" aria-live="polite">
+          <p class="eyebrow">Bloom's answer · sample profile</p>
+          <p id="live-question" class="sample-question"></p>
+          <h2 id="live-title" tabindex="-1">Here’s what the sources say.</h2>
+          <div id="live-body" class="live-body"></div>
+          <div id="live-sources" class="live-sources"></div>
+          <button id="live-trace-toggle" class="disclosure-row" aria-expanded="true" aria-controls="live-trace-panel"><span><svg class="little-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20 17 6M6 17C0 5 12 2 21 3c1 10-5 19-15 14Z"/></svg>How Bloom decided</span><span class="chevron" aria-hidden="true">⌄</span></button>
+          <div id="live-trace-panel">
+            <p id="live-trace-note" class="trace-note"></p>
+            <ol id="live-trace" class="trace-list live-trace"></ol>
+          </div>
+          <button id="live-back" class="quiet-link">Ask another question</button>
+        </article>
+      </section>
+
+      <section class="view reading-view" data-view="food" aria-labelledby="food-title" hidden>
+        <header class="page-heading"><p class="eyebrow" data-copy="food-season">From the autumn kitchen</p><h1 id="food-title" tabindex="-1">A few good things.</h1><p>Simple, seasonal, and room for what you like.</p></header>
+        <div id="meal-list" class="meal-list"></div>
+        <p class="treat">And perhaps <span data-copy="treat">apple and oat crumble</span>.</p>
+        <button id="shopping-button" class="disclosure-row" aria-expanded="false" aria-controls="shopping-panel"><span>Your shopping list</span><span class="chevron" aria-hidden="true">⌄</span></button>
+        <div id="shopping-panel" hidden><p class="list-note">A starting list for these meal ideas. Check what you have at home.</p><div id="shopping-items"></div></div>
+        <div id="food-log" class="meal-log" hidden></div>
+      </section>
+      <section class="view reading-view activity-view" data-view="log" aria-labelledby="log-title" hidden>
+        <header class="page-heading"><p class="eyebrow">Your log</p><h1 id="log-title" tabindex="-1">Your day, at your pace.</h1><p>Walks, workouts, and the movement in between.</p></header>
+        <div id="activity-types" class="activity-types" role="group" aria-label="Choose an activity to log">
+          <button type="button" class="activity-choice" data-activity-type="walk" aria-haspopup="dialog"><span class="activity-icon" data-icon="walk"></span><span class="activity-choice-title">Walk</span><span class="activity-choice-note">A little fresh air</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="activity-choice" data-activity-type="workout" aria-haspopup="dialog"><span class="activity-icon" data-icon="workout"></span><span class="activity-choice-title">Workout</span><span class="activity-choice-note">A session, big or small</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="activity-choice" data-activity-type="run" aria-haspopup="dialog"><span class="activity-icon" data-icon="run"></span><span class="activity-choice-title">Run</span><span class="activity-choice-note">Find your own rhythm</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="activity-choice" data-activity-type="other" aria-haspopup="dialog"><span class="activity-icon" data-icon="other"></span><span class="activity-choice-title">Something else</span><span class="activity-choice-note">A swim, a ride, your thing</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
+        </div>
+        <section class="activity-recent" aria-labelledby="activity-recent-title">
+          <h2 id="activity-recent-title">Your recent movement</h2>
+          <div id="activity-status" class="activity-status" role="status" aria-live="polite"></div>
+          <div id="activity-empty" class="activity-empty"><span data-icon="journal" aria-hidden="true"></span><p>A little space for what you do.<br><span>Choose an activity above to keep your first note.</span></p></div>
+          <div id="activity-list"></div>
+          <p class="activity-privacy">Kept in this tab for this visit.</p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="why-dialog" aria-labelledby="why-title" class="sheet">
+    <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close explanation">×</button></div>
+    <div class="sheet-body">
+    <p class="eyebrow">A gentle nudge</p><h2 id="why-title">Picked with you in mind.</h2>
+    <p id="why-copy">Autumn ingredients, your vegetarian preference, and meals that leave a little for tomorrow.</p>
+    <div id="why-trace" class="why-trace"></div>
+    <p id="why-note" class="sheet-note">Based on the sample profile in this preview.</p>
+    <div class="sheet-actions"><button class="secondary" data-idea-action="later">Not now</button><button class="quiet-link" data-idea-action="pause">Pause food ideas</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="preferences-dialog" aria-labelledby="preferences-title" class="sheet preferences-sheet">
+    <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close preferences">×</button></div>
+    <div class="sheet-body">
+    <p class="eyebrow">Your space</p><h2 id="preferences-title">Make yourself at home.</h2>
+    <form id="preferences-form">
+      <fieldset class="pace-options"><legend>When may Bloom reach out?</legend>
+        <label><input type="radio" name="pace" value="gentle" checked><span>A few times a week</span></label>
+        <label><input type="radio" name="pace" value="weekly"><span>Only on Sundays</span></label>
+        <label><input type="radio" name="pace" value="quiet"><span>Only when I ask</span></label>
+      </fieldset>
+      <details class="appearance"><summary>Light & surroundings <span aria-hidden="true">⌄</span></summary>
+        <label>Light<select name="time"><option value="morning">Morning</option><option value="day">Day</option><option value="evening" selected>Evening</option><option value="night">Night</option></select></label>
+        <label>Season<select name="season"><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn" selected>Autumn</option><option value="winter">Winter</option></select></label>
+        <label>View<select name="region"><option value="kortrijk">Kortrijk</option><option value="valencia">Valencia</option></select></label>
+      </details>
+      <details class="appearance"><summary>Your room’s style <span aria-hidden="true">⌄</span></summary>
+        <label>Style<select name="motion" id="motion-style"><option value="living">Living window</option><option value="paper">Paper & ink</option><option value="ripple">Ripple room</option></select></label>
+        <p class="sheet-note">Use the pause button by the window for a still scene. Your device's reduced-motion setting is always respected.</p>
+        <a class="preview-link" href="../motion/" target="_top">Compare the three options</a>
+      </details>
+      <p class="sheet-note">Saved for this visit. This preview doesn't send notifications.</p>
+      <button class="primary" type="submit">Done</button>
+      <a class="preview-link" href="../mockups/#latest" target="_top">Design preview · view other directions</a>
+    </form>
+    </div>
+  </dialog>
+  <dialog id="recipe-dialog" class="sheet recipe-sheet" aria-labelledby="recipe-title">
+    <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close recipe">×</button></div>
+    <div id="recipe-content" class="sheet-body"></div>
+  </dialog>
+  <dialog id="activity-dialog" class="sheet activity-sheet" aria-labelledby="activity-dialog-title">
+    <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close activity">×</button></div>
+    <div id="activity-content" class="sheet-body"></div>
+  </dialog>
+  <dialog id="diary-dialog" aria-labelledby="diary-title" class="sheet diary-sheet">
+    <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close diary">×</button></div>
+    <div class="diary-page sheet-body">
+      <p class="eyebrow">A page for today</p><h2 id="diary-title">How's your day feeling?</h2>
+      <form id="diary-form">
+        <label class="sr-only" for="diary-note">Your note for today</label>
+        <textarea id="diary-note" rows="5" maxlength="2000" placeholder="A thought, a small win, or simply how you feel…" aria-describedby="diary-privacy"></textarea>
+        <p id="diary-privacy" class="sheet-note">Just a note for you. Kept in this tab for this visit.</p>
+        <div class="diary-actions"><p id="diary-status" role="status" aria-live="polite"></p><button type="submit" class="primary">Keep this note <span class="save-mark" aria-hidden="true">✓</span></button></div>
+      </form>
+      <div id="diary-meals" class="meal-log" hidden></div>
+    </div>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
