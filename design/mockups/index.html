@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom design explorations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Shantell+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f4ee;
+    --ink: #2f3a33;
+    --soft: #5d6a61;
+    --line: #dcd6c8;
+    --leaf: #6f9a74;
+    --card: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  }
+  header, main { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 48px; padding-bottom: 24px; }
+  h1 {
+    font: 700 clamp(2rem, 4vw, 2.8rem)/1.1 "Shantell Sans", cursive;
+    margin: 0 0 12px;
+  }
+  header p { max-width: 62ch; margin: 0 0 8px; color: var(--soft); }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 64px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+    gap: 28px;
+  }
+  li a {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px 18px 12px 16px;
+    overflow: hidden;
+  }
+  li a:hover, li a:focus-visible { border-color: var(--leaf); }
+  li a:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1260 / 825;
+    object-fit: cover;
+    object-position: top left;
+    background: var(--line);
+  }
+  .text { padding: 16px 18px 20px; }
+  h2 { font: 700 1.25rem/1.25 "Shantell Sans", cursive; margin: 0 0 6px; }
+  h2 span { color: var(--soft); font-weight: 500; margin-right: 6px; }
+  .text p { margin: 0 0 6px; }
+  .text p.meta { color: var(--soft); font-size: 0.92rem; }
+  section > h2 { font: 700 1.6rem/1.2 "Shantell Sans", cursive; margin: 8px 0 6px; }
+  section > p { max-width: 62ch; margin: 0 0 20px; color: var(--soft); }
+  #selected-direction, #motion-studies { grid-template-columns: minmax(0, 820px); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bloom design explorations</h1>
+  <p>Living window is the selected direction: a cozy, responsive room with a visible decision trace. Try the latest version, then explore the earlier studies below.</p>
+  <p>Earlier boards show the same flows in different styles. They are kept here so the choices stay visible.</p>
+</header>
+<main>
+  <section id="latest">
+    <span id="selected-room"></span>
+    <h2>Selected: Living window</h2>
+    <p>One calm space for Today, Ask, Food and Log. A seasonal window, a small suggestion, and room to record walks, workouts and the movement in between.</p>
+    <ol id="selected-direction">
+      <li><a href="../room/?motion=living"><img src="../room/preview.webp" alt="Bloom's Living window: an open lavender room and one seasonal suggestion."><div class="text">
+        <h2>A little room for you</h2>
+        <p>Illustrated meal ideas, a simple movement log, and reasoning that is already visible. Try recording a walk or workout, then review it before saving.</p>
+        <p class="meta">Living window · Responsive interactive preview · Open Bloom ↗</p>
+      </div></a></li>
+    </ol>
+  </section>
+  <section id="motion-comparison">
+    <h2>The three directions</h2>
+    <p>The design comparison that led to Living window: a spacious lavender room, a parchment notebook, or a teal scene with a floating card.</p>
+    <ol id="motion-studies">
+      <li><a href="../motion/"><img src="../motion/preview.webp" alt="Bloom's Living window, Paper and ink, and Ripple room design comparison."><div class="text">
+        <h2>Living window · Paper &amp; ink · Ripple room</h2>
+        <p>Compare the large window, compact notebook scene and scene-first card. Choose a style, then try its diary, coffee cup and gentle motion.</p>
+        <p class="meta">Mobile first · Three distinct design directions · Compare the options ↗</p>
+      </div></a></li>
+    </ol>
+  </section>
+  <section id="round-4-drafts">
+    <h2>Round 4: the shortlisted drafts</h2>
+    <p>Six variations of The room, Through the day, and Vessel and colour. Window wall and Vessel and colour, refined informed the selected direction above.</p>
+    <ol id="round-4"></ol>
+  </section>
+  <section>
+    <h2>Round 3: two families, three ways each</h2>
+    <p>Window seat and Ikebana were kept from round 2. Each now has three variations that change the layout, the navigation and the way the reasoning is drawn. Built by Codex.</p>
+    <ol id="round-3"></ol>
+  </section>
+  <section>
+    <h2>Round 2: simpler</h2>
+    <p>The same ten styles with one job per screen, short copy, and the reasoning as one line per step that opens on tap. Every screen fits without scrolling.</p>
+    <ol id="round-2"></ol>
+  </section>
+  <section>
+    <h2>Round 1: first exploration</h2>
+    <p>Kept as it was. Feedback on this round: the styles work, but the screens hold too much text and too much at once.</p>
+    <ol id="round-1"></ol>
+  </section>
+</main>
+<script>
+  const directions = [
+    ["..", "Style lab", "The first style study: watercolour sky, small seasonal scenery, hand-drawn cards.", "Trace as numbered steps under the answer.", "Meal idea"],
+    ["01-herbarium", "Herbarium journal", "A pressed-flower notebook with washi tape and handwritten margin notes.", "Trace as field notes in the margin, sources as specimen labels.", "Gym workout log"],
+    ["02-window-seat", "Window seat", "Today is the view through a cozy window; cards sit like notes on the sill.", "Trace rises as a thread of thoughts from the mug.", "Onboarding tone"],
+    ["03-growing-plant", "A plant that grows with you", "One potted plant per goal that grows gently and never wilts.", "Trace as roots reaching into labelled soil layers.", "Low-energy swap"],
+    ["04-storybook", "Storybook companion", "A picture book with a small hedgehog companion in every screen.", "Trace as a four-panel story before the answer.", "Goals"],
+    ["05-seed-packets", "Seed packets", "Seed packets and recipe cards, with the week as a raised garden bed.", "Trace as planting instructions on the back of the packet.", "Weekly review"],
+    ["06-lantern-night", "Lantern evening", "Dark-first and moonlit for late openings, lightening into dawn.", "Trace as a string of lanterns, sources hanging as tags.", "Meal log"],
+    ["07-paper-cut", "Paper cut-out", "Layered paper hills, trees and flowers with soft depth.", "Trace as peeled paper layers under the answer.", "Cycle-aware mode"],
+    ["08-postcards", "Postcards from Bloom", "Ideas arrive as postcards from your own city, Kortrijk or Valencia.", "Trace as a route across the back of the card, sources as stamps.", "Gym workout log"],
+    ["09-ikebana", "Ikebana calm", "Radical restraint: one stem, one card, a lot of quiet space.", "Trace as a thin stem with buds for steps and leaves for sources.", "Onboarding"],
+    ["10-tea-house", "Tea house menu", "The day as a little café menu with today's drink and dishes.", "Trace as a recipe card: ingredients, method, taste check.", "Weekly review"],
+  ];
+  const layouts = {
+    "01-herbarium": "One notebook page per screen, index tabs on the page edge, the reasoning as notes in the margin.",
+    "02-window-seat": "The window view fills the screen; everything else sits in one sheet you pull up.",
+    "03-growing-plant": "One pot dead centre, actions as leaves, the reasoning as roots in the soil below.",
+    "04-storybook": "One picture-book page per screen, Bloom's speech bubble as the interface, page corners to turn.",
+    "05-seed-packets": "A deck of packets you swipe; turn one over to read how the answer grew.",
+    "06-lantern-night": "A quiet chat with Bloom; the reasoning hangs as lanterns down the answer.",
+    "07-paper-cut": "A pile of paper sheets with folder tabs; the answer rests on one thin sheet per step.",
+    "08-postcards": "One postcard to swipe, a mailbox button for the rest; the answer is the back of the card.",
+    "09-ikebana": "Only large type, hairlines and one stem; no boxes and no navigation chrome.",
+    "10-tea-house": "A menu board of tiles in different sizes; the reasoning as a recipe card.",
+  };
+  const card = (href, img, number, name, lines) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<a href="${href}"><img src="${img}" alt="" loading="lazy"><div class="text">
+      <h2><span>${number}</span>${name}</h2>${lines.map(([cls, text]) => `<p class="${cls}">${text}</p>`).join("")}</div></a>`;
+    return li;
+  };
+  const number = (i) => String(i).padStart(2, "0");
+  const round4 = [
+    ["02a1-window-wall", "02a1", "Window wall", "A closer room view: a large seasonal window, objects on the sill, and the decision trace rising from a mug."],
+    ["02a2-walk-around-the-room", "02a2", "Walk around the room", "Move between familiar corners: a window to linger by, a mug for questions and an open book for dinner."],
+    ["02c1-big-pane", "02c1", "Big pane", "One generous view of this part of your day, with the other moments and familiar objects within reach."],
+    ["02c2-one-long-window", "02c2", "One long window", "Slide along a panoramic window from morning to night, with the day's plans below the sill."],
+    ["09b1-vessel-refined", "09b1", "Vessel and colour, refined", "Seasonal ceramics and quiet washi, with decisions laid out as river stones."],
+    ["09b2-alcove", "09b2", "Alcove", "A seasonal stem and a paper door frame a quieter space; stepping stones reveal the decisions."],
+  ];
+  for (const [dir, num, name, text] of round4) {
+    document.getElementById("round-4").append(card(`round-4/${dir}/index.html`, `round-4/${dir}/preview.webp`, num, name, [["", text]]));
+  }
+  const round3 = [
+    ["02a-the-room", "02a", "The room", "The whole cozy corner is home; tap the mug, the recipe book or the calendar to go there."],
+    ["02b-on-the-glass", "02b", "On the glass", "Bloom writes on the window pane; each reasoning step is a drop running down the glass."],
+    ["02c-through-the-day", "02c", "Through the day", "The day as four panes from morning to night; the reasoning as quilt patches on the cushion."],
+    ["09a-hanging-scroll", "09a", "Hanging scroll", "Every screen is a hanging scroll; each reasoning step leaves a red seal."],
+    ["09b-vessel-and-colour", "09b", "Vessel and colour", "Warm clay and washi colour fields, a new vessel per screen, the reasoning as pebbles."],
+    ["09c-night-ink", "09c", "Night ink", "Dark ink paper and very large type; the reasoning is painted as brush strokes of the stem."],
+  ];
+  for (const [dir, num, name, text] of round3) {
+    document.getElementById("round-3").append(card(`round-3/${dir}/index.html`, `round-3/${dir}/preview.webp`, num, name, [["", text]]));
+  }
+  directions.forEach(([dir, name, idea, trace, fourth], i) => {
+    const lines = [["", idea], ["meta", `${trace} Fourth screen: ${fourth}.`]];
+    if (dir === "..") {
+      document.getElementById("round-1").append(card("../index.html", "lab-preview.webp", number(i), name, lines));
+      return;
+    }
+    document.getElementById("round-2").append(card(`round-2/${dir}/index.html`, `round-2/${dir}/preview.webp`, number(i), name, [["", layouts[dir]]]));
+    document.getElementById("round-1").append(card(`${dir}/index.html`, `${dir}/preview.webp`, number(i), name, lines));
+  });
+</script>
+</body>
+</html>

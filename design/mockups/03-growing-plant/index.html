@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" data-time="morning" data-season="spring" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom growing plant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="board">
+    <div class="intro">
+      <h1>A plant that grows with you</h1>
+      <p>Home is a few pots in soft light, one per goal. Each small thing you do adds a leaf, nothing ever wilts, and every coach answer shows the roots it grew from.</p>
+    </div>
+    <form class="switches" aria-label="Preview settings">
+      <fieldset>
+        <legend>Time of day</legend>
+        <label><input type="radio" name="time" value="morning" checked><span>Morning</span></label>
+        <label><input type="radio" name="time" value="day"><span>Day</span></label>
+        <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
+        <label><input type="radio" name="time" value="night"><span>Night</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Season</legend>
+        <label><input type="radio" name="season" value="spring" checked><span>Spring</span></label>
+        <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+        <label><input type="radio" name="season" value="autumn"><span>Autumn</span></label>
+        <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Region</legend>
+        <label><input type="radio" name="region" value="kortrijk" checked><span>Kortrijk</span></label>
+        <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+      </fieldset>
+    </form>
+  </header>
+
+  <main class="phones">
+    <!-- 1. Today -->
+    <figure class="phone">
+      <div class="screen" id="today">
+        <div class="status"><span class="clock">08:10</span><span class="dots" aria-hidden="true"></span></div>
+        <div class="hello">
+          <h2 id="greeting">Good morning, Ada</h2>
+          <p id="greeting-sub">The day is still soft. Take it slowly.</p>
+        </div>
+
+        <svg class="sill" viewBox="0 0 390 300" role="img" aria-label="Two pots, one per goal, growing leaves">
+          <defs>
+            <radialGradient id="halo"><stop offset="0" stop-color="var(--sun)" stop-opacity=".75"/><stop offset=".55" stop-color="var(--sun)" stop-opacity=".22"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- time of day: where the light sits -->
+          <g class="t t-morning"><circle cx="96" cy="150" r="130" fill="url(#halo)"/></g>
+          <g class="t t-day"><circle cx="200" cy="70" r="150" fill="url(#halo)"/></g>
+          <g class="t t-evening"><circle cx="300" cy="190" r="130" fill="url(#halo)"/></g>
+          <g class="t t-night" fill="var(--sun)">
+            <circle cx="200" cy="120" r="150" fill="url(#halo)" opacity=".5"/>
+            <circle cx="318" cy="44" r="13"/><circle cx="325" cy="39" r="11.5" fill="var(--wall)"/>
+            <circle class="twinkle" cx="62" cy="40" r="1.8"/><circle class="twinkle" style="animation-delay:-2s" cx="112" cy="16" r="1.4"/>
+            <circle class="twinkle" style="animation-delay:-1s" cx="352" cy="110" r="1.6"/><circle cx="40" cy="120" r="1.2"/><circle class="twinkle" style="animation-delay:-3s" cx="270" cy="20" r="1.3"/>
+          </g>
+          <!-- the ground: one thin hand line -->
+          <path d="M18 262 C90 259 170 263 240 260 S340 262 372 261" stroke="var(--line)" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".55"/>
+          <ellipse cx="166" cy="263" rx="58" ry="5" fill="var(--line)" opacity=".07"/><ellipse cx="292" cy="263" rx="40" ry="4" fill="var(--line)" opacity=".07"/>
+          <!-- time props -->
+          <g class="t t-morning" stroke="var(--line)" stroke-width="1.3" fill="none" stroke-linecap="round">
+            <path d="M44 261 v-20 h22 v20z" fill="var(--mug)"/><path d="M66 246 h4 a5 5 0 0 1 0 10 h-4"/>
+            <path class="steam" d="M50 235 q-4-6 0-12 q4-6 0-12"/><path class="steam" style="animation-delay:-1.5s" d="M59 235 q-4-6 0-12 q4-6 0-12"/>
+          </g>
+          <g class="t t-day" stroke="var(--line)" stroke-width="1.3" fill="none" stroke-linecap="round">
+            <path d="M40 261 v-18 h26 v18z" fill="var(--mug)"/><path d="M66 247 l14-10 M40 247 q-8 0-8-6 q0-6 8-6"/>
+          </g>
+          <g class="t t-evening t-night">
+            <rect x="46" y="239" width="20" height="22" rx="4" fill="var(--jar)" stroke="var(--line)" stroke-width="1.3"/>
+            <path d="M56 239 v-5" stroke="var(--line)" stroke-width="1.2"/>
+            <path class="flame" d="M56 234 c-4-5-2-10 0-13 c2 3 4 8 0 13z" fill="#f6c46a"/>
+            <circle cx="56" cy="228" r="16" fill="#f6c46a" opacity=".16"/>
+          </g>
+          <g id="pots"></g>
+          <!-- season: small visitors in the air -->
+          <g class="s s-spring">
+            <g transform="translate(330 120)"><g class="flutter" fill="var(--blossom)" stroke="var(--line)" stroke-width="1">
+              <path d="M0 0 c-10-12-16 2-2 4z"/><path d="M0 0 c10-12 16 2 2 4z"/><path d="M0 2 c-6 8-10 4-2-1z"/><path d="M0 2 c6 8 10 4 2-1z"/>
+            </g></g>
+            <g fill="var(--blossom)" stroke="var(--line)" stroke-width=".7"><path class="fall" d="M70 90 c3-4 8-4 9 0 c-1 4-6 4-9 0z"/><path class="fall" style="animation-delay:-6s" d="M250 60 c3-4 8-4 9 0 c-1 4-6 4-9 0z"/></g>
+          </g>
+          <g class="s s-summer">
+            <g transform="translate(334 118)"><g class="flutter" stroke="var(--line)" stroke-width="1">
+              <ellipse rx="6" ry="4" fill="#f3c95a"/><path d="M-2 -4 v8 M2 -4 v8"/><ellipse cx="-2" cy="-7" rx="4" ry="3" fill="#fff" opacity=".9"/><ellipse cx="3" cy="-7" rx="4" ry="3" fill="#fff" opacity=".9"/>
+            </g></g>
+            <path class="drift" d="M40 70 q6-6 12 0 q6-6 12 0" stroke="var(--line)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </g>
+          <g class="s s-autumn" fill="var(--amber)" stroke="var(--line)" stroke-width=".8">
+            <path class="fall" d="M300 40 c3-5 9-5 11 0 c-2 5-8 5-11 0z"/>
+            <path class="fall" style="animation-delay:-5s" d="M80 60 c3-5 9-5 11 0 c-2 5-8 5-11 0z"/>
+            <path class="fall" style="animation-delay:-9s" d="M350 100 c3-5 9-5 11 0 c-2 5-8 5-11 0z"/>
+            <g transform="translate(350 261)" stroke-width="1"><path d="M-2 0 v-10 h4 v10z" fill="#efe4d4"/><path d="M-10 -9 q10-13 20 0z" fill="#c9765a"/><circle cx="-3" cy="-13" r="1.3" fill="#fff" stroke="none"/></g>
+          </g>
+          <g class="s s-winter">
+            <g fill="#fff" stroke="var(--line)" stroke-width=".6">
+              <circle class="snow" cx="60" cy="30" r="2.6"/><circle class="snow" style="animation-delay:-4s" cx="120" cy="10" r="2"/>
+              <circle class="snow" style="animation-delay:-8s" cx="250" cy="40" r="2.6"/><circle class="snow" style="animation-delay:-2s" cx="340" cy="20" r="2.2"/>
+              <circle class="snow" style="animation-delay:-11s" cx="200" cy="0" r="2"/>
+            </g>
+            <!-- a robin resting on the small pot -->
+            <g transform="translate(318 202)">
+              <ellipse cx="0" cy="0" rx="10" ry="8" fill="#8b6f5c" stroke="var(--line)" stroke-width=".9"/>
+              <circle cx="-8" cy="-5" r="5.5" fill="#8b6f5c" stroke="var(--line)" stroke-width=".9"/>
+              <path d="M-12 -2 a6 6 0 0 0 10 4 a5 5 0 0 1 -10 -4z" fill="#e48a6a"/>
+              <circle cx="-9" cy="-6" r="1" fill="var(--line)"/><path d="M-13.5 -5 l-3.5 1 l3.5 1z" fill="var(--line)"/>
+              <path d="M9 2 l8 4 M-3 8 v4 M2 8 v4" stroke="var(--line)" stroke-width="1.3"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="goals" id="goal-list"></div>
+
+        <section class="idea" aria-labelledby="idea-title">
+          <h3 id="idea-title">Asparagus is at the market</h3>
+          <p id="idea-text">Two quick spring dinners from the Saturday market, both under 25 minutes.</p>
+          <div class="actions">
+            <button type="button" class="primary">Try it</button>
+            <button type="button" class="quiet">Later</button>
+            <button type="button" class="quiet">Not this kind</button>
+          </div>
+        </section>
+
+        <section class="session" aria-labelledby="session-title">
+          <h3 id="session-title">Upper body, about 40 minutes</h3>
+          <p>Today's session. Any pace is a good pace.</p>
+          <div class="actions">
+            <button type="button" class="primary">Start</button>
+            <button type="button" class="quiet" data-go="swap">Not feeling it</button>
+          </div>
+        </section>
+
+        <section class="food-today" aria-labelledby="food-title">
+          <h3 id="food-title">Food today</h3>
+          <dl>
+            <div><dt>Breakfast</dt><dd id="ft-breakfast">Oats with rhubarb</dd></div>
+            <div><dt>Later</dt><dd id="ft-later">Pea and mint pasta tonight?</dd></div>
+            <div><dt>A treat</dt><dd id="ft-treat">Speculoos with your coffee</dd></div>
+          </dl>
+        </section>
+      </div>
+      <figcaption>Today</figcaption>
+    </figure>
+
+    <!-- 2. Ask the coach -->
+    <figure class="phone">
+      <div class="screen" id="ask">
+        <div class="status"><span class="clock">08:10</span><span class="dots" aria-hidden="true"></span></div>
+        <p class="crumb">Ask Bloom</p>
+        <blockquote class="question">How much protein do I need if I lift three times a week?</blockquote>
+        <div class="answer">
+          <p>For you, about <strong>52 g of protein a day</strong> is the base: 0.83 g for every kilo you weigh<sup><a href="#src-1">1</a></sup>.</p>
+          <p>Lifting three times a week sits right inside the advice to train your muscles on two or more days<sup><a href="#src-2">2</a></sup>, so there's nothing extra to count. A protein food at each meal gets you there: yogurt, eggs, lentils, beans or tofu<sup><a href="#src-3">3</a></sup>.</p>
+          <p class="aside">Not medical advice. A dietitian can tailor this to you.</p>
+        </div>
+        <p class="roots-note">The roots below are how I got here.</p>
+        <svg class="ground" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 26 C60 20 120 30 190 24 S320 18 390 26 V40 H0Z" fill="var(--soil1)"/>
+          <path d="M34 26 C34 18 36 10 33 2" stroke="var(--leaf-deep)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M34 14 c-8-2-12-8-11-12 c7 0 11 5 11 12z M34 10 c6-4 12-4 14 0 c-4 4-10 4-14 0z" fill="var(--leaf)" stroke="var(--line)" stroke-width=".8"/>
+        </svg>
+        <div class="trace" id="trace" aria-label="How Bloom reached this answer">
+          <svg class="roots" aria-hidden="true"></svg>
+          <section class="layer l1">
+            <h3>Your question <span>how I read it</span></h3>
+            <ul>
+              <li><i class="node"></i>A daily protein amount for an adult who lifts.</li>
+              <li><i class="node"></i>Two parts: the base amount, then whether three lifting days change it.</li>
+            </ul>
+          </section>
+          <section class="layer l2">
+            <h3>Your profile <span>only what this needed</span></h3>
+            <ul>
+              <li><i class="node"></i>About 63 kg</li>
+              <li><i class="node"></i>Lifts three times a week</li>
+              <li><i class="node"></i>Vegetarian, so plant and dairy foods</li>
+              <li class="unused"><i class="node"></i>Cycle tracking: left out, not needed here</li>
+            </ul>
+          </section>
+          <section class="layer l3">
+            <h3>Sources <span>your 4 switched-on ones</span></h3>
+            <ul>
+              <li id="src-1"><i class="node"></i><b>1 EFSA, protein reference values</b><q>a Population Reference Intake of 0.83 g protein/kg body weight per day for adults</q></li>
+              <li id="src-2"><i class="node"></i><b>2 WHO 2020 physical activity guidelines</b><q>muscle-strengthening activities ... on 2 or more days a week</q></li>
+              <li id="src-3"><i class="node"></i><b>3 Gezond Leven food triangle</b><q>choose plant-based protein more often, such as legumes and tofu</q> <small>translated</small></li>
+              <li class="unused"><i class="node"></i><b>Set aside: EFSA passage on infants</b> wrong age group for you</li>
+              <li class="unused"><i class="node"></i><b>Superior Health Council</b> searched, nothing closer than EFSA</li>
+            </ul>
+          </section>
+          <section class="layer l4">
+            <h3>Checks <span>before you saw it</span></h3>
+            <ul>
+              <li><i class="node"></i>Each quote is found word for word in its source</li>
+              <li><i class="node"></i>52 g worked out by code from your weight, not guessed</li>
+              <li><i class="node"></i>Safety: no supplement doses, gentle wording</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <figcaption>Ask the coach</figcaption>
+    </figure>
+
+    <!-- 3. This week's food -->
+    <figure class="phone">
+      <div class="screen" id="food">
+        <div class="status"><span class="clock">08:10</span><span class="dots" aria-hidden="true"></span></div>
+        <div class="food-head">
+          <div>
+            <h2>This week's food</h2>
+            <p id="food-intro">Spring in Kortrijk, for a €€ budget and the shops you go to. Pick two or three.</p>
+          </div>
+          <svg class="pressed" viewBox="0 0 80 110" aria-hidden="true">
+            <g class="s s-spring" stroke="var(--line)" stroke-width="1" fill="var(--blossom)">
+              <path d="M40 108 C40 80 44 50 38 20" fill="none" stroke="var(--bark)" stroke-width="1.6"/>
+              <g transform="translate(38 18)"><circle r="5" cy="-5"/><circle r="5" cx="5"/><circle r="5" cy="5"/><circle r="5" cx="-5"/><circle r="2.4" fill="var(--sun)"/></g>
+              <g transform="translate(50 52)"><circle r="4" cy="-4"/><circle r="4" cx="4"/><circle r="4" cy="4"/><circle r="4" cx="-4"/></g>
+              <path d="M41 74 c-12-2-18-10-16-16 c9 0 16 7 16 16z" fill="var(--leaf)"/>
+            </g>
+            <g class="s s-summer" stroke="var(--line)" stroke-width="1">
+              <path d="M40 108 C40 80 36 50 42 26" fill="none" stroke="var(--bark)" stroke-width="1.6"/>
+              <circle cx="32" cy="44" r="10" fill="#e9826f"/><circle cx="50" cy="62" r="8" fill="#e9826f"/>
+              <path d="M28 34 l4 3 4-3 M46 54 l4 3 4-3" stroke="var(--leaf-deep)" fill="none" stroke-width="1.6"/>
+              <path d="M42 26 c-8-8-4-16 2-18 c4 6 4 12-2 18z" fill="var(--leaf)"/>
+            </g>
+            <g class="s s-autumn" stroke="var(--line)" stroke-width="1" fill="var(--amber)">
+              <path d="M40 108 V60" stroke="var(--bark)" stroke-width="1.6" fill="none"/>
+              <path d="M40 62 c-4-6-14-4-14-12 c4 0 6-2 4-6 c6 0 8-4 6-8 c4 2 6-2 6-8 c2 6 6 6 8 2 c0 6 4 8 8 6 c-2 4 0 8 4 8 c0 8-8 6-12 12 c-2 4-6 6-10 6z"/>
+              <path d="M40 62 V24" stroke="var(--line)" fill="none" stroke-width=".8"/>
+            </g>
+            <g class="s s-winter" stroke="var(--line)" stroke-width="1" fill="none" stroke-linecap="round">
+              <path d="M40 108 V14" stroke="var(--bark)" stroke-width="1.6"/>
+              <path d="M40 30 l-12 10 M40 30 l12 10 M40 50 l-16 12 M40 50 l16 12 M40 72 l-18 12 M40 72 l18 12" stroke="var(--leaf-deep)" stroke-width="1.6"/>
+              <circle cx="27" cy="88" r="4" fill="#d45d5d"/><circle cx="34" cy="92" r="4" fill="#d45d5d"/>
+            </g>
+          </svg>
+        </div>
+        <ol class="meals" id="meals"></ol>
+        <p class="treat" id="treat">And room for a treat: Speculoos with your coffee.</p>
+        <section class="shopping" aria-labelledby="list-title">
+          <h3 id="list-title">What to look for</h3>
+          <div id="shops"></div>
+        </section>
+      </div>
+      <figcaption>This week's food</figcaption>
+    </figure>
+
+    <!-- 4. Low-energy swap -->
+    <figure class="phone">
+      <div class="screen" id="swap">
+        <div class="status"><span class="clock">08:10</span><span class="dots" aria-hidden="true"></span></div>
+        <p class="crumb">Upper body, about 40 minutes</p>
+        <h2>Not feeling it?</h2>
+        <p class="lede">That's okay. What's going on?</p>
+        <div class="reasons" role="group" aria-label="Why not today">
+          <button type="button" data-why="tired" aria-pressed="true">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 6 a10 10 0 1 0 6 16 a8 8 0 0 1 -6 -16z"/></svg>Tired</button>
+          <button type="button" data-why="sore" aria-pressed="false">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 20 q8-14 16 0 M10 24 h12 M16 8 v4"/></svg>Sore</button>
+          <button type="button" data-why="busy" aria-pressed="false">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M16 10 v6 l4 3"/></svg>Busy</button>
+          <button type="button" data-why="ill" aria-pressed="false">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 14 h14 v4 a7 7 0 0 1 -14 0z M22 15 h2 a3 3 0 0 1 0 6 h-2 M12 10 q-2-3 0-5 M17 10 q-2-3 0-5"/></svg>Ill or in pain</button>
+        </div>
+
+        <section class="smaller" id="smaller">
+          <svg class="mini" viewBox="0 0 120 150" aria-hidden="true"><g id="mini-plant"></g></svg>
+          <div>
+            <p class="small-label">A smaller session that still counts</p>
+            <h3 id="swap-title">10 minutes of gentle mobility</h3>
+            <p id="swap-text">Same kind of training, just lighter. It still grows a leaf on your plant.</p>
+          </div>
+        </section>
+        <figure class="who" id="who">
+          <blockquote>Doing some physical activity is better than doing none.</blockquote>
+          <figcaption>WHO 2020 physical activity guidelines</figcaption>
+        </figure>
+        <div class="actions stack" id="swap-actions">
+          <button type="button" class="primary">Do the small one</button>
+          <button type="button" class="quiet">Rest today instead</button>
+          <p class="fine">Rest is logged too, and your step stays where it is.</p>
+        </div>
+
+        <section class="care" id="care" hidden>
+          <h3>Rest and care today</h3>
+          <p>No session today, not even a small one. Drink something warm, sleep when you can, and be kind to yourself.</p>
+          <p>If it lasts more than a few days or gets worse, please see a doctor.</p>
+          <div class="actions"><button type="button" class="primary">Log a rest day</button></div>
+        </section>
+        <p class="sunday">If you swap a few times this week, we'll look on Sunday at whether the plan is too heavy.</p>
+      </div>
+      <figcaption>Low-energy swap</figcaption>
+    </figure>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

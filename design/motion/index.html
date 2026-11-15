@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2eb">
+  <meta name="description" content="Three distinct designs for Bloom's cozy room. Compare one live mobile preview at a time.">
+  <title>Bloom — three ways to feel at home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --paper:#f6f2eb; --card:#fffcf7; --ink:#383344; --soft:#716b76; --line:#ded6cf; --accent:#705b80; --tint:#ece5ef; --head:'Young Serif',Georgia,serif; --body:'Lexend',system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:400 1rem/1.6 var(--body); -webkit-font-smoothing:antialiased; }
+    h1,h2,p { margin:0; }
+    a { color:inherit; text-underline-offset:4px; }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+    .topbar { max-width:1060px; margin:auto; padding:28px 36px; }
+    .back { display:inline-flex; align-items:center; gap:10px; min-height:44px; font-size:.8125rem; color:var(--soft); text-decoration:none; }
+    .back:hover { color:var(--ink); }
+    .layout { max-width:1060px; margin:0 auto; padding:18px 36px 72px; display:grid; grid-template-columns:minmax(0,1fr) 414px; align-items:start; gap:70px; }
+    .choices { padding-top:30px; }
+    .eyebrow { font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--soft); margin-bottom:14px; }
+    h1 { font:400 clamp(2rem,4vw,2.7rem)/1.22 var(--head); letter-spacing:-.045em; max-width:12ch; }
+    .intro { margin-top:22px; color:var(--soft); max-width:35ch; font-size:.9375rem; }
+    fieldset { border:0; padding:0; margin:36px 0 26px; min-width:0; }
+    legend { padding:0; margin-bottom:12px; font-size:.8125rem; color:var(--soft); }
+    .choice { display:block; position:relative; margin-top:10px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    .choice input { position:absolute; width:1px; height:1px; opacity:0; }
+    .option { display:grid; grid-template-columns:58px 1fr 18px; gap:16px; align-items:center; border:1px solid var(--line); border-radius:20px; padding:14px 18px; background:transparent; transition:background-color .16s,border-color .16s; }
+    .choice-preview { display:block; width:58px; height:116px; object-fit:cover; object-position:top; border:1px solid var(--line); border-radius:7px; }
+    .option-name { display:block; font:400 1.2rem/1.4 var(--head); letter-spacing:-.025em; }
+    .option-description { display:block; color:var(--soft); font-size:.8125rem; margin-top:5px; line-height:1.55; }
+    .selection-dot { width:17px; height:17px; border:1px solid #bfb2c8; border-radius:50%; margin-top:4px; }
+    .choice:hover .option { border-color:#baa9c5; }
+    .choice input:checked + .option { background:var(--tint); border-color:#c3b1cf; }
+    .choice input:checked + .option .selection-dot { background:var(--accent); box-shadow:inset 0 0 0 4px var(--tint); border-color:var(--accent); }
+    .choice input:focus-visible + .option { outline:3px solid var(--accent); outline-offset:4px; }
+    .shared-note { border-top:1px solid var(--line); padding-top:22px; color:var(--soft); font-size:.8125rem; }
+    .shared-note p + p { margin-top:12px; }
+    .preview { min-width:0; }
+    .preview-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 12px 14px; }
+    .preview-heading h2 { font:400 .8125rem/1.4 var(--body); }
+    .preview-heading span { color:var(--soft); font-size:.6875rem; }
+    .phone-shell { width:414px; max-width:100%; padding:11px; background:#dcd4d0; border:1px solid #c6bdc3; border-radius:42px; box-shadow:0 18px 45px -30px #352a493d; overflow:clip; }
+    iframe { display:block; width:100%; max-width:390px; height:844px; border:0; border-radius:30px; background:var(--paper); }
+    .preview-caption { margin:20px 12px 0; color:var(--soft); font-size:.8125rem; line-height:1.6; min-height:66px; }
+    .open-preview { display:flex; align-items:center; justify-content:center; gap:20px; min-height:48px; margin:16px 12px 0; padding:12px 20px; border-radius:15px; background:var(--accent); color:#fffaf6; text-decoration:none; font-size:.875rem; }
+    .open-preview:hover { background:#5c496b; }
+    .open-preview span { font-size:1.2rem; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    @media (max-width:880px) {
+      .layout { grid-template-columns:minmax(0,1fr) minmax(0,390px); gap:32px; padding-left:24px; padding-right:24px; }
+      .topbar { padding-left:24px; padding-right:24px; }
+      .option { padding:14px 12px; gap:12px; grid-template-columns:58px 1fr 17px; }
+    }
+    @media (max-width:700px) {
+      .topbar { padding:16px 24px 2px; }
+      .layout { display:block; padding:12px 0 40px; }
+      .choices { padding:10px 24px 30px; max-width:500px; margin:auto; }
+      h1 { max-width:14ch; font-size:2rem; }
+      .intro { margin-top:16px; }
+      fieldset { margin-top:26px; margin-bottom:22px; }
+      .option { padding:14px; grid-template-columns:58px 1fr 18px; gap:12px; }
+      .option-name { font-size:1.1rem; }
+      .shared-note { padding-top:18px; }
+      .preview { width:100%; max-width:414px; margin:auto; }
+      .preview-heading { padding:0 24px 14px; }
+      .phone-shell { width:100%; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+      iframe { width:100%; max-width:390px; margin:auto; border-radius:0; }
+      .preview-caption { margin:20px 24px 0; min-height:0; }
+      .open-preview { margin:18px 24px 0; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a class="back" href="../mockups/#latest"><span aria-hidden="true">←</span> All Bloom designs</a></header>
+  <main class="layout">
+    <section class="choices" aria-labelledby="page-title">
+      <p class="eyebrow">Bloom / three directions</p>
+      <h1 id="page-title">Three ways to feel at home.</h1>
+      <p class="intro">An open window, a paper journal, or a floating card. Three simple takes on your room, each with its own motion.</p>
+      <fieldset>
+        <legend>Choose a direction</legend>
+        <label class="choice"><input type="radio" name="motion" value="living" checked><span class="option"><img class="choice-preview" src="living.webp" alt=""><span><span class="option-name">Living window</span><span class="option-description">The open, lavender room. A generous window and one clear invitation.</span></span><span class="selection-dot" aria-hidden="true"></span></span></label>
+        <label class="choice"><input type="radio" name="motion" value="paper"><span class="option"><img class="choice-preview" src="paper.webp" alt=""><span><span class="option-name">Paper &amp; ink</span><span class="option-description">An olive-ink notebook, a smaller window, and simple page tabs.</span></span><span class="selection-dot" aria-hidden="true"></span></span></label>
+        <label class="choice"><input type="radio" name="motion" value="ripple"><span class="option"><img class="choice-preview" src="ripple.webp" alt=""><span><span class="option-name">Ripple room</span><span class="option-description">The scene comes first. A soft teal palette and a floating invitation below.</span></span><span class="selection-dot" aria-hidden="true"></span></span></label>
+      </fieldset>
+      <div class="shared-note"><p>Tap the diary or the coffee mug on the sill. In Ripple room, try the water too.</p><p>Motion rests when the scene is out of view and respects your reduced-motion preference.</p></div>
+    </section>
+    <section class="preview" aria-labelledby="preview-title">
+      <header class="preview-heading"><h2 id="preview-title">01 · Living window</h2><span>Live phone preview</span></header>
+      <div class="phone-shell"><iframe id="phone-preview" title="Bloom Living window interactive phone preview" src="../room/?motion=living#view=today&amp;time=evening&amp;season=autumn&amp;region=kortrijk"></iframe></div>
+      <p class="preview-caption" id="preview-caption">Rain falls past the window, reflections drift across the canal, and coffee steam rises slowly. The diary opens with a gentle lift.</p>
+      <a class="open-preview" id="open-preview" href="../room/?motion=living#view=today&amp;time=evening&amp;season=autumn&amp;region=kortrijk" target="_blank" rel="noopener noreferrer">Open full preview <span aria-hidden="true">↗</span></a>
+      <p class="sr-only" role="status" id="selection-status"></p>
+    </section>
+  </main>
+  <script>
+    const options = {
+      living: { number:'01', name:'Living window', description:'A large window, lavender accents and a single action on an open background. Rain, reflections and steam keep the room gently alive.' },
+      paper: { number:'02', name:'Paper & ink', description:'Today becomes a notebook page with olive ink and a smaller window. Tap the diary for a ruled writing page, then use the simple underlined tabs to move around.' },
+      ripple: { number:'03', name:'Ripple room', description:'The scene leads into a centered, floating card with soft teal accents. Tap the water to send a ripple across the canal; the diary opens as a rounded sheet.' },
+    };
+    const frame = document.getElementById('phone-preview');
+    const fullPreview = document.getElementById('open-preview');
+    let current = 'living';
+    function selectOption(key) {
+      if (!Object.hasOwn(options, key)) return;
+      const option = options[key];
+      const url = `../room/?motion=${key}#view=today&time=evening&season=autumn&region=kortrijk`;
+      document.querySelector(`input[name="motion"][value="${key}"]`).checked = true;
+      document.getElementById('preview-title').textContent = `${option.number} · ${option.name}`;
+      document.getElementById('preview-caption').textContent = option.description;
+      frame.title = `Bloom ${option.name} interactive phone preview`;
+      fullPreview.href = url;
+      fullPreview.setAttribute('aria-label', `Open ${option.name} full preview in a new tab`);
+      // Replace the one live frame instead of running three scenes together.
+      if (current !== key) frame.src = url;
+      current = key;
+      const pageUrl = new URL(location.href);
+      pageUrl.searchParams.set('motion', key);
+      history.replaceState(null, '', pageUrl);
+      document.getElementById('selection-status').textContent = `${option.name} selected.`;
+    }
+    document.querySelectorAll('input[name="motion"]').forEach(input => {
+      input.addEventListener('change', () => selectOption(input.value));
+    });
+    selectOption(new URLSearchParams(location.search).get('motion') || 'living');
+  </script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikebana calm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+    </filter>
+    <filter id="wash" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="0.7"/></filter>
+    <radialGradient id="disk-fade">
+      <stop offset="0" class="disk-stop" stop-opacity="0.9"/>
+      <stop offset="0.7" class="disk-stop" stop-opacity="0.55"/>
+      <stop offset="1" class="disk-stop" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- One flower per season, centred on 0,0 -->
+    <g id="fl-spring">
+      <g fill="var(--bloom)" filter="url(#wash)" opacity="0.9">
+        <ellipse cx="0" cy="-5" rx="3.6" ry="4.8"/><ellipse cx="0" cy="-5" rx="3.6" ry="4.8" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-5" rx="3.6" ry="4.8" transform="rotate(144)"/><ellipse cx="0" cy="-5" rx="3.6" ry="4.8" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-5" rx="3.6" ry="4.8" transform="rotate(288)"/>
+      </g>
+      <g stroke="var(--ink)" stroke-width="0.6" stroke-linecap="round" fill="none"><path d="M0 0 L-1.5 -3 M0 0 L2 -2.6 M0 0 L2.6 1 M0 0 L-2.4 1.6"/></g>
+      <circle r="1.1" fill="var(--ink)"/>
+    </g>
+    <g id="fl-summer">
+      <g fill="var(--bloom)" filter="url(#wash)" opacity="0.92">
+        <path d="M0 1 C-4 -5 -2 -12 0 -14 C2 -12 4 -5 0 1Z"/>
+        <path d="M0 0 C-5 1 -12 4 -11 10 C-7 10 -2 6 0 0Z"/>
+        <path d="M0 0 C5 1 12 4 11 10 C7 10 2 6 0 0Z"/>
+      </g>
+      <path d="M-1 1 C-4 3 -6 5 -7 8 M1 1 C4 3 6 5 7 8" stroke="var(--sun)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="fl-autumn">
+      <path fill="var(--bloom)" filter="url(#wash)" opacity="0.92" d="M0 -11 L2.4 -4.5 L8.5 -7 L5.5 -1 L11 2.5 L4.5 3.2 L3.4 9.5 L0 5.4 L-3.4 9.5 L-4.5 3.2 L-11 2.5 L-5.5 -1 L-8.5 -7 L-2.4 -4.5Z"/>
+      <path d="M0 12 L0 -8 M0 2 L-7 -4 M0 2 L7 -4" stroke="var(--ink)" stroke-width="0.5" fill="none" opacity="0.6"/>
+    </g>
+    <g id="fl-winter">
+      <g fill="var(--bloom)" filter="url(#wash)" opacity="0.92">
+        <circle cx="0" cy="-5" r="4.6"/><circle cx="4.8" cy="-1.6" r="4.6"/><circle cx="3" cy="4.2" r="4.6"/>
+        <circle cx="-3" cy="4.2" r="4.6"/><circle cx="-4.8" cy="-1.6" r="4.6"/>
+      </g>
+      <circle r="2.4" fill="var(--sun)"/>
+    </g>
+    <g id="bud"><path d="M0 4 C-3 1 -3 -3 0 -6 C3 -3 3 1 0 4Z" fill="var(--bloom)" opacity="0.75" filter="url(#wash)"/><path d="M0 4 C-2 2 -2.4 -1 -1.2 -3" stroke="var(--ink)" stroke-width="0.6" fill="none"/></g>
+
+    <!-- One arrangement per season: stem from the bottom centre, 160 x 360 -->
+    <symbol id="stem-spring" viewBox="0 0 160 360">
+      <g fill="none" stroke="var(--ink)" stroke-linecap="round" filter="url(#ink)">
+        <path class="grow" pathLength="1" stroke-width="3" d="M104 360 C102 300 92 250 84 200 C76 150 66 110 52 60"/>
+        <path class="grow" pathLength="1" stroke-width="1.8" d="M88 224 C104 198 122 180 140 170"/>
+        <path class="grow" pathLength="1" stroke-width="1.2" d="M70 130 C60 118 46 112 34 114"/>
+        <path class="grow" pathLength="1" stroke-width="1" d="M61 94 C69 82 79 76 91 74"/>
+      </g>
+      <use href="#fl-spring" transform="translate(52 56) scale(2.25)"/>
+      <use href="#fl-spring" transform="translate(141 168) scale(1.8)"/>
+      <use href="#fl-spring" transform="translate(33 113) scale(1.65)"/>
+      <use href="#fl-spring" transform="translate(92 73) scale(1.35)"/>
+      <use href="#bud" transform="translate(118 186) rotate(40)"/>
+      <use href="#bud" transform="translate(78 160) rotate(-30) scale(1.2)"/>
+    </symbol>
+    <symbol id="stem-summer" viewBox="0 0 160 360">
+      <g fill="var(--leafink)" filter="url(#ink)" opacity="0.85">
+        <path d="M96 360 C90 290 78 230 58 176 C80 228 96 290 103 360Z"/>
+        <path d="M104 360 C108 280 120 210 136 150 C124 214 112 286 110 360Z"/>
+      </g>
+      <path class="grow" pathLength="1" d="M100 360 C99 280 96 160 92 74" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round" filter="url(#ink)"/>
+      <use href="#fl-summer" transform="translate(92 70) scale(3.75)"/>
+      <use href="#bud" transform="translate(97 150) rotate(18) scale(2.25)"/>
+    </symbol>
+    <symbol id="stem-autumn" viewBox="0 0 160 360">
+      <g fill="none" stroke="var(--ink)" stroke-linecap="round" filter="url(#ink)">
+        <path class="grow" pathLength="1" stroke-width="2.8" d="M102 360 C100 290 104 240 92 190 C82 150 64 110 60 56"/>
+        <path class="grow" pathLength="1" stroke-width="1.6" d="M95 205 C112 186 126 166 132 140"/>
+        <path class="grow" pathLength="1" stroke-width="1.1" d="M74 120 C60 112 48 100 40 86"/>
+      </g>
+      <use href="#fl-autumn" transform="translate(60 52) rotate(-8) scale(2.55)"/>
+      <use href="#fl-autumn" transform="translate(132 136) rotate(24) scale(2.1)"/>
+      <use href="#fl-autumn" transform="translate(39 83) rotate(-30) scale(1.88)"/>
+      <use href="#fl-autumn" transform="translate(110 180) rotate(60) scale(1.35)"/>
+    </symbol>
+    <symbol id="stem-winter" viewBox="0 0 160 360">
+      <g fill="none" stroke="var(--ink)" stroke-linecap="round" filter="url(#ink)">
+        <path class="grow" pathLength="1" stroke-width="2.6" d="M100 360 C96 300 90 240 96 190 C100 150 88 120 70 100"/>
+        <path class="grow" pathLength="1" stroke-width="1.2" d="M94 232 C78 214 60 206 44 206"/>
+        <path class="grow" pathLength="1" stroke-width="1" d="M80 112 C86 92 98 80 112 74"/>
+      </g>
+      <g fill="var(--leafink)" filter="url(#ink)" opacity="0.9">
+        <path d="M72 104 C58 98 50 86 50 74 C62 78 70 88 72 104Z"/>
+        <path d="M76 100 C86 90 98 88 108 92 C98 100 88 104 76 100Z"/>
+      </g>
+      <use href="#fl-winter" transform="translate(68 92) scale(2.85)"/>
+      <use href="#bud" transform="translate(113 72) rotate(55) scale(1.95)"/>
+      <g fill="var(--snow)" stroke="var(--ink)" stroke-width="0.6">
+        <path d="M38 204 C40 199 50 199 52 204Z"/><path d="M88 186 C90 181 101 181 103 187Z"/><path d="M104 76 C107 71 116 71 118 74Z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="board">
+  <div class="board-text">
+    <h1>Ikebana calm</h1>
+    <p>Large type, one stem, a lot of quiet paper. The coach's reasoning hangs as a single stem from your question down to the answer.</p>
+  </div>
+  <form class="switches" aria-label="Preview settings">
+    <fieldset>
+      <legend>Time of day</legend>
+      <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+      <label><input type="radio" name="time" value="day"><span>Day</span></label>
+      <label><input type="radio" name="time" value="evening" checked><span>Evening</span></label>
+      <label><input type="radio" name="time" value="night"><span>Night</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Season</legend>
+      <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+      <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+      <label><input type="radio" name="season" value="autumn" checked><span>Autumn</span></label>
+      <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Region</legend>
+      <label><input type="radio" name="region" value="kortrijk" checked><span>Kortrijk</span></label>
+      <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+    </fieldset>
+  </form>
+</header>
+
+<main class="gallery">
+  <!-- 1. Today: stem high on the right, type set low on the left -->
+  <figure class="phone">
+    <div class="screen today" data-screen="today">
+      <div class="status"><span data-clock>19:40</span></div>
+      <svg class="arrangement" viewBox="0 0 200 460" aria-hidden="true">
+        <circle class="disk" cx="118" cy="128" r="92" fill="url(#disk-fade)"/>
+        <use data-stem href="#stem-autumn" x="24" y="44" width="160" height="360"/>
+        <path d="M58 404 C88 414 150 414 178 402" stroke="var(--ink)" stroke-width="1.2" fill="none" filter="url(#ink)"/>
+        <path d="M66 410 C96 420 140 420 170 408" stroke="var(--ink)" stroke-width="0.6" fill="none" opacity="0.5"/>
+        <g class="scene s-spring"><use class="drift" href="#fl-spring" transform="translate(30 250) scale(.7)"/><use class="drift late" href="#fl-spring" transform="translate(56 330) scale(.55)"/></g>
+        <g class="scene s-summer" stroke="var(--ink)" fill="none" stroke-width="0.8" stroke-linecap="round">
+          <g class="hover"><path d="M40 236 L64 230"/><path d="M50 233 C44 224 36 224 34 228 C38 232 46 233 50 233Z M54 232 C52 222 58 218 62 222 C60 228 56 231 54 232Z"/></g>
+        </g>
+        <g class="scene s-autumn">
+          <use class="drift" href="#fl-autumn" transform="translate(38 280) rotate(30) scale(.8)"/>
+          <g stroke="var(--ink)" stroke-width="0.8" fill="none"><path d="M44 404 C44 398 46 394 46 390 M50 404 C50 399 50 396 51 393"/><path d="M38 391 C40 383 52 383 54 391Z" fill="var(--bloom)" fill-opacity="0.35"/><path d="M46 393 C47 388 55 387 57 393Z" fill="var(--bloom)" fill-opacity="0.25"/></g>
+        </g>
+        <g class="scene s-winter" fill="var(--snow)" stroke="var(--ink)" stroke-width="0.6">
+          <circle class="flake" cx="34" cy="210" r="2"/><circle class="flake late" cx="60" cy="150" r="1.6"/><circle class="flake later" cx="24" cy="300" r="1.8"/>
+        </g>
+      </svg>
+      <div class="low">
+        <p class="place" data-place>An autumn evening in Kortrijk</p>
+        <h2 class="greet" data-greet>Good evening, Ada</h2>
+
+        <section class="idea" aria-label="An idea from Bloom">
+          <h3 data-idea-title>Rainy week ahead: 3 cozy soups</h3>
+          <p data-idea-body>Pumpkin and leeks from your usual shop, all within your €€ budget.</p>
+          <div class="actions"><button class="primary" type="button">Try it</button><button type="button">Later</button><button type="button" class="soft">Not this kind</button></div>
+        </section>
+
+        <section class="session" aria-label="Today's session">
+          <p>Full body strength, 40 minutes</p>
+          <div class="actions"><button class="primary" type="button">Start</button><button type="button">Not feeling it</button></div>
+        </section>
+      </div>
+      <p class="hint">Swipe up to ask Bloom</p>
+    </div>
+    <figcaption><span>i</span>Today</figcaption>
+  </figure>
+
+  <!-- 2. Ask the coach: question set high, the stem hangs down the right edge to the answer -->
+  <figure class="phone">
+    <div class="screen ask" data-screen="ask">
+      <div class="status"><span data-clock>19:40</span></div>
+      <p class="question">How much protein do I need if I lift three times a week?</p>
+
+      <div class="cascade">
+        <svg class="stemline" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0 C3.8 30 6.2 64 5 100" vector-effect="non-scaling-stroke"/></svg>
+        <ol class="trace" aria-label="How Bloom reached the answer">
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="step-1">Read your question</button>
+            <div class="detail" id="step-1" hidden><p>Daily protein for an adult who lifts: how much, and from which foods.</p></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="step-2">Used: 62 kg, lifts 3×/week</button>
+            <div class="detail" id="step-2" hidden><p>Also vegetarian and living in Belgium, so EU values come first.</p></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="step-3">Sources: EFSA, WHO, Gezond Leven</button>
+            <div class="detail" id="step-3" hidden><p>Searched your 4 sources and skipped one on red meat: you're vegetarian.</p></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="step-4">Quotes checked, 3 of 3</button>
+            <ul class="detail leaves" id="step-4" hidden>
+              <li><q>0.83 g protein/kg body weight per day</q><cite>EFSA reference values, 2012</cite></li>
+              <li><q>muscle-strengthening on 2 or more days</q><cite>WHO guidelines, 2020</cite></li>
+              <li><q>legumes, eggs, dairy, tofu</q><cite>Gezond Leven, translated</cite></li>
+            </ul>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="step-5">Safety check passed</button>
+            <div class="detail" id="step-5" hidden><p>No supplement doses, no calorie targets. Kidney trouble? Ask your GP.</p></div>
+          </li>
+        </ol>
+        <svg class="crown" viewBox="-16 -16 32 32" aria-hidden="true"><use data-flower href="#fl-autumn"/></svg>
+      </div>
+
+      <section class="answer" aria-label="Bloom's answer">
+        <h3>About 50 g a day covers you.</h3>
+        <p>That's 0.83 g per kilo at 62 kg. A protein food at each meal does it.</p>
+      </section>
+      <p class="hint">Swipe up for this week's food</p>
+    </div>
+    <figcaption><span>ii</span>Ask the coach</figcaption>
+  </figure>
+
+  <!-- 3. This week's food: type set high, a sprig low on the right -->
+  <figure class="phone">
+    <div class="screen week" data-screen="food">
+      <div class="status"><span data-clock>19:40</span></div>
+      <h2>This week</h2>
+      <p class="lede" data-week-lede>Three ideas for an autumn week in Kortrijk.</p>
+      <ul class="meals" data-meals></ul>
+      <button type="button" class="list-toggle" aria-expanded="false" aria-controls="shop-list" data-list-label>Shopping list, 8 things</button>
+      <div class="shops" id="shop-list" data-shops hidden></div>
+      <svg class="sprig" viewBox="0 0 160 360" aria-hidden="true"><use data-stem href="#stem-autumn"/></svg>
+      <p class="hint">Swipe up for your profile</p>
+    </div>
+    <figcaption><span>iii</span>This week's food</figcaption>
+  </figure>
+
+  <!-- 4. Onboarding, step 5: one decision, set low; the stem stands high on the right -->
+  <figure class="phone">
+    <div class="screen onboard" data-screen="extra">
+      <div class="status"><span data-clock>19:40</span></div>
+      <div class="ob-top"><p>Step 5 of 6</p><button type="button" class="soft">Skip for now</button></div>
+      <svg class="branch" viewBox="0 0 340 44" aria-label="Step 5 of 6">
+        <path d="M6 30 C80 26 170 32 334 22" stroke="var(--ink)" stroke-width="1.2" fill="none" filter="url(#ink)"/>
+        <use data-flower href="#fl-autumn" transform="translate(30 22) scale(.8)"/>
+        <use data-flower href="#fl-autumn" transform="translate(90 22) scale(.8)"/>
+        <use data-flower href="#fl-autumn" transform="translate(150 22) scale(.8)"/>
+        <use data-flower href="#fl-autumn" transform="translate(210 21) scale(.8)"/>
+        <use href="#bud" transform="translate(270 20) rotate(-10) scale(1.4)"/>
+        <circle cx="328" cy="22" r="2.2" fill="none" stroke="var(--ink)" stroke-width="0.8"/>
+      </svg>
+      <svg class="ob-stem" viewBox="0 0 160 360" aria-hidden="true"><use data-stem href="#stem-autumn"/></svg>
+      <div class="low">
+        <h2>How often may Bloom reach out?</h2>
+        <p class="lede">Nothing arrives until you choose. You can change it any time.</p>
+        <fieldset class="picks" aria-label="At most">
+          <label><input type="radio" name="often"><span>Once a day</span></label>
+          <label><input type="radio" name="often" checked><span>A few times a week</span></label>
+          <label><input type="radio" name="often"><span>Only on Sundays</span></label>
+        </fieldset>
+        <div class="actions ob-foot"><button type="button" class="soft">Back</button><button type="button" class="primary">Continue</button></div>
+      </div>
+    </div>
+    <figcaption><span>iv</span>Onboarding</figcaption>
+  </figure>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../fit-check.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-time="morning" data-season="spring" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom seed packets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Sofia+Sans+Semi+Condensed:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Shared drawings. Each motif is drawn once and printed twice: a pastel tint pass and an ink pass. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="dots" patternUnits="userSpaceOnUse" width="5" height="5"><circle cx="2.5" cy="2.5" r="1.05" fill="var(--ink)"/></pattern>
+      <pattern id="dots-fine" patternUnits="userSpaceOnUse" width="4" height="4"><circle cx="2" cy="2" r="0.7" fill="var(--ink)"/></pattern>
+
+      <g id="m-spring">
+        <path fill="none" d="M38 128 v-26 M58 128 v-32 M78 128 v-22 M58 112 q-10 -2 -12 -10 M78 116 q8 -2 10 -9"/>
+        <path d="M30 92 l4 6 4 -6 4 6 4 -6 c0 11 -4 16 -8 16 s-8 -5 -8 -16z"/>
+        <path d="M50 84 l4 6 4 -6 4 6 4 -6 c0 11 -4 16 -8 16 s-8 -5 -8 -16z"/>
+        <path d="M70 96 l4 6 4 -6 4 6 4 -6 c0 11 -4 16 -8 16 s-8 -5 -8 -16z"/>
+        <g transform="translate(48 0)"><g class="drift"><ellipse cx="210" cy="58" rx="9" ry="6.5"/><path fill="currentColor" d="M207 52 v12 M212 52 v12" stroke-width="2.2"/><path fill="none" d="M206 52 q-6 -12 2 -10 M212 52 q4 -12 8 -6"/></g></g>
+      </g>
+      <g id="m-summer">
+        <path fill="none" d="M290 128 v-62 M290 100 q-14 -2 -16 -12 M290 92 q12 0 16 -10"/>
+        <g><circle cx="290" cy="56" r="9" fill="url(#dots)"/>
+          <path d="M290 36 l4 11 -8 0z M290 76 l4 -11 -8 0z M270 56 l11 4 0 -8z M310 56 l-11 4 0 -8z M276 42 l9 6 -3 3z M304 42 l-9 6 3 3z M276 70 l9 -6 -3 -3z M304 70 l-9 -6 3 -3z"/></g>
+        <g class="drift"><path d="M170 62 c-12 -14 -18 4 -1 3 c-14 4 -6 16 1 0 z M172 62 c12 -14 18 4 1 3 c14 4 6 16 -1 0 z"/><path fill="none" d="M171 56 v12 M171 56 l-3 -5 M171 56 l3 -5"/></g>
+      </g>
+      <g id="m-autumn">
+        <path d="M30 122 q14 -24 30 0z"/><path fill="none" d="M40 122 v6 M50 122 v6"/><circle cx="40" cy="114" r="2" fill="currentColor"/><circle cx="50" cy="111" r="1.6" fill="currentColor"/>
+        <g><path d="M262 126 c0 -16 10 -24 24 -24 c12 0 22 8 24 18 l6 2 -4 4z" fill="url(#dots)"/><path fill="none" d="M266 114 l-4 -6 M272 106 l-2 -8 M282 102 l1 -8 M292 103 l4 -7 M300 108 l6 -5"/><circle cx="309" cy="117" r="1.5" fill="currentColor"/><path fill="none" d="M276 126 v2 M298 126 v2"/></g>
+        <g class="drift"><path d="M170 46 c6 -8 14 -6 16 0 c-4 8 -12 8 -16 0z"/><path d="M206 76 c6 -8 14 -6 16 0 c-4 8 -12 8 -16 0z"/></g>
+      </g>
+      <g id="m-winter">
+        <path d="M44 128 l-16 0 16 -22 -10 0 14 -20 -8 0 10 -16 10 16 -8 0 14 20 -10 0 16 22z"/>
+        <path fill="var(--card)" d="M50 70 l-5 8 3 0 3 -2 3 2 3 0z M40 88 l-4 6 6 -1 4 2 4 -2 6 1 -4 -6z"/>
+        <g><ellipse cx="282" cy="112" rx="13" ry="11"/><circle cx="292" cy="102" r="7"/><path d="M299 102 l6 1 -6 2z" fill="currentColor"/><circle cx="294" cy="100" r="1.3" fill="currentColor"/><path fill="none" d="M270 110 l-10 -6 M278 123 l-2 5 M286 123 l1 5"/><path d="M286 106 q8 4 4 14 q-8 -2 -10 -8z" fill="url(#dots)"/></g>
+        <g class="drift" fill="none"><path d="M170 40 v10 M165 45 h10 M166.5 41.5 l7 7 M173.5 41.5 l-7 7"/><path d="M212 68 v8 M208 72 h8"/></g>
+      </g>
+
+      <g id="i-soup"><path d="M6 36 h52 c0 18 -12 28 -26 28 s-26 -10 -26 -28z"/><path fill="none" d="M2 36 h60 M22 30 c-4 -6 4 -8 0 -14 M32 30 c-4 -6 4 -8 0 -16 M42 30 c-4 -6 4 -8 0 -14 M18 66 h28"/><path fill="url(#dots)" d="M12 42 h40 c-2 10 -10 16 -20 16 s-18 -6 -20 -16z"/></g>
+      <g id="i-bean"><path d="M24 58 c-14 0 -18 -20 -6 -26 c8 -4 16 4 14 12 c-2 8 -4 14 -8 14z"/><path fill="none" d="M24 32 c0 -10 2 -16 8 -22 M30 14 q8 -6 14 0 q-8 6 -14 0 M26 22 q-10 -6 -14 2 q8 4 14 -2"/></g>
+      <g id="i-seed"><ellipse cx="13" cy="22" rx="5" ry="3.5"/><path fill="none" d="M4 26 h18"/></g>
+      <g id="i-sprout"><path fill="none" d="M13 26 v-12 M4 26 h18"/><path d="M13 16 q-9 0 -10 -8 q9 0 10 8z M13 14 q8 0 9 -7 q-8 0 -9 7z"/></g>
+      <g id="i-bloom"><path fill="none" d="M13 26 v-12 M4 26 h18 M13 20 q-6 0 -7 -5"/><circle cx="13" cy="9" r="3" fill="currentColor"/><path d="M13 3 a3.5 3.5 0 1 1 0.1 0z M7 9 a3.5 3.5 0 1 1 0 0.1z M19 9 a3.5 3.5 0 1 1 0 0.1z M13 15 a3.5 3.5 0 1 1 0.1 0z"/></g>
+      <g id="i-bowl"><path d="M3 14 h24 c0 8 -5 13 -12 13 s-12 -5 -12 -13z"/><path fill="none" d="M10 10 q-2 -3 0 -6 M16 10 q-2 -3 0 -7 M22 10 q-2 -3 0 -6"/></g>
+      <g id="i-pan"><circle cx="13" cy="17" r="10"/><path fill="none" d="M23 17 h7"/><circle cx="13" cy="17" r="4" fill="url(#dots)"/></g>
+      <g id="i-leaf"><path d="M4 26 c0 -14 8 -22 22 -22 c0 14 -8 22 -22 22z"/><path fill="none" d="M4 26 l14 -14"/></g>
+      <g id="i-lift"><path fill="none" d="M7 15 h16"/><rect x="3" y="9" width="4" height="12" rx="1"/><rect x="23" y="9" width="4" height="12" rx="1"/></g>
+      <g id="i-walk"><path d="M9 24 c-3 0 -4 -4 -3 -8 c1 -3 5 -3 5 1 c0 3 0 7 -2 7z M20 16 c-3 0 -4 -4 -3 -8 c1 -3 5 -3 5 1 c0 3 0 7 -2 7z"/></g>
+      <g id="i-rest"><path d="M20 6 a10 10 0 1 0 6 16 a8 8 0 0 1 -6 -16z"/></g>
+    </defs>
+  </svg>
+
+  <header class="board-head">
+    <div>
+      <h1>Seed packets</h1>
+      <p>A deck of seed packets you swipe through, one at a time. Turn a packet over to read how Bloom grew it.</p>
+    </div>
+    <form class="switches" aria-label="Preview settings">
+      <fieldset><legend>Time</legend>
+        <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+        <label><input type="radio" name="time" value="day"><span>Day</span></label>
+        <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
+        <label><input type="radio" name="time" value="night"><span>Night</span></label>
+      </fieldset>
+      <fieldset><legend>Season</legend>
+        <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+        <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+        <label><input type="radio" name="season" value="autumn"><span>Autumn</span></label>
+        <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+      </fieldset>
+      <fieldset><legend>Region</legend>
+        <label><input type="radio" name="region" value="kortrijk"><span>Kortrijk</span></label>
+        <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+      </fieldset>
+    </form>
+  </header>
+
+  <!-- The board is a rack: each phone hangs from the rail at its own height. -->
+  <main class="rack">
+    <!-- 1. Today -->
+    <div class="slot" style="--drop: 20px">
+      <figure class="phone" aria-label="Today screen">
+        <div class="screen" data-screen="today">
+          <div class="status"><span class="clock">8:12</span><i></i><span>Bloom</span></div>
+          <nav class="seg" aria-label="Sections"><a aria-current="page">Today</a><a>Coach</a><a>Food</a><a>Week</a></nav>
+          <div class="hello">
+            <h2 id="greeting">Good morning, Ada</h2>
+            <p id="place">A soft spring morning in Kortrijk.</p>
+          </div>
+
+          <div class="deck" data-deck aria-roledescription="carousel" aria-label="Ideas for today">
+            <article class="card packet" aria-labelledby="idea-title">
+              <div class="art">
+                <svg viewBox="0 0 340 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                  <rect width="340" height="132" fill="url(#dots-fine)" opacity="0.22"/>
+                  <g class="t t-morning"><circle cx="150" cy="110" r="26" fill="var(--tint)"/><path d="M150 72 v-10 M124 84 l-7 -7 M176 84 l7 -7" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/></g>
+                  <g class="t t-day"><circle cx="150" cy="44" r="20" fill="var(--tint)"/><circle cx="150" cy="44" r="20" fill="none" stroke="var(--ink)" stroke-width="1.6" transform="translate(-2 -1.5)"/></g>
+                  <g class="t t-evening"><path d="M110 132 a40 40 0 0 1 80 0z" fill="var(--tint)"/><path d="M106 118 h92 M116 104 h72" stroke="var(--packet)" stroke-width="4"/></g>
+                  <g class="t t-night"><path d="M150 26 a22 22 0 1 0 18 34 a18 18 0 0 1 -18 -34z" fill="var(--tint)"/><g fill="var(--ink)"><path d="M110 34 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M206 52 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z"/></g></g>
+                  <path d="M0 132 q60 -10 120 -2 t120 0 t100 -4 v24 h-340z" fill="url(#dots)"/>
+                  <path d="M0 132 q60 -10 120 -2 t120 0 t100 -4" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+                  <g class="s s-spring"><use href="#m-spring" class="tint-layer"/><use href="#m-spring" class="ink-layer"/></g>
+                  <g class="s s-summer"><use href="#m-summer" class="tint-layer"/><use href="#m-summer" class="ink-layer"/></g>
+                  <g class="s s-autumn"><use href="#m-autumn" class="tint-layer"/><use href="#m-autumn" class="ink-layer"/></g>
+                  <g class="s s-winter"><use href="#m-winter" class="tint-layer"/><use href="#m-winter" class="ink-layer"/></g>
+                </svg>
+              </div>
+              <h3 id="idea-title">Asparagus is in: 3 quick dinners</h3>
+              <p id="idea-text">Asparagus with egg, a pea pasta and a white bean stew.</p>
+              <div class="actions">
+                <button class="btn ink" type="button">Try it</button>
+                <button class="btn" type="button">Later</button>
+                <button class="btn soft" type="button">Not this kind</button>
+              </div>
+            </article>
+            <article class="card packet" aria-label="Walking goal">
+              <div class="art ladder" aria-hidden="true">
+                <svg viewBox="0 0 26 28"><use href="#i-seed" class="tint-layer"/><use href="#i-seed" class="ink-layer"/></svg>
+                <svg viewBox="0 0 26 28"><use href="#i-sprout" class="tint-layer"/><use href="#i-sprout" class="ink-layer"/></svg>
+                <svg viewBox="0 0 26 28" class="later"><use href="#i-bloom" class="ink-layer"/></svg>
+              </div>
+              <h3>Walk 30 min a day</h3>
+              <p>Sprout step: 20 minutes on 4 days. 3 done.</p>
+              <div class="actions"><button class="btn ink" type="button">Log a walk</button><button class="btn soft" type="button">Not this week</button></div>
+            </article>
+            <div class="peek" aria-hidden="true"></div>
+          </div>
+          <div class="pager" aria-hidden="true"></div>
+
+          <section class="recipe" aria-labelledby="session-title">
+            <div><h3 id="session-title">Upper body, 40 min</h3><p class="when" id="session-when">Today at 16:00</p></div>
+            <div class="actions">
+              <button class="btn ink" type="button">Start session</button>
+              <button class="btn soft" type="button">Not feeling it</button>
+            </div>
+          </section>
+        </div>
+      </figure>
+    </div>
+
+    <!-- 2. Ask the coach: the answer packet, shown turned over -->
+    <div class="slot" style="--drop: 64px">
+      <figure class="phone" aria-label="Ask the coach screen">
+        <div class="screen" data-screen="ask">
+          <div class="status"><span class="clock">8:12</span><i></i><span>Bloom</span></div>
+          <nav class="seg" aria-label="Sections"><a>Today</a><a aria-current="page">Coach</a><a>Food</a><a>Week</a></nav>
+          <p class="asked">How much protein do I need if I lift three times a week?</p>
+
+          <div class="deck" data-deck aria-roledescription="carousel" aria-label="Answers">
+            <article class="card packet flippable flipped" aria-label="Answer">
+              <div class="flip">
+                <div class="face front">
+                  <div class="art bean" aria-hidden="true"><svg viewBox="0 0 48 64"><use href="#i-bean" class="tint-layer"/><use href="#i-bean" class="ink-layer"/></svg></div>
+                  <h3>About 50 g of protein a day</h3>
+                  <p>The EU reference is 0.83 g per kg, so about 50 g for you. A protein food at each meal is enough.</p>
+                  <button class="turn" type="button">Turn over: how it grew</button>
+                </div>
+                <div class="face back">
+                  <h3>About 50 g of protein a day</h3>
+                  <p class="sub">A protein food at each meal is enough.</p>
+                  <h4>Planting instructions</h4>
+                  <div class="steps" id="steps">
+                    <details name="trace">
+                      <summary><span class="n">1</span><span><b>Sow.</b> Read your question</span></summary>
+                      <p>Daily protein for an adult who lifts. Nothing worrying in it.</p>
+                    </details>
+                    <details name="trace">
+                      <summary><span class="n">2</span><span><b>Water.</b> 62 kg, lifts 3×/week</span></summary>
+                      <p>Also 22 years, mostly vegetarian. Left out: cycle, goals.</p>
+                    </details>
+                    <details name="trace" open>
+                      <summary><span class="n">3</span><span><b>Pick.</b> Sources: EFSA, WHO 2020</span></summary>
+                      <ul class="quotes">
+                        <li><cite>EFSA</cite> “0.83 g protein per kg body weight per day”</li>
+                        <li><cite>WHO 2020</cite> “muscle-strengthening activities on 2 or more days a week”</li>
+                        <li class="aside">Set aside: HGR, same values as EFSA</li>
+                      </ul>
+                    </details>
+                    <details name="trace">
+                      <summary><span class="n">4</span><span><b>Check.</b> Quotes checked</span></summary>
+                      <p>Both found word for word. Values for children left out.</p>
+                    </details>
+                    <details name="trace">
+                      <summary><span class="n">5</span><span><b>Weed.</b> Safety check passed</span></summary>
+                      <p>No supplement doses. I'm a coach, not a doctor.</p>
+                    </details>
+                  </div>
+                  <button class="turn" type="button">Turn back</button>
+                </div>
+              </div>
+            </article>
+            <article class="card packet" aria-label="Earlier answer">
+              <div class="art bean" aria-hidden="true"><svg viewBox="0 0 30 30"><use href="#i-rest" class="tint-layer"/><use href="#i-rest" class="ink-layer"/></svg></div>
+              <h3>Do rest days count?</h3>
+              <p>Yes. Rest is part of training, and WHO counts the whole week.</p>
+            </article>
+            <div class="peek" aria-hidden="true"></div>
+          </div>
+          <div class="pager" aria-hidden="true"></div>
+        </div>
+      </figure>
+    </div>
+
+    <!-- 3. This week's food: a raised bed of eight plots -->
+    <div class="slot" style="--drop: 34px">
+      <figure class="phone" aria-label="This week's food screen">
+        <div class="screen" data-screen="food">
+          <div class="status"><span class="clock">8:12</span><i></i><span>Bloom</span></div>
+          <nav class="seg" aria-label="Sections"><a>Today</a><a>Coach</a><a aria-current="page">Food</a><a>Week</a></nav>
+          <div class="hello">
+            <h2>This week's bed</h2>
+            <p id="week-lede">Three spring ideas. The rest is yours.</p>
+          </div>
+          <div class="deck" data-deck aria-roledescription="carousel" aria-label="This week's food">
+            <article class="card bed" id="bed" aria-label="Seven days and the shopping list"></article>
+            <article class="card packet" aria-labelledby="list-title">
+              <h3 id="list-title">Shopping list</h3>
+              <p class="sub" id="list-count">8 things, three kinds of shop.</p>
+              <dl class="shops" id="shops"></dl>
+            </article>
+            <div class="peek" aria-hidden="true"></div>
+          </div>
+          <div class="pager" aria-hidden="true"></div>
+        </div>
+      </figure>
+    </div>
+
+    <!-- 4. Weekly review: one decision -->
+    <div class="slot" style="--drop: 84px">
+      <figure class="phone" aria-label="Weekly review screen">
+        <div class="screen" data-screen="extra">
+          <div class="status"><span class="clock">8:12</span><i></i><span>Bloom</span></div>
+          <nav class="seg" aria-label="Sections"><a>Today</a><a>Coach</a><a>Food</a><a aria-current="page">Week</a></nav>
+          <div class="hello">
+            <h2>Sunday look back</h2>
+            <p>All three lifts happened, one as a short swap.</p>
+          </div>
+          <div class="deck" data-deck aria-roledescription="carousel" aria-label="This week">
+            <article class="card packet flippable" aria-labelledby="suggest-title">
+              <div class="flip">
+                <div class="face front">
+                  <ol class="almanac" aria-label="This week, day by day">
+                    <li>Mon<svg viewBox="0 0 30 30" aria-hidden="true"><use href="#i-lift" class="tint-layer"/><use href="#i-lift" class="ink-layer"/></svg></li>
+                    <li>Tue<svg viewBox="0 0 30 30" aria-hidden="true"><use href="#i-walk" class="tint-layer"/><use href="#i-walk" class="ink-layer"/></svg></li>
+                    <li>Wed<svg viewBox="0 0 30 30" aria-hidden="true"><use href="#i-sprout" class="tint-layer"/><use href="#i-sprout" class="ink-layer"/></svg></li>
+                    <li>Thu<svg viewBox="0 0 30 30" aria-hidden="true"><use href="#i-lift" class="tint-layer"/><use href="#i-lift" class="ink-layer"/></svg></li>
+                    <li>Fri<svg viewBox="0 0 30 30" aria-hidden="true"><use href="#i-rest" class="tint-layer"/><use href="#i-rest" class="ink-layer"/></svg></li>
+                    <li>Sat<svg viewBox="0 0 30 30" aria-hidden="true"><use href="#i-walk" class="tint-layer"/><use href="#i-walk" class="ink-layer"/></svg></li>
+                    <li>Sun<svg viewBox="0 0 30 30" aria-hidden="true"><use href="#i-lift" class="tint-layer"/><use href="#i-lift" class="ink-layer"/></svg></li>
+                  </ol>
+                  <h3 id="suggest-title">Move Wednesday's lift to 16:00?</h3>
+                  <p>Your short swaps both came after late evenings.</p>
+                  <div class="actions">
+                    <button class="btn ink" type="button">Use this plan</button>
+                    <button class="btn soft" type="button">Keep as is</button>
+                  </div>
+                  <button class="turn" type="button">Turn over: how Bloom decided</button>
+                </div>
+                <div class="face back">
+                  <h3>How Bloom looked back</h3>
+                  <div class="steps" id="look">
+                    <details name="review" open>
+                      <summary><span class="n">1</span><span><b>Looked.</b> Your logs only</span></summary>
+                      <p>7 days of sessions and meals you logged.</p>
+                    </details>
+                    <details name="review">
+                      <summary><span class="n">2</span><span><b>Counted.</b> 3 of 3 lifts, 2 swaps</span></summary>
+                      <p>Counted in plain code, not guessed.</p>
+                    </details>
+                    <details name="review">
+                      <summary><span class="n">3</span><span><b>Why.</b> WHO 2020</span></summary>
+                      <p>“Doing some physical activity is better than doing none.”</p>
+                    </details>
+                  </div>
+                  <button class="turn" type="button">Turn back</button>
+                </div>
+              </div>
+            </article>
+            <article class="card packet" aria-label="What went well">
+              <div class="art bean" aria-hidden="true"><svg viewBox="0 0 30 30"><use href="#i-bloom" class="tint-layer"/><use href="#i-bloom" class="ink-layer"/></svg></div>
+              <h3>Friday was a rest day</h3>
+              <p>You took it. Rest is part of training.</p>
+            </article>
+            <div class="peek" aria-hidden="true"></div>
+          </div>
+          <div class="pager" aria-hidden="true"></div>
+        </div>
+      </figure>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="../fit-check.js"></script>
+</body>
+</html>

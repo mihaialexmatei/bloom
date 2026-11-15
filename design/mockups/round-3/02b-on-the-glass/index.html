@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom — On the glass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="board">
+    <header class="board-head">
+      <div class="intro">
+        <h1>On the glass<span aria-hidden="true">.</span></h1>
+        <p>A little thought on a rainy pane. A little room to see outside.</p>
+      </div>
+      <form class="switches" aria-label="Preview settings">
+        <fieldset><legend>Light</legend>
+          <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+          <label><input type="radio" name="time" value="day"><span>Day</span></label>
+          <label><input type="radio" name="time" value="evening" checked><span>Evening</span></label>
+          <label><input type="radio" name="time" value="night"><span>Night</span></label>
+        </fieldset>
+        <fieldset><legend>Season</legend>
+          <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+          <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+          <label><input type="radio" name="season" value="autumn" checked><span>Autumn</span></label>
+          <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+        </fieldset>
+        <fieldset><legend>View</legend>
+          <label><input type="radio" name="region" value="kortrijk" checked><span>Kortrijk</span></label>
+          <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+        </fieldset>
+      </form>
+    </header>
+
+    <div class="gallery">
+      <figure class="phone large" id="today-phone">
+        <figcaption>Today</figcaption>
+        <div class="device-wrap"><div class="device">
+          <section class="glass today" data-screen="today" aria-label="Today">
+            <div class="scene" data-scene="today" aria-hidden="true"></div>
+            <div class="condensation" aria-hidden="true"></div>
+            <div class="status"><span data-k="clock">19:20</span><span>Bloom</span></div>
+            <div class="content">
+              <div class="topline"><span class="wordmark">bloom</span><div data-nav="today"></div></div>
+              <header class="greeting">
+                <p class="meta" data-k="view-line">Autumn in Kortrijk</p>
+                <h2 data-k="greeting">Good evening,<br>Ada.</h2>
+              </header>
+              <article class="sticky" aria-labelledby="idea-title">
+                <span class="tape" aria-hidden="true"></span>
+                <h3 id="idea-title" data-k="card-title">Rainy week: 3 cozy soups</h3>
+                <p data-k="card-body">Pumpkin and leek are cheap, and lunch is sorted.</p>
+                <div class="idea-actions">
+                  <button class="primary" type="button" data-jump="food">Try it</button>
+                  <button class="quiet" type="button" data-feedback="later">Later</button>
+                  <button class="quiet" type="button" data-feedback="mute">Not this kind</button>
+                </div>
+              </article>
+              <section class="session" aria-label="Today's session">
+                <p id="session-line"><b>Easy run</b> <span class="meta">25 min</span></p>
+                <div class="session-actions">
+                  <button class="secondary" type="button" id="start-session">Start</button>
+                  <button class="quiet" type="button" id="swap-session">Not feeling it</button>
+                </div>
+              </section>
+            </div>
+            <p class="sill-note" aria-hidden="true">a moment for you</p>
+          </section>
+        </div></div>
+      </figure>
+
+      <figure class="phone large" id="ask-phone">
+        <figcaption>Ask the coach</figcaption>
+        <div class="device-wrap"><div class="device">
+          <section class="glass ask" data-screen="ask" aria-label="Ask the coach">
+            <div class="scene" data-scene="ask" aria-hidden="true"></div>
+            <div class="condensation" aria-hidden="true"></div>
+            <div class="status"><span data-k="clock">19:20</span><span>Bloom</span></div>
+            <div class="content">
+              <div class="topline"><span class="wordmark">bloom</span><div data-nav="ask"></div></div>
+              <p class="question">How much protein do I need if I lift three times a week?</p>
+              <div class="wiped-answer">
+                <h2>Your daily baseline</h2>
+                <p>For your 62 kg, EFSA’s adult reference is about <b>51 g/day</b>.<a class="citation" href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer" aria-label="Source 1: EFSA protein reference">[1]</a></p>
+                <p>These sources don’t give a lifting-specific target.</p>
+              </div>
+              <section class="reasoning" aria-labelledby="trace-title">
+                <h3 id="trace-title">How Bloom decided</h3>
+                <ol class="rain-trace">
+                  <li><details data-step="question" name="trace"><summary><span>Read your question</span><span class="expand" aria-hidden="true">+</span></summary><div class="drop-detail"><p>Daily protein for an adult who lifts.</p></div></details></li>
+                  <li><details data-step="profile" name="trace"><summary><span>Used: 62 kg, lifts 3×/week</span><span class="expand" aria-hidden="true">+</span></summary><div class="drop-detail"><p>Adult profile confirmed; cycle data left out.</p></div></details></li>
+                  <li><details data-step="sources" name="trace"><summary><span>Picked: EFSA + WHO 2020</span><span class="expand" aria-hidden="true">+</span></summary><div class="drop-detail"><p>Both enabled: EFSA for protein; WHO for activity.</p><p>WHO’s activity passage gives no protein target.</p></div></details></li>
+                  <li><details data-step="passages" name="trace" open><summary><span>Passages checked</span><span class="expand" aria-hidden="true">+</span></summary><div class="drop-detail evidence">
+                    <p><a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noreferrer">✓ EFSA [1]</a> “0.83 g per kg of body weight per day.”</p>
+                    <p><a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noreferrer">✓ WHO 2020 [2]</a> Strength work “on 2 or more days a week”.</p>
+                  </div></details></li>
+                  <li><details data-step="safety" name="trace"><summary><span>Checked safety + limits</span><span class="expand" aria-hidden="true">+</span></summary><div class="drop-detail"><p>General guidance; no supplement doses or medical advice.</p><p>A sports target needs more evidence.</p></div></details></li>
+                </ol>
+              </section>
+              <button class="primary ask-again" type="button" id="follow-up">Ask a follow-up</button>
+            </div>
+          </section>
+        </div></div>
+      </figure>
+
+      <div class="little-panes">
+        <figure class="phone compact" id="food-phone">
+          <figcaption>This week’s food</figcaption>
+          <div class="device-wrap"><div class="device">
+            <section class="glass food" data-screen="food" aria-label="This week's food">
+              <div class="scene" data-scene="food" aria-hidden="true"></div>
+              <div class="condensation" aria-hidden="true"></div>
+              <div class="status"><span data-k="clock">19:20</span><span>Bloom</span></div>
+              <div class="content">
+                <div class="topline"><span class="wordmark">bloom</span><div data-nav="food"></div></div>
+                <header class="food-heading"><p class="meta" data-k="food-context">Autumn / €€ / vegetarian</p><h2>This week’s food</h2></header>
+                <div id="meal-view">
+                  <ol class="meals" data-k="meals"></ol>
+                  <p class="treat">And room for <span data-k="treat">apple crumble</span>.</p>
+                  <button class="primary full" type="button" id="shopping">Shopping list <span aria-hidden="true">+</span></button>
+                </div>
+                <div id="shopping-view" hidden>
+                  <div class="shopping-list" data-k="shopping"></div>
+                  <button class="primary full" type="button" id="back-meals">Back to meal ideas</button>
+                </div>
+                <details class="food-sources"><summary>Why these meals?</summary><p>Your tastes, €€ budget, shops and season.</p><p>Balance: <a href="https://www.gezondleven.be/themas/voeding/voedingsdriehoek" target="_blank" rel="noreferrer">food triangle</a> and <a href="https://www.hgr-css.be/en/report/9805-9807/food-based-dietary-guidelines-for-the-belgian-population-2025" target="_blank" rel="noreferrer">Belgian guidelines</a>.</p></details>
+              </div>
+            </section>
+          </div></div>
+        </figure>
+
+        <figure class="phone welcome" id="extra-phone">
+          <figcaption>Welcome</figcaption>
+          <div class="device-wrap"><div class="device">
+            <section class="glass extra" data-screen="extra" aria-label="Welcome to Bloom">
+              <div class="scene" data-scene="extra" aria-hidden="true"></div>
+              <div class="condensation" aria-hidden="true"></div>
+              <div class="status"><span data-k="clock">19:20</span><span>Bloom</span></div>
+              <div class="content">
+                <div class="topline"><span class="wordmark">bloom</span><button class="quiet" type="button" data-jump="today">Skip for now</button></div>
+                <div class="hello-drawing" aria-hidden="true"><svg viewBox="0 0 160 110"><path d="M74 88C72 62 81 48 83 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M76 67C60 72 49 65 48 54C63 48 74 54 76 67ZM79 52C90 54 103 43 102 35C88 31 79 39 79 52Z" fill="currentColor"/><g fill="var(--petal)"><ellipse cx="83" cy="22" rx="10" ry="17"/><ellipse cx="83" cy="22" rx="10" ry="17" transform="rotate(72 83 32)"/><ellipse cx="83" cy="22" rx="10" ry="17" transform="rotate(144 83 32)"/><ellipse cx="83" cy="22" rx="10" ry="17" transform="rotate(216 83 32)"/><ellipse cx="83" cy="22" rx="10" ry="17" transform="rotate(288 83 32)"/></g><circle cx="83" cy="32" r="9" fill="var(--note)"/></svg></div>
+                <h2>Hi Ada,<br>I’m Bloom.</h2>
+                <p class="welcome-line">A little support, at your pace.</p>
+                <ul class="promises"><li>Official guidance, no named diets.</li><li>Mostly nourishing. Cake welcome.</li><li>No streaks. No pressure.</li></ul>
+                <button class="primary full" type="button" id="welcome-next">Sounds good</button>
+                <p class="meta welcome-meta">You can skip any question.</p>
+              </div>
+              <p class="sill-note" aria-hidden="true">make yourself at home</p>
+            </section>
+          </div></div>
+        </figure>
+      </div>
+    </div>
+    <p class="announcement" role="status" aria-live="polite"></p>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../../round-2/fit-check.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* Live answers and the decision trace from the Bloom API. */
+.live-body .claim { margin-bottom: 14px; }
+.live-body .claim-caveat { color: var(--muted); font-size: .875rem; }
+.live-body .calc { color: var(--muted); font-size: .8125rem; }
+.coach-reply { padding: 18px 20px; border-radius: 18px; background: var(--tint); line-height: 1.7; }
+.coach-safety { border-left: 3px solid var(--accent); }
+
+.live-sources { margin-top: 26px; }
+.source-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.source-list li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: .8125rem; line-height: 1.55; }
+.source-list li:target { background: var(--tint); border-radius: 12px; }
+.source-number { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--accent); font-size: .6875rem; }
+.source-list a { color: var(--accent); font-weight: 500; }
+.source-list q { display: block; margin: 4px 0 2px; color: var(--ink); font-style: italic; }
+.source-list small { display: block; color: var(--muted); font-size: .75rem; }
+.tier { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; background: var(--tint); color: var(--muted); font-size: .6875rem; }
+.tier-1 { color: var(--accent); }
+
+.live-trace .step-body { margin: 0 0 20px 42px; font-size: .8125rem; color: var(--muted); display: grid; gap: 10px; animation: arrive .18s var(--ease); }
+.live-trace .step-body p { margin: 0; }
+.live-trace code { font-size: .75rem; color: var(--ink); overflow-wrap: anywhere; }
+.live-trace .fine { font-size: .75rem; }
+.live-trace .list-title { font-weight: 500; color: var(--ink); }
+.plain, .decisions, .checkpoint ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.candidates { counter-reset: rank; }
+.candidates li::before { counter-increment: rank; content: counter(rank) '. '; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { padding: 1px 9px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: .75rem; }
+.decision { display: grid; gap: 2px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); }
+.decision-use, .decision-support { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.reason-code { justify-self: start; padding: 0 8px; border-radius: 999px; background: var(--tint); color: var(--accent); font-size: .6875rem; font-weight: 500; letter-spacing: .02em; }
+.decision-reject .reason-code { color: var(--muted); }
+.decision .reason { color: var(--muted); }
+.conflict { padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--light) 28%, transparent); display: grid; gap: 4px; }
+.checkpoint { display: grid; gap: 8px; }
+.checkpoint-title { font-weight: 500; color: var(--ink); }
+.checkpoint li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
+.checkpoint .mark { color: var(--accent); font-weight: 600; }
+.checkpoint .fail .mark { color: #b34a4a; }
+.send-button:disabled { opacity: .5; cursor: progress; }
+@media (max-width: 420px) { .live-trace .step-body { margin-left: 0; } }
+
+/* Today's card explanation from the proactive engine. */
+.why-trace { margin-top: 18px; display: grid; gap: 10px; }
+.why-trace .list-title { font-weight: 500; font-size: .875rem; }
+.why-trace .trace-list { margin: 0; }
+.why-trace .step-body { margin-left: 42px; }
+.why-trace .decision strong { font-weight: 500; color: var(--ink); }
+.why-trace .fine { font-size: .75rem; color: var(--muted); }
+.why-sources { font-size: .8125rem; }
+.why-sources a { color: var(--accent); font-weight: 500; }
+.why-sources q { display: block; font-style: italic; color: var(--muted); }
+.rest-state #why-quiet { margin-left: -12px; }

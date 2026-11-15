@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom mockup 02: Window seat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="board-head">
+    <div class="title">
+      <h1>Window seat</h1>
+      <p>Bloom as a seat by a cozy window. The view outside follows the hour, the weather and the season, a mug keeps you company on the sill, and the coach thinks out loud in bubbles of steam that rise into its answer.</p>
+    </div>
+    <form class="switches" aria-label="Preview settings">
+      <fieldset>
+        <legend>Time of day</legend>
+        <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+        <label><input type="radio" name="time" value="day"><span>Day</span></label>
+        <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
+        <label><input type="radio" name="time" value="night"><span>Night</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Season</legend>
+        <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+        <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+        <label><input type="radio" name="season" value="autumn"><span>Autumn</span></label>
+        <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Region</legend>
+        <label><input type="radio" name="region" value="kortrijk"><span>Kortrijk</span></label>
+        <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+      </fieldset>
+    </form>
+  </header>
+
+  <main class="phones">
+    <!-- 1. Today -->
+    <figure class="phone">
+      <div class="screen">
+        <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+        <div class="room">
+          <header class="hello">
+            <h2 data-k="greeting"></h2>
+            <p><span data-k="weather"></span> <span data-k="mug-line"></span></p>
+          </header>
+          <div class="window" data-window="today" aria-hidden="true"></div>
+
+          <div class="seat">
+            <article class="note idea" aria-labelledby="idea-title">
+              <h3 id="idea-title" data-k="card-title"></h3>
+              <p data-k="card-body"></p>
+              <div class="actions">
+                <button class="btn main" type="button">Try it</button>
+                <button class="btn" type="button">Later</button>
+                <button class="btn plain" type="button">Not this kind</button>
+              </div>
+            </article>
+
+            <article class="note session">
+              <div class="row">
+                <h3>Easy run, 25 minutes</h3>
+                <button class="btn small" type="button">Not feeling it</button>
+              </div>
+              <p><span data-k="river-cap"></span>, at a chatty pace. <span data-k="session-note"></span></p>
+            </article>
+
+            <div class="pair">
+              <article class="note steps">
+                <h3>Next steps</h3>
+                <p><b>Run 5 km</b> 3 × 10 min easy jogs</p>
+                <p><b>Cook more</b> one soup this week</p>
+              </article>
+              <article class="note food">
+                <h3>Food today</h3>
+                <p>Oats with pear, logged. Tonight, maybe <span data-k="tonight"></span>.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="Sections"><a aria-current="page">Today</a><a>Ask</a><a>Food</a><a>Me</a></nav>
+      </div>
+      <figcaption>Today</figcaption>
+    </figure>
+
+    <!-- 2. Ask the coach -->
+    <figure class="phone">
+      <div class="screen">
+        <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+        <div class="room ask">
+          <div class="asking">
+            <svg class="mug-svg" viewBox="0 0 110 84" aria-hidden="true" data-mug></svg>
+            <p class="note asked">How much protein do I need if I lift three times a week?</p>
+          </div>
+          <p class="aloud">Thinking out loud, one bubble per step.</p>
+
+          <ol class="thread" aria-label="How Bloom reached this answer">
+            <li><p><b>I read your question.</b> Daily protein for someone lifting 3× a week. Nothing worrying.</p></li>
+            <li><p><b>I used what you told me.</b> 22, 62 kg, vegetarian. Cycle left out: it's off.</p></li>
+            <li><p><b>I looked in your sources.</b> Only the 4 you switched on. 5 passages came up.</p></li>
+            <li><p><b>I kept 3, set 2 aside.</b> One was for people over 65, one about weight loss.</p></li>
+            <li>
+              <p><b>I checked each passage against its source.</b></p>
+              <ul class="checked">
+                <li><span>EFSA:</span> 0.83 g per kg a day for adults</li>
+                <li><span>WHO 2020:</span> strength work on 2+ days a week</li>
+                <li><span>Superior Health Council:</span> legumes, nuts</li>
+              </ul>
+            </li>
+            <li><p><b>Safety check passed.</b> No supplement doses, no diet names, no pressure.</p></li>
+          </ol>
+
+          <article class="answer-cloud">
+            <p>About <b>50 g of protein a day</b> covers the EU reference for you, 0.83 g per kilo. Three lifting days fits WHO's advice, and eating a bit more is fine: up to about twice that is considered safe. Easy vegetarian wins are yoghurt, lentils, beans, eggs and tofu, spread over your meals.</p>
+            <p class="fine">Bloom isn't a doctor. With a kidney condition, ask your GP first.</p>
+          </article>
+        </div>
+        <nav class="tabs" aria-label="Sections"><a>Today</a><a aria-current="page">Ask</a><a>Food</a><a>Me</a></nav>
+      </div>
+      <figcaption>Ask the coach</figcaption>
+    </figure>
+
+    <!-- 3. This week's food -->
+    <figure class="phone">
+      <div class="screen">
+        <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+        <div class="room">
+          <header class="food-head">
+            <div>
+              <h2>This week's food</h2>
+              <p><span data-k="season-name"></span> in <span data-k="place"></span>, for your <span class="nw">€€</span> budget. Pick two or three.</p>
+            </div>
+            <svg class="vase-svg" viewBox="0 0 90 110" aria-hidden="true" data-vase></svg>
+          </header>
+          <div class="meals" data-k="meals"></div>
+          <p class="treat-line"><span class="dot" aria-hidden="true"></span>Room for a treat: <b data-k="treat"></b>. <span data-k="treat-note"></span></p>
+          <section class="note list">
+            <span class="peg" aria-hidden="true"></span>
+            <h3>Shopping list</h3>
+            <div data-k="list"></div>
+            <p class="fine"><span class="dot" aria-hidden="true"></span> in season now</p>
+          </section>
+        </div>
+        <nav class="tabs" aria-label="Sections"><a>Today</a><a>Ask</a><a aria-current="page">Food</a><a>Me</a></nav>
+      </div>
+      <figcaption>This week's food</figcaption>
+    </figure>
+
+    <!-- 4. Onboarding: tone -->
+    <figure class="phone">
+      <div class="screen">
+        <div class="status"><span data-k="clock"></span><span class="battery" aria-hidden="true"></span></div>
+        <div class="room onboard">
+          <div class="top-row">
+            <p class="progress" aria-label="Step 1 of 6"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></p>
+            <button class="btn plain" type="button">Skip for now</button>
+          </div>
+          <div class="window small" data-window="onboard" aria-hidden="true"></div>
+          <h2>Hi Ada, I'm Bloom.</h2>
+          <p class="lead">Before anything else, here's how I work.</p>
+          <ul class="promises">
+            <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="24" rx="3" fill="var(--n-mint)"/><path d="M20 9 V33" stroke="var(--wood-dark)" stroke-width="2"/><path d="M12 16 H17 M12 21 H17 M23 16 H28 M23 21 H28" stroke="var(--wood-dark)" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <p><b>I follow the official guidelines.</b> WHO, EFSA and Belgium's Superior Health Council. No trends, no named diets.</p></li>
+            <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="13" fill="var(--n-butter)"/><path d="M20 21 V8 A13 13 0 0 1 32.4 17 Z" fill="var(--cushion)"/></svg>
+              <p><b>Mostly nourishing, some just for fun.</b> About 80/20 across your week, never a rule for each meal.</p></li>
+            <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30 L32 30 L32 22 L8 14 Z" fill="var(--n-butter)"/><path d="M8 14 L32 22 L32 25 L8 17 Z" fill="var(--cushion)"/><circle cx="25" cy="15" r="3" fill="var(--berry)"/></svg>
+              <p><b>Indulging is fine.</b> Cake, fries, a late pizza with friends: all part of a good week.</p></li>
+            <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 26 C7 16 33 16 33 26 C33 31 7 31 7 26 Z" fill="var(--cushion)"/><path d="M12 22 C16 20 24 20 28 22" stroke="var(--n-blush)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              <p><b>I never add pressure.</b> No streaks, no red numbers. Ignore any idea and nothing happens.</p></li>
+          </ul>
+          <div class="actions onboard-actions">
+            <button class="btn main" type="button">Sounds good</button>
+            <p class="fine">You can change all of this later.</p>
+          </div>
+        </div>
+      </div>
+      <figcaption>Onboarding: how Bloom works</figcaption>
+    </figure>
+  </main>
+
+  <p class="footnote">Mockup content. The passages paraphrase the named guidelines and will be replaced by the retrieved text.</p>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

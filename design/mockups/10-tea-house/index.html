@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en" data-time="evening" data-season="autumn" data-region="kortrijk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tea house menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Kalam:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="pen"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+
+    <!-- Dishes, 60 x 44, coloured by season through --dish-a / --dish-b -->
+    <symbol id="dish-soup" viewBox="0 0 60 44">
+      <g stroke="var(--line)" stroke-width="1.6" stroke-linecap="round" fill="none">
+        <path d="M22 10 C19 6 25 5 22 1 M30 10 C27 6 33 5 30 1 M38 10 C35 6 41 5 38 1" opacity="0.6"/>
+        <path d="M6 18 H54 C54 32 44 40 30 40 C16 40 6 32 6 18Z" fill="var(--bowl)"/>
+        <ellipse cx="30" cy="18" rx="24" ry="4.5" fill="var(--dish-a)"/>
+        <circle cx="24" cy="17.5" r="1.6" fill="var(--dish-b)" stroke="none"/><circle cx="34" cy="18.5" r="1.3" fill="var(--dish-b)" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="dish-bowl" viewBox="0 0 60 44">
+      <g stroke="var(--line)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M14 19 C16 10 24 8 30 12 C36 7 46 10 47 19Z" fill="var(--dish-a)"/>
+        <path d="M22 14 C24 11 27 12 28 14 M36 12 C38 10 41 11 42 14" fill="none"/>
+        <path d="M6 19 H54 C54 32 44 40 30 40 C16 40 6 32 6 19Z" fill="var(--bowl)"/>
+        <path d="M14 26 C22 29 38 29 46 26" fill="none" opacity="0.5"/>
+      </g>
+    </symbol>
+    <symbol id="dish-salad" viewBox="0 0 60 44">
+      <g stroke="var(--line)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M12 20 C12 12 20 8 24 14 C26 6 36 6 38 13 C42 8 50 12 48 20Z" fill="var(--leafy)"/>
+        <circle cx="26" cy="17" r="3" fill="var(--dish-b)"/><circle cx="36" cy="16" r="2.5" fill="var(--dish-a)"/>
+        <path d="M6 20 H54 C52 32 42 39 30 39 C18 39 8 32 6 20Z" fill="var(--bowl)"/>
+      </g>
+    </symbol>
+    <symbol id="dish-plate" viewBox="0 0 60 44">
+      <g stroke="var(--line)" stroke-width="1.6" stroke-linecap="round">
+        <ellipse cx="30" cy="28" rx="26" ry="11" fill="var(--bowl)"/>
+        <ellipse cx="30" cy="27" rx="18" ry="6.5" fill="none" opacity="0.4"/>
+        <path d="M18 26 C18 20 28 18 30 23 C33 18 42 20 41 27 C34 31 24 31 18 26Z" fill="var(--dish-a)"/>
+        <circle cx="27" cy="24" r="3.4" fill="#fff6cf"/><circle cx="27" cy="24" r="1.5" fill="#f2c14e" stroke="none"/>
+        <path d="M36 23 C38 21 40 22 40 24" fill="none" stroke="var(--leafy)" stroke-width="2"/>
+      </g>
+    </symbol>
+    <symbol id="dish-toast" viewBox="0 0 60 44">
+      <g stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round">
+        <ellipse cx="30" cy="34" rx="24" ry="7" fill="var(--bowl)"/>
+        <path d="M14 32 L16 14 C16 8 26 6 30 10 C34 6 44 8 44 14 L46 32Z" fill="#e7c08a"/>
+        <path d="M19 28 L20 16 C22 12 27 12 30 15 C33 12 38 12 40 16 L41 28Z" fill="#f6dfb2" stroke-width="1"/>
+        <path d="M22 20 L36 24 M24 25 L38 19" stroke="var(--leafy)" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="30" cy="22" r="2.6" fill="var(--dish-b)"/>
+      </g>
+    </symbol>
+    <symbol id="dish-sweet" viewBox="0 0 60 44">
+      <g stroke="var(--line)" stroke-width="1.6" stroke-linecap="round">
+        <ellipse cx="30" cy="36" rx="20" ry="5.5" fill="var(--bowl)"/>
+        <path d="M18 34 C14 22 20 12 30 13 C40 12 46 22 42 34Z" fill="var(--dish-b)"/>
+        <path d="M30 13 C30 9 32 6 35 5" fill="none"/><path d="M33 8 C37 4 41 6 41 6 C39 9 35 10 33 8Z" fill="var(--leafy)"/>
+        <path d="M22 26 C25 30 35 30 38 26" fill="none" stroke="#fff" stroke-width="2.4" opacity="0.8"/>
+      </g>
+    </symbol>
+
+    <symbol id="cup" viewBox="0 0 56 48">
+      <g stroke="var(--line)" stroke-width="1.6" stroke-linecap="round" fill="none">
+        <path class="steam" d="M22 14 C18 9 26 7 22 2 M31 14 C27 9 35 7 31 2"/>
+        <path d="M10 18 H44 V24 C44 34 37 40 27 40 C17 40 10 34 10 24Z" fill="var(--cup)"/>
+        <path d="M44 22 C52 22 52 32 43 31"/>
+        <path d="M4 42 C14 46 40 46 50 42" />
+        <path d="M12 19 C18 22 36 22 42 19" stroke="var(--drink)" stroke-width="3"/>
+      </g>
+    </symbol>
+
+    <symbol id="bag" viewBox="0 0 40 44">
+      <g stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round" fill="none">
+        <path d="M6 14 H34 L32 40 H8Z" fill="var(--bagfill)"/>
+        <path d="M14 14 C14 6 26 6 26 14"/>
+      </g>
+    </symbol>
+    <symbol id="basket" viewBox="0 0 40 44">
+      <g stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round" fill="none">
+        <path d="M8 6 C8 0 32 0 32 6" />
+        <circle cx="14" cy="16" r="5" fill="var(--dish-a)"/><circle cx="24" cy="15" r="5" fill="var(--leafy)"/>
+        <path d="M4 18 H36 L32 40 H8Z" fill="#e8c592"/>
+        <path d="M8 26 H33 M9 33 H31 M14 18 L13 40 M20 18 V40 M26 18 L27 40" stroke-width="1" opacity="0.6"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="board-head">
+  <div>
+    <h1>Tea house menu</h1>
+    <p>Bloom as the little café on your corner: the day is a handwritten menu board, ideas are today's specials, and every answer comes with the recipe card that shows how it was made.</p>
+  </div>
+  <form class="switches" aria-label="Preview settings">
+    <fieldset>
+      <legend>Time of day</legend>
+      <label><input type="radio" name="time" value="morning"><span>Morning</span></label>
+      <label><input type="radio" name="time" value="day"><span>Day</span></label>
+      <label><input type="radio" name="time" value="evening" checked><span>Evening</span></label>
+      <label><input type="radio" name="time" value="night"><span>Night</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Season</legend>
+      <label><input type="radio" name="season" value="spring"><span>Spring</span></label>
+      <label><input type="radio" name="season" value="summer"><span>Summer</span></label>
+      <label><input type="radio" name="season" value="autumn" checked><span>Autumn</span></label>
+      <label><input type="radio" name="season" value="winter"><span>Winter</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Region</legend>
+      <label><input type="radio" name="region" value="kortrijk" checked><span>Kortrijk</span></label>
+      <label><input type="radio" name="region" value="valencia"><span>Valencia</span></label>
+    </fieldset>
+  </form>
+</header>
+
+<main class="phones">
+  <!-- 1. Today -->
+  <figure class="phone">
+    <figcaption>Today</figcaption>
+    <div class="screen today">
+      <div class="status" data-clock>19:40</div>
+      <svg class="corner" viewBox="0 0 390 112" aria-hidden="true">
+        <g class="lamp">
+          <path d="M300 0 V22" stroke="var(--line)" stroke-width="1.4"/>
+          <circle class="glow" cx="300" cy="44" r="40" fill="url(#glow)"/>
+          <path d="M284 40 C284 26 316 26 316 40Z" fill="var(--lampshade)" stroke="var(--line)" stroke-width="1.6" filter="url(#pen)"/>
+          <ellipse cx="300" cy="42" rx="5" ry="3" fill="#ffe7a3"/>
+        </g>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffe3a0" class="glow-stop"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>
+        <!-- window with the season outside -->
+        <g transform="translate(28 6)">
+          <clipPath id="pane"><path d="M4 100 V40 C4 16 24 4 46 4 C68 4 88 16 88 40 V100Z"/></clipPath>
+          <g clip-path="url(#pane)">
+            <rect width="92" height="104" fill="var(--sky)"/>
+            <circle class="t-day t-morning" cx="66" cy="34" r="9" fill="#ffd970"/>
+            <g class="t-night"><circle cx="64" cy="30" r="8" fill="#f3efd6"/><circle cx="68" cy="27" r="7" fill="var(--sky)"/><circle cx="22" cy="26" r="1.2" fill="#f3efd6"/><circle cx="36" cy="16" r="1" fill="#f3efd6"/><circle cx="78" cy="56" r="1.1" fill="#f3efd6"/></g>
+            <path d="M0 84 C20 76 40 80 56 76 C70 73 82 78 92 76 V104 H0Z" fill="var(--hill)"/>
+            <g class="s-spring">
+              <path d="M0 30 C18 34 30 44 40 58" stroke="#6b4a3a" stroke-width="2" fill="none"/>
+              <g fill="#f7b9c8" stroke="var(--line)" stroke-width="0.8"><circle cx="14" cy="32" r="4"/><circle cx="26" cy="40" r="4"/><circle cx="36" cy="52" r="3.4"/></g>
+              <path d="M58 60 C60 56 66 56 68 59 L72 58 L68 61 C66 64 60 64 58 60Z" fill="#8fb1d9" stroke="var(--line)" stroke-width="0.8"/>
+            </g>
+            <g class="s-summer">
+              <g class="flit"><path d="M30 56 C24 48 18 52 22 58 C18 62 24 66 30 58 C36 66 42 62 38 58 C42 52 36 48 30 56Z" fill="#f7c873" stroke="var(--line)" stroke-width="0.8"/></g>
+              <g stroke="var(--line)" stroke-width="0.8"><path d="M70 92 V74" fill="none"/><circle cx="70" cy="70" r="6" fill="#f6c443"/><circle cx="70" cy="70" r="2.4" fill="#8a5a2b"/></g>
+            </g>
+            <g class="s-autumn">
+              <g stroke="#9db0c6" stroke-width="1.2" stroke-linecap="round"><path class="rain" d="M14 10 L10 22 M34 4 L30 16 M58 12 L54 24 M80 6 L76 18 M22 44 L18 56 M70 40 L66 52"/></g>
+              <path class="fall" d="M44 30 C48 26 54 28 54 32 C50 36 46 34 44 30Z" fill="#e0904f" stroke="var(--line)" stroke-width="0.7"/>
+              <g stroke="var(--line)" stroke-width="0.8"><path d="M22 80 C22 72 36 72 36 80Z" fill="#d9776a"/><rect x="27" y="80" width="4" height="6" fill="#fff4e0"/></g>
+            </g>
+            <g class="s-winter" fill="#fff" stroke="var(--line)" stroke-width="0.6">
+              <circle class="snow" cx="18" cy="20" r="1.8"/><circle class="snow late" cx="44" cy="12" r="1.6"/><circle class="snow" cx="70" cy="28" r="1.8"/><circle class="snow late" cx="30" cy="48" r="1.5"/>
+              <path d="M0 80 C24 72 60 74 92 72 V104 H0Z"/>
+              <g transform="translate(60 66)"><ellipse cx="0" cy="0" rx="7" ry="6" fill="#9a7b62"/><circle cx="-2" cy="1" r="3.6" fill="#e5735f" stroke="none"/><circle cx="4" cy="-4" r="3.6" fill="#9a7b62"/><circle cx="5" cy="-5" r="0.8" fill="var(--line)" stroke="none"/></g>
+            </g>
+          </g>
+          <path d="M4 100 V40 C4 16 24 4 46 4 C68 4 88 16 88 40 V100Z M46 4 V100 M4 56 H88" fill="none" stroke="var(--wood)" stroke-width="4"/>
+          <path d="M-2 102 H94" stroke="var(--wood)" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <!-- vase on the sill -->
+        <g transform="translate(150 40)" stroke="var(--line)" stroke-width="1.4">
+          <g class="s-spring"><path d="M14 40 C12 26 8 18 6 10 M16 40 C17 26 20 18 24 8" fill="none"/><path d="M2 10 C2 2 10 2 10 10 C8 13 4 13 2 10Z M20 8 C20 0 28 0 28 8 C26 11 22 11 20 8Z" fill="#f29bb0"/></g>
+          <g class="s-summer"><path d="M15 40 V12" fill="none"/><circle cx="15" cy="9" r="9" fill="#f6c443"/><circle cx="15" cy="9" r="3.6" fill="#8a5a2b"/></g>
+          <g class="s-autumn"><path d="M15 40 C14 28 10 20 4 14 M15 40 C16 28 22 18 28 14" fill="none"/><circle cx="4" cy="12" r="5" fill="#e0904f"/><circle cx="28" cy="12" r="5" fill="#d9776a"/><circle cx="16" cy="6" r="5" fill="#f2c14e"/></g>
+          <g class="s-winter"><path d="M15 40 C14 28 10 20 6 14 M15 40 C17 30 22 22 26 18" fill="none"/><path d="M2 14 L8 10 L10 16Z M22 18 L28 14 L30 20Z" fill="#4f7a5a"/><circle cx="8" cy="15" r="2.2" fill="#d6404f"/><circle cx="25" cy="20" r="2.2" fill="#d6404f"/></g>
+          <path d="M6 40 H24 L22 60 C20 64 10 64 8 60Z" fill="var(--vase)"/>
+        </g>
+        <!-- teapot -->
+        <g transform="translate(196 72)" stroke="var(--line)" stroke-width="1.4" filter="url(#pen)">
+          <path d="M4 30 C0 18 8 8 20 8 C32 8 40 18 36 30Z" fill="var(--teapot)"/>
+          <path d="M36 16 C44 12 46 6 48 4 M4 16 C-4 14 -4 26 4 26" fill="none"/><path d="M16 8 C16 3 24 3 24 8" fill="var(--teapot)"/>
+        </g>
+      </svg>
+
+      <section class="menuboard">
+        <p class="board-kicker" data-menu-name>Tonight's menu</p>
+        <h2 class="hello" data-greet>Good evening, Ada</h2>
+        <div class="drink">
+          <svg viewBox="0 0 56 48" aria-hidden="true"><use href="#cup"/></svg>
+          <p><span data-drink-label>Drink of the evening</span><b data-drink>Chamomile with a spoon of honey</b></p>
+        </div>
+
+        <article class="special" aria-label="Today's special">
+          <h3 data-idea-title>Rainy week ahead: 3 cozy soups from your usual shop</h3>
+          <p data-idea-body>Pumpkin and leeks are in season, and all three fit your €€ budget.</p>
+          <div class="actions"><button type="button" class="yes">Try it</button><button type="button">Later</button><button type="button" class="plain">Not this kind</button></div>
+        </article>
+
+        <h3 class="board-h">On the training menu</h3>
+        <div class="item">
+          <p class="line"><b>Full body strength</b><i></i><span>40 min</span></p>
+          <p class="desc">Squats, rows and a press, same weights as Thursday.</p>
+          <div class="actions small"><button type="button" class="yes">Start</button><button type="button">Not feeling it</button></div>
+        </div>
+
+        <h3 class="board-h">House goals</h3>
+        <ul class="goals">
+          <li><b>Run 5 km.</b> Next: 20 easy minutes on Tuesday.</li>
+          <li><b>More vegetables.</b> One extra handful at dinner.</li>
+        </ul>
+
+        <h3 class="board-h">Food today</h3>
+        <ul class="food-today">
+          <li><svg viewBox="0 0 60 44" aria-hidden="true"><use href="#dish-bowl"/></svg><p class="line"><b data-breakfast>Oats with yoghurt and a pear</b><i></i><span>5 min</span></p></li>
+          <li><svg viewBox="0 0 60 44" aria-hidden="true"><use href="#dish-toast"/></svg><p class="line"><b>Bread, hummus and something green</b><i></i><span>5 min</span></p></li>
+          <li><svg viewBox="0 0 60 44" aria-hidden="true"><use data-dinner-dish href="#dish-soup"/></svg><p class="line"><b data-dinner>Pumpkin and red lentil soup</b><i></i><span>35 min</span></p></li>
+        </ul>
+        <p class="chalk-note">Something sweet is always on the menu too.</p>
+      </section>
+    </div>
+  </figure>
+
+  <!-- 2. Ask the coach -->
+  <figure class="phone">
+    <figcaption>Ask the coach</figcaption>
+    <div class="screen ask">
+      <div class="status" data-clock>19:40</div>
+      <p class="order"><span>Ada asked</span>How much protein do I need if I lift three times a week?</p>
+
+      <section class="served">
+        <h3>About 50 g a day covers you.</h3>
+        <p>A little more is fine. That's the EU reference of 0.83 g per kilo<sup>1</sup> at your 62 kg. Your three lifting days match the WHO advice<sup>2</sup>, and no powders are needed: a protein food at each meal does it<sup>3</sup>.</p>
+        <p class="gp">Bloom isn't a doctor. Kidney trouble? Ask your GP.</p>
+      </section>
+
+      <section class="recipe" aria-labelledby="recipe-title">
+        <div class="clip" aria-hidden="true"></div>
+        <h3 id="recipe-title">How we made this</h3>
+        <h4>Ingredients</h4>
+        <div class="ingredients">
+          <p class="from">From you</p>
+          <ul aria-label="From your profile">
+            <li>62 kg, vegetarian</li>
+            <li>Lifts three times a week</li>
+            <li>Lives in Belgium, so EU values first</li>
+          </ul>
+          <p class="from">From your shelf</p>
+          <ul aria-label="From your switched-on sources">
+            <li><i>1</i>EFSA protein reference values, 2012</li>
+            <li><i>2</i>WHO physical activity guidelines, 2020</li>
+            <li><i>3</i>Gezond Leven food triangle</li>
+          </ul>
+        </div>
+        <p class="left-out">Left on the shelf: a Superior Health Council passage on red meat, not for a vegetarian.</p>
+        <h4>Method</h4>
+        <ol class="method">
+          <li>Read it: how much protein, and from which foods.</li>
+          <li>Searched your 4 switched-on sources: 7 passages.</li>
+          <li>Kept 3. Set 4 aside: off topic or not for a vegetarian.</li>
+          <li>Wrote each sentence from a numbered passage.</li>
+          <li>Checked every quote word for word, 3 of 3 found:
+            <span class="quote"><q>0.83 g protein/kg body weight per day</q> <i>1</i></span>
+            <span class="quote"><q>muscle-strengthening &hellip; 2 or more days</q> <i>2</i></span>
+            <span class="quote"><q>legumes, eggs, dairy, tofu: protein foods</q> <i>3</i> translated</span>
+          </li>
+        </ol>
+        <h4>Taste check</h4>
+        <ul class="taste">
+          <li>No supplement doses</li>
+          <li>No calorie targets</li>
+          <li>The GP note is in</li>
+        </ul>
+        <svg class="stamp" viewBox="0 0 80 80" aria-label="Safety check passed">
+          <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="40" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="40" y="37" text-anchor="middle" font-size="12" fill="currentColor">tasted</text>
+          <text x="40" y="51" text-anchor="middle" font-size="12" fill="currentColor">all good</text>
+        </svg>
+      </section>
+    </div>
+  </figure>
+
+  <!-- 3. This week's food -->
+  <figure class="phone">
+    <figcaption>This week's food</figcaption>
+    <div class="screen week">
+      <div class="status" data-clock>19:40</div>
+      <section class="paper-menu">
+        <h2>This week's menu</h2>
+        <p class="sub" data-week-sub>Autumn in Kortrijk. Pick two or three, the rest of the week is yours.</p>
+        <ul class="dishes" data-dishes></ul>
+        <p class="why">On the menu because they're in season, fit your €€ budget and come from shops you reach.</p>
+        <button type="button" class="for-two" aria-pressed="false">Cooking with a friend? Double the list</button>
+      </section>
+      <h3 class="take-home">To take home</h3>
+      <div class="bags" data-bags></div>
+    </div>
+  </figure>
+
+  <!-- 4. Weekly review -->
+  <figure class="phone">
+    <figcaption>Weekly review</figcaption>
+    <div class="screen review">
+      <div class="status" data-clock>19:40</div>
+      <section class="check">
+        <h2>Your week, on the house</h2>
+        <p class="sub">Sunday review. Counted from your log, not guessed.</p>
+        <ul class="tally">
+          <li><span>Strength sessions</span><b>2 of 3, plus a walk</b></li>
+          <li><span>Easy runs</span><b>2, both felt easy</b></li>
+          <li><span>Meals from Bloom's ideas</span><b>4</b></li>
+          <li><span>Vegetables at dinner</span><b>5 of 7 days</b></li>
+        </ul>
+        <p class="kind">A good, steady week. The walk counted too.</p>
+      </section>
+
+      <h3 class="board-h on-wall">Next week's menu</h3>
+      <ol class="changes">
+        <li>
+          <b>Squats stay at the same weight</b>
+          <p>Two sessions felt hard, so no extra load yet. Bloom's safety rule: no heavier weights after two hard sessions in a row.</p>
+        </li>
+        <li>
+          <b>Tuesday's easy run grows to 25 minutes</b>
+          <p>Both runs felt easy. Still well inside the WHO's 150 to 300 minutes of moderate activity a week<sup>1</sup>.</p>
+        </li>
+        <li>
+          <b>Pumpkin soup stays on</b>
+          <p>You cooked it twice and ate the leftovers. Two new ideas sit next to it.</p>
+        </li>
+      </ol>
+      <p class="kitchen-notes">Kitchen notes: Bloom read your sessions, meals and goals. Cycle tracking is off, so it didn't look there. <sup>1</sup> WHO physical activity guidelines, 2020.</p>
+      <div class="actions review-actions"><button type="button" class="yes">Accept the plan</button><button type="button">Change something</button></div>
+      <svg class="cat" viewBox="0 0 90 44" aria-hidden="true">
+        <g stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" fill="var(--catfur)">
+          <path d="M10 40 C6 26 20 16 40 18 C58 18 74 24 76 40Z"/>
+          <path d="M60 22 L62 12 L68 19 M70 20 L76 12 L76 24" />
+          <path d="M58 28 C58 18 80 18 80 30 C80 38 60 38 58 28Z"/>
+          <path d="M64 29 C66 31 68 31 69 29 M73 29 C74 31 76 31 77 28" fill="none"/>
+          <path d="M10 40 C2 38 2 30 10 30" fill="none"/>
+        </g>
+        <text class="zz" x="82" y="12" font-size="9" fill="var(--line)">z</text>
+      </svg>
+    </div>
+  </figure>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
