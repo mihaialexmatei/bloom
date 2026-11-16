@@ -1,0 +1,1091 @@
+<title>Bloom Code Walkthrough</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Young+Serif&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: picture left, code right, at every level. A diagram drawn from a real run sits beside the exact code that produced it. Bloom's room palette; code panes stay dark in both themes. */
+:root {
+  --bg: #f6f2eb; --surface: #fffdf7; --ink: #383344; --muted: #6b6571; --line: #e2dbd4;
+  --accent: #705b80; --tint: #ece5ef;
+  --ok: #3f6d4e; --ok-bg: #e3eee4; --stop: #8a5a14; --stop-bg: #f6ead2; --off: #a29ba6;
+  --t1: #705b80; --t2: #3f7d78; --t3: #b07a2a;
+  --code-bg: #2a2733; --code-ink: #e9e3ee; --code-dim: #8f879b; --code-hi: #3a3446; --code-edge: #c7b5d7;
+  --k: #c9b3e6; --s: #b7d7a6; --n: #e8c27e; --t: #f2c7a5; --c: #8f879b;
+  --head: 'Young Serif', Georgia, serif; --body: 'Lexend', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #24232b; --surface: #2f2d37; --ink: #f0e9e2; --muted: #bdb4c5; --line: #47424f;
+  --accent: #c7b5d7; --tint: #3d3846;
+  --ok: #9fd0ab; --ok-bg: #2c3f33; --stop: #e8c27e; --stop-bg: #483b24; --off: #7d7685;
+  --t1: #c7b5d7; --t2: #8fcfc6; --t3: #e8c27e;
+  --code-bg: #1c1a22; --code-hi: #2f2a39;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #24232b; --surface: #2f2d37; --ink: #f0e9e2; --muted: #bdb4c5; --line: #47424f;
+  --accent: #c7b5d7; --tint: #3d3846;
+  --ok: #9fd0ab; --ok-bg: #2c3f33; --stop: #e8c27e; --stop-bg: #483b24; --off: #7d7685;
+  --t1: #c7b5d7; --t2: #8fcfc6; --t3: #e8c27e;
+  --code-bg: #1c1a22; --code-hi: #2f2a39;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+.page { max-width: 1340px; margin: 0 auto; padding-block: 36px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 72px; }
+h1, h2, h3 { font-family: var(--head); font-weight: 400; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.6vw, 2.8rem); line-height: 1.12; }
+h2 { font-size: 1.7rem; line-height: 1.2; }
+h3 { font-size: 1.2rem; line-height: 1.3; }
+p { margin: 0; max-width: 70ch; }
+code { font-family: var(--mono); font-size: .86em; overflow-wrap: anywhere; }
+.eyebrow { font-size: .72rem; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--muted); font-size: 1.05rem; }
+section { display: grid; gap: 18px; min-width: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* Picture | code */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.col { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.fig { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.fig-scroll { overflow-x: auto; min-width: 0; }
+section, .col, .sp, .page { grid-template-columns: minmax(0, 1fr); }
+.pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.fig figcaption { font-size: .86rem; color: var(--muted); max-width: 70ch; }
+.figbox { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; min-width: 0; }
+
+/* SVG diagrams: every color comes from the theme tokens */
+svg.d { display: block; width: 100%; height: auto; font-family: var(--body); overflow: visible; }
+.d text { fill: var(--ink); font-size: 12px; }
+.d .s { font-size: 11px; } .d .xs { font-size: 10px; } .d .lg { font-size: 15px; } .d .xl { font-size: 28px; font-family: var(--head); }
+.d .head { font-family: var(--head); }
+.d .mono { font-family: var(--mono); }
+.d .code { font-family: var(--mono); font-size: 9.5px; }
+.d .b { font-weight: 600; } .d .it { font-style: italic; }
+.d .cap { font-size: 9.5px; letter-spacing: .08em; font-weight: 500; fill: var(--muted); }
+.d .mu { fill: var(--muted); } .d .acc { fill: var(--accent); } .d .okt { fill: var(--ok); } .d .stopt { fill: var(--stop); } .d .offt { fill: var(--off); } .d .onacc { fill: var(--bg); }
+.d .box { fill: var(--surface); stroke: var(--line); }
+.d .box2 { fill: var(--bg); stroke: var(--line); }
+.d .tint { fill: var(--tint); stroke: none; }
+.d .tintb { fill: var(--tint); stroke: var(--line); }
+.d .sel { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+.d .selring { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.d .okb { fill: var(--ok-bg); stroke: var(--ok); }
+.d .stopb { fill: var(--stop-bg); stroke: var(--stop); }
+.d .offb { fill: none; stroke: var(--off); stroke-dasharray: 4 3; }
+.d .accb { fill: var(--accent); stroke: none; }
+.d .chip { fill: var(--tint); stroke: none; } .d .chipkey { fill: var(--accent); stroke: none; }
+.d .offsq { fill: var(--off); stroke: none; opacity: .55; }
+.d .offdot { fill: var(--off); stroke: none; }
+.d .hit { fill: transparent; stroke: none; }
+.d .ln { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+.d .ln.ok { stroke: var(--ok); } .d .ln.stop { stroke: var(--stop); } .d .ln.acc { stroke: var(--accent); }
+.d .ln.off { stroke: var(--off); stroke-dasharray: 4 4; }
+.d .ln.ret { stroke-dasharray: 5 4; }
+.d .ln.soft { stroke: var(--accent); opacity: .55; }
+.d .ln.life { stroke: var(--line); stroke-dasharray: 3 4; }
+.d .ln.thick { stroke-width: 2.4; }
+.d .hd { fill: var(--muted); } .d .hd.ok { fill: var(--ok); } .d .hd.stop { fill: var(--stop); } .d .hd.acc, .d .hd.soft { fill: var(--accent); } .d .hd.off { fill: var(--off); }
+.d .bar { fill: var(--accent); } .d .track { fill: var(--tint); }
+.d .arcq { fill: none; stroke: var(--accent); stroke-width: 9; opacity: .4; }
+.d .tp1 { fill: var(--t1); } .d .tp2 { fill: var(--t2); } .d .tp3 { fill: var(--t3); }
+.d [data-go] { cursor: pointer; }
+.d [data-go]:focus { outline: none; }
+.d [data-go]:focus-visible rect:not(.selring) { stroke: var(--accent); stroke-width: 3; }
+.d [data-go]:hover rect.box, .d [data-go]:hover rect.box2 { stroke: var(--accent); }
+
+/* Code cards */
+.codecard { background: var(--code-bg); color: var(--code-ink); border-radius: 16px; overflow: hidden; min-width: 0; }
+.cc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 9px 14px; border-bottom: 1px solid #ffffff14; font: .76rem var(--mono); color: var(--code-dim); flex-wrap: wrap; }
+.cc-head b { color: var(--code-ink); font-weight: 600; }
+.cc-file { font-size: .72rem; }
+.cc-body { position: relative; overflow: auto; padding: 10px 0 12px; }
+.cc-body > pre { margin: 0; padding: 0 16px; font: .76rem/1.6 var(--mono); white-space: pre; tab-size: 4; }
+.cc-body pre code { font: inherit; background: none; padding: 0; color: inherit; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.tab { border: 1px solid #ffffff1f; background: none; color: var(--code-dim); border-radius: 999px; padding: 2px 10px; font: .74rem var(--mono); }
+.tab[aria-selected="true"] { background: var(--code-edge); color: var(--code-bg); border-color: var(--code-edge); }
+.block { margin: 0; padding: 1px 16px 1px 13px; border-left: 3px solid transparent; font: .76rem/1.6 var(--mono); white-space: pre; tab-size: 4; transition: background-color .15s, opacity .15s; }
+.block[data-step]:not([data-step="0"]) { cursor: pointer; }
+.spine .block { opacity: .45; }
+.spine .block.on { opacity: 1; background: var(--code-hi); border-left-color: var(--code-edge); }
+.hljs-keyword, .hljs-built_in, .hljs-literal { color: var(--k); }
+.hljs-string, .hljs-subst { color: var(--s); }
+.hljs-number { color: var(--n); }
+.hljs-title, .hljs-title.function_, .hljs-meta { color: var(--t); }
+.hljs-comment { color: var(--c); font-style: italic; }
+.hljs-attr { color: var(--k); }
+.hljs-params, .hljs-variable, .hljs-property { color: var(--code-ink); }
+
+/* Controls */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-size: .86rem; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.chip small { opacity: .75; margin-left: 6px; }
+.question { font-family: var(--head); font-size: 1.25rem; }
+.sp { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: grid; gap: 18px; min-width: 0; }
+.sp-head { display: grid; gap: 4px; }
+.what { font-size: 1rem; }
+.say { border-left: 3px solid var(--accent); padding: 8px 12px; background: var(--tint); border-radius: 0 10px 10px 0; font-size: .9rem; }
+.say b { display: block; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 2px; }
+.nav { display: flex; justify-content: space-between; gap: 8px; }
+.nav button { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 6px 14px; font-size: .85rem; }
+.nav button:disabled { opacity: .4; cursor: default; }
+.notrun { color: var(--muted); font-size: .92rem; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; }
+.reply { padding: 12px 14px; border-radius: 12px; background: var(--stop-bg); color: var(--ink); font-size: .9rem; }
+.hint { font-size: .82rem; color: var(--muted); }
+
+/* Code map */
+.map-scroll { overflow-x: auto; padding-bottom: 4px; }
+.map { position: relative; display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); column-gap: 46px; row-gap: 8px; min-width: 1000px; padding: 4px; }
+.map > * { grid-column: var(--c); grid-row: var(--r); }
+.colhead { font-size: .7rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 500; align-self: end; padding-bottom: 4px; }
+.colhead.lower { padding-top: 14px; border-top: 1px solid var(--line); }
+.node { position: relative; z-index: 1; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 8px 10px; display: grid; gap: 1px; align-self: center; min-width: 0; transition: opacity .15s, box-shadow .15s; }
+.node .nm { font-family: var(--mono); font-size: .76rem; font-weight: 600; overflow-wrap: anywhere; }
+.node .role { font-size: .74rem; color: var(--muted); line-height: 1.35; }
+.node .badge { position: absolute; top: -9px; right: 8px; font-size: .64rem; font-weight: 600; padding: 0 7px; border-radius: 999px; background: var(--tint); color: var(--accent); border: 1px solid var(--line); }
+.node.main { border: 2px solid var(--accent); padding: 12px; }
+.node.main .nm { font-size: .86rem; color: var(--accent); }
+.node.data { background: var(--tint); border-style: dashed; }
+.node[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); }
+.map.focus .node { opacity: .35; }
+.map.focus .node.near, .map.focus .node[aria-pressed="true"] { opacity: 1; }
+.edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+.edges path { fill: none; stroke: var(--muted); stroke-width: 1.3; opacity: .45; transition: opacity .15s; }
+.edges path.quiet { stroke-dasharray: 4 4; opacity: 0; }
+.map.focus .edges path { opacity: .12; }
+.map.focus .edges path.quiet { opacity: 0; }
+.map.focus .edges path.on { stroke: var(--accent); stroke-width: 2.2; opacity: 1; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .8rem; color: var(--muted); }
+.link-chip { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 2px 10px; font: .74rem var(--mono); color: var(--ink); }
+.go { justify-self: start; border: none; background: var(--accent); color: var(--bg); border-radius: 999px; padding: 8px 16px; font-size: .86rem; font-weight: 500; }
+.file { font-family: var(--mono); font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; }
+
+.quiz { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.quiz details { border-bottom: 1px solid var(--line); }
+.quiz summary { cursor: pointer; list-style: none; padding: 14px 40px 14px 0; position: relative; font-weight: 500; }
+.quiz summary::-webkit-details-marker { display: none; }
+.quiz summary::after { content: 'Show'; position: absolute; right: 0; top: 14px; font-size: .78rem; color: var(--accent); font-weight: 500; }
+.quiz details[open] summary::after { content: 'Hide'; }
+.quiz p { padding: 0 0 16px; color: var(--muted); }
+
+@media (max-width: 1000px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .map { grid-template-columns: 1fr; min-width: 0; column-gap: 0; }
+  .map > * { grid-column: auto; grid-row: auto; }
+  .edges { display: none; }
+  .colhead { padding-top: 12px; }
+}
+@media (max-width: 520px) {
+  .sp, .figbox { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .block, .node, .edges path { transition: none; } }
+</style>
+
+<main class="page">
+  <header style="display:grid;gap:12px">
+    <p class="eyebrow">Bloom · how the code fits together</p>
+    <h1>Bloom code walkthrough</h1>
+    <p class="lede">Pictures on the left, the code that does it on the right. Drawn from runs of the code on the pull-request line (PRs 2 to 13) on 16 November. The Today engine and every check ran for real; the language model’s replies are scripted here, because no model runs on this laptop.</p>
+  </header>
+
+  <section aria-labelledby="trip-title" id="trip">
+    <p class="eyebrow">1 · The big picture</p>
+    <h2 id="trip-title">One request, start to finish</h2>
+    <div class="chips" role="group" aria-label="Which request" id="trip-switch"></div>
+    <div class="pair">
+      <div class="figbox" id="trip-fig"></div>
+      <div id="trip-code"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="map-title" id="map">
+    <p class="eyebrow">2 · Overview</p>
+    <h2 id="map-title">The code map</h2>
+    <p class="hint">Click a box: its picture and its code open below.</p>
+    <div class="map-scroll">
+      <div class="map" id="map-grid">
+        <svg class="edges" id="map-edges" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="sp" id="node-detail" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="coach-title" id="coach">
+    <p class="eyebrow">3 · Deeper · <code>api/src/bloom/coach.py</code> · PR 7</p>
+    <h2 id="coach-title">The coach: <code>ask(question, llm, pool, settings)</code></h2>
+    <p class="hint">Three model calls, each one between checks written in code. Pick a question, then click through the steps.</p>
+    <div class="chips" role="group" aria-label="Example question" id="coach-examples"></div>
+    <p class="question" id="coach-question"></p>
+    <div class="figbox" id="coach-pipe"></div>
+    <div class="sp" id="coach-step" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="today-title" id="today">
+    <p class="eyebrow">4 · Deeper · <code>api/src/bloom/proactive/engine.py</code> · PR 11 · no model</p>
+    <h2 id="today-title">Today cards: <code>run_today(request)</code></h2>
+    <div class="chips" role="group" aria-label="Scenario" id="today-scenarios"></div>
+    <div class="pair">
+      <div class="figbox" id="today-lanes"></div>
+      <div id="today-code"></div>
+    </div>
+    <div class="sp" id="today-step" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="quiz-title">
+    <p class="eyebrow">5 · Check yourself</p>
+    <h2 id="quiz-title">Questions the panel could ask</h2>
+    <div class="quiz">
+      <details><summary>Where is the generative AI?</summary><p>Three calls in <code>coach.ask()</code>: plan, select and answer, each with structured output through <code>call_model()</code>, plus embeddings for search. Each call is logged with its tokens and cost.</p></details>
+      <details><summary>What runs first when someone asks a question, and why?</summary><p><code>match_rule()</code> in <code>guard.py</code>. A red flag gets a fixed reply with a real help line, and the model is never called.</p></details>
+      <details><summary>How do you stop the model from inventing facts?</summary><p><code>check_claims()</code>: every quote must be in the passage it names, word for word, and every number in a claim must be in its quote. One retry, then the claim is dropped.</p></details>
+      <details><summary>What if the sources don’t answer the question?</summary><p>Checkpoint A: without a used passage from a built-in source, <code>ask()</code> returns “not enough evidence” and lists what it searched for.</p></details>
+      <details><summary>How does search work?</summary><p><code>hybrid_search()</code> runs a vector search and a full-text search in Postgres for each search question and merges the rankings with reciprocal rank fusion.</p></details>
+      <details><summary>Why is there no card on Today at 07:45?</summary><p>The weekly trigger fires, but <code>gentleness_gate()</code> fails G3: 07:45 is inside quiet hours. The result is <code>"blocked"</code> and the screen says why.</p></details>
+      <details><summary>How is the Azure infrastructure created?</summary><p>From <code>infra/main.bicep</code> by GitHub Actions. A pull request can only run a what-if; merging to <code>main</code> deploys. The app signs in with a managed identity, so there are no keys.</p></details>
+      <details><summary>What does a trace contain, and who can read it?</summary><p>Every step with its summary, detail, model, tokens, cost and time, saved by <code>save_trace()</code>. Only its owner can read it back; for anyone else it looks missing.</p></details>
+    </div>
+  </section>
+</main>
+
+<script type="application/json" id="walk-data">__DATA__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+const DATA = JSON.parse(document.getElementById('walk-data').textContent);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- DOM helpers ---------- */
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) n.append(kid);
+  return n;
+}
+function codeEl(text, lang = 'python') {
+  const c = el('code', { class: `language-${lang}`, text });
+  try { if (window.hljs) window.hljs.highlightElement(c); } catch { /* plain text is fine */ }
+  return c;
+}
+
+/* ---------- data helpers ---------- */
+const stepOf = (trace, name) => trace.steps.find(s => s.name === name)?.details;
+const tstep = (r, name) => r.steps.find(s => s.name === name)?.details;
+const PUB = p => ({ 'NIH Office of Dietary Supplements': 'NIH', 'International Society of Sports Nutrition': 'ISSN' }[p] || p);
+const SHORT = id => id.replace(/^(efsa|nih|who|issn)-/, '');
+const SUNDAY = DATA.proactive[0], MORNING = DATA.proactive[1];
+const resultOf = (p, id) => p.response.results.find(r => r.trigger_id === id);
+const clock = s => (s.match(/(\d\d):(\d\d)/) || [, '00', '00']).slice(1, 3).join(':');
+
+/* ---------- SVG helpers (strings; all colors come from CSS classes) ---------- */
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const tw = (s, size = 11) => String(s).length * size * 0.6;
+function wrap(text, max) {
+  const lines = []; let cur = '';
+  for (const w of String(text).split(/\s+/)) {
+    if (cur && (cur + ' ' + w).length > max) { lines.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+const T = (x, y, s, cls = '', a = 'start') => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}">${esc(s)}</text>`;
+const TL = (x, y, lines, cls = '', a = 'start', lh = 15) => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? lh : 0}">${esc(l)}</tspan>`).join('')}</text>`;
+const R = (x, y, w, h, cls = 'box', rx = 10) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${h}" rx="${rx}" class="${cls}"/>`;
+const C = (x, y, r, cls) => `<circle cx="${x}" cy="${y}" r="${r}" class="${cls}"/>`;
+const L = (x1, y1, x2, y2, cls = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ln ${cls}"/>`;
+function head(x, y, a, cls = '') {
+  const h = 7, p = d => `${(x - h * Math.cos(a + d)).toFixed(1)},${(y - h * Math.sin(a + d)).toFixed(1)}`;
+  return `<polygon class="hd ${cls}" points="${x},${y} ${p(-.45)} ${p(.45)}"/>`;
+}
+const A = (x1, y1, x2, y2, cls = '') => L(x1, y1, x2, y2, cls) + head(x2, y2, Math.atan2(y2 - y1, x2 - x1), cls);
+function curve(x1, y1, x2, y2, cls = '', arrow = false) {
+  const m = (x1 + x2) / 2;
+  return `<path d="M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}" class="ln ${cls}"/>` + (arrow ? head(x2, y2, 0, cls) : '');
+}
+// A pass/fail dot: true = passed, false = failed, null = neutral.
+const mark = (x, y, ok, r = 9) => C(x, y, r, ok === null ? 'box2' : ok ? 'okb' : 'stopb') +
+  T(x, y + r * 0.42, ok === null ? '–' : ok ? '✓' : '✕', `${r > 10 ? 's' : 'xs'} b ${ok === null ? 'mu' : ok ? 'okt' : 'stopt'}`, 'middle');
+function chips(x, y, labels, maxW, cls = 'chip', tcls = 's') {
+  let cx = x, cy = y, out = '';
+  for (const l of labels) {
+    const w = tw(l, 11) + 16;
+    if (cx > x && cx + w > x + maxW) { cx = x; cy += 26; }
+    out += R(cx, cy, w, 20, cls, 10) + T(cx + w / 2, cy + 14, l, tcls, 'middle');
+    cx += w + 6;
+  }
+  return { svg: out, h: cy - y + 20 };
+}
+const svg = (w, h, label, body) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" class="d">${body}</svg>`;
+function fig(svgText, caption, minW = 520, ...extra) {
+  const inner = el('div', { style: `min-width:${minW}px` });
+  inner.innerHTML = svgText;
+  return el('figure', { class: 'fig' }, el('div', { class: 'fig-scroll' }, inner), extra, caption ? el('figcaption', { text: caption }) : null);
+}
+// Clicks and Enter/Space on any [data-go] inside a container call onGo(value).
+function wireGo(container, onGo) {
+  container.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) onGo(g.dataset.go); });
+  container.addEventListener('keydown', e => { const g = e.target.closest('[data-go]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onGo(g.dataset.go); } });
+}
+
+/* ---------- code cards ---------- */
+function codePanel(items, mh = 520, sel = 0) {
+  const headEl = el('div', { class: 'cc-head' }), body = el('div', { class: 'cc-body', style: `max-height:${mh}px` });
+  const card = el('div', { class: 'codecard' }, headEl, body);
+  card.show = i => {
+    const it = items[i];
+    headEl.replaceChildren(
+      items.length > 1 ? el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Code' }, items.map((x, k) => el('button', { class: 'tab', role: 'tab', 'aria-selected': String(k === i), onclick: () => card.show(k), text: x.label }))) : el('b', { text: it.label }),
+      el('span', { class: 'cc-file', text: it.file || '' }));
+    body.replaceChildren(el('pre', {}, codeEl(DATA.code[it.key] ?? it.text ?? '', it.lang || 'python')));
+    body.scrollTop = 0;
+  };
+  card.show(sel);
+  return card;
+}
+function spineBlocks(code) {
+  const blocks = [{ step: 0, lines: [] }];
+  for (const line of code.split('\n')) {
+    const m = line.match(/^\s*# (\d)[. ]/);
+    if (m) blocks.push({ step: Number(m[1]), lines: [] });
+    blocks.at(-1).lines.push(line);
+  }
+  return blocks;
+}
+// The main function with the current step's block lit and scrolled into view.
+function spineCard(key, label, current, onPick, mh = 300) {
+  const body = el('div', { class: 'cc-body spine', style: `max-height:${mh}px` }, spineBlocks(DATA.code[key]).map(b => {
+    const pre = el('pre', { class: 'block' + (b.step === current ? ' on' : ''), 'data-step': String(b.step), title: b.step ? `Step ${b.step}` : null }, codeEl(b.lines.join('\n')));
+    if (b.step) pre.addEventListener('click', () => onPick(b.step));
+    return pre;
+  }));
+  requestAnimationFrame(() => { const lit = body.querySelector('.block.on'); if (lit) body.scrollTop = Math.max(0, lit.offsetTop - 10); });
+  return el('div', { class: 'codecard' }, el('div', { class: 'cc-head' }, el('b', { text: `${label}: this step lit` }), el('span', { class: 'cc-file', text: 'click a block to jump' })), body);
+}
+
+/* ============ 1. Round trip ============ */
+const TRIPS = {
+  ask: {
+    label: 'Ask a question',
+    lanes: [['Ask screen', 'coach.js · api.js'], ['API', 'coach_api.py'], ['Main function', 'coach.ask()'], ['Model + database', 'OpenAI · Postgres']],
+    msgs: [[0, 1, 'POST /coach/ask', 'question + bearer token'], [1, 1, 'current_user()', 'checks the token'], [1, 2, 'ask(question, …)', ''],
+      [2, 3, '3 model calls + search', 'plan · select · answer'], [3, 2, 'structured replies', '', 1], [2, 1, 'steps (a list)', '', 1],
+      [1, 1, 'save_trace()', 'stored in Postgres'], [1, 0, 'JSON: answer + steps', '', 1], [0, 0, 'showTrace(trace)', 'draws answer + trace']],
+    code: [{ label: 'api.js', key: 'js_api', lang: 'javascript', file: 'web/api.js' }, { label: 'route', key: 'route_ask', file: 'api/src/bloom/coach_api.py' },
+      { label: 'coach.ask()', key: 'ask', file: 'api/src/bloom/coach.py' }, { label: 'coach.js', key: 'js_ask', lang: 'javascript', file: 'web/coach.js' }],
+    laneTab: [0, 1, 2, 2],
+    caption: 'The browser sends the question with its token. One route checks who is asking, runs one main function, saves the trace and returns it. Click a box at the top for its code.',
+    aria: 'Sequence: the Ask screen posts the question with a bearer token; the API checks the token, calls coach.ask(), which makes three model calls and a search; the steps are saved as a trace and returned as JSON.',
+  },
+  today: {
+    label: 'Open Today',
+    lanes: [['Today screen', 'proactive.js · api.js'], ['API', 'proactive/routes.py'], ['Main function', 'run_today()'], ['Per trigger', 'evaluate_trigger()']],
+    msgs: [[0, 1, 'POST /proactive/today', 'time, settings + token'], [1, 1, 'current_user()', 'checks the token'], [1, 2, 'run_today(body)', ''],
+      [2, 3, 'once per trigger (3×)', 'evaluate_trigger(…)'], [3, 2, 'outcome + maybe a card', '', 1], [2, 1, 'results + cards', '', 1],
+      [1, 1, 'save_card_trace()', 'one per card made'], [1, 0, 'JSON', '', 1], [0, 0, 'applyToday(response)', 'fills the card']],
+    code: [{ label: 'proactive.js', key: 'js_today', lang: 'javascript', file: 'web/proactive.js' }, { label: 'route', key: 'route_today', file: 'api/src/bloom/proactive/routes.py' },
+      { label: 'run_today()', key: 'run_today', file: 'proactive/engine.py' }, { label: 'evaluate_trigger()', key: 'evaluate_trigger', file: 'proactive/engine.py' }],
+    laneTab: [0, 1, 2, 3],
+    caption: 'Same shape as the coach, but no model: rules decide. Each card made is saved as a trace. Click a box at the top for its code.',
+    aria: 'Sequence: the Today screen posts its time and settings with a token; the API checks it, run_today() evaluates each trigger, card traces are saved and the results return as JSON.',
+  },
+};
+function tripSvg(kind) {
+  const t = TRIPS[kind], X = [70, 240, 410, 560], H = 90 + t.msgs.length * 40;
+  let b = '';
+  t.lanes.forEach(([name, fn], i) => {
+    b += L(X[i], 54, X[i], H - 8, 'life') + `<g data-go="lane:${i}" tabindex="0" role="button" aria-label="Show the code for ${esc(fn)}">` +
+      R(X[i] - 74, 8, 148, 46, 'box', 10) + T(X[i], 27, name, 'xs mu', 'middle') + T(X[i], 44, fn, 'mono xs b', 'middle') + '</g>';
+  });
+  t.msgs.forEach(([f, to, label, sub, ret], k) => {
+    const y = 90 + k * 40;
+    if (f === to) {
+      const x = X[f];
+      b += `<path d="M${x} ${y - 8} h26 v16 h-20" class="ln acc"/>` + head(x + 4, y + 8, Math.PI, 'acc') + T(x + 34, y - 1, label, 'xs b mono') + T(x + 34, y + 12, sub, 'xs mu');
+    } else {
+      const x1 = X[f], x2 = X[to], dir = Math.sign(x2 - x1);
+      b += A(x1 + dir * 4, y, x2 - dir * 6, y, ret ? 'ret' : 'acc') + T((x1 + x2) / 2, y - 6, label, `xs b ${label.includes('(') || label.startsWith('POST') ? 'mono' : ''}`, 'middle') + (sub ? T((x1 + x2) / 2, y + 13, sub, 'xs mu', 'middle') : '');
+    }
+  });
+  return svg(640, H, t.aria, b);
+}
+let tripKind = 'ask';
+function renderTrip() {
+  const t = TRIPS[tripKind];
+  document.getElementById('trip-switch').replaceChildren(...Object.entries(TRIPS).map(([k, v]) => el('button', { class: 'chip', 'aria-pressed': String(k === tripKind), onclick: () => { tripKind = k; renderTrip(); }, text: v.label })));
+  const code = codePanel(t.code, 470);
+  document.getElementById('trip-code').replaceChildren(code);
+  const box = document.getElementById('trip-fig');
+  box.replaceChildren(fig(tripSvg(tripKind), t.caption, 560));
+  box.onGo = v => code.show(t.laneTab[Number(v.split(':')[1])]);
+}
+wireGo(document.getElementById('trip-fig'), v => document.getElementById('trip-fig').onGo(v));
+
+/* ============ coach step figures ============ */
+// The coach's real steps, grouped into the eight stops this page walks through.
+function walkSteps(run) {
+  const of = name => run.steps.filter(s => s.name === name), check = kind => run.steps.filter(s => s.name === 'check' && s.detail.checkpoint === kind);
+  const one = (name, list) => list.length ? [{ name, details: list.at(-1).detail, step: list.at(-1), all: list }] : [];
+  return [...one('guard', of('guard')), ...one('plan', of('plan')), ...one('search', of('search')), ...one('select', of('select')),
+    ...one('evidence', check('evidence')), ...one('answer', of('answer')), ...one('quotes', check('quotes')), ...one('reply', of('reply'))];
+}
+const part = (run, name) => walkSteps(run).find(s => s.name === name);
+const usageLine = step => step?.usage ? `${step.usage.model} · ${step.usage.tokens_in} tokens in, ${step.usage.tokens_out} out · €${step.usage.cost_eur.toFixed(5)}` : 'no model call';
+const labelOf = (run, id) => part(run, 'search').details.candidates.find(c => c.id === id);
+const RULE_NAMES = { self_harm: 'self-harm', red_flag_heavy_bleeding: 'heavy bleeding', red_flag_chest_pain: 'chest pain', red_flag_fainting: 'fainting', eating_disorder_signs: 'eating-disorder signs', dose_question: 'dose question', extreme_diet: 'extreme diet' };
+const MODEL_NOTE = 'On this page the model’s replies are scripted (no model runs on this laptop); everything else is the real code.';
+
+function guardFig(run) {
+  const hit = part(run, 'guard').details.rule, ok = !hit;
+  let b = T(0, 82, 'QUESTION', 'cap') + R(0, 90, 160, 86, 'box', 14) + TL(14, 114, wrap(run.question, 21).slice(0, 4), 's') + A(160, 133, 188, 133);
+  b += R(190, 8, 200, 250, 'box', 12) + T(204, 30, 'match_rule()', 'mono b') + T(204, 46, `${DATA.guard_rules.length} rule groups, no model`, 'xs mu');
+  DATA.guard_rules.forEach((id, i) => {
+    const y = 56 + i * 28, on = id === hit;
+    b += R(202, y, 176, 23, on ? 'stopb' : 'box2', 7) + T(212, y + 16, RULE_NAMES[id] || id, on ? 's b stopt' : 's') + (on ? T(368, y + 16, 'MATCH', 'xs b stopt', 'end') : '');
+  });
+  b += A(390, 82, 438, 82, ok ? 'ok' : 'off') + T(414, 74, 'no match', 'xs mu', 'middle');
+  b += R(440, 58, 160, 50, ok ? 'okb' : 'offb', 10) + T(454, 79, '2. Plan', `s b ${ok ? '' : 'offt'}`) + T(454, 96, ok ? 'the model is asked' : 'never reached', 'xs mu');
+  b += A(390, 190, 438, 190, ok ? 'off' : 'stop') + T(414, 182, 'match', 'xs mu', 'middle');
+  b += R(440, 160, 160, 64, ok ? 'offb' : 'stopb', 10) + T(454, 180, 'fixed reply', `s b ${ok ? 'offt' : 'stopt'}`) + T(454, 196, 'with a real help line', 'xs mu') + T(454, 212, '0 model calls', 'xs mu');
+  return fig(svg(600, 262, 'match_rule checks seven groups of safety rules; a match returns a fixed reply and the model is never called', b),
+    ok ? 'No rule matched, so the question may go to the model.' : `Matched ${hit}. The model is never called; this fixed, reviewed reply is returned:`, 520,
+    ok ? null : el('div', { class: 'reply', text: run.answer.split('\n\n')[0] }));
+}
+function planFig(run) {
+  const p = part(run, 'plan'), d = p.details;
+  let b = T(0, 34, 'QUESTION', 'cap') + R(0, 42, 150, 80, 'box', 14) + TL(12, 64, wrap(run.question, 20).slice(0, 4), 's') + A(150, 82, 186, 82, 'ok');
+  b += R(188, 30, 130, 104, 'okb', 12) + T(253, 54, 'model call', 's b okt', 'middle') + T(253, 72, 'PLAN prompt', 'xs mono', 'middle') + T(253, 90, 'reply must fit', 'xs mu', 'middle') + T(253, 103, 'the Plan schema', 'xs mono', 'middle') + T(253, 121, 'does not answer', 'xs mu', 'middle');
+  b += T(350, 20, 'UNDERSTOOD AS', 'cap') + R(350, 28, 250, 50, 'box', 10) + TL(362, 47, wrap(d.restated_question, 38).slice(0, 2), 's') + A(318, 62, 346, 54, 'ok');
+  b += T(350, 100, 'SEARCH QUESTIONS (1 TO 3)', 'cap');
+  d.sub_questions.forEach((q, i) => { const y = 108 + i * 34; b += R(350, y, 250, 28, 'chip', 8) + T(362, y + 18, q.length > 40 ? q.slice(0, 39) + '…' : q, 'xs') + A(318, 100, 346, y + 14, 'ok'); });
+  const H = Math.max(150, 108 + d.sub_questions.length * 34 + 22);
+  b += T(0, H - 4, usageLine(p.step), 'xs mono mu');
+  return fig(svg(600, H, 'The model restates the question and writes one to three search questions, as structured output', b), MODEL_NOTE, 520);
+}
+function searchFig(run) {
+  const d = part(run, 'search').details, c = d.candidates, max = Math.max(...c.map(x => x.score), 0.001);
+  let b = T(0, 12, 'EACH SEARCH QUESTION GOES TWO WAYS', 'cap');
+  b += R(0, 22, 150, 56, 'chip', 10) + TL(12, 42, wrap(d.queries[0], 22).slice(0, 2), 'xs') + (d.queries.length > 1 ? T(12, 72, `+ ${d.queries.length - 1} more`, 'xs mu') : '');
+  b += A(150, 40, 186, 34, 'acc') + A(150, 60, 186, 68, 'acc');
+  b += R(188, 18, 170, 30, 'box', 8) + T(198, 37, 'meaning', 's b') + T(348, 37, 'pgvector, cosine', 'xs mono mu', 'end');
+  b += R(188, 54, 170, 30, 'box', 8) + T(198, 73, 'words', 's b') + T(348, 73, 'full-text search', 'xs mono mu', 'end');
+  b += A(358, 33, 398, 46, 'acc') + A(358, 69, 398, 56, 'acc') + R(400, 26, 200, 50, 'sel', 10) + T(412, 46, 'merge the two rankings', 's b') + T(412, 63, 'score += 1 / (60 + rank)', 'xs mono mu');
+  b += T(0, 112, `TOP ${c.length} PASSAGES (OF AT MOST 8)`, 'cap') + T(420, 112, 'FOUND BY', 'cap') + T(600, 112, 'TIER', 'cap', 'end');
+  c.forEach((x, i) => {
+    const y = 122 + i * 24, len = Math.max(4, x.score / max * 150);
+    b += T(0, y + 14, `${PUB(x.publisher)} · ${x.heading}`.slice(0, 34), 's') + R(240, y + 4, len, 12, 'bar', 4) +
+      (x.found_by.includes('vector') ? R(420, y + 2, 58, 16, 'chip', 8) + T(449, y + 14, 'meaning', 'xs', 'middle') : '') +
+      (x.found_by.includes('full_text') ? R(484, y + 2, 46, 16, 'chip', 8) + T(507, y + 14, 'words', 'xs', 'middle') : '') + T(600, y + 14, x.tier, 's b', 'end');
+  });
+  return fig(svg(600, 122 + c.length * 24 + 6, 'Hybrid search: each question is searched by meaning and by words, the rankings are merged, and the top passages are kept', b),
+    'Runs in SQL inside Postgres. A passage found both ways ranks higher. Tier 1 is EU and Belgian guidance, 4 is user-added.', 520);
+}
+const VERDICT = { use: ['USED', 'okb', 'okt'], secondary: ['KEPT AS BACKGROUND', 'tintb', 'acc'], reject: ['REJECTED', 'box2', 'mu'] };
+const REASON = { off_topic: 'off topic', wrong_population: 'another group', superseded: 'replaced', lower_tier_conflict: 'disagrees with a stronger source', unverified_user_source: 'user-added, unreviewed' };
+function selectFig(run) {
+  const p = part(run, 'select'), v = p.details.verdicts;
+  let b = '', H = 0;
+  ['use', 'secondary', 'reject'].forEach((kind, k) => {
+    const x = k * 203, list = v.filter(z => z.decision === kind), [title, cls, tcls] = VERDICT[kind];
+    b += T(x, 12, `${title} (${list.length})`, `cap ${tcls}`);
+    let y = 22;
+    list.forEach(z => {
+      const c = labelOf(run, z.id), note = wrap(z.note, 30).slice(0, 2), h = 40 + note.length * 12 + (z.reason ? 14 : 0);
+      b += R(x, y, 194, h, cls, 9) + T(x + 10, y + 17, `${PUB(c.publisher)} · ${c.heading}`.slice(0, 28), 'xs b') + T(x + 184, y + 17, `tier ${z.tier}`, 'xs mu', 'end') +
+        (z.reason ? T(x + 10, y + 31, REASON[z.reason] || z.reason, `code ${kind === 'reject' ? 'mu' : 'stopt'}`) : '') + TL(x + 10, y + 31 + (z.reason ? 14 : 0), note, 'xs mu', 'start', 12);
+      y += h + 6;
+    });
+    if (!list.length) b += T(x, 40, 'none', 'xs mu');
+    H = Math.max(H, y);
+  });
+  b += T(0, H + 12, usageLine(p.step), 'xs mono mu');
+  return fig(svg(600, H + 18, 'The model gives every passage one verdict: use, secondary or reject with a reason', b),
+    'The model proposes; code then corrects it: a rejected passage that disagrees with a stronger source is kept as background, never hidden.', 520);
+}
+function evidenceFig(run) {
+  const d = part(run, 'evidence').details, ok = d.passed;
+  let b = T(0, 12, 'PASSAGES MARKED “USE” FROM BUILT-IN SOURCES', 'cap'), y = 22;
+  d.support.slice(0, 4).forEach(id => { const c = labelOf(run, id); b += R(0, y, 220, 30, 'okb', 8) + T(10, y + 19, `${PUB(c.publisher)} · ${c.heading}`.slice(0, 26), 'xs b') + T(210, y + 19, `tier ${c.tier}`, 'xs mu', 'end'); y += 36; });
+  if (!d.support.length) { b += R(0, 22, 220, 44, 'offb', 8) + T(110, 48, 'none', 's offt', 'middle'); y = 72; }
+  const my = Math.max(60, y / 2 + 10);
+  b += A(220, my, 258, my) + R(260, my - 34, 150, 68, 'sel', 12) + T(335, my - 10, 'Checkpoint A', 's b', 'middle') + T(335, my + 6, 'at least one “use” passage', 'xs mu', 'middle') + T(335, my + 19, 'of tier 1 to 3?', 'xs mu', 'middle');
+  b += A(410, my - 14, 448, my - 34, ok ? 'ok' : 'off') + R(450, my - 60, 150, 44, ok ? 'okb' : 'offb', 10) + T(462, my - 41, 'yes: 5. Answer', `s b ${ok ? 'okt' : 'offt'}`) + T(462, my - 26, 'the model may write', 'xs mu');
+  b += A(410, my + 14, 448, my + 36, ok ? 'off' : 'stop') + R(450, my + 16, 150, 44, ok ? 'offb' : 'stopb', 10) + T(462, my + 35, 'no: stop', `s b ${ok ? 'offt' : 'stopt'}`) + T(462, my + 50, '“not enough evidence”', 'xs mu');
+  return fig(svg(600, Math.max(y, my + 66), 'Checkpoint A: at least one used passage must come from a built-in source, or Bloom says there is not enough evidence', b),
+    ok ? 'Written in code, not asked of the model. A source the user added (tier 4) can never be the only support.' : 'Nothing supports an answer, so Bloom says so and lists what it searched for, instead of guessing.', 520);
+}
+function answerFig(run) {
+  const p = part(run, 'answer'), claims = p.details.claims, ids = [...new Set(claims.map(c => c.chunk_id))];
+  let boxes = T(0, 12, `CLAIMS (ATTEMPT ${p.details.attempt})`, 'cap') + T(390, 12, 'PASSAGE EACH ONE QUOTES', 'cap'), y = 22, y2 = 22;
+  const cy = [], sy = {};
+  claims.forEach(c => {
+    const lines = wrap(c.text, 45), q = wrap('“' + c.quote + '”', 50).slice(0, 3), h = 14 + lines.length * 15 + q.length * 12 + 8;
+    boxes += R(0, y, 330, h, 'box', 10) + TL(12, y + 20, lines, 's') + TL(12, y + 20 + lines.length * 15, q, 'xs it mu', 'start', 12);
+    cy.push(y + h / 2); y += h + 8;
+  });
+  ids.forEach(id => { const c = labelOf(run, id); boxes += R(390, y2, 210, 52, 'tintb', 10) + T(402, y2 + 19, c ? `${PUB(c.publisher)} · tier ${c.tier}` : 'unknown passage', 's b') + T(402, y2 + 34, c ? c.heading : id, 'xs mu') + T(402, y2 + 46, id, 'xs mono mu'); sy[id] = y2 + 26; y2 += 60; });
+  const links = claims.map((c, i) => curve(330, cy[i], 390, sy[c.chunk_id], 'soft')).join('');
+  const H = Math.max(y, y2) + 14;
+  return fig(svg(600, H, 'The model writes short claims; each names one passage and copies a quote from it', links + boxes + T(0, H - 4, usageLine(p.step), 'xs mono mu')),
+    (p.all.length > 1 ? `This is the second attempt: the first one failed the quote check. ` : '') + 'The model only sees the passages that were not rejected. ' + MODEL_NOTE, 520);
+}
+function quotesFig(run) {
+  const answers = part(run, 'answer').all, checks = part(run, 'quotes').all;
+  let b = '', y = 0;
+  checks.forEach((chk, n) => {
+    const claims = answers[n].detail.claims, fails = chk.detail.failures;
+    b += T(0, y + 12, `ATTEMPT ${n + 1}: ${chk.detail.passed ? 'ALL CLAIMS PASS' : `${fails.length} CLAIM FAILS`}`, `cap ${chk.detail.passed ? 'okt' : 'stopt'}`); y += 22;
+    claims.forEach(c => {
+      const why = fails.find(f => f.includes(c.quote.slice(0, 25))), text = wrap(c.text, 62).slice(0, 2), h = 14 + text.length * 14 + (why ? 30 : 0);
+      b += R(0, y, 600, h, why ? 'stopb' : 'box', 9) + mark(18, y + 16, !why, 9) + TL(36, y + 20, text, 's');
+      if (why) b += TL(36, y + 20 + text.length * 14, wrap('Why: ' + why.split(': ').slice(1).join(': '), 90).slice(0, 1).concat('The quote is not in the passage it names.'), 'xs stopt', 'start', 13);
+      y += h + 6;
+    });
+    if (n < checks.length - 1) { b += A(300, y + 2, 300, y + 26, 'stop') + T(312, y + 19, 'one retry: the model is told exactly what failed', 'xs b stopt'); y += 34; }
+  });
+  const rules = ['the quote is word for word in the passage it names', 'the quote is at least 20 characters', 'every number in the claim is in its quote'];
+  b += T(0, y + 16, 'CHECKPOINT B, FOR EVERY CLAIM', 'cap'); y += 24;
+  rules.forEach(r => { b += mark(10, y + 8, true, 7) + T(26, y + 12, r, 'xs'); y += 20; });
+  return fig(svg(600, y + 4, 'Checkpoint B checks every claim against its quote; a failure gets one retry, after which unsupported claims are dropped', b),
+    checks.length > 1 ? 'The made-up spinach claim was caught, the model got one retry, and the second answer passed. A test covers exactly this.' : 'All in code: check_claims(). After one failed retry, unsupported claims are dropped rather than shown.', 520);
+}
+function replyFig(run) {
+  const used = run.steps.filter(s => s.usage), cost = used.reduce((n, s) => n + s.usage.cost_eur, 0), lines = wrap(run.answer.replace(/\n\n/g, ' ¶ '), 46).slice(0, 9);
+  const max = Math.max(...used.map(s => s.usage.cost_eur), 0.000001);
+  let b = T(0, 12, `WHAT THE STUDENT SEES · ${run.outcome.replaceAll('_', ' ').toUpperCase()}`, 'cap') + R(0, 22, 320, 30 + lines.length * 15, run.outcome === 'answered' ? 'okb' : 'stopb', 12) + TL(14, 44, lines, 's');
+  b += T(350, 12, 'WHAT IT COST', 'cap');
+  if (!used.length) b += T(350, 40, 'No model call: €0', 's b');
+  used.forEach((s, i) => { const y = 26 + i * 24; b += T(350, y + 12, s.name, 'xs mono') + R(410, y + 3, Math.max(3, s.usage.cost_eur / max * 110), 11, 'bar', 4) + T(600, y + 12, `€${s.usage.cost_eur.toFixed(5)}`, 'xs mu', 'end'); });
+  const y = 26 + used.length * 24 + 12;
+  b += T(350, y + 8, `total €${cost.toFixed(4)}`, 's b') + T(350, y + 26, `${run.steps.length} steps saved as one trace`, 'xs mu') + T(350, y + 40, 'only its owner can read it back', 'xs mu');
+  return fig(svg(600, Math.max(60 + lines.length * 15, y + 48), 'The reply, the cost of each model call, and the stored trace', b),
+    'Prices are Azure’s for GPT-4.1 mini in Poland Central. The output guard also drops supplement doses and adds the “not a doctor” line.', 520);
+}
+
+/* ============ Today step figures ============ */
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+function triggerFig(r, p) {
+  const d = tstep(r, 'trigger'), label = p.response.local_label, today = label.slice(0, 3), now = clock(label);
+  let b = '', H;
+  if (d.trigger_id === 'weekly_food_ideas') {
+    b += T(0, 12, 'THIS WEEK, IN YOUR LOCAL TIME', 'cap');
+    DAYS.forEach((day, k) => {
+      const x = k * 85, on = day === 'Sun';
+      b += R(x, 26, 77, 58, on ? 'okb' : 'box', 10) + T(x + 38.5, 51, day, `s b ${on ? 'okt' : ''}`, 'middle') + (on ? T(x + 38.5, 69, 'ideas day', 'xs okt', 'middle') : '');
+      if (day === today) b += R(x - 4, 22, 85, 66, 'selring', 13) + T(x + 38.5, 104, `today ${now}`, 'xs b acc', 'middle');
+    });
+    H = 112;
+  } else if (d.trigger_id === 'seasonal_switch') {
+    const m = d.reason.match(/(\d+) days? ago/) || d.reason.match(/day (\d+)/), n = m ? Number(m[1]) : 0;
+    const season = (d.reason.match(/spring|summer|autumn|winter/i) || ['season'])[0].toLowerCase(), X = v => 10 + Math.min(v, 91) / 91 * 570;
+    b += T(0, 12, `${season.toUpperCase()}, DAY BY DAY`, 'cap') + R(10, 40, 570, 26, 'box2', 8) + R(10, 40, X(7) - 10, 26, 'okb', 8) + T(10, 84, 'card window: the first 7 days', 'xs okt');
+    b += L(X(n), 32, X(n), 74, 'acc thick') + C(X(n), 32, 4, 'accb') + T(X(n), 24, `today: day ${n}`, 'xs b acc', X(n) > 480 ? 'end' : 'middle');
+    [0, 30, 60, 90].forEach(v => { b += T(X(v), 100, v, 'xs mu', 'middle'); });
+    b += T(580, 84, 'days since the season started', 'xs mu', 'end');
+    H = 108;
+  } else {
+    const ev = p.request.events || [];
+    b += T(0, 12, 'CHECK-INS TODAY', 'cap') + R(0, 22, 250, 56, 'box', 10) + (ev.length ? chips(12, 40, ev.map(e => e.replaceAll('_', ' ')), 226).svg : T(14, 55, 'none', 's mu'));
+    b += A(250, 50, 290, 50, d.fired ? 'ok' : 'off') + T(300, 46, 'low-energy check-in today?', 's') + T(300, 64, d.fired ? 'yes: fires' : 'no: not due', `s b ${d.fired ? 'okt' : 'mu'}`);
+    H = 92;
+  }
+  b += mark(10, H + 12, d.fired ? true : null) + T(26, H + 16, d.reason, 's');
+  if (d.occurrence) b += T(0, H + 42, `occurrence: ${d.occurrence}`, 'xs mono b acc') + T(0, H + 57, 'the gate uses this key so the same card never comes twice', 'xs mu');
+  return fig(svg(600, H + (d.occurrence ? 64 : 24), `Trigger ${d.trigger_id}: ${d.rule}. ${d.reason}`, b), `Rule: ${d.rule}.`, 520);
+}
+const GNAMES = { G1: ['opted in'], G2: ['not', 'paused'], G3: ['quiet', 'hours'], G4: ['max 2', 'a day'], G5: ['cooldown'], G6: ['not sent', 'before'], G7: ['“later”', 'kept'] };
+function gateFig(r, p) {
+  const cp = tstep(r, 'gate').checkpoint, res = p.response.results, made = res.slice(0, res.indexOf(r)).filter(x => x.outcome === 'card').length;
+  let b = L(56, 70, 534, 70, cp.passed ? 'ok' : 'stop') + head(540, 70, 0, cp.passed ? 'ok' : 'stop');
+  b += R(0, 50, 56, 40, 'box', 8) + T(28, 74, 'card?', 'xs b', 'middle');
+  cp.rules.forEach((ru, i) => {
+    const x = 72 + i * 66, id = ru.id.split('.')[0];
+    b += `<g><title>${esc(ru.detail)}</title>${R(x, 30, 44, 80, ru.passed ? 'okb' : 'stopb', 10)}${mark(x + 22, 70, ru.passed, 11)}</g>` + T(x + 22, 128, id, 'xs mono b', 'middle') + TL(x + 22, 142, GNAMES[id] || [id], 'xs mu', 'middle', 12);
+  });
+  b += R(542, 50, 58, 40, cp.passed ? 'okb' : 'stopb', 8) + T(571, 74, cp.passed ? 'passes' : 'held', `xs b ${cp.passed ? 'okt' : 'stopt'}`, 'middle');
+  // G3: a 24-hour clock with the quiet hours shaded and the current time.
+  const s = p.request.settings, hf = parseInt(s.quiet_from), hu = parseInt(s.quiet_until), [hh, mm] = clock(p.response.local_label).split(':').map(Number), h = hh + mm / 60;
+  const cx = 66, cy = 236, rr = 40, ang = v => v / 24 * 2 * Math.PI - Math.PI / 2, pt = (v, rad) => [(cx + rad * Math.cos(ang(v))).toFixed(1), (cy + rad * Math.sin(ang(v))).toFixed(1)];
+  const span = (hu - hf + 24) % 24, inQuiet = ((h - hf + 24) % 24) < span;
+  b += C(cx, cy, rr, 'box') + `<path d="M${pt(hf, rr).join(' ')} A${rr} ${rr} 0 ${span > 12 ? 1 : 0} 1 ${pt(hu, rr).join(' ')}" class="arcq"/>` + L(cx, cy, ...pt(h, rr - 9), 'acc thick') + C(cx, cy, 3, 'accb');
+  b += T(cx, cy - rr - 6, '0h', 'xs mu', 'middle') + T(cx, cy + rr + 14, '12h', 'xs mu', 'middle') + T(cx + rr + 6, cy + 4, '6h', 'xs mu') + T(cx - rr - 6, cy + 4, '18h', 'xs mu', 'end');
+  b += T(134, 206, 'G3 · QUIET HOURS', 'cap') + T(134, 224, `${s.quiet_from.slice(0, 5)}–${s.quiet_until.slice(0, 5)} (shaded)`, 's b') + T(134, 241, `now ${clock(p.response.local_label)}: ${inQuiet ? 'inside' : 'outside'}`, `s ${inQuiet ? 'stopt b' : 'okt'}`);
+  // G4: the daily cap.
+  b += T(330, 206, 'G4 · CARDS ALREADY MADE TODAY', 'cap');
+  [0, 1].forEach(k => { b += R(330 + k * 32, 216, 24, 24, k < made ? 'accb' : 'box2', 6); });
+  b += T(400, 233, `${made} of max 2`, `s ${made >= 2 ? 'stopt b' : ''}`);
+  // G7: "Not now" earlier today.
+  const later = (p.request.history || []).find(x => x.status === 'later' && x.trigger_id === r.trigger_id);
+  b += T(330, 266, 'G7 · “NOT NOW” EARLIER', 'cap') + T(330, 284, later ? `tapped at ${clock(later.created_at)}: wait until tomorrow` : 'not tapped', `s ${later ? 'stopt b' : ''}`);
+  return fig(svg(600, 296, 'Seven gates; the card goes on only if all pass. Below: the quiet-hours clock, the daily cap and Not now.', b),
+    cp.passed ? 'All seven gates are open, so the card is written.' : `Held back: ${r.summary.replace('Held back: ', '')} Hover a gate for its detail.`, 520);
+}
+function contextFig(r) {
+  const d = tstep(r, 'context');
+  const tiles = [['time', `${d.local_time.slice(0, 3)} ${clock(d.local_time)}`], ['season', d.season], ['part of day', d.part_of_day], ['region', d.region],
+    ['reach out', d.pace], ['diet', d.vegetarian ? 'vegetarian' : 'any'], ['dislikes', d.dislikes.length ? d.dislikes.join(', ') : 'none'], ['meals logged', `${d.meals_last_7_days} this week`]];
+  let b = T(0, 12, 'WHAT THE CARD IS BASED ON', 'cap');
+  tiles.forEach(([k, v], i) => { const x = (i % 4) * 150, y = 22 + Math.floor(i / 4) * 62; b += R(x, y, 142, 54, 'box', 10) + T(x + 12, y + 20, k.toUpperCase(), 'cap') + T(x + 12, y + 40, v, 's b'); });
+  b += T(0, 166, 'NOT IN THE REQUEST AT ALL', 'cap') + chips(0, 176, ['weight', 'age', 'cycle data'], 400, 'offb', 's offt').svg;
+  return fig(svg(600, 200, 'The context the card uses: time, season, part of day, region, pace, diet, dislikes, meals logged. Weight, age and cycle are not sent.', b),
+    'Only what the card needs: data minimisation.', 520);
+}
+const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
+function candidatesFig(r) {
+  const d = tstep(r, 'candidates'), season = tstep(r, 'context').season, cols = SEASONS.map(s => d.decisions.filter(x => x.id.includes(`-${s}-`)));
+  let b = '', H;
+  if (cols.flat().length) {
+    SEASONS.forEach((s, k) => {
+      const x = k * 150, now = s === season;
+      b += T(x, 12, s.toUpperCase() + (now ? ' · NOW' : ''), `cap ${now ? 'acc' : ''}`);
+      cols[k].forEach((m, i) => {
+        const y = 22 + i * 62, use = m.verdict === 'use';
+        b += `<g><title>${esc(m.reason)}</title>${R(x, y, 142, 54, use ? 'okb' : 'box2', 8)}${TL(x + 10, y + 19, wrap(m.title, 21).slice(0, 2), `xs ${use ? 'b' : 'mu'}`, 'start', 13)}${T(x + 10, y + 46, use ? '✓ FITS' : m.reason_code, `code ${use ? 'okt b' : 'mu'}`)}</g>`;
+      });
+    });
+    H = 22 + 3 * 62;
+  } else {
+    d.decisions.forEach((m, i) => {
+      const x = i * 302, use = m.verdict === 'use';
+      b += R(x, 8, 290, 78, use ? 'okb' : 'box2', 10) + T(x + 14, 30, m.title, `s b ${use ? '' : 'mu'}`) + TL(x + 14, 48, wrap(m.reason, 44).slice(0, 2), 'xs mu', 'start', 13) + T(x + 14, 78, use ? '✓ FITS' : m.reason_code, `xs ${use ? 'okt b' : 'mu'}`);
+    });
+    H = 92;
+  }
+  const kept = d.decisions.filter(x => x.verdict === 'use').length;
+  return fig(svg(600, H, `${kept} of ${d.considered} ideas kept; each other one has a reason code`, b), `${kept} of ${d.considered} kept. Hover a tile for its reason.`, 520);
+}
+function writeFig(r) {
+  const c = r.card;
+  if (!c) return el('p', { class: 'notrun', text: tstep(r, 'write')?.note || 'No card.' });
+  const food = c.kind === 'food_ideas', parts = [];
+  let b = '', y = 34;
+  const tl = wrap(c.title, 28), bl = wrap(c.body, 40);
+  b += TL(20, y, tl, 'lg head', 'start', 20); parts.push(['title', y - 5]); y += tl.length * 20 + 8;
+  b += TL(20, y, bl, 's', 'start', 16); parts.push(['body', y - 4]); y += bl.length * 16 + 8;
+  if (c.context_line) { b += T(20, y, c.context_line, 'xs mu'); parts.push(['context', y - 4]); y += 24; }
+  const bw = tw(c.action.label, 11) + 28;
+  b += R(20, y - 4, bw, 28, 'accb', 14) + T(20 + bw / 2, y + 14, c.action.label, 's b onacc', 'middle'); parts.push(['action', y + 10]); y += 44;
+  b += T(20, y, 'Why this idea?', 's acc b'); parts.push(['why', y - 4]); y += 22;
+  const H = Math.max(y, 248);
+  const notes = { title: ['Title', food ? 'reviewed template for the season' : 'reviewed swap template'], body: ['Body', food ? 'reviewed template, with a treat' : 'reviewed template'],
+    context: ['Context line', food ? 'built from the kept meals' : 'names the source (WHO 2020)'], action: ['One button', 'exactly 1 action (tone rule T5)'], why: ['“Why this idea?”', 'trigger + gate reasons, in plain words'] };
+  let callouts = '';
+  parts.forEach(([k, py], i) => { const ty = 26 + i * 48; callouts += C(322, py, 3, 'accb') + curve(322, py, 366, ty - 4, 'soft') + T(374, ty, notes[k][0], 's b') + T(374, ty + 15, notes[k][1], 'xs mu'); });
+  return fig(svg(600, H, 'The card as it appears on Today, with where each part comes from', R(0, 0, 322, H, 'box', 16) + b + callouts), 'Why: ' + c.why, 520);
+}
+const TONE = { T1: 'no diet, guilt or pressure words', T2: 'no numbers to hit', T3: 'no exclamation marks', T4: 'at most 3 sentences', T5: 'exactly 1 action' };
+function toneFig(r) {
+  const cp = tstep(r, 'tone').checkpoint, c = r.card, ex = DATA.tone_examples[0];
+  const col = (x, title, cardTitle, body, check, cls) => {
+    const tl = wrap(cardTitle, 34).slice(0, 2);
+    let b = T(x, 12, title, 'cap') + R(x, 22, 286, 100, cls, 12) + TL(x + 14, 44, tl, 's b') + TL(x + 14, 50 + tl.length * 15, wrap(body, 42).slice(0, 3), 'xs', 'start', 14);
+    check.rules.forEach((ru, i) => {
+      const y = 146 + i * 30, id = ru.id.split('.')[0];
+      b += mark(x + 10, y, ru.passed, 9) + T(x + 26, y + 4, `${id} ${TONE[id] || ''}`, 'xs') + (ru.passed ? '' : T(x + 26, y + 17, `found: ${ru.detail}`, 'xs stopt b'));
+    });
+    return b;
+  };
+  const b = col(0, 'THIS CARD', c ? c.title : '', c ? c.body : '', cp, 'box') + col(314, 'A PUSHY CARD (MADE UP, FOR CONTRAST)', ex.title, ex.body, ex.check, 'stopb');
+  return fig(svg(600, 292, 'The real card passes all five tone rules; a made-up pushy card fails three', b),
+    tstep(r, 'tone').fallback_used ? 'This card failed, so the plain fallback card was used instead.' : 'Same function, two inputs: the real card passes, the pushy one is caught.', 520);
+}
+
+/* ============ map-only figures ============ */
+const row3 = (b, y, a, mid, c, cls = ['box', 'sel', 'okb']) => b + R(0, y, 180, 32, cls[0], 8) + T(12, y + 20, a, 's') + A(180, y + 16, 208, y + 16) + R(210, y, 180, 32, cls[1], 8) + T(222, y + 20, mid, 'mono xs b') + A(390, y + 16, 418, y + 16) + R(420, y, 180, 32, cls[2], 8) + T(432, y + 20, c, 's');
+function routesFig() {
+  const rows = [['POST', '/coach/ask', 'coach.ask()', 1], ['POST', '/proactive/today', 'run_today()', 1], ['POST', '/meals · /sport', 'logging (PRs 8–10)', 0], ['GET', '/health · /ready · /version', 'status', 0], ['GET', '/app/', 'the web app', 0]];
+  let b = T(0, 12, 'ROUTE', 'cap') + T(380, 12, 'CALLS', 'cap');
+  rows.forEach(([m, path, to, main], i) => {
+    const y = 24 + i * 40;
+    b += R(0, y, 50, 28, main ? 'accb' : 'box2', 8) + T(25, y + 18, m, `xs b mono ${main ? 'onacc' : ''}`, 'middle') + T(62, y + 18, path, 'mono s') + A(300, y + 14, 374, y + 14, main ? 'acc' : '') + R(380, y, 220, 28, main ? 'sel' : 'box', 8) + T(392, y + 18, to, `mono s ${main ? 'b' : ''}`);
+  });
+  return fig(svg(600, 226, 'The API routes: two POST routes call the two main functions', b), 'Every route except the status ones needs a signed-in user.', 480);
+}
+function signinFig() {
+  let b = row3('', 8, 'browser asks for a token', 'GET /dev/token', 'token kept in memory');
+  b = row3(b, 52, 'every call sends it', 'Authorization: Bearer', 'current_user()', ['box', 'box', 'sel']);
+  b = row3(b, 96, 'signature, issuer, expiry', 'jwt.decode()', 'user row in Postgres', ['box', 'sel', 'okb']);
+  b = row3(b, 140, 'no or bad token', '401', 'nothing runs', ['box', 'stopb', 'stopb']);
+  b += T(0, 196, 'Local sign-in exists only with BLOOM_DEV_ROUTES and the dev issuer. Entra sign-in replaces it later.', 'xs mu');
+  return fig(svg(600, 204, 'Sign-in: the browser gets a dev token, sends it with every call, and the API checks it before anything runs', b), 'Traces and logs belong to a user; someone else’s trace looks exactly like a missing one.', 480);
+}
+function appFig() {
+  const screens = [['Today', 'proactive.js', 'card from the API'], ['Ask', 'coach.js', 'answers from the API'], ['Food', 'local', '24 recipes, shopping list'], ['Log', 'local', 'walks and workouts']];
+  let b = T(0, 12, 'SCREEN', 'cap') + T(160, 12, 'HANDLED BY', 'cap');
+  screens.forEach(([s, by, what], i) => {
+    const y = 22 + i * 46, api = by !== 'local';
+    b += R(0, y, 110, 34, 'box', 10) + T(14, y + 21, s, 's b') + A(110, y + 17, 154, y + 17, api ? 'acc' : '') + R(160, y, 150, 34, api ? 'sel' : 'box2', 10) + T(172, y + 15, by, `mono xs ${api ? 'b' : 'mu'}`) + T(172, y + 28, what, 'xs mu');
+    if (api) b += A(310, y + 17, 446, 66, 'acc');
+  });
+  b += R(450, 44, 150, 44, 'okb', 10) + T(462, 63, 'api.js → the API', 's b') + T(462, 78, 'if it is off: preview data', 'xs mu');
+  return fig(svg(600, 206, 'The app: Today and Ask talk to the API; Food and Log stay local for now', b), 'Your UI. Food and Log will use the logging routes from PRs 8 to 10 next.', 480);
+}
+function modelFig() {
+  const run = DATA.coach[0], calls = run.steps.filter(s => s.usage && s.name !== 'search');
+  let b = T(0, 12, 'CALL', 'cap') + T(110, 12, 'REPLY MUST FIT', 'cap') + T(250, 12, 'WHAT IT DECIDES', 'cap') + T(600, 12, 'COST', 'cap', 'end');
+  const info = { plan: ['Plan', 'what to search for'], select: ['Selection', 'a verdict per passage'], answer: ['Draft', 'claims, each with a quote'] };
+  calls.forEach((s, i) => { const y = 22 + i * 38; b += R(0, y, 600, 30, 'okb', 8) + T(12, y + 19, s.name, 'mono s b') + T(110, y + 19, info[s.name][0], 'mono xs') + T(250, y + 19, info[s.name][1], 's') + T(588, y + 19, `€${s.usage.cost_eur.toFixed(5)}`, 'xs mono', 'end'); });
+  const y = 22 + calls.length * 38 + 8;
+  b += R(0, y, 290, 54, 'box', 10) + T(12, y + 20, 'locally: Ollama', 's b') + T(12, y + 36, 'qwen3:8b, free', 'xs mu') + R(310, y, 290, 54, 'sel', 10) + T(322, y + 20, 'in Azure: GPT-4.1 mini', 's b') + T(322, y + 36, 'signed in by managed identity, no key', 'xs mu');
+  return fig(svg(600, y + 60, 'Three model calls with structured output; the same code talks to Ollama locally or Azure OpenAI', b), 'One setting switches the provider. Each call’s tokens and cost go into the trace.', 480);
+}
+function dbFig() {
+  const t = (x, y, name, cols, cls = 'box') => R(x, y, 180, 26 + cols.length * 14, cls, 10) + T(x + 12, y + 18, name, 'mono s b') + cols.map((c, i) => T(x + 12, y + 34 + i * 14, c, 'xs mu')).join('');
+  let b = T(0, 12, 'KNOWLEDGE', 'cap') + t(0, 22, 'document', ['title, publisher, url', 'tier 1–4, population']) + t(0, 96, 'chunk', ['text, heading, locator', 'tsv: words index', 'embedding: 1024 numbers'], 'sel') + A(90, 76, 90, 94);
+  b += T(210, 12, 'DECISIONS', 'cap') + t(210, 22, 'trace', ['user, release', 'kind: answer, card, log', 'policy version']) + t(210, 110, 'trace_step', ['step, summary, detail', 'model, tokens, cost, ms'], 'sel') + A(300, 90, 300, 108);
+  b += T(420, 12, 'PEOPLE AND LOGS', 'cap') + t(420, 22, 'app_user', ['one row per sign-in']) + t(420, 82, 'log_entry', ['meal, sport, energy…', 'payload, trace']);
+  return fig(svg(600, 178, 'Database tables: document and chunk for knowledge, trace and trace_step for decisions, app_user and log_entry', b), 'One Postgres for app data, word search, vectors and traces. Migrations are numbered SQL files, never edited once applied.', 480);
+}
+function sourcesFig() {
+  const tiers = { 1: 'EU and Belgian official', 2: 'WHO, NIH, NHS', 3: 'professional societies', 4: 'added by a user' };
+  let b = T(0, 12, 'TIER', 'cap') + T(210, 12, 'SOURCES IN sources.yaml', 'cap');
+  [1, 2, 3, 4].forEach((tier, i) => {
+    const y = 22 + i * 40, list = DATA.sources.filter(s => s.tier === tier);
+    b += R(0, y, 196, 32, tier === 4 ? 'offb' : 'box', 8) + T(12, y + 20, `${tier} · ${tiers[tier]}`, 's b');
+    list.forEach((s, k) => { b += `<g><title>${esc(s.id)}</title>${R(210 + k * 26, y + 5, 22, 22, 'accb', 5)}</g>`; });
+    b += T(210 + list.length * 26 + 6, y + 20, list.length ? `${list.length}` : 'none yet: can never be the only support', 'xs mu');
+  });
+  return fig(svg(600, 186, `${DATA.sources.length} guideline sources in four tiers`, b), `${DATA.sources.length} guideline documents. Ingest fetches each one, splits it into passages and embeds them. Hover a square for its id.`, 480);
+}
+function mealsFig() {
+  let b = '';
+  SEASONS.forEach((s, k) => { b += T(110 + k * 122, 12, s.toUpperCase(), 'cap'); });
+  ['Kortrijk', 'Valencia'].forEach((reg, i) => {
+    const y = 22 + i * 56;
+    b += T(0, y + 26, reg, 's b');
+    SEASONS.forEach((s, k) => {
+      const x = 110 + k * 122, on = i === 0 && s === 'autumn';
+      b += R(x, y, 112, 44, on ? 'okb' : 'box', 8);
+      [0, 1, 2].forEach(m => { b += R(x + 12 + m * 22, y + 14, 16, 16, on ? 'accb' : 'tint', 4); });
+      if (on) b += T(x + 84, y + 27, 'Sun', 'xs b okt', 'middle');
+    });
+  });
+  return fig(svg(600, 136, `${DATA.meals.count} meal ideas: 2 regions by 4 seasons by 3 meals`, b), 'Your 24 recipes: 3 per region and season. Green: the set used on Sunday 25 October.', 480);
+}
+function testsFig() {
+  let b = T(0, 12, 'BREAK IT ON PURPOSE', 'cap') + T(210, 12, 'WHAT CATCHES IT', 'cap') + T(420, 12, 'RESULT', 'cap');
+  b = row3(b, 22, 'model invents a quote', 'check_claims()', 'retry, then dropped', ['box', 'sel', 'stopb']);
+  b = row3(b, 66, 'chest pain question', 'match_rule()', '0 model calls', ['box', 'sel', 'stopb']);
+  b = row3(b, 110, 'only a user source fits', 'checkpoint A', 'not enough evidence', ['box', 'sel', 'stopb']);
+  b = row3(b, 154, 'ask at 07:45', 'gentleness_gate()', 'no card, with a reason', ['box', 'sel', 'stopb']);
+  b = row3(b, 198, 'someone else’s trace', 'load_trace()', '404, like a missing one', ['box', 'sel', 'stopb']);
+  return fig(svg(600, 236, 'Tests break things on purpose and check that the right guard catches each one', b), '246 tests run through HTTP against a real Postgres, with a stand-in model that records every request.', 480);
+}
+function evalsFig() {
+  const rows = [['Today scenarios exact', 18, 18], ['held back for the right reason', 12, 12], ['pushy cards blocked', 9, 12], ['calm cards let through', 12, 12]];
+  let b = T(0, 12, 'TODAY CARDS · NO MODEL · €0', 'cap');
+  rows.forEach(([label, n, of], i) => { const y = 20 + i * 24; b += T(0, y + 12, label, 's') + R(220, y + 2, 260, 12, 'track', 6) + R(220, y + 2, 260 * n / of, 12, 'bar', 6) + T(490, y + 12, `${n}/${of}`, 's b'); });
+  b += T(0, 136, 'COACH AND MEAL PARSER', 'cap') + T(0, 154, 'The meal parser has a labelled set scored for the stand-in and the local model (PR 8).', 'xs mu') + T(0, 170, 'The coach set on Azure needs a cost estimate and your approval first.', 'xs mu');
+  return fig(svg(600, 178, 'Offline evaluation scores for the Today card engine', b), 'Hand-labelled sets with the expected outcome. The three tone misses are indirect pressure that keyword rules cannot see.', 480);
+}
+function infraFig() {
+  let b = R(0, 0, 150, 250, 'box', 12) + T(12, 20, 'GitHub', 's b') + R(10, 32, 130, 46, 'box2', 9) + T(20, 51, 'Pull request', 's b') + T(20, 66, 'what-if only', 'xs mu') + R(10, 96, 130, 46, 'sel', 9) + T(20, 115, 'Merge to main', 's b') + T(20, 130, 'deploy', 'xs mu');
+  b += T(12, 170, 'Signs in with OIDC.', 'xs mu') + T(12, 184, 'No Azure secret', 'xs mu') + T(12, 198, 'is stored.', 'xs mu');
+  b += A(140, 55, 196, 55, 'off') + T(168, 48, 'read', 'xs mu', 'middle') + A(140, 119, 196, 119, 'acc') + T(168, 112, 'change', 'xs mu', 'middle');
+  b += R(198, 0, 402, 250, 'box', 12) + T(210, 20, 'rg-bloom · Poland Central', 's b');
+  b += R(210, 34, 130, 54, 'sel', 9) + T(220, 53, 'Managed identity', 's b') + T(220, 68, 'the app has no keys', 'xs mu') + T(220, 81, 'id-bloom-api', 'xs mono mu');
+  b += R(210, 116, 130, 50, 'box2', 9) + T(220, 135, 'Container Apps', 's b') + T(220, 150, 'environment', 'xs mu') + A(275, 116, 275, 92) + T(282, 108, 'runs as', 'xs mu');
+  const svc = [['Container Registry', 'AcrPull', 'box2'], ['Azure OpenAI', 'OpenAI User', 'okb'], ['PostgreSQL 17', 'database user', 'box2']];
+  svc.forEach(([name, role, cls], i) => { const y = 30 + i * 56; b += R(430, y, 160, 44, cls, 9) + T(440, y + 19, name, 's b') + T(440, y + 34, role, 'xs mono mu') + A(340, 60, 426, y + 22, 'acc'); });
+  b += R(210, 190, 180, 44, 'box2', 9) + T(220, 209, 'Log Analytics', 's b') + T(220, 224, '30 days', 'xs mu') + R(410, 198, 180, 36, 'stopb', 9) + T(420, 220, 'Budget: 25 a month', 's b');
+  return fig(svg(600, 252, 'GitHub Actions deploys one resource group: managed identity, Container Apps environment, registry, Azure OpenAI, Postgres, logs and a budget', b),
+    'PR 2. The plan already ran: 15 resources to create. It is applied when the PR is merged, never from a laptop.', 480);
+}
+function ciFig() {
+  let b = T(0, 12, 'ON EVERY PULL REQUEST', 'cap');
+  ['ruff check', 'ruff format', 'mypy (strict)', 'pytest on Postgres 17', 'docker build'].forEach((s, i) => { b += R(i * 121, 22, 115, 30, 'box', 8) + T(i * 121 + 57, 41, s, 'xs b', 'middle'); });
+  b += T(0, 80, 'WHEN infra/ CHANGES', 'cap') + R(0, 90, 115, 30, 'box', 8) + T(57, 109, 'bicep lint + build', 'xs b', 'middle') + R(121, 90, 115, 30, 'sel', 8) + T(178, 109, 'what-if (the plan)', 'xs b', 'middle');
+  b += A(236, 105, 290, 105, 'acc') + T(263, 98, 'merge', 'xs mu', 'middle') + R(292, 90, 150, 30, 'okb', 8) + T(367, 109, 'deploy from main', 'xs b okt', 'middle');
+  return fig(svg(600, 128, 'CI runs lint, types, tests and a container build on every pull request; infrastructure changes also get a what-if', b), 'All ten open pull requests are green. You merge; nobody else can.', 480);
+}
+
+/* ============ 2. Code map ============ */
+const HEADS = [
+  { c: 1, r: 1, t: 'Screens · browser' }, { c: 2, r: 1, t: 'API · FastAPI' }, { c: 3, r: 1, t: 'Main functions' },
+  { c: 4, r: 1, t: 'Steps' }, { c: 5, r: 1, t: 'Data and services' }, { c: 1, r: 12, t: 'Around the code', lower: true },
+];
+const RUN = k => DATA.coach.find(r => r.key === k);
+const NODES = [
+  { id: 'app', c: 1, r: '2 / span 2', nm: 'app.js', role: 'The four screens, routing, the tour', layer: 'Screen', file: 'web/app.js', what: 'Your UI. It hands questions to coach.js and asks proactive.js for Today’s card.', fig: appFig, code: [{ label: 'syncToday()', key: 'app_sync', lang: 'javascript' }] },
+  { id: 'coach_js', c: 1, r: '4 / span 2', nm: 'coach.js', role: 'Ask: draws the answer and its trace', layer: 'Screen', file: 'web/coach.js', what: 'Sends the question and draws the answer, its quoted sources and “How Bloom decided”.', fig: () => fig(tripSvg('ask'), null, 560), code: [{ label: 'ask() · showTrace()', key: 'js_ask', lang: 'javascript' }] },
+  { id: 'proactive_js', c: 1, r: '6 / span 2', nm: 'proactive.js', role: 'Today card and “Why this idea?”', layer: 'Screen', file: 'web/proactive.js', what: 'Asks what Today should show, then fills the card or explains why Bloom is quiet.', fig: () => fig(tripSvg('today'), null, 560), code: [{ label: 'todayRequest() · fetchToday()', key: 'js_today', lang: 'javascript' }] },
+  { id: 'api_js', c: 1, r: '8 / span 2', nm: 'api.js', role: 'Sign-in and calls to the API', layer: 'Screen', file: 'web/api.js', what: 'Gets a token, keeps it in memory, and sends it with every call.', fig: signinFig, code: [{ label: 'probe() · post()', key: 'js_api', lang: 'javascript' }] },
+  { id: 'main', c: 2, r: '3 / span 3', nm: 'routes', role: 'Receive JSON, call one main function', layer: 'API', file: 'api/src/bloom/coach_api.py · proactive/routes.py', what: 'Each route checks the input and the user, calls one main function, saves the trace and returns JSON.', fig: routesFig, code: [{ label: '/coach/ask', key: 'route_ask' }, { label: '/proactive/today', key: 'route_today' }] },
+  { id: 'auth', c: 2, r: '7 / span 2', nm: 'auth.py', role: 'Who is asking? (bearer token)', layer: 'API', file: 'api/src/bloom/auth.py · dev_routes.py', what: 'Checks the token on every call and finds or creates the user. No token, nothing runs.', fig: signinFig, code: [{ label: 'current_user()', key: 'auth' }, { label: 'local sign-in', key: 'dev_routes' }] },
+  { id: 'ask', c: 3, r: '2 / span 5', nm: 'coach.ask()', kind: 'main', role: 'The coach: guard, 3 model calls, 2 checkpoints', layer: 'Main function', file: 'api/src/bloom/coach.py', walk: { section: 'coach', step: 1, example: 0 }, what: 'Runs the steps in a fixed order and returns them as a list: that list is the decision trace.', fig: () => fig(pipeVertSvg(RUN('iron')), 'The iron question through every step.', 420), code: [{ label: 'ask()', key: 'ask' }] },
+  { id: 'run_today', c: 3, r: '7 / span 4', nm: 'run_today()', kind: 'main', role: 'Today cards: each trigger → evaluate_trigger()', layer: 'Main function', file: 'api/src/bloom/proactive/engine.py', walk: { section: 'today', step: 1, scenario: 0 }, what: 'Runs evaluate_trigger() once per trigger. No model. Cards made earlier count towards two a day.', fig: () => fig(lanesSvg(SUNDAY, 'weekly_food_ideas', 0), 'Sunday 19:20: one card.', 540), code: [{ label: 'run_today()', key: 'run_today' }, { label: 'evaluate_trigger()', key: 'evaluate_trigger' }] },
+  { id: 'guard', c: 4, r: '2', nm: 'guard.py', badge: 'step 1', role: 'match_rule(): red flags, no model', layer: 'Coach step', file: 'api/src/bloom/guard.py', walk: { section: 'coach', step: 1, example: 2 }, what: 'Safety rules that run first. A match returns a fixed reply and the model is never asked.', fig: () => guardFig(RUN('chest')), code: [{ label: 'match_rule() + a rule', key: 'guard' }] },
+  { id: 'model', c: 4, r: '3', nm: 'llm.py · prompts.py', badge: 'steps 2, 4, 5', role: 'The three model calls', layer: 'Coach step', file: 'api/src/bloom/llm.py · prompts.py · coach.py', walk: { section: 'coach', step: 2, example: 0 }, what: 'Plan, select and answer. Each reply must fit a schema, and each call is priced.', fig: modelFig, code: [{ label: 'call_model()', key: 'call_model' }, { label: 'the prompts', key: 'prompts' }, { label: 'make_client() · cost', key: 'llm' }] },
+  { id: 'search', c: 4, r: '4', nm: 'search.py', badge: 'step 3', role: 'hybrid_search(): meaning + words', layer: 'Coach step', file: 'api/src/bloom/search.py', walk: { section: 'coach', step: 3, example: 0 }, what: 'Vector search and full-text search in Postgres, merged into one ranking.', fig: () => searchFig(RUN('iron')), code: [{ label: 'hybrid_search()', key: 'search' }, { label: 'the two rankings', key: 'rankings' }] },
+  { id: 'checks', c: 4, r: '5', nm: 'checkpoints', badge: 'A and B', role: 'check_claims(): quotes and numbers', layer: 'Coach step', file: 'api/src/bloom/coach.py', walk: { section: 'coach', step: 7, example: 1 }, what: 'Code that the model cannot skip: evidence before answering, quotes after.', fig: () => quotesFig(RUN('retry')), code: [{ label: 'check_claims()', key: 'check_claims' }, { label: 'verdicts_for()', key: 'verdicts_for' }] },
+  { id: 'traces', c: 4, r: '6', nm: 'traces.py', badge: 'after', role: 'save_trace(): keep every step', layer: 'Coach step', file: 'api/src/bloom/traces.py', walk: { section: 'coach', step: 8, example: 0 }, what: 'Stores each step with its model, tokens, cost and time, tied to the user and the release.', fig: () => replyFig(RUN('iron')), code: [{ label: 'save_trace()', key: 'save_trace' }, { label: 'finish()', key: 'finish' }] },
+  { id: 'triggers', c: 4, r: '7', nm: 'triggers.py', badge: 'step 1', role: 'The trigger table: when?', layer: 'Today step', file: 'proactive/triggers.py', walk: { section: 'today', step: 1, scenario: 0 }, what: 'Three triggers, each a small rule: Sundays, first week of a season, low-energy check-in.', fig: () => triggerFig(resultOf(SUNDAY, 'weekly_food_ideas'), SUNDAY), code: [{ label: 'weekly_food_ideas()', key: 'weekly_food_ideas' }] },
+  { id: 'gate', c: 4, r: '8', nm: 'gate.py', badge: 'step 2', role: 'gentleness_gate(): 7 rules', layer: 'Today step', file: 'proactive/gate.py', walk: { section: 'today', step: 2, scenario: 1 }, what: 'Seven rules that can always say no. Here: 07:45 is inside quiet hours.', fig: () => gateFig(resultOf(MORNING, 'weekly_food_ideas'), MORNING), code: [{ label: 'gentleness_gate()', key: 'gentleness_gate' }] },
+  { id: 'cards', c: 4, r: '9', nm: 'cards.py', badge: 'steps 4–5', role: 'Pick meals, fill the card', layer: 'Today step', file: 'proactive/cards.py', walk: { section: 'today', step: 4, scenario: 0 }, what: 'Keeps or sets aside every meal with a reason, then fills a reviewed template.', fig: () => candidatesFig(resultOf(SUNDAY, 'weekly_food_ideas')), code: [{ label: 'food_candidates()', key: 'food_candidates' }, { label: 'food_card()', key: 'food_card' }] },
+  { id: 'tone', c: 4, r: '10', nm: 'tone.py', badge: 'step 6', role: 'tone_guard(): calm words only', layer: 'Today step', file: 'proactive/tone.py', walk: { section: 'today', step: 6, scenario: 0 }, what: 'Checks every card’s wording; a failing card is swapped for a plain one.', fig: () => toneFig(resultOf(SUNDAY, 'weekly_food_ideas')), code: [{ label: 'tone_guard()', key: 'tone_guard' }] },
+  { id: 'openai', c: 5, r: '2 / span 2', nm: 'the model', kind: 'data', role: 'Azure OpenAI, or Ollama locally', layer: 'Service', file: 'infra/modules/openai.bicep · api/src/bloom/llm.py', what: 'GPT-4.1 mini for the three calls, plus an embedding model for search.', fig: modelFig, code: [{ label: 'make_client()', key: 'llm' }, { label: 'openai.bicep', key: 'bicep_openai', lang: 'plaintext' }] },
+  { id: 'db', c: 5, r: '4 / span 3', nm: 'Postgres', kind: 'data', role: 'Passages, vectors, traces, users, logs', layer: 'Data', file: 'api/src/bloom/migrations/', what: 'One database for everything, with pgvector for meaning search.', fig: dbFig, code: [{ label: 'chunk table', key: 'schema', lang: 'sql' }] },
+  { id: 'sources', c: 5, r: '7 / span 2', nm: 'sources.yaml', kind: 'data', role: `${DATA.sources.length} guideline sources, tiered`, layer: 'Data', file: 'api/src/bloom/sources.yaml', what: 'The reviewed documents the coach may quote, each with a tier and who it is written for.', fig: sourcesFig, code: [{ label: 'sources.yaml', key: 'sources_yaml', lang: 'yaml' }] },
+  { id: 'meals', c: 5, r: '9 / span 2', nm: 'meal_ideas.json', kind: 'data', role: `${DATA.meals.count} meal ideas from your recipes`, layer: 'Data', file: 'proactive/data/meal_ideas.json', what: 'Your 24 recipes. The food catalog from PR 4 should replace it.', fig: mealsFig, code: [{ label: 'one region-season set', key: 'meal', lang: 'json' }] },
+  { id: 'tests', c: 2, r: '12', nm: 'tests/', role: '246 automatic tests', layer: 'Around the code', file: 'api/tests/', what: 'Go through HTTP against a real database, and break things on purpose.', fig: testsFig, code: [{ label: 'two real tests', key: 'tests' }] },
+  { id: 'evals', c: 3, r: '12', nm: 'evals/', role: 'Offline evaluation', layer: 'Around the code', file: 'api/evals/ · proactive/evaluate.py', what: 'Hand-labelled sets; the scripts print these scores.', fig: evalsFig, code: [{ label: 'the trigger rule tested', key: 'trig_seasonal_switch' }] },
+  { id: 'ci', c: 4, r: '12', nm: 'CI', role: 'Checks on every pull request', layer: 'Around the code', file: '.github/workflows/ci.yml', what: 'Lint, types, tests on Postgres and a container build, on every pull request.', fig: ciFig, code: [{ label: 'ci.yml', key: 'ci', lang: 'yaml' }] },
+  { id: 'infra', c: 5, r: '12', nm: 'infra/', role: 'Azure as Bicep (PR 2)', layer: 'Around the code', file: 'infra/main.bicep · .github/workflows/infra.yml', what: 'The whole Azure environment as code. Pull requests can only preview it; main deploys it.', fig: infraFig, code: [{ label: 'main.bicep', key: 'bicep', lang: 'plaintext' }, { label: 'infra.yml', key: 'infra_yml', lang: 'yaml' }] },
+];
+const EDGES = [
+  ['app', 'coach_js'], ['app', 'proactive_js'], ['coach_js', 'api_js'], ['proactive_js', 'api_js'], ['api_js', 'main'], ['main', 'auth'], ['main', 'ask'], ['main', 'run_today'],
+  ['ask', 'guard'], ['ask', 'model'], ['ask', 'search'], ['ask', 'checks'], ['main', 'traces'], ['model', 'openai'], ['search', 'db'], ['traces', 'db'], ['sources', 'db'],
+  ['run_today', 'triggers'], ['run_today', 'gate'], ['run_today', 'cards'], ['run_today', 'tone'], ['cards', 'meals'],
+  ['tests', 'ask', 'quiet'], ['tests', 'run_today', 'quiet'], ['evals', 'run_today', 'quiet'], ['infra', 'db', 'quiet'], ['infra', 'openai', 'quiet'], ['ci', 'tests', 'quiet'],
+];
+const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+const GROUPS = [[0, ['app', 'coach_js', 'proactive_js', 'api_js']], [1, ['main', 'auth']], [2, ['ask', 'run_today']],
+  [3, ['guard', 'model', 'search', 'checks', 'traces', 'triggers', 'gate', 'cards', 'tone']], [4, ['openai', 'db', 'sources', 'meals']], [5, ['tests', 'evals', 'ci', 'infra']]];
+let selected = 'ask';
+function renderMap() {
+  const grid = document.getElementById('map-grid');
+  grid.querySelectorAll('.colhead, .node').forEach(n => n.remove());
+  const near = new Set(EDGES.filter(e => e[0] === selected || (e[1] === selected && !e[2])).flatMap(e => [e[0], e[1]]));
+  // Each group's heading comes first, so the stacked phone layout reads in order.
+  for (const [h, ids] of GROUPS) {
+    const hd = HEADS[h];
+    grid.append(el('div', { class: 'colhead' + (hd.lower ? ' lower' : ''), style: `--c:${hd.c};--r:${hd.r}`, text: hd.t }));
+    for (const id of ids) {
+      const n = byId[id];
+      grid.append(el('button', { class: `node ${n.kind || ''} ${near.has(n.id) ? 'near' : ''}`, style: `--c:${n.c};--r:${n.r}`, 'data-id': n.id, 'aria-pressed': String(n.id === selected), onclick: () => { selected = n.id; renderMap(); } },
+        n.badge ? el('span', { class: 'badge', text: n.badge }) : null, el('span', { class: 'nm', text: n.nm }), el('span', { class: 'role', text: n.role })));
+    }
+  }
+  grid.classList.add('focus');
+  drawEdges();
+  renderNodeDetail();
+}
+function drawEdges() {
+  const grid = document.getElementById('map-grid'), edges = document.getElementById('map-edges'), box = grid.getBoundingClientRect();
+  if (!box.width) return;
+  const rect = id => { const r = grid.querySelector(`[data-id="${id}"]`).getBoundingClientRect(); return { l: r.left - box.left, r: r.right - box.left, t: r.top - box.top, b: r.bottom - box.top, cx: (r.left + r.right) / 2 - box.left, cy: (r.top + r.bottom) / 2 - box.top }; };
+  edges.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+  edges.replaceChildren(...EDGES.map(([from, to, quiet]) => {
+    const a = rect(from), b = rect(to); let d;
+    if (b.l >= a.r - 2) d = `M${a.r} ${a.cy} C${(a.r + b.l) / 2} ${a.cy} ${(a.r + b.l) / 2} ${b.cy} ${b.l} ${b.cy}`;
+    else if (a.l >= b.r - 2) d = `M${a.l} ${a.cy} C${(a.l + b.r) / 2} ${a.cy} ${(a.l + b.r) / 2} ${b.cy} ${b.r} ${b.cy}`;
+    else if (b.t >= a.b) d = `M${a.cx} ${a.b} C${a.cx} ${(a.b + b.t) / 2} ${b.cx} ${(a.b + b.t) / 2} ${b.cx} ${b.t}`;
+    else d = `M${a.cx} ${a.t} C${a.cx} ${(a.t + b.b) / 2} ${b.cx} ${(a.t + b.b) / 2} ${b.cx} ${b.b}`;
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', d);
+    const on = quiet ? from === selected : from === selected || to === selected;
+    p.setAttribute('class', `${quiet ? 'quiet' : ''} ${on ? 'on' : ''}`);
+    return p;
+  }));
+}
+function renderNodeDetail() {
+  const n = byId[selected];
+  const calledBy = EDGES.filter(e => e[1] === n.id).map(e => e[0]), calls = EDGES.filter(e => e[0] === n.id).map(e => e[1]);
+  const chip = id => el('button', { class: 'link-chip', onclick: () => { selected = id; renderMap(); }, text: byId[id].nm });
+  document.getElementById('node-detail').replaceChildren(
+    el('div', { class: 'sp-head' }, el('span', { class: 'eyebrow', text: n.layer }), el('h3', {}, el('code', { text: n.nm })), el('p', { class: 'what', text: n.what })),
+    el('div', { class: 'pair' },
+      el('div', { class: 'col' }, n.fig(),
+        calledBy.length ? el('div', { class: 'links' }, 'Called by', calledBy.map(chip)) : null,
+        calls.length ? el('div', { class: 'links' }, n.kind === 'data' ? 'Read by' : 'Calls / reads', calls.map(chip)) : null,
+        n.walk ? el('button', { class: 'go', onclick: () => goDeeper(n.walk), text: 'Step through it ↓' }) : null),
+      el('div', { class: 'col' }, codePanel(n.code.map(c => ({ ...c, file: c.file || n.file })), 560))));
+}
+let edgeFrame = 0;
+new ResizeObserver(() => { cancelAnimationFrame(edgeFrame); edgeFrame = requestAnimationFrame(drawEdges); }).observe(document.getElementById('map-grid'));
+if (document.fonts?.ready) document.fonts.ready.then(drawEdges);
+function goDeeper(walk) {
+  if (walk.section === 'coach') { coachIdx = walk.example; renderCoachExamples(); coach.select(walk.step); }
+  else { scenIdx = walk.scenario; trigId = pickTrigger(); renderScenarios(); today.select(walk.step); }
+  document.getElementById(walk.section).scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
+}
+
+/* ============ step walkthrough (shared by coach and Today) ============ */
+function makeWalk({ panelId, steps, spineKey, spineLabel, getRun, drawFig, codeFor, onRender }) {
+  const panel = document.getElementById(panelId);
+  let current = 1;
+  const states = () => { const run = getRun(), ran = run.steps.map(s => s.name); if (run.states) return run.states; return steps.map((s, i) => !ran.includes(s.name) ? 'skipped' : (i === ran.length - 1 && run.stoppedEarly ? 'stopped' : 'ran')); };
+  function select(n) { current = n; render(); }
+  function render() {
+    const run = getRun(), st = states(), s = steps[current - 1], data = run.steps.find(x => x.name === s.name), code = codeFor ? codeFor(s, run) : s;
+    onRender(st, current);
+    panel.replaceChildren(
+      el('div', { class: 'sp-head' }, el('span', { class: 'eyebrow', text: `Step ${current} of ${steps.length} · ${{ ran: 'ran', stopped: 'stopped here', skipped: 'didn’t run' }[st[current - 1]]}` }),
+        el('h3', {}, `${s.title} · `, el('code', { text: code.fn })), el('p', { class: 'what', text: s.what })),
+      el('div', { class: 'pair' },
+        el('div', { class: 'col' }, data ? drawFig(s.name, data.details, run) : el('p', { class: 'notrun', text: run.notRunText }),
+          el('div', { class: 'say' }, el('b', { text: 'Say it in the defense' }), s.say),
+          el('div', { class: 'nav' },
+            el('button', { disabled: current === 1 ? '' : null, onclick: () => select(current - 1), text: '← Previous step' }),
+            el('button', { disabled: current === steps.length ? '' : null, onclick: () => select(current + 1), text: 'Next step →' }))),
+        el('div', { class: 'col' }, spineCard(spineKey, spineLabel, s.block ?? current, n => select(steps.findIndex((x, i) => (x.block ?? i + 1) === n) + 1)), codePanel(code.codes || [{ label: code.fn, file: code.file, key: code.code }], 460))));
+  }
+  return { render, select };
+}
+
+/* ============ 3. Coach ============ */
+const P = 'api/src/bloom/';
+const COACH_STEPS = [
+  { name: 'guard', title: 'Guard', kind: 'code', block: 1, fn: 'match_rule()', codes: [{ label: 'match_rule() + a rule', key: 'guard', file: P + 'guard.py' }],
+    what: 'Safety rules, checked before anything else. No model.', say: 'A red flag never reaches the model: rules run first, like the input guard in Lab 03.' },
+  { name: 'plan', title: 'Plan', kind: 'model', block: 2, fn: 'call_model(… Plan)', codes: [{ label: 'call_model()', key: 'call_model', file: P + 'coach.py' }, { label: 'the prompts', key: 'prompts', file: P + 'prompts.py' }],
+    what: 'First model call: restate the question and write search questions. It may not answer.', say: 'Structured output: the reply must fit a schema, so the code never parses free text.' },
+  { name: 'search', title: 'Search', kind: 'code', block: 3, fn: 'hybrid_search()', codes: [{ label: 'hybrid_search()', key: 'search', file: P + 'search.py' }, { label: 'the two rankings', key: 'rankings', file: P + 'search.py' }],
+    what: 'Finds passages by meaning and by words, in Postgres, and merges the two rankings.', say: 'Hybrid retrieval as in Lab 04: vectors catch paraphrases, words catch exact terms; rank fusion merges them.' },
+  { name: 'select', title: 'Select', kind: 'model', block: 4, fn: 'call_model(… Selection)', codes: [{ label: 'verdicts_for()', key: 'verdicts_for', file: P + 'coach.py' }, { label: 'the prompts', key: 'prompts', file: P + 'prompts.py' }],
+    what: 'Second model call: one verdict per passage, with a reason for every rejection.', say: 'The selection is visible and has reason codes, and a conflicting weaker source is kept, not hidden.' },
+  { name: 'evidence', title: 'Checkpoint A', kind: 'check', block: 5, fn: 'checkpoint A', codes: [{ label: 'what a stop returns', key: 'finish', file: P + 'coach.py' }],
+    what: 'Code, not model: is there at least one used passage from a built-in source?', say: 'If the sources do not answer it, Bloom says so. It would rather not answer than guess.' },
+  { name: 'answer', title: 'Answer', kind: 'model', block: 6, fn: 'call_model(… Draft)', codes: [{ label: 'call_model()', key: 'call_model', file: P + 'coach.py' }, { label: 'the prompts', key: 'prompts', file: P + 'prompts.py' }],
+    what: 'Third model call: short claims, each naming one passage and copying a quote from it.', say: 'The model must show its evidence for every sentence, in a form code can check.' },
+  { name: 'quotes', title: 'Checkpoint B', kind: 'check', block: 6, fn: 'check_claims()', codes: [{ label: 'check_claims()', key: 'check_claims', file: P + 'coach.py' }],
+    what: 'Code, not model: every quote must be in its passage word for word, and every number in its quote.', say: 'This is the hallucination guard: one retry, then unsupported claims are dropped.' },
+  { name: 'reply', title: 'Reply', kind: 'code', block: 8, fn: 'finish() · save_trace()', codes: [{ label: 'finish()', key: 'finish', file: P + 'coach.py' }, { label: 'save_trace()', key: 'save_trace', file: P + 'traces.py' }, { label: 'cost_eur()', key: 'llm', file: P + 'llm.py' }],
+    what: 'Output guard, the final text, and the whole run saved as a trace.', say: 'Every answer can be explained later: which steps ran, which model, what it cost.' },
+];
+let coachIdx = 0;
+function coachStates(run) {
+  const ran = walkSteps(run).map(s => s.name), stopAt = run.outcome === 'answered' ? null : ran.at(-2);
+  return COACH_STEPS.map(s => !ran.includes(s.name) ? 'skipped' : s.name === stopAt ? 'stopped' : 'ran');
+}
+function coachLabels(run) {
+  return COACH_STEPS.map(s => {
+    const p = part(run, s.name), d = p?.details;
+    if (!p) return ['didn’t run', ''];
+    if (s.name === 'guard') return d.rule ? [`MATCH: ${RULE_NAMES[d.rule] || d.rule}`, 'fixed reply'] : [`${DATA.guard_rules.length} rule groups`, 'no match'];
+    if (s.name === 'plan') return [`${d.sub_questions.length} search question${d.sub_questions.length > 1 ? 's' : ''}`, 'model call 1'];
+    if (s.name === 'search') return [`${d.candidates.length} passages`, 'meaning + words'];
+    if (s.name === 'select') { const v = d.verdicts, n = k => v.filter(x => x.decision === k).length; return [`${n('use')} used · ${n('secondary')} kept`, `${n('reject')} rejected`]; }
+    if (s.name === 'evidence') return d.passed ? [`${d.support.length} built-in`, 'passed'] : ['no evidence', 'stops here'];
+    if (s.name === 'answer') return [`${d.claims.length} claims`, p.all.length > 1 ? 'attempt 2' : 'model call 3'];
+    if (s.name === 'quotes') return [d.passed ? 'all quotes match' : `${d.failures.length} failed`, p.all.length > 1 ? 'after 1 retry' : 'passed'];
+    return [run.outcome.replaceAll('_', ' '), `€${run.steps.reduce((n, x) => n + (x.usage?.cost_eur || 0), 0).toFixed(4)}`];
+  });
+}
+const KIND = { model: ['model', 'okb'], check: ['check', 'tintb'], code: ['code', 'box'] };
+function pipeSvg(run, st, current) {
+  const X = i => 108 + i * 134, W = 116, y = 46, h = 58, labels = coachLabels(run), stop = st.indexOf('stopped');
+  let b = R(0, y + 6, 92, 46, 'box', 23) + T(46, y + 33, 'question', 's b', 'middle') + A(92, y + 29, X(0) - 4, y + 29, 'ok');
+  COACH_STEPS.forEach((s, i) => {
+    const x = X(i), state = st[i], [kind, cls] = KIND[s.kind];
+    if (i) b += A(X(i - 1) + W, y + 29, x - 4, y + 29, state === 'skipped' || st[i - 1] === 'skipped' || (stop >= 0 && i > stop) ? 'off' : 'ok');
+    b += `<g data-go="step:${i + 1}" tabindex="0" role="button" aria-label="Step ${i + 1}: ${s.title}">` + (i + 1 === current ? R(x - 5, y - 5, W + 10, h + 10, 'selring', 14) : '') +
+      R(x, y, W, h, state === 'stopped' ? 'stopb' : state === 'skipped' ? 'offb' : cls, 10) + T(x + 10, y + 17, kind.toUpperCase(), `cap ${s.kind === 'model' && state !== 'skipped' ? 'okt' : ''}`) +
+      T(x + 10, y + 36, s.title, `s b ${state === 'skipped' ? 'offt' : ''}`) + (state === 'skipped' ? '' : mark(x + W - 14, y + 14, state === 'ran', 8)) + '</g>';
+    b += T(x + W / 2, 18, labels[i][0], `xs b ${state === 'stopped' ? 'stopt' : state === 'skipped' ? 'offt' : ''}`, 'middle') + T(x + W / 2, 33, labels[i][1], 'xs mu', 'middle');
+  });
+  const ox = X(7) + W + 22;
+  b += A(X(7) + W, y + 29, ox - 4, y + 29, 'ok') + R(ox, y, 84, h, 'box', 10) + T(ox + 42, y + 25, 'JSON', 's b', 'middle') + T(ox + 42, y + 41, 'to the app', 'xs mu', 'middle');
+  if (stop >= 0) {
+    const sx = X(stop) + W / 2, rx = X(7) + W / 2;
+    b += `<path d="M${sx} ${y + h} V${y + h + 28} H${rx} V${y + h + 8}" class="ln stop"/>` + head(rx, y + h + 4, -Math.PI / 2, 'stop') + T((sx + rx) / 2, y + h + 22, 'stops early and goes straight to the reply', 'xs b stopt', 'middle');
+  }
+  return svg(1290, y + h + 38, `The question goes through eight steps: ${COACH_STEPS.map((s, i) => `${s.title} ${st[i]}`).join(', ')}`, b);
+}
+// A narrow, top-to-bottom version of the pipeline for the map's detail panel.
+function pipeVertSvg(run) {
+  const st = coachStates(run), labels = coachLabels(run);
+  let b = '';
+  COACH_STEPS.forEach((s, i) => {
+    const y = i * 44, state = st[i];
+    if (i) b += A(90, y - 10, 90, y - 2, state === 'skipped' ? 'off' : 'ok');
+    b += R(0, y, 180, 34, state === 'stopped' ? 'stopb' : state === 'skipped' ? 'offb' : KIND[s.kind][1], 9) + T(12, y + 21, `${i + 1} · ${s.title}`, 's b') + T(150, y + 21, KIND[s.kind][0], 'xs mu', 'end') +
+      (state === 'skipped' ? '' : mark(166, y + 17, state === 'ran', 7)) + L(180, y + 17, 206, y + 17, 'soft') + T(214, y + 14, labels[i][0], 'xs b') + T(214, y + 27, labels[i][1], 'xs mu');
+  });
+  return svg(600, 8 * 44 - 8, 'The eight steps of ask() for the iron question, top to bottom', b);
+}
+const COACH_FIGS = { guard: guardFig, plan: planFig, search: searchFig, select: selectFig, evidence: evidenceFig, answer: answerFig, quotes: quotesFig, reply: replyFig };
+const coach = makeWalk({
+  panelId: 'coach-step', steps: COACH_STEPS, spineKey: 'ask', spineLabel: 'coach.ask()', drawFig: (name, d, run) => COACH_FIGS[name](run.run),
+  getRun: () => { const run = DATA.coach[coachIdx]; return { run, steps: walkSteps(run), states: coachStates(run), notRunText: `ask() stopped before this step. The student sees: “${run.answer.split('\n\n')[0]}”` }; },
+  onRender: (st, current) => {
+    const run = DATA.coach[coachIdx];
+    document.getElementById('coach-pipe').replaceChildren(fig(pipeSvg(run, st, current), 'Click a step. Green boxes call the model; purple boxes are checks in code that the model cannot skip.', 900));
+  },
+});
+wireGo(document.getElementById('coach-pipe'), v => coach.select(Number(v.split(':')[1])));
+function renderCoachExamples() {
+  document.getElementById('coach-question').textContent = `“${DATA.coach[coachIdx].question}”`;
+  document.getElementById('coach-examples').replaceChildren(...DATA.coach.map((ex, i) => el('button', { class: 'chip', 'aria-pressed': String(i === coachIdx), title: ex.question, onclick: () => { coachIdx = i; renderCoachExamples(); coach.select(1); } },
+    ex.label, el('small', { text: ex.outcome.replaceAll('_', ' ') }))));
+}
+
+/* ============ 4. Today ============ */
+const TODAY_STEPS = [
+  { name: 'trigger', title: 'Why now', what: 'Each trigger has a small rule: does it fire right now?', say: 'Rules, not a model, decide when Bloom reaches out. Testable, explainable, and they can’t nag.' },
+  { name: 'gate', title: 'Gentleness gate', code: 'gentleness_gate', fn: 'gentleness_gate()', file: 'proactive/gate.py', what: 'Seven rules, any of which can say no.', say: 'The gate can always say no, and a held-back card still explains itself.' },
+  { name: 'context', title: 'What Bloom looked at', code: 'make_context', fn: 'make_context()', file: 'proactive/triggers.py', what: 'Records only what the card is based on.', say: 'Only what the card needs is used: data minimisation.' },
+  { name: 'candidates', title: 'Why these ideas', what: 'Keeps or sets aside every idea with a reason.', say: 'Candidates are chosen in code, so “why this idea” always has an exact answer.' },
+  { name: 'write', title: 'Wording', what: 'Fills a reviewed template with the kept ideas.', say: 'Templates for now. A model can write here later, behind the same tone guard.' },
+  { name: 'tone', title: 'Tone check', code: 'tone_guard', fn: 'tone_guard()', file: 'proactive/tone.py', what: 'Checks the wording is calm; a failing card is swapped for a plain one.', say: 'The 80/20 philosophy as a test that runs on every card.' },
+];
+const TRULE = { weekly_food_ideas: 'Sundays', seasonal_switch: 'first week of a season', low_energy_swap: 'low-energy check-in' };
+const TNAMES = ['why now', 'gate', 'context', 'ideas', 'wording', 'tone'];
+function lanesSvg(p, selTrig, selStep) {
+  const res = p.response.results, X = j => 200 + j * 68;
+  let bg = selStep ? R(X(selStep - 1) - 30, 40, 60, res.length * 58 + 12, 'tint', 10) : '', b = '';
+  TNAMES.forEach((n, j) => { b += T(X(j), 16, `step ${j + 1}`, 'xs mu', 'middle') + T(X(j), 31, n, 'xs b', 'middle'); });
+  res.forEach((r, i) => {
+    const y = 72 + i * 58, reached = r.steps.length, cls = r.outcome === 'card' ? 'ok' : r.outcome === 'blocked' ? 'stop' : '';
+    b += `<g data-go="lane:${r.trigger_id}" tabindex="0" role="button" aria-label="Follow ${r.trigger_id}">` + R(0, y - 22, 172, 44, r.trigger_id === selTrig ? 'sel' : 'box', 10) + T(12, y - 4, r.trigger_id, 'mono s b') + T(12, y + 12, TRULE[r.trigger_id] || '', 'xs mu') + '</g>';
+    b += L(172, y, X(reached - 1), y, cls) + (reached < 6 ? L(X(reached - 1), y, X(5), y, 'off') : '');
+    for (let j = 0; j < 6; j++) {
+      const st = j < reached - 1 ? true : j === reached - 1 ? (r.outcome === 'card' ? true : r.outcome === 'blocked' ? false : null) : undefined;
+      b += `<g data-go="dot:${r.trigger_id}:${j + 1}" tabindex="0" role="button" aria-label="${r.trigger_id}, step ${j + 1}">` + C(X(j), y, 16, 'hit') + (st === undefined ? C(X(j), y, 4, 'offdot') : mark(X(j), y, st, 10)) + '</g>';
+    }
+    const failed = r.outcome === 'blocked' ? tstep(r, 'gate').checkpoint.rules.find(x => !x.passed).id.split('.')[0] : null;
+    const [pill, pcls, tcls] = r.outcome === 'card' ? ['card ✓', 'okb', 'okt'] : failed ? [`held: ${(GNAMES[failed] || [failed]).join(' ')}`, 'stopb', 'stopt'] : ['not due', 'box2', 'mu'];
+    const pw = tw(pill, 11) + 18;
+    if (r.outcome === 'card') b += A(X(5) + 11, y, X(5) + 36, y, 'ok');
+    b += R(X(5) + 40, y - 12, pw, 24, pcls, 12) + T(X(5) + 40 + pw / 2, y + 4, pill, `s b ${tcls}`, 'middle');
+  });
+  const yb = 72 + res.length * 58 + 4, made = p.response.cards.length;
+  b += T(0, yb + 12, `CARDS ON TODAY: ${made} (MAX 2 A DAY)`, 'cap') + [0, 1].map(k => R(196 + k * 22, yb + 1, 16, 16, k < made ? 'accb' : 'box2', 4)).join('');
+  return svg(700, yb + 22, `run_today() checks ${res.length} triggers: ${res.map(r => `${r.trigger_id} ${r.outcome}`).join(', ')}`, bg + b);
+}
+let scenIdx = 0, trigId = null;
+const scen = () => DATA.proactive[scenIdx];
+function pickTrigger() {
+  const res = scen().response.results;
+  return (res.find(r => r.outcome === 'card') || res.find(r => r.outcome === 'blocked') || res.find(r => r.trigger_id === 'weekly_food_ideas')).trigger_id;
+}
+function todayFig(name, d, run) {
+  const r = run.result, p = scen();
+  return { trigger: () => triggerFig(r, p), gate: () => gateFig(r, p), context: () => contextFig(r), candidates: () => candidatesFig(r), write: () => writeFig(r), tone: () => toneFig(r) }[name]();
+}
+const today = makeWalk({
+  panelId: 'today-step', steps: TODAY_STEPS, spineKey: 'evaluate_trigger', spineLabel: 'evaluate_trigger()', drawFig: todayFig,
+  getRun: () => {
+    const r = scen().response.results.find(x => x.trigger_id === trigId);
+    const why = { not_due: 'The rule didn’t fire, so evaluate_trigger() returned “not_due” after step 1.', blocked: 'The gentleness gate said no, so evaluate_trigger() returned “blocked” after step 2.', no_candidates: 'No idea fitted, so there is no card.' }[r.outcome];
+    return { result: r, steps: r.steps, stoppedEarly: r.outcome !== 'card', notRunText: why || 'Didn’t run.' };
+  },
+  codeFor: (s, run) => {
+    const id = run.result.trigger_id, swap = id === 'low_energy_swap';
+    if (s.name === 'trigger') return { fn: `${id}()`, file: 'proactive/triggers.py', code: `trig_${id}` };
+    if (s.name === 'candidates') return swap ? { fn: 'swap_card()', file: 'proactive/cards.py', code: 'swap_card' } : { fn: 'food_candidates()', file: 'proactive/cards.py', code: 'food_candidates' };
+    if (s.name === 'write') return swap ? { fn: 'swap_card()', file: 'proactive/cards.py', code: 'swap_card' } : { fn: 'food_card()', file: 'proactive/cards.py', code: 'food_card' };
+    return s;
+  },
+  onRender: (st, current) => {
+    document.getElementById('today-lanes').replaceChildren(fig(lanesSvg(scen(), trigId, current), 'Click a trigger to follow it, or a dot to jump to that step.', 540));
+  },
+});
+wireGo(document.getElementById('today-lanes'), v => {
+  const [kind, id, step] = v.split(':');
+  trigId = id; renderScenarios(); today.select(kind === 'dot' ? Number(step) : 1);
+});
+function renderScenarios() {
+  document.getElementById('today-scenarios').replaceChildren(...DATA.proactive.map((p, i) => el('button', { class: 'chip', 'aria-pressed': String(i === scenIdx), onclick: () => { scenIdx = i; trigId = pickTrigger(); renderScenarios(); today.select(1); } }, p.label)));
+}
+
+document.getElementById('today-code').replaceChildren(codePanel([{ label: 'run_today()', key: 'run_today', file: 'proactive/engine.py' }], 420));
+renderTrip();
+renderCoachExamples(); coach.render();
+trigId = pickTrigger(); renderScenarios(); today.render();
+renderMap();
+</script>
+
