@@ -1,7 +1,10 @@
 targetScope = 'resourceGroup'
 
-@description('Region for every resource. The subscription policy allows only a few EU regions.')
+@description('Region for every resource except Postgres. The subscription policy allows only a few EU regions.')
 param location string = resourceGroup().location
+
+@description('Region for the Postgres server. It can differ from the rest: a server size that the listing shows as available can still be refused in one region when the server is created.')
+param postgresLocation string = location
 
 @description('Entra user who administers Postgres.')
 param postgresAdmin entraUser
@@ -76,7 +79,7 @@ module postgres 'modules/postgres.bicep' = {
   name: 'postgres'
   params: {
     name: 'psql-bloom-${suffix}'
-    location: location
+    location: postgresLocation
     tags: tags
     adminObjectId: postgresAdmin.objectId
     adminLogin: postgresAdmin.login
