@@ -1,8 +1,6 @@
 using 'main.bicep'
 
-// Poland Central refused Standard_B1ms with SkuNotAvailable on 16 Nov 2026; Italy North is also an
-// allowed EU region.
-param postgresLocation = 'italynorth'
+param postgresLocation = 'norwayeast'
 
 param postgresAdmin = {
   objectId: '39a4488b-6468-4fbd-95ab-e92c402994f6'

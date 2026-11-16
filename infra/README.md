@@ -1,7 +1,7 @@
 # Infrastructure
 
 Bicep for Bloom's single Azure environment, in resource group `rg-bloom` (Poland Central; the
-Postgres server is in Italy North, see `postgresLocation`).
+Postgres server is in Norway East, see `postgresLocation`).
 
 | File | Creates |
 |---|---|
@@ -50,3 +50,10 @@ It is safe to re-run.
 az bicep lint --file infra/main.bicep
 az bicep build-params --file infra/main.bicepparam --stdout > /dev/null
 ```
+
+## Postgres region
+
+This subscription cannot create a Postgres flexible server in Poland Central or Italy North: the
+create fails with `SkuNotAvailable`, whatever the size or version, although the capabilities
+listing says it is allowed. Switzerland North, UK South and Norway East accept `Standard_B1ms`
+(tried on 16 Nov 2026). The server is in Norway East, inside the EEA.
