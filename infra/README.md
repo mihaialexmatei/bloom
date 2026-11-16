@@ -1,6 +1,7 @@
 # Infrastructure
 
-Bicep for Bloom's single Azure environment, in resource group `rg-bloom` (Poland Central).
+Bicep for Bloom's single Azure environment, in resource group `rg-bloom` (Poland Central; the
+Postgres server is in Italy North, see `postgresLocation`).
 
 | File | Creates |
 |---|---|
@@ -10,7 +11,7 @@ Bicep for Bloom's single Azure environment, in resource group `rg-bloom` (Poland
 | `modules/openai.bicep` | Azure OpenAI with key auth off, the model deployments (EU Data Zone); OpenAI User for the API identity |
 | `modules/postgres.bicep` | PostgreSQL 17 Flexible Server B1ms, Entra sign-in only, pgvector allowed, database `bloom`, no firewall openings yet |
 | `modules/environment.bicep` | Container Apps environment (consumption) that sends logs to the workspace |
-| `main.bicepparam` | The values: Postgres admin, models, budget |
+| `main.bicepparam` | The values: Postgres region and admin, models, budget |
 
 The Container App itself arrives with the release pipeline, which builds the image first. That
 change also opens the Postgres firewall to the app's outbound addresses only.
