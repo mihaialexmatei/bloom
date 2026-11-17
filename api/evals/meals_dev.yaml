@@ -1,0 +1,27 @@
+# Meal dev set: try prompt changes here, never on meals_v1.yaml, so the test set stays an honest
+# score. Same format as meals_v1.yaml. Cases may be added or changed freely.
+version: 1
+cases:
+  # --- bread in its many forms ---
+  - {text: "peanut butter on toast", lang: en, foods: [white_bread|wholemeal_bread, peanut_butter]}
+  - {text: "a cheese toastie", lang: en, foods: [white_bread|wholemeal_bread, gouda_cheese]}
+  - text: "a chicken sandwich with lettuce"
+    lang: en
+    foods: [white_bread|wholemeal_bread, chicken_breast, iceberg_lettuce|lambs_lettuce]
+  - {text: "a ham baguette", lang: en, foods: [white_bread, cooked_ham]}
+  - text: "rye bread with smoked mackerel"
+    lang: en
+    foods: [rye_bread, smoked_mackerel]
+  - text: "twee sneetjes bruin brood met ham"
+    lang: nl
+    foods: [wholemeal_bread, cooked_ham]
+    said: [wholemeal_bread]
+  - {text: "een pistolet met kaas", lang: nl, foods: [white_bread, gouda_cheese]}
+  - {text: "een tosti", lang: nl, foods: [white_bread|wholemeal_bread, cooked_ham, gouda_cheese]}
+  - {text: "een broodje kip", lang: nl, foods: [white_bread|wholemeal_bread, chicken_breast]}
+  - {text: "drie boterhammen met smeerkaas", lang: nl, foods: [white_bread|wholemeal_bread, cheese_spread], said: [white_bread|wholemeal_bread]}
+  # --- not bread: a bread fix must not break these ---
+  - {text: "a bowl of muesli with kefir", lang: en, foods: [muesli, kefir]}
+  - {text: "rice cakes with cottage cheese", lang: en, foods: [rice_cakes, cottage_cheese]}
+  - {text: "a wrap with falafel", lang: en, foods: [wholemeal_wrap, falafel]}
+  - {text: "pannenkoeken", lang: nl, unknown: 1}

@@ -49,6 +49,8 @@ FOODS = [
     ("beetroot", "Beetroot", "Rode biet", "vegetables", "dark_green", 1, "Rode biet", DSM, 1, 12, 100, V, "", "fresh"),
     ("frozen_spinach", "Frozen spinach (chopped)", "Diepvriesspinazie", "vegetables", "dark_green", 1, "ALL", DS, 1, 1146, 150, V, "", "frozen"),
     ("frozen_peas_carrots", "Frozen peas and carrots", "Diepvries erwtjes en wortelen", "vegetables", "dark_green", 1, "ALL", DS, 1, 1139, 150, V, "", "frozen"),
+    # The match for a meal that only says "vegetables" or "groenten".
+    ("mixed_vegetables", "Mixed vegetables (stir-fry mix)", "Gemengde groenten (roerbakmix)", "vegetables", "dark_green", 1, "ALL", DS, 1, 5268, 150, V, "", "fresh"),
     ("canned_tomatoes", "Canned tomatoes", "Tomaten in blik", "vegetables", "dark_green", 3, "ALL", DS, 1, 2293, 200, V, "", "pantry"),
     # --- fruit ---
     ("apple", "Apple", "Appel", "fruit", "dark_green", 1, "Appel", DSM, 1, 875, 150, V, "", "fresh"),

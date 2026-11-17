@@ -1,6 +1,7 @@
 # food_catalog.csv: sources
 
-Version 2: 155 foods, updated 29 October 2026.
+Version 3: 156 foods, updated 8 November 2026 (added `mixed_vegetables`, NEVO 5268, for meals that
+only say "vegetables").
 
 The catalog the app uses is `api/src/bloom/data/food_catalog.csv`. It is validated by
 `api/src/bloom/food_catalog.py`, which runs with the API tests in CI, so a bad row fails the build.

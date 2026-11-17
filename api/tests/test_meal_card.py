@@ -67,6 +67,20 @@ def test_card_example() -> None:
     assert card.items[0].portion_g == 80
 
 
+def test_a_dish_split_into_ingredients_is_named_once() -> None:
+    words = "spaghetti bolognese"
+    meal = ParsedMeal(
+        foods=[
+            ParsedFood(words=words, catalog_id="pasta"),
+            ParsedFood(words=words, catalog_id="minced_beef"),
+            ParsedFood(words="a coke", catalog_id="soft_drink"),
+        ]
+    )
+    card = build_card(meal, CATALOG, "en")
+    assert card.title == "Spaghetti bolognese, a coke"
+    assert len(card.items) == 3
+
+
 def test_no_line_for_a_light_meal() -> None:
     meal = ParsedMeal(foods=[ParsedFood(words="rice cakes", catalog_id="rice_cakes")])
     assert build_card(meal, CATALOG, "en").line is None

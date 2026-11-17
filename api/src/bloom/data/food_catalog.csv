@@ -18,6 +18,7 @@ cucumber,Cucumber,Komkommer,vegetables,dark_green,1,6;7;8;9;10,discounter;superm
 beetroot,Beetroot,Rode biet,vegetables,dark_green,1,1;2;7;8;9;10;11;12,discounter;supermarket;market,1,38,1.7,6,0.1,2.9,0.4,10,2,100,vegetarian;vegan,,fresh,NEVO 2025 code 12
 frozen_spinach,Frozen spinach (chopped),Diepvriesspinazie,vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,20,2.3,1.1,0.3,2.1,1.5,125,15,150,vegetarian;vegan,,frozen,NEVO 2025 code 1146
 frozen_peas_carrots,Frozen peas and carrots,Diepvries erwtjes en wortelen,vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,58,3.8,7.1,0.4,5.2,1,29,10,150,vegetarian;vegan,,frozen,NEVO 2025 code 1139
+mixed_vegetables,Mixed vegetables (stir-fry mix),Gemengde groenten (roerbakmix),vegetables,dark_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,27,1.5,3.5,0.3,2.5,0.4,33,34,150,vegetarian;vegan,,fresh,NEVO 2025 code 5268
 canned_tomatoes,Canned tomatoes,Tomaten in blik,vegetables,dark_green,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,24,1.1,3.7,0.4,0.7,0.5,11,11,200,vegetarian;vegan,,pantry,NEVO 2025 code 2293
 apple,Apple,Appel,fruit,dark_green,1,8;9;10;11;12,discounter;supermarket;market,1,56,0.3,12,0.2,2,0.1,4,5,150,vegetarian;vegan,,fresh,NEVO 2025 code 875
 pear,Pear,Peer,fruit,dark_green,1,8;9;10;11;12,discounter;supermarket;market,1,55,0.2,11.7,0.3,2.2,0.2,6,3,150,vegetarian;vegan,,fresh,NEVO 2025 code 2748
