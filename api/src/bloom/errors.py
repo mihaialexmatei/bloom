@@ -8,3 +8,11 @@ class MigrationError(BloomError):
 
 class CatalogError(BloomError):
     pass
+
+
+class IngestError(BloomError):
+    pass
+
+
+class ModelError(BloomError):
+    pass

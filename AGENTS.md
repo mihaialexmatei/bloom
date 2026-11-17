@@ -15,6 +15,16 @@ coaching. ChatGPT / Claude over MCP is an add-on.
 - `api/`: the FastAPI service (Python 3.13, uv). SQL migrations live in `api/src/bloom/migrations/`,
   numbered, and are never edited once applied (the runner refuses a changed checksum).
 - `compose.yaml`: local Postgres 17 + pgvector and the API.
+- `api/src/bloom/sources.yaml`: the guideline documents in the knowledge base, with tier and
+  population tags. `uv run python -m bloom.ingest` (or `--only <id>`) fetches them, keeps raw
+  snapshots in the gitignored `api/snapshots/`, and embeds the chunks through Ollama
+  (`BLOOM_LLM_BASE_URL`, default `http://127.0.0.1:11434/v1`).
+- `POST /coach/ask` runs the answer pipeline in `api/src/bloom/coach.py` (guard, plan, search,
+  select, answer, checks) and stores a decision trace; `GET /coach/traces/{id}` returns it to its
+  owner only. Prompts and `POLICY_VERSION` live in `prompts.py`.
+- The local chat model is `qwen3:8b-ctx8k` (`BLOOM_CHAT_MODEL`). Ollama's OpenAI endpoint ignores
+  `num_ctx` and cuts prompts above 4096 tokens from the front, so create the alias once:
+  `curl http://127.0.0.1:11434/api/create -d '{"model":"qwen3:8b-ctx8k","from":"qwen3:8b","parameters":{"num_ctx":8192}}'`.
 - Food catalog: `api/src/bloom/data/food_catalog.csv` (≈ 150 generic foods, nutrients from NEVO),
   validated by `api/src/bloom/food_catalog.py` in the tests. Built by `data/food_catalog/`, whose
   README lists the sources.
