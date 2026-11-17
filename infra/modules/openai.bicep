@@ -10,6 +10,9 @@ param models {
 @description('Managed identity that calls the models.')
 param userIdentityName string
 
+@description('Entra users who may call the models from their own machine.')
+param developerIds string[] = []
+
 var openaiUserRoleId = '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd'
 
 resource userIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = {
@@ -61,5 +64,17 @@ resource openaiUser 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
     principalType: 'ServicePrincipal'
   }
 }
+
+resource openaiDeveloper 'Microsoft.Authorization/roleAssignments@2022-04-01' = [
+  for id in developerIds: {
+    name: guid(account.id, id, openaiUserRoleId)
+    scope: account
+    properties: {
+      roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', openaiUserRoleId)
+      principalId: id
+      principalType: 'User'
+    }
+  }
+]
 
 output endpoint string = account.properties.endpoint
