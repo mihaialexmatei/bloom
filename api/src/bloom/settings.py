@@ -18,7 +18,9 @@ class Settings(BaseSettings):
     auth_issuer: str | None = None
     auth_audience: str | None = None
     auth_jwks_url: str | None = None
-    # The /dev/meal and /dev/sport test pages: only on for local work.
+    # The folder with the web app (web/ in the repository). When set, it is served under /app/.
+    web_dir: Path | None = None
+    # The /dev/meal and /dev/sport test pages and the local sign-in: only on for local work.
     dev_routes: bool = False
     # "fake" reads meals without a model, for local work without Ollama; "model" uses chat_model.
     meal_parser: Literal["fake", "model"] = "fake"
