@@ -42,7 +42,9 @@ signed in to the Azure for Students subscription and `gh` signed in as the repos
 bash infra/bootstrap.sh
 ```
 
-It is safe to re-run.
+It is safe to re-run. It also registers the subscription for the resource types the template
+uses (for example `Microsoft.DBforPostgreSQL`); without that the first deploy fails with
+`MissingSubscriptionRegistration`, which the what-if does not catch.
 
 ## Check locally
 

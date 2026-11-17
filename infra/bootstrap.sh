@@ -18,6 +18,14 @@ az account set --subscription "$SUBSCRIPTION"
 subscription_id=$(az account show --query id -o tsv)
 tenant_id=$(az account show --query tenantId -o tsv)
 
+# A subscription has to be registered for each kind of resource before the first one is created.
+# The deploy identity only has rights inside the resource group, so it cannot do this itself,
+# and a what-if does not notice a missing registration.
+for namespace in Microsoft.ManagedIdentity Microsoft.OperationalInsights Microsoft.ContainerRegistry \
+  Microsoft.CognitiveServices Microsoft.DBforPostgreSQL Microsoft.App Microsoft.Consumption; do
+  az provider register --namespace "$namespace" --wait --output none
+done
+
 az group create --name "$RESOURCE_GROUP" --location "$LOCATION" --tags project=bloom --output none
 scope=$(az group show --name "$RESOURCE_GROUP" --query id -o tsv)
 
