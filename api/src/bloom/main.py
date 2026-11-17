@@ -18,9 +18,13 @@ from bloom.coach_api import router as coach_router
 from bloom.food_catalog import load_catalog
 from bloom.llm import make_client
 from bloom.meal_parser import FakeMealParser, LlmMealParser, MealParser
-from bloom.meal_routes import dev_router
+from bloom.meal_routes import dev_router as meal_dev_router
 from bloom.meal_routes import router as meal_router
 from bloom.settings import Settings
+from bloom.sport_catalog import load_sports
+from bloom.sport_parser import FakeSportParser, LlmSportParser, SportParser
+from bloom.sport_routes import dev_router as sport_dev_router
+from bloom.sport_routes import router as sport_router
 
 log = logging.getLogger(__name__)
 
@@ -42,6 +46,7 @@ def create_app(
     settings: Settings | None = None,
     llm: AsyncOpenAI | None = None,
     meal_parser: MealParser | None = None,
+    sport_parser: SportParser | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
     llm = llm or make_client(settings)
@@ -69,6 +74,10 @@ def create_app(
     app.state.catalog = {item.id: item for item in load_catalog()}
     app.state.meal_parser = meal_parser or (
         LlmMealParser(llm, settings) if settings.meal_parser == "model" else FakeMealParser()
+    )
+    app.state.sports = {sport.id: sport for sport in load_sports()}
+    app.state.sport_parser = sport_parser or (
+        LlmSportParser(llm, settings) if settings.sport_parser == "model" else FakeSportParser()
     )
     app.state.jwks = (
         jwt.PyJWKClient(settings.auth_jwks_url, timeout=5) if settings.auth_jwks_url else None
@@ -100,8 +109,10 @@ def create_app(
 
     app.include_router(coach_router)
     app.include_router(meal_router)
+    app.include_router(sport_router)
     if settings.dev_routes:
-        app.include_router(dev_router)
+        app.include_router(meal_dev_router)
+        app.include_router(sport_dev_router)
 
     return app
 

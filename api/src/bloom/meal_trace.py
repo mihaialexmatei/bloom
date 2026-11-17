@@ -1,4 +1,4 @@
-"""Save the decision trace of a meal log, in the same step shape as the coach's answer traces."""
+"""Save the decision trace of a meal or sport log, in the same step shape as the coach's traces."""
 
 from typing import Any, Literal
 from uuid import UUID
@@ -13,7 +13,8 @@ from bloom.traces import release_id
 
 POLICY_VERSION = "meal-parse-v1"
 
-LogStepName = Literal["parse", "match", "amounts", "line"]
+# Meals use parse, match, amounts and line; sport uses parse, match, defaults and met.
+LogStepName = Literal["parse", "match", "amounts", "line", "defaults", "met"]
 
 
 class LogStep(BaseModel):
@@ -26,14 +27,18 @@ class LogStep(BaseModel):
 
 
 async def save_log_trace(
-    conn: psycopg.AsyncConnection, user_id: UUID, settings: Settings, steps: list[LogStep]
+    conn: psycopg.AsyncConnection,
+    user_id: UUID,
+    settings: Settings,
+    steps: list[LogStep],
+    policy_version: str = POLICY_VERSION,
 ) -> UUID:
     async with conn.transaction():
         release = await release_id(conn, settings)
         cursor = await conn.execute(
             "insert into trace (user_id, release_id, kind, policy_version)"
             " values (%s, %s, 'log', %s) returning id",
-            (user_id, release, POLICY_VERSION),
+            (user_id, release, policy_version),
         )
         row = await cursor.fetchone()
         if row is None:
