@@ -15,6 +15,9 @@ coaching. ChatGPT / Claude over MCP is an add-on.
 - `api/`: the FastAPI service (Python 3.13, uv). SQL migrations live in `api/src/bloom/migrations/`,
   numbered, and are never edited once applied (the runner refuses a changed checksum).
 - `compose.yaml`: local Postgres 17 + pgvector and the API.
+- Food catalog: `api/src/bloom/data/food_catalog.csv` (≈ 150 generic foods, nutrients from NEVO),
+  validated by `api/src/bloom/food_catalog.py` in the tests. Built by `data/food_catalog/`, whose
+  README lists the sources.
 - `infra/`: Bicep for the Azure environment and the one-time `bootstrap.sh`; see `infra/README.md`.
 
 ## Develop
