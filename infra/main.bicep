@@ -72,6 +72,7 @@ module openai 'modules/openai.bicep' = {
     tags: tags
     models: models
     userIdentityName: apiIdentity.name
+    developerIds: [postgresAdmin.objectId]
   }
 }
 

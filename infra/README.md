@@ -8,7 +8,7 @@ Postgres server is in Norway East, see `postgresLocation`).
 | `main.bicep` | The API's managed identity, a monthly budget, and the modules below |
 | `modules/monitoring.bicep` | Log Analytics workspace (30 days, 1 GB/day cap) |
 | `modules/registry.bicep` | Container Registry Basic, no admin user; AcrPull for the API identity |
-| `modules/openai.bicep` | Azure OpenAI with key auth off, the model deployments (EU Data Zone); OpenAI User for the API identity |
+| `modules/openai.bicep` | Azure OpenAI with key auth off, the model deployments (EU Data Zone); OpenAI User for the API identity and for the developer (the Postgres admin), so the coach can call the models from a laptop after `az login` |
 | `modules/postgres.bicep` | PostgreSQL 17 Flexible Server B1ms, Entra sign-in only, pgvector allowed, database `bloom`, no firewall openings yet |
 | `modules/environment.bicep` | Container Apps environment (consumption) that sends logs to the workspace |
 | `main.bicepparam` | The values: Postgres region and admin, models, budget |
