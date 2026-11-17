@@ -25,6 +25,10 @@ coaching. ChatGPT / Claude over MCP is an add-on.
 - The local chat model is `qwen3:8b-ctx8k` (`BLOOM_CHAT_MODEL`). Ollama's OpenAI endpoint ignores
   `num_ctx` and cuts prompts above 4096 tokens from the front, so create the alias once:
   `curl http://127.0.0.1:11434/api/create -d '{"model":"qwen3:8b-ctx8k","from":"qwen3:8b","parameters":{"num_ctx":8192}}'`.
+- Food catalog: `api/src/bloom/data/food_catalog.csv` (≈ 150 generic foods, nutrients from NEVO),
+  validated by `api/src/bloom/food_catalog.py` in the tests. Built by `data/food_catalog/`, whose
+  README lists the sources.
+- `infra/`: Bicep for the Azure environment and the one-time `bootstrap.sh`; see `infra/README.md`.
 
 ## Develop
 
@@ -61,6 +65,9 @@ databases only; switching or adding a real issuer needs a migration to `unique (
    all 200. `/version` reports `dev` locally; CI and deploys bake the commit in with
    `--build-arg GIT_COMMIT=<sha>`.
 3. Stop the database (`docker compose stop db`): `/ready` must return 503 while `/health` stays 200.
+4. Infrastructure: `az bicep lint --file infra/main.bicep` and
+   `az bicep build-params --file infra/main.bicepparam --stdout`; the PR's what-if job lists the
+   changes. Never deploy from a laptop.
 
 ## Accounts (do not mix them)
 

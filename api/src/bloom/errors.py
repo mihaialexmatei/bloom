@@ -6,6 +6,10 @@ class MigrationError(BloomError):
     pass
 
 
+class CatalogError(BloomError):
+    pass
+
+
 class IngestError(BloomError):
     pass
 
