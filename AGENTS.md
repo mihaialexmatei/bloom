@@ -15,6 +15,9 @@ coaching. ChatGPT / Claude over MCP is an add-on.
 - `api/`: the FastAPI service (Python 3.13, uv). SQL migrations live in `api/src/bloom/migrations/`,
   numbered, and are never edited once applied (the runner refuses a changed checksum).
 - `compose.yaml`: local Postgres 17 + pgvector and the API.
+- Food catalog: `api/src/bloom/data/food_catalog.csv` (≈ 150 generic foods, nutrients from NEVO),
+  validated by `api/src/bloom/food_catalog.py` in the tests. Built by `data/food_catalog/`, whose
+  README lists the sources.
 - `api/src/bloom/sources.yaml`: the guideline documents in the knowledge base, with tier and
   population tags. `uv run python -m bloom.ingest` (or `--only <id>`) fetches them, keeps raw
   snapshots in the gitignored `api/snapshots/`, and embeds the chunks through Ollama
@@ -25,9 +28,6 @@ coaching. ChatGPT / Claude over MCP is an add-on.
 - The local chat model is `qwen3:8b-ctx8k` (`BLOOM_CHAT_MODEL`). Ollama's OpenAI endpoint ignores
   `num_ctx` and cuts prompts above 4096 tokens from the front, so create the alias once:
   `curl http://127.0.0.1:11434/api/create -d '{"model":"qwen3:8b-ctx8k","from":"qwen3:8b","parameters":{"num_ctx":8192}}'`.
-- Food catalog: `api/src/bloom/data/food_catalog.csv` (≈ 150 generic foods, nutrients from NEVO),
-  validated by `api/src/bloom/food_catalog.py` in the tests. Built by `data/food_catalog/`, whose
-  README lists the sources.
 - `infra/`: Bicep for the Azure environment and the one-time `bootstrap.sh`; see `infra/README.md`.
 
 ## Develop
@@ -57,6 +57,21 @@ kill %1                                           # stop the key server
 
 Users are keyed on the token `sub`, which is only unique per issuer. The dev issuer is for local
 databases only; switching or adding a real issuer needs a migration to `unique (issuer, subject)`.
+
+Meal logging: `POST /meals/parse` turns a sentence into a card (and a `log` trace), `POST /meals` saves
+what the user confirms in `log_entry`. Both need a token. `BLOOM_MEAL_PARSER=fake` (the default) reads
+meals without a model; `model` uses the chat model above. `BLOOM_DEV_ROUTES=true` adds the test page
+`/dev/meal`, where you paste a dev token. Running uvicorn directly on Windows fails (async psycopg can't
+use Windows' default event loop), so on Windows run the API in Docker; the container reaches the key
+server through `host.docker.internal`:
+
+```powershell
+cd api; uv run python -m bloom.devtoken ada            # copy the token it prints
+uv run python -m http.server 8001 --bind 127.0.0.1 --directory .dev-auth/public   # second terminal
+$env:BLOOM_DEV_ROUTES="true"; $env:BLOOM_AUTH_ISSUER="bloom-dev"; $env:BLOOM_AUTH_AUDIENCE="bloom-api"
+$env:BLOOM_AUTH_JWKS_URL="http://host.docker.internal:8001/jwks.json"
+docker compose up -d --build api                       # then open http://127.0.0.1:8000/dev/meal
+```
 
 ## Verification
 

@@ -14,3 +14,5 @@ dist/
 .verification/
 snapshots/
 .dev-auth/
+
+.superpowers/

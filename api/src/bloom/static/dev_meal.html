@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloom dev: log a meal</title>
+<!-- A plain page to try meal logging by hand. Not the app: Alex builds the real screen. -->
+</head>
+<body>
+<h1>Log a meal (dev)</h1>
+<form id="form">
+  <label>Dev token <input id="token" size="40" placeholder="uv run python -m bloom.devtoken ada"></label><br>
+  <textarea id="text" rows="2" cols="50" placeholder="pasta with chicken and a yoghurt"></textarea><br>
+  <select id="lang"><option value="en">English</option><option value="nl">Nederlands</option></select>
+  <button>Read my meal</button>
+</form>
+<p id="message"></p>
+<div id="card" hidden>
+  <h2 id="title"></h2>
+  <p id="line"></p>
+  <details>
+    <summary>Show foods and amounts</summary>
+    <ul id="items"></ul>
+  </details>
+  <button id="save">Save</button>
+</div>
+
+<script>
+const SIZES = { small: 0.5, normal: 1, big: 1.5 };
+let state = null;
+
+const $ = (id) => document.getElementById(id);
+const headers = () => ({
+  "Content-Type": "application/json",
+  Authorization: `Bearer ${$("token").value.trim()}`,
+});
+const el = (tag, text) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+
+$("form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  $("message").textContent = "";
+  const response = await fetch("/meals/parse", {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify({ text: $("text").value, lang: $("lang").value }),
+  });
+  if (!response.ok) return showError(response);
+  const body = await response.json();
+  state = { traceId: body.trace_id, items: body.card.items.map((item) => ({ ...item })) };
+  $("title").textContent = body.card.title || "No food found";
+  $("line").textContent = body.card.line || "";
+  render();
+  $("card").hidden = false;
+});
+
+function render() {
+  const list = $("items");
+  list.replaceChildren();
+  state.items.forEach((item, index) => {
+    const li = el("li");
+    if (item.catalog_id) {
+      li.append(el("span", `${item.name}: `));
+      for (const [size, factor] of Object.entries(SIZES)) {
+        const button = el("button", size);
+        button.onclick = () => setGrams(index, item.portion_g * factor);
+        li.append(button, " ");
+      }
+      const grams = el("input");
+      grams.type = "number";
+      grams.min = "1";
+      grams.value = item.grams;
+      grams.style.width = "5em";
+      grams.onchange = () => setGrams(index, Number(grams.value));
+      li.append(grams, " g");
+    } else {
+      li.append(el("span", `I don't know "${item.name}" yet. Is it one of these? `));
+      for (const suggestion of item.suggestions) {
+        const button = el("button", suggestion.name);
+        button.onclick = () => {
+          state.items[index] = {
+            catalog_id: suggestion.catalog_id,
+            name: suggestion.name,
+            portion_g: suggestion.portion_g,
+            grams: suggestion.portion_g,
+            amount_source: "edited",
+            suggestions: [],
+          };
+          render();
+        };
+        li.append(button, " ");
+      }
+      li.append(el("em", "(otherwise saved without numbers)"));
+    }
+    list.append(li);
+  });
+}
+
+function setGrams(index, grams) {
+  if (!(grams > 0)) return;
+  state.items[index].grams = grams;
+  state.items[index].amount_source = "edited";
+  render();
+}
+
+$("save").addEventListener("click", async () => {
+  const items = state.items.map((item) => ({
+    catalog_id: item.catalog_id,
+    name: item.catalog_id ? null : item.name,
+    grams: item.catalog_id ? item.grams : null,
+    amount_source: item.amount_source,
+  }));
+  const response = await fetch("/meals", {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify({ items, trace_id: state.traceId }),
+  });
+  if (!response.ok) return showError(response);
+  const saved = await response.json();
+  const kcal = saved.items.reduce((sum, item) => sum + (item.kcal || 0), 0);
+  $("message").textContent = `Saved (about ${Math.round(kcal)} kcal).`;
+  $("card").hidden = true;
+});
+
+async function showError(response) {
+  if (response.status === 401) {
+    $("message").textContent = "Paste a dev token first (see AGENTS.md).";
+    return;
+  }
+  if (response.status === 503) {
+    $("message").textContent = "Bloom can't read that right now, try again in a moment.";
+    return;
+  }
+  const body = await response.json().catch(() => ({}));
+  $("message").textContent = `Error ${response.status}: ${JSON.stringify(body.detail ?? body)}`;
+}
+</script>
+</body>
+</html>

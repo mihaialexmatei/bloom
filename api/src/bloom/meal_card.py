@@ -1,0 +1,147 @@
+"""Turn a parsed meal into the card the user confirms. Every number comes from the catalog."""
+
+from collections.abc import Mapping, Sequence
+from difflib import SequenceMatcher
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from bloom.food_catalog import FoodItem
+
+Lang = Literal["en", "nl"]
+SizeWord = Literal["small", "normal", "big"]
+AmountSource = Literal["said", "assumed", "edited"]
+
+SIZE_FACTORS: dict[SizeWord, float] = {"small": 0.5, "normal": 1.0, "big": 1.5}
+PROTEIN_LINE_G = 25
+
+# Rule id → copy per language. Kind lines only, never about eating less.
+LINES: dict[str, dict[Lang, str]] = {
+    "protein": {"en": "Good protein in there", "nl": "Lekker veel eiwit"},
+    "plants": {"en": "Nice, some veg or fruit in there", "nl": "Fijn, er zit groente of fruit bij"},
+}
+
+
+class ParsedFood(BaseModel):
+    """One food as the parser read it. The parser gives no nutrition, only words and amounts."""
+
+    words: str
+    catalog_id: str | None = None
+    grams: float | None = Field(default=None, gt=0)
+    size: SizeWord | None = None
+    count: int | None = Field(default=None, ge=1)
+
+
+class ParsedMeal(BaseModel):
+    foods: list[ParsedFood]
+
+
+class Suggestion(BaseModel):
+    catalog_id: str
+    name: str
+    portion_g: int
+
+
+class CardItem(BaseModel):
+    catalog_id: str | None
+    name: str
+    grams: float | None
+    amount_source: AmountSource
+    kcal: float | None
+    protein_g: float | None
+    # The normal portion lets a screen offer small, normal and big.
+    portion_g: int | None = None
+    suggestions: list[Suggestion] = []
+
+
+class MealCard(BaseModel):
+    title: str
+    line: str | None
+    line_rule: str | None
+    items: list[CardItem]
+
+
+def resolve_amount(food: ParsedFood, item: FoodItem) -> tuple[float, AmountSource]:
+    if food.grams is not None:
+        return food.grams, "said"
+    if food.size is not None or food.count is not None:
+        factor = SIZE_FACTORS[food.size or "normal"]
+        return item.portion_g * factor * (food.count or 1), "said"
+    return float(item.portion_g), "assumed"
+
+
+def nutrition(item: FoodItem, grams: float) -> tuple[float, float]:
+    """kcal and protein for an amount of a catalog food."""
+    return round(item.kcal_100g * grams / 100), round(item.protein_g_100g * grams / 100, 1)
+
+
+def closest(words: str, catalog: Sequence[FoodItem], n: int = 3) -> list[FoodItem]:
+    """The n catalog foods whose English, Dutch or id name looks most like the words."""
+    target = words.strip().lower()
+
+    def score(item: FoodItem) -> float:
+        names = (item.id.replace("_", " "), item.name_en, item.name_nl)
+        return max(SequenceMatcher(None, target, name.lower()).ratio() for name in names)
+
+    return sorted(catalog, key=score, reverse=True)[:n]
+
+
+def gentle_line(foods: Sequence[tuple[FoodItem, float]], lang: Lang) -> tuple[str, str] | None:
+    """The first rule that fits gives the card's one kind line; none fits, no line."""
+    protein = sum(nutrition(item, grams)[1] for item, grams in foods)
+    if protein >= PROTEIN_LINE_G:
+        return "protein", LINES["protein"][lang]
+    if any(item.food_group in ("vegetables", "fruit") for item, _ in foods):
+        return "plants", LINES["plants"][lang]
+    return None
+
+
+def build_card(parsed: ParsedMeal, catalog: Mapping[str, FoodItem], lang: Lang) -> MealCard:
+    items: list[CardItem] = []
+    known: list[tuple[FoodItem, float]] = []
+    for food in parsed.foods:
+        item = catalog.get(food.catalog_id) if food.catalog_id else None
+        if item is None:
+            suggestions = [
+                Suggestion(
+                    catalog_id=match.id,
+                    name=match.name_nl if lang == "nl" else match.name_en,
+                    portion_g=match.portion_g,
+                )
+                for match in closest(food.words, list(catalog.values()))
+            ]
+            items.append(
+                CardItem(
+                    catalog_id=None,
+                    name=food.words,
+                    grams=None,
+                    amount_source="assumed",
+                    kcal=None,
+                    protein_g=None,
+                    suggestions=suggestions,
+                )
+            )
+            continue
+        grams, source = resolve_amount(food, item)
+        kcal, protein = nutrition(item, grams)
+        known.append((item, grams))
+        name = item.name_nl if lang == "nl" else item.name_en
+        items.append(
+            CardItem(
+                catalog_id=item.id,
+                name=name,
+                grams=grams,
+                amount_source=source,
+                kcal=kcal,
+                protein_g=protein,
+                portion_g=item.portion_g,
+            )
+        )
+    title = ", ".join(food.words for food in parsed.foods)
+    line = gentle_line(known, lang)
+    return MealCard(
+        title=title[:1].upper() + title[1:],
+        line=line[1] if line else None,
+        line_rule=line[0] if line else None,
+        items=items,
+    )
