@@ -20,6 +20,7 @@ from bloom.llm import make_client
 from bloom.meal_parser import FakeMealParser, LlmMealParser, MealParser
 from bloom.meal_routes import dev_router as meal_dev_router
 from bloom.meal_routes import router as meal_router
+from bloom.proactive.routes import router as proactive_router
 from bloom.settings import Settings
 from bloom.sport_catalog import load_sports
 from bloom.sport_parser import FakeSportParser, LlmSportParser, SportParser
@@ -110,6 +111,7 @@ def create_app(
     app.include_router(coach_router)
     app.include_router(meal_router)
     app.include_router(sport_router)
+    app.include_router(proactive_router)
     if settings.dev_routes:
         app.include_router(meal_dev_router)
         app.include_router(sport_dev_router)

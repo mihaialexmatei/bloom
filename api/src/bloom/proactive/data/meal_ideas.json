@@ -1,0 +1,994 @@
+{
+  "version": "meal-ideas/2026-11-13",
+  "note": "Authored sample meal ideas from the design preview (design/room). The food catalog (NEVO, seasons, NOVA) replaces this once merged.",
+  "seasons": [
+    {
+      "region": "kortrijk",
+      "season": "spring",
+      "card_title": "A little spring on your plate.",
+      "card_body": "Three easy ideas for the lighter days ahead.",
+      "treat": "rhubarb yoghurt with crumble",
+      "in_season": [
+        "White asparagus",
+        "Radishes",
+        "Rhubarb"
+      ],
+      "meals": [
+        {
+          "id": "kortrijk-spring-1",
+          "title": "Asparagus and egg on toast",
+          "description": "Spring on a plate, 15 minutes.",
+          "minutes": 20,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "asparagus",
+              "name": "White asparagus"
+            },
+            {
+              "key": "egg",
+              "name": "Eggs"
+            },
+            {
+              "key": "bread",
+              "name": "Bread"
+            },
+            {
+              "key": "butter",
+              "name": "Butter"
+            },
+            {
+              "key": "lemon",
+              "name": "Lemons"
+            }
+          ]
+        },
+        {
+          "id": "kortrijk-spring-2",
+          "title": "Pea, mint and ricotta pasta",
+          "description": "Frozen peas do the work.",
+          "minutes": 20,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "pasta",
+              "name": "Pasta"
+            },
+            {
+              "key": "peas",
+              "name": "Frozen peas"
+            },
+            {
+              "key": "ricotta",
+              "name": "Ricotta with vegetarian rennet"
+            },
+            {
+              "key": "mint",
+              "name": "Fresh mint"
+            },
+            {
+              "key": "lemon",
+              "name": "Lemons"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            }
+          ]
+        },
+        {
+          "id": "kortrijk-spring-3",
+          "title": "Radish and butter bean salad",
+          "description": "Crunchy, cheap, good for lunch.",
+          "minutes": 15,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "radish",
+              "name": "Radishes"
+            },
+            {
+              "key": "butterbeans",
+              "name": "Canned butter beans, drained"
+            },
+            {
+              "key": "bread",
+              "name": "Bread"
+            },
+            {
+              "key": "parsley",
+              "name": "Fresh parsley"
+            },
+            {
+              "key": "lemon",
+              "name": "Lemons"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "kortrijk",
+      "season": "summer",
+      "card_title": "Easy dinners for warmer days.",
+      "card_body": "Simple seasonal food. Less time in the kitchen.",
+      "treat": "strawberries with yoghurt",
+      "in_season": [
+        "Tomatoes",
+        "Courgettes",
+        "Green beans"
+      ],
+      "meals": [
+        {
+          "id": "kortrijk-summer-1",
+          "title": "Tomato and white bean salad",
+          "description": "No cooking, just good bread.",
+          "minutes": 15,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "tomato",
+              "name": "Tomatoes"
+            },
+            {
+              "key": "whitebeans",
+              "name": "Canned white beans, drained"
+            },
+            {
+              "key": "bread",
+              "name": "Bread"
+            },
+            {
+              "key": "parsley",
+              "name": "Fresh parsley"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "vinegar",
+              "name": "Wine vinegar"
+            }
+          ]
+        },
+        {
+          "id": "kortrijk-summer-2",
+          "title": "Courgette and feta traybake",
+          "description": "One tray, the oven does it.",
+          "minutes": 35,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "courgette",
+              "name": "Courgettes"
+            },
+            {
+              "key": "tomato",
+              "name": "Tomatoes"
+            },
+            {
+              "key": "feta",
+              "name": "Feta with vegetarian rennet"
+            },
+            {
+              "key": "chickpeas",
+              "name": "Canned chickpeas, drained"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "thyme",
+              "name": "Dried thyme"
+            }
+          ]
+        },
+        {
+          "id": "kortrijk-summer-3",
+          "title": "Green bean and potato salad",
+          "description": "Nice warm or cold.",
+          "minutes": 25,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "greenbeans",
+              "name": "Green beans"
+            },
+            {
+              "key": "potato",
+              "name": "Potatoes"
+            },
+            {
+              "key": "egg",
+              "name": "Eggs"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "vinegar",
+              "name": "Wine vinegar"
+            },
+            {
+              "key": "mustard",
+              "name": "Mustard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "kortrijk",
+      "season": "autumn",
+      "card_title": "Something warm for an autumn evening.",
+      "card_body": "Three simple soups. A little extra for tomorrow.",
+      "treat": "apple and oat crumble",
+      "in_season": [
+        "Pumpkin",
+        "Leeks",
+        "Mushrooms"
+      ],
+      "meals": [
+        {
+          "id": "kortrijk-autumn-1",
+          "title": "Pumpkin and red lentil soup",
+          "description": "Four bowls, so lunch is sorted.",
+          "minutes": 35,
+          "servings": 4,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "pumpkin",
+              "name": "Pumpkin or squash"
+            },
+            {
+              "key": "redlentils",
+              "name": "Dry red lentils"
+            },
+            {
+              "key": "onion",
+              "name": "Onions"
+            },
+            {
+              "key": "garlic",
+              "name": "Garlic"
+            },
+            {
+              "key": "stock",
+              "name": "Vegetable stock, prepared"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "cumin",
+              "name": "Ground cumin"
+            }
+          ]
+        },
+        {
+          "id": "kortrijk-autumn-2",
+          "title": "Leek and potato soup",
+          "description": "Soft, simple, very Belgian.",
+          "minutes": 30,
+          "servings": 4,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "leek",
+              "name": "Leeks"
+            },
+            {
+              "key": "potato",
+              "name": "Potatoes"
+            },
+            {
+              "key": "onion",
+              "name": "Onions"
+            },
+            {
+              "key": "stock",
+              "name": "Vegetable stock, prepared"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "bread",
+              "name": "Bread"
+            }
+          ]
+        },
+        {
+          "id": "kortrijk-autumn-3",
+          "title": "Mushroom and barley soup",
+          "description": "Earthy and filling.",
+          "minutes": 50,
+          "servings": 4,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "mushroom",
+              "name": "Mushrooms"
+            },
+            {
+              "key": "barley",
+              "name": "Pearl barley"
+            },
+            {
+              "key": "carrot",
+              "name": "Carrots"
+            },
+            {
+              "key": "onion",
+              "name": "Onions"
+            },
+            {
+              "key": "garlic",
+              "name": "Garlic"
+            },
+            {
+              "key": "stock",
+              "name": "Vegetable stock, prepared"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "thyme",
+              "name": "Dried thyme"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "kortrijk",
+      "season": "winter",
+      "card_title": "A little warmth for colder days.",
+      "card_body": "Three comforting ideas, at your own pace.",
+      "treat": "hot chocolate and a speculoos",
+      "in_season": [
+        "Witloof",
+        "Parsnips",
+        "Brussels sprouts"
+      ],
+      "meals": [
+        {
+          "id": "kortrijk-winter-1",
+          "title": "Witloof and cheese gratin",
+          "description": "A Belgian classic, made lighter.",
+          "minutes": 45,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "witloof",
+              "name": "Witloof"
+            },
+            {
+              "key": "potato",
+              "name": "Potatoes"
+            },
+            {
+              "key": "milk",
+              "name": "Milk"
+            },
+            {
+              "key": "cheese",
+              "name": "Vegetarian grated cheese"
+            },
+            {
+              "key": "flour",
+              "name": "Plain flour"
+            },
+            {
+              "key": "butter",
+              "name": "Butter"
+            }
+          ]
+        },
+        {
+          "id": "kortrijk-winter-2",
+          "title": "Carrot and parsnip soup",
+          "description": "Sweet, warm, good with toast.",
+          "minutes": 35,
+          "servings": 4,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "carrot",
+              "name": "Carrots"
+            },
+            {
+              "key": "parsnip",
+              "name": "Parsnips"
+            },
+            {
+              "key": "onion",
+              "name": "Onions"
+            },
+            {
+              "key": "stock",
+              "name": "Vegetable stock, prepared"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "bread",
+              "name": "Bread"
+            }
+          ]
+        },
+        {
+          "id": "kortrijk-winter-3",
+          "title": "Sprouts and chickpea traybake",
+          "description": "Roasted, not boiled. Promise.",
+          "minutes": 35,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "sprouts",
+              "name": "Brussels sprouts"
+            },
+            {
+              "key": "chickpeas",
+              "name": "Canned chickpeas, drained"
+            },
+            {
+              "key": "potato",
+              "name": "Potatoes"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "paprika",
+              "name": "Smoked paprika"
+            },
+            {
+              "key": "lemon",
+              "name": "Lemons"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "valencia",
+      "season": "spring",
+      "card_title": "A little spring on your plate.",
+      "card_body": "Artichokes, broad beans, and a few easy ideas.",
+      "treat": "strawberries with honey",
+      "in_season": [
+        "Artichokes",
+        "Broad beans",
+        "Spring onions"
+      ],
+      "meals": [
+        {
+          "id": "valencia-spring-1",
+          "title": "Artichoke and pea rice",
+          "description": "A weeknight cousin of paella.",
+          "minutes": 30,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "artichoke",
+              "name": "Artichoke hearts in a jar, drained"
+            },
+            {
+              "key": "peas",
+              "name": "Frozen peas"
+            },
+            {
+              "key": "rice",
+              "name": "Round rice"
+            },
+            {
+              "key": "onion",
+              "name": "Onions"
+            },
+            {
+              "key": "garlic",
+              "name": "Garlic"
+            },
+            {
+              "key": "stock",
+              "name": "Vegetable stock, prepared"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "lemon",
+              "name": "Lemons"
+            }
+          ]
+        },
+        {
+          "id": "valencia-spring-2",
+          "title": "Broad bean and mint salad",
+          "description": "With bread and a little cheese.",
+          "minutes": 20,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "broadbeans",
+              "name": "Frozen broad beans"
+            },
+            {
+              "key": "mint",
+              "name": "Fresh mint"
+            },
+            {
+              "key": "feta",
+              "name": "Feta with vegetarian rennet"
+            },
+            {
+              "key": "bread",
+              "name": "Bread"
+            },
+            {
+              "key": "lemon",
+              "name": "Lemons"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            }
+          ]
+        },
+        {
+          "id": "valencia-spring-3",
+          "title": "Spring onion tortilla",
+          "description": "Half is tomorrow's bocadillo.",
+          "minutes": 35,
+          "servings": 4,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "springonion",
+              "name": "Spring onions"
+            },
+            {
+              "key": "potato",
+              "name": "Potatoes"
+            },
+            {
+              "key": "egg",
+              "name": "Eggs"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "bread",
+              "name": "Bread"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "valencia",
+      "season": "summer",
+      "card_title": "Something fresh for a warm evening.",
+      "card_body": "Tomatoes, chickpeas, and very little fuss.",
+      "treat": "a glass of horchata",
+      "in_season": [
+        "Tomatoes",
+        "Cucumbers",
+        "Peaches"
+      ],
+      "meals": [
+        {
+          "id": "valencia-summer-1",
+          "title": "Gazpacho with chickpeas",
+          "description": "Cold, quick and filling.",
+          "minutes": 15,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "tomato",
+              "name": "Tomatoes"
+            },
+            {
+              "key": "cucumber",
+              "name": "Cucumber"
+            },
+            {
+              "key": "chickpeas",
+              "name": "Canned chickpeas, drained"
+            },
+            {
+              "key": "bread",
+              "name": "Bread"
+            },
+            {
+              "key": "garlic",
+              "name": "Garlic"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "vinegar",
+              "name": "Wine vinegar"
+            }
+          ]
+        },
+        {
+          "id": "valencia-summer-2",
+          "title": "Tomato, peach and bean salad",
+          "description": "Sweet and salty.",
+          "minutes": 15,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "tomato",
+              "name": "Tomatoes"
+            },
+            {
+              "key": "peach",
+              "name": "Peaches"
+            },
+            {
+              "key": "whitebeans",
+              "name": "Canned white beans, drained"
+            },
+            {
+              "key": "feta",
+              "name": "Feta with vegetarian rennet"
+            },
+            {
+              "key": "mint",
+              "name": "Fresh mint"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "vinegar",
+              "name": "Wine vinegar"
+            }
+          ]
+        },
+        {
+          "id": "valencia-summer-3",
+          "title": "Pan con tomate with eggs",
+          "description": "Boil the eggs in the cool morning.",
+          "minutes": 15,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "tomato",
+              "name": "Tomatoes"
+            },
+            {
+              "key": "egg",
+              "name": "Eggs"
+            },
+            {
+              "key": "bread",
+              "name": "Bread"
+            },
+            {
+              "key": "garlic",
+              "name": "Garlic"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "valencia",
+      "season": "autumn",
+      "card_title": "Something cozy for the evening.",
+      "card_body": "Squash and lentils. A little extra for tomorrow.",
+      "treat": "persimmon with yoghurt",
+      "in_season": [
+        "Squash",
+        "Sweet potatoes",
+        "Persimmons"
+      ],
+      "meals": [
+        {
+          "id": "valencia-autumn-1",
+          "title": "Roast squash with garbanzos",
+          "description": "One tray, lots of paprika.",
+          "minutes": 40,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "pumpkin",
+              "name": "Pumpkin or squash"
+            },
+            {
+              "key": "chickpeas",
+              "name": "Canned chickpeas, drained"
+            },
+            {
+              "key": "onion",
+              "name": "Onions"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "paprika",
+              "name": "Smoked paprika"
+            },
+            {
+              "key": "yoghurt",
+              "name": "Plain yoghurt"
+            },
+            {
+              "key": "lemon",
+              "name": "Lemons"
+            }
+          ]
+        },
+        {
+          "id": "valencia-autumn-2",
+          "title": "Lentil and pumpkin stew",
+          "description": "Even better on day two.",
+          "minutes": 45,
+          "servings": 4,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "pumpkin",
+              "name": "Pumpkin or squash"
+            },
+            {
+              "key": "lentils",
+              "name": "Dry green lentils"
+            },
+            {
+              "key": "carrot",
+              "name": "Carrots"
+            },
+            {
+              "key": "onion",
+              "name": "Onions"
+            },
+            {
+              "key": "garlic",
+              "name": "Garlic"
+            },
+            {
+              "key": "tinnedtomato",
+              "name": "Tinned chopped tomatoes"
+            },
+            {
+              "key": "stock",
+              "name": "Vegetable stock, prepared"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "paprika",
+              "name": "Smoked paprika"
+            }
+          ]
+        },
+        {
+          "id": "valencia-autumn-3",
+          "title": "Sweet potato and spinach rice",
+          "description": "Cozy and cheap.",
+          "minutes": 30,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "sweetpotato",
+              "name": "Sweet potatoes"
+            },
+            {
+              "key": "spinach",
+              "name": "Spinach"
+            },
+            {
+              "key": "rice",
+              "name": "Round rice"
+            },
+            {
+              "key": "onion",
+              "name": "Onions"
+            },
+            {
+              "key": "garlic",
+              "name": "Garlic"
+            },
+            {
+              "key": "stock",
+              "name": "Vegetable stock, prepared"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "valencia",
+      "season": "winter",
+      "card_title": "A little sunshine on your plate.",
+      "card_body": "Oranges, fennel, and a few bright dinners.",
+      "treat": "oranges with dark chocolate",
+      "in_season": [
+        "Oranges",
+        "Fennel",
+        "Cauliflower"
+      ],
+      "meals": [
+        {
+          "id": "valencia-winter-1",
+          "title": "Orange, fennel and lentil salad",
+          "description": "Fresh, on warm lentils.",
+          "minutes": 20,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "orange",
+              "name": "Oranges"
+            },
+            {
+              "key": "fennel",
+              "name": "Fennel"
+            },
+            {
+              "key": "cookedlentils",
+              "name": "Canned lentils, drained"
+            },
+            {
+              "key": "parsley",
+              "name": "Fresh parsley"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "vinegar",
+              "name": "Wine vinegar"
+            },
+            {
+              "key": "bread",
+              "name": "Bread"
+            }
+          ]
+        },
+        {
+          "id": "valencia-winter-2",
+          "title": "Cauliflower and chickpea stew",
+          "description": "Golden with a little turmeric.",
+          "minutes": 35,
+          "servings": 4,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "cauliflower",
+              "name": "Cauliflower"
+            },
+            {
+              "key": "chickpeas",
+              "name": "Canned chickpeas, drained"
+            },
+            {
+              "key": "onion",
+              "name": "Onions"
+            },
+            {
+              "key": "garlic",
+              "name": "Garlic"
+            },
+            {
+              "key": "tinnedtomato",
+              "name": "Tinned chopped tomatoes"
+            },
+            {
+              "key": "stock",
+              "name": "Vegetable stock, prepared"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "turmeric",
+              "name": "Ground turmeric"
+            },
+            {
+              "key": "cumin",
+              "name": "Ground cumin"
+            }
+          ]
+        },
+        {
+          "id": "valencia-winter-3",
+          "title": "Spinach and white bean rice",
+          "description": "One pot, half an hour.",
+          "minutes": 30,
+          "servings": 2,
+          "vegetarian": true,
+          "ingredients": [
+            {
+              "key": "spinach",
+              "name": "Spinach"
+            },
+            {
+              "key": "whitebeans",
+              "name": "Canned white beans, drained"
+            },
+            {
+              "key": "rice",
+              "name": "Round rice"
+            },
+            {
+              "key": "onion",
+              "name": "Onions"
+            },
+            {
+              "key": "garlic",
+              "name": "Garlic"
+            },
+            {
+              "key": "stock",
+              "name": "Vegetable stock, prepared"
+            },
+            {
+              "key": "oliveoil",
+              "name": "Olive oil"
+            },
+            {
+              "key": "lemon",
+              "name": "Lemons"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
