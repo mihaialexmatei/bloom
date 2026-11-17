@@ -131,7 +131,7 @@ code = {
     "food_candidates": src(cards.food_candidates), "food_card": src(cards.food_card), "swap_card": src(cards.swap_card), "tone_guard": src(tone.tone_guard),
     "sources_yaml": "\n".join((API / "src/bloom/sources.yaml").read_text().split("\n")[:18]), "schema": file_slice("api/src/bloom/migrations/002_knowledge.sql", "create table chunk (", "vector_cosine_ops);"),
     "meal": json.dumps({k: v for k, v in cards.meal_ideas()["seasons"][0].items() if k != "meals"} | {"meals": cards.meal_ideas()["seasons"][0]["meals"][:1] + ["…"]}, ensure_ascii=False, indent=2),
-    "bicep": git("origin/feat/azure-infra", "infra/main.bicep"), "bicep_openai": git("origin/feat/azure-infra", "infra/modules/openai.bicep"), "infra_yml": git("origin/feat/azure-infra", ".github/workflows/infra.yml"),
+    "bicep": git("origin/main", "infra/main.bicep"), "bicep_openai": git("origin/main", "infra/modules/openai.bicep"), "infra_yml": git("origin/main", ".github/workflows/infra.yml"),
     "tests": file_slice("api/tests/test_coach.py", "def test_a_fabricated_quote_gets_one_retry_and_is_then_dropped(", "\n\n\n").rstrip() + "\n\n\n" + file_slice("api/tests/test_coach.py", "def test_a_red_flag_gets_a_fixed_reply_without_any_model_call(", "\n\n\n").rstrip(),
     "ci": (ROOT / ".github/workflows/ci.yml").read_text(),
 }

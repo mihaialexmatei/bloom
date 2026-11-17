@@ -1,8 +1,9 @@
 # Code walkthrough
 
-`docs/code-walkthrough.html` is a single page that explains how the code fits together: a map of
-the parts, then the coach and the Today engine step by step, each as a diagram with its code
-beside it. Open it in a browser.
+`docs/code-walkthrough.html` is a single page that explains how Bloom works in five chapters: the
+whole app in one picture, one request end to end, the coach, the Today engine and the Azure
+setup. Each chapter is a diagram with its code beside it and ends with a few questions. The full
+code map is a reference block at the end. Open it in a browser.
 
 It is generated, so rebuild it after the code changes (from `api/`, with a database running):
 

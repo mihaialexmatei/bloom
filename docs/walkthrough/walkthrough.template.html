@@ -163,13 +163,28 @@ svg.d { display: block; width: 100%; height: auto; font-family: var(--body); ove
 .go { justify-self: start; border: none; background: var(--accent); color: var(--bg); border-radius: 999px; padding: 8px 16px; font-size: .86rem; font-weight: 500; }
 .file { font-family: var(--mono); font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; }
 
-.quiz { display: grid; gap: 0; border-top: 1px solid var(--line); }
-.quiz details { border-bottom: 1px solid var(--line); }
-.quiz summary { cursor: pointer; list-style: none; padding: 14px 40px 14px 0; position: relative; font-weight: 500; }
-.quiz summary::-webkit-details-marker { display: none; }
-.quiz summary::after { content: 'Show'; position: absolute; right: 0; top: 14px; font-size: .78rem; color: var(--accent); font-weight: 500; }
-.quiz details[open] summary::after { content: 'Hide'; }
-.quiz p { padding: 0 0 16px; color: var(--muted); }
+.check { display: grid; gap: 0; background: var(--tint); border-radius: 16px; padding: 14px 18px 4px; }
+.check .eyebrow { padding-bottom: 8px; }
+.check details { border-top: 1px solid var(--line); }
+.check summary { cursor: pointer; list-style: none; padding: 14px 40px 14px 0; position: relative; font-weight: 500; }
+.check summary::-webkit-details-marker { display: none; }
+.check summary::after { content: 'Show'; position: absolute; right: 0; top: 14px; font-size: .78rem; color: var(--accent); font-weight: 500; }
+.check details[open] summary::after { content: 'Hide'; }
+.check details p { padding: 0 0 16px; color: var(--muted); }
+.points { margin: 0; padding-left: 1.3em; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 40px; font-size: 1rem; }
+#overview-fig svg { max-width: 860px; margin: 0 auto; }
+.points li { max-width: 52ch; }
+.order { display: flex; flex-wrap: wrap; gap: 8px; }
+.order a { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-size: .86rem; color: var(--ink); text-decoration: none; }
+.order a b { color: var(--accent); margin-right: 6px; }
+.order a:hover { border-color: var(--accent); }
+.status { display: grid; gap: 8px; font-size: .9rem; }
+.status div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; }
+.status .okt { color: var(--ok); } .status .stopt { color: var(--stop); }
+.ref { display: grid; gap: 18px; }
+.ref[open] > * + * { margin-top: 18px; }
+.ref summary { cursor: pointer; font-weight: 500; color: var(--accent); }
+html { scroll-behavior: smooth; }
 
 @media (max-width: 1000px) {
   .pair { grid-template-columns: minmax(0, 1fr); }
@@ -186,67 +201,119 @@ svg.d { display: block; width: 100%; height: auto; font-family: var(--body); ove
 
 <main class="page">
   <header style="display:grid;gap:12px">
-    <p class="eyebrow">Bloom · how the code fits together</p>
-    <h1>Bloom code walkthrough</h1>
-    <p class="lede">Pictures on the left, the code that does it on the right. Drawn from runs of the code on the pull-request line (PRs 2 to 13) on 16 November. The Today engine and every check ran for real; the language model’s replies are scripted here, because no model runs on this laptop.</p>
+    <p class="eyebrow">Bloom · code walkthrough</p>
+    <h1>How Bloom works</h1>
+    <p class="lede">Five short chapters, top to bottom. Each one is a picture with its code beside it, and ends with a few questions.</p>
   </header>
 
+  <section aria-labelledby="start-title" id="start">
+    <p class="eyebrow">1 · Start here</p>
+    <h2 id="start-title">The whole app in one picture</h2>
+    <div class="figbox" id="overview-fig"></div>
+    <ol class="points">
+        <li><b>Two things can happen.</b> You ask a question (Ask), or you open Today and get a card, or no card.</li>
+        <li><b>Ask uses the language model</b> three times. Code checks the model’s work before and after each call.</li>
+        <li><b>Today uses no model.</b> Rules decide if a card is allowed and what is on it.</li>
+        <li><b>Both save a trace:</b> the list of steps that led to the result. The app shows it as “How Bloom decided”.</li>
+    </ol>
+    <nav class="order" aria-label="Reading order">
+      <a href="#trip"><b>2</b> Follow one request</a>
+      <a href="#coach"><b>3</b> The coach, step by step</a>
+      <a href="#today"><b>4</b> Today cards, step by step</a>
+      <a href="#infra"><b>5</b> Where it runs</a>
+    </nav>
+    <p class="hint">On this page the language model’s replies are scripted, because no model runs on this laptop. Everything else is the real code, run for real.</p>
+    <div class="check">
+      <p class="eyebrow">Check yourself</p>
+      <details><summary>Where is the generative AI?</summary><p>Three calls in <code>coach.ask()</code>: plan, select and answer, each with structured output through <code>call_model()</code>, plus embeddings for search. Each call is logged with its tokens and cost.</p></details>
+    </div>
+  </section>
+
   <section aria-labelledby="trip-title" id="trip">
-    <p class="eyebrow">1 · The big picture</p>
-    <h2 id="trip-title">One request, start to finish</h2>
+    <p class="eyebrow">2 · Follow one request</p>
+    <h2 id="trip-title">From the screen to the answer and back</h2>
+    <p class="hint">Read the arrows top to bottom. Both requests have the same shape: screen, API, one main function, back.</p>
     <div class="chips" role="group" aria-label="Which request" id="trip-switch"></div>
     <div class="pair">
       <div class="figbox" id="trip-fig"></div>
       <div id="trip-code"></div>
     </div>
-  </section>
-
-  <section aria-labelledby="map-title" id="map">
-    <p class="eyebrow">2 · Overview</p>
-    <h2 id="map-title">The code map</h2>
-    <p class="hint">Click a box: its picture and its code open below.</p>
-    <div class="map-scroll">
-      <div class="map" id="map-grid">
-        <svg class="edges" id="map-edges" aria-hidden="true"></svg>
-      </div>
+    <div class="check">
+      <p class="eyebrow">Check yourself</p>
+      <details><summary>What does the API do before it runs anything?</summary><p><code>current_user()</code> checks the bearer token and finds the user. Without a valid token the route answers 401 and nothing runs.</p></details>
+      <details><summary>What does a trace contain, and who can read it?</summary><p>Every step with its summary, detail, model, tokens, cost and time, saved by <code>save_trace()</code>. Only its owner can read it back; for anyone else it looks missing.</p></details>
     </div>
-    <div class="sp" id="node-detail" aria-live="polite"></div>
   </section>
 
   <section aria-labelledby="coach-title" id="coach">
-    <p class="eyebrow">3 · Deeper · <code>api/src/bloom/coach.py</code> · PR 7</p>
-    <h2 id="coach-title">The coach: <code>ask(question, llm, pool, settings)</code></h2>
-    <p class="hint">Three model calls, each one between checks written in code. Pick a question, then click through the steps.</p>
+    <p class="eyebrow">3 · The coach · <code>api/src/bloom/coach.py</code></p>
+    <h2 id="coach-title">Ask: eight steps in a fixed order</h2>
+    <p>Guard, plan, search, select, enough evidence?, answer, quotes real?, reply. Any step can stop the run early.</p>
+    <p class="hint">Pick a question, then press “Next step”. Green boxes call the model; purple boxes are checks in code.</p>
     <div class="chips" role="group" aria-label="Example question" id="coach-examples"></div>
     <p class="question" id="coach-question"></p>
     <div class="figbox" id="coach-pipe"></div>
     <div class="sp" id="coach-step" aria-live="polite"></div>
+    <div class="check">
+      <p class="eyebrow">Check yourself</p>
+      <details><summary>What runs first when someone asks a question, and why?</summary><p><code>match_rule()</code> in <code>guard.py</code>. A red flag gets a fixed reply with a real help line, and the model is never called.</p></details>
+      <details><summary>How does search work?</summary><p><code>hybrid_search()</code> runs a vector search and a full-text search in Postgres for each search question and merges the rankings with reciprocal rank fusion.</p></details>
+      <details><summary>What if the sources don’t answer the question?</summary><p>Checkpoint A: without a used passage from a built-in source, <code>ask()</code> returns “not enough evidence” and lists what it searched for.</p></details>
+      <details><summary>How do you stop the model from inventing facts?</summary><p><code>check_claims()</code>: every quote must be in the passage it names, word for word, and every number in a claim must be in its quote. One retry, then the claim is dropped.</p></details>
+    </div>
   </section>
 
   <section aria-labelledby="today-title" id="today">
-    <p class="eyebrow">4 · Deeper · <code>api/src/bloom/proactive/engine.py</code> · PR 11 · no model</p>
-    <h2 id="today-title">Today cards: <code>run_today(request)</code></h2>
+    <p class="eyebrow">4 · Today cards · <code>api/src/bloom/proactive/engine.py</code> · no model</p>
+    <h2 id="today-title">Today: six steps per trigger</h2>
+    <p>Why now, gentleness gate, context, ideas, wording, tone check. Three triggers each go through the same six steps.</p>
+    <p class="hint">Pick a moment, then click a dot or press “Next step”.</p>
     <div class="chips" role="group" aria-label="Scenario" id="today-scenarios"></div>
     <div class="pair">
       <div class="figbox" id="today-lanes"></div>
       <div id="today-code"></div>
     </div>
     <div class="sp" id="today-step" aria-live="polite"></div>
+    <div class="check">
+      <p class="eyebrow">Check yourself</p>
+      <details><summary>Why is there no card on Today at 07:45?</summary><p>The weekly trigger fires, but <code>gentleness_gate()</code> fails G3: 07:45 is inside quiet hours. The result is <code>"blocked"</code> and the screen says why.</p></details>
+      <details><summary>Why does Today not use a model?</summary><p>Rules can be tested and explained exactly, and they cannot nag. A model could write the wording later, behind the same tone check.</p></details>
+    </div>
   </section>
 
-  <section aria-labelledby="quiz-title">
-    <p class="eyebrow">5 · Check yourself</p>
-    <h2 id="quiz-title">Questions the panel could ask</h2>
-    <div class="quiz">
-      <details><summary>Where is the generative AI?</summary><p>Three calls in <code>coach.ask()</code>: plan, select and answer, each with structured output through <code>call_model()</code>, plus embeddings for search. Each call is logged with its tokens and cost.</p></details>
-      <details><summary>What runs first when someone asks a question, and why?</summary><p><code>match_rule()</code> in <code>guard.py</code>. A red flag gets a fixed reply with a real help line, and the model is never called.</p></details>
-      <details><summary>How do you stop the model from inventing facts?</summary><p><code>check_claims()</code>: every quote must be in the passage it names, word for word, and every number in a claim must be in its quote. One retry, then the claim is dropped.</p></details>
-      <details><summary>What if the sources don’t answer the question?</summary><p>Checkpoint A: without a used passage from a built-in source, <code>ask()</code> returns “not enough evidence” and lists what it searched for.</p></details>
-      <details><summary>How does search work?</summary><p><code>hybrid_search()</code> runs a vector search and a full-text search in Postgres for each search question and merges the rankings with reciprocal rank fusion.</p></details>
-      <details><summary>Why is there no card on Today at 07:45?</summary><p>The weekly trigger fires, but <code>gentleness_gate()</code> fails G3: 07:45 is inside quiet hours. The result is <code>"blocked"</code> and the screen says why.</p></details>
-      <details><summary>How is the Azure infrastructure created?</summary><p>From <code>infra/main.bicep</code> by GitHub Actions. A pull request can only run a what-if; merging to <code>main</code> deploys. The app signs in with a managed identity, so there are no keys.</p></details>
-      <details><summary>What does a trace contain, and who can read it?</summary><p>Every step with its summary, detail, model, tokens, cost and time, saved by <code>save_trace()</code>. Only its owner can read it back; for anyone else it looks missing.</p></details>
+  <section aria-labelledby="infra-title" id="infra">
+    <p class="eyebrow">5 · Where it runs · <code>infra/</code></p>
+    <h2 id="infra-title">Azure, created from code</h2>
+    <div class="pair">
+      <div class="col">
+        <div class="figbox" id="infra-fig"></div>
+        <div class="status">
+          <div><b class="okt">Live in Azure</b><span>Managed identity, registry, Azure OpenAI (3 models), Postgres, logs, Container Apps environment, budget.</span></div>
+          <div><b class="stopt">Not yet</b><span>The API container is not deployed, and the knowledge base is not loaded in Azure. The app runs on the laptop for now.</span></div>
+        </div>
+      </div>
+      <div id="infra-code"></div>
     </div>
+    <div class="check">
+      <p class="eyebrow">Check yourself</p>
+      <details><summary>How is the Azure infrastructure created?</summary><p>From <code>infra/main.bicep</code> by GitHub Actions. A pull request can only run a what-if; merging to <code>main</code> deploys. It is live since 16 November. The app signs in with a managed identity, so there are no keys.</p></details>
+      <details><summary>What is not live yet?</summary><p>The API container is not deployed and the knowledge base is not loaded in Azure. The coach has only been shown with scripted model replies.</p></details>
+    </div>
+  </section>
+
+  <section aria-labelledby="map-title" id="map">
+    <p class="eyebrow">Reference</p>
+    <h2 id="map-title">Every file, if you need to look one up</h2>
+    <details class="ref">
+      <summary>Open the code map</summary>
+      <p class="hint">Click a box: its picture and its code open below.</p>
+      <div class="map-scroll">
+        <div class="map" id="map-grid">
+          <svg class="edges" id="map-edges" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <div class="sp" id="node-detail" aria-live="polite"></div>
+    </details>
   </section>
 </main>
 
@@ -366,7 +433,24 @@ function spineCard(key, label, current, onPick, mh = 300) {
   return el('div', { class: 'codecard' }, el('div', { class: 'cc-head' }, el('b', { text: `${label}: this step lit` }), el('span', { class: 'cc-file', text: 'click a block to jump' })), body);
 }
 
-/* ============ 1. Round trip ============ */
+/* ============ 1. Overview ============ */
+function overviewFig() {
+  const go = (id, label, inner) => `<g data-go="${id}" tabindex="0" role="button" aria-label="${label}">${inner}</g>`;
+  let b = R(0, 85, 120, 60, 'box', 12) + T(60, 110, 'Browser', 's b', 'middle') + T(60, 127, 'web/ · 4 screens', 'xs mu', 'middle');
+  b += A(120, 115, 156, 115, 'acc') + go('trip', 'Follow one request', R(160, 85, 120, 60, 'box', 12) + T(220, 110, 'API', 's b', 'middle') + T(220, 127, 'checks the token', 'xs mu', 'middle'));
+  b += A(280, 105, 326, 52, 'acc') + A(280, 125, 326, 178, 'acc') + T(296, 66, 'Ask', 'xs b acc', 'end') + T(296, 172, 'Today', 'xs b acc', 'end');
+  b += go('coach', 'The coach, step by step', R(330, 14, 170, 72, 'sel', 12) + T(344, 38, 'coach.ask()', 's b mono') + T(344, 56, '8 steps, 3 model calls,', 'xs mu') + T(344, 70, 'checks in between', 'xs mu'));
+  b += go('today', 'Today cards, step by step', R(330, 144, 170, 72, 'sel', 12) + T(344, 168, 'run_today()', 's b mono') + T(344, 186, '6 steps per trigger,', 'xs mu') + T(344, 200, 'rules only, no model', 'xs mu'));
+  b += A(500, 36, 546, 30, 'ok') + R(550, 6, 150, 48, 'okb', 10) + T(562, 26, 'Language model', 's b') + T(562, 42, 'Azure OpenAI', 'xs mu');
+  b += A(500, 66, 546, 106) + A(500, 180, 546, 132) + R(550, 92, 150, 56, 'box2', 10) + T(562, 113, 'Postgres', 's b') + T(562, 129, 'sources · traces · logs', 'xs mu');
+  b += `<path d="M415 216 V240 H60 V149" class="ln ret"/>` + head(60, 147, -Math.PI / 2) + T(238, 234, 'result + its trace, back to the screen', 'xs mu', 'middle');
+  return fig(svg(700, 250, 'The browser calls the API, which checks the token and runs one of two main functions: coach.ask() for Ask, which uses the language model and Postgres, or run_today() for Today, which uses rules only. The result and its trace go back to the screen.', b),
+    'Click a box to jump to that part.', 480);
+}
+document.getElementById('overview-fig').replaceChildren(overviewFig());
+wireGo(document.getElementById('overview-fig'), id => document.getElementById(id).scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' }));
+
+/* ============ 2. Round trip ============ */
 const TRIPS = {
   ask: {
     label: 'Ask a question',
@@ -787,19 +871,19 @@ function infraFig() {
   b += A(140, 55, 196, 55, 'off') + T(168, 48, 'read', 'xs mu', 'middle') + A(140, 119, 196, 119, 'acc') + T(168, 112, 'change', 'xs mu', 'middle');
   b += R(198, 0, 402, 250, 'box', 12) + T(210, 20, 'rg-bloom · Poland Central', 's b');
   b += R(210, 34, 130, 54, 'sel', 9) + T(220, 53, 'Managed identity', 's b') + T(220, 68, 'the app has no keys', 'xs mu') + T(220, 81, 'id-bloom-api', 'xs mono mu');
-  b += R(210, 116, 130, 50, 'box2', 9) + T(220, 135, 'Container Apps', 's b') + T(220, 150, 'environment', 'xs mu') + A(275, 116, 275, 92) + T(282, 108, 'runs as', 'xs mu');
-  const svc = [['Container Registry', 'AcrPull', 'box2'], ['Azure OpenAI', 'OpenAI User', 'okb'], ['PostgreSQL 17', 'database user', 'box2']];
+  b += R(210, 116, 130, 50, 'offb', 9) + T(220, 135, 'API container', 's b') + T(220, 150, 'not deployed yet', 'xs stopt') + A(275, 116, 275, 92, 'off') + T(282, 108, 'will run as', 'xs mu');
+  const svc = [['Container Registry', 'AcrPull', 'okb'], ['Azure OpenAI', 'OpenAI User', 'okb'], ['PostgreSQL 17', 'Norway East', 'okb']];
   svc.forEach(([name, role, cls], i) => { const y = 30 + i * 56; b += R(430, y, 160, 44, cls, 9) + T(440, y + 19, name, 's b') + T(440, y + 34, role, 'xs mono mu') + A(340, 60, 426, y + 22, 'acc'); });
-  b += R(210, 190, 180, 44, 'box2', 9) + T(220, 209, 'Log Analytics', 's b') + T(220, 224, '30 days', 'xs mu') + R(410, 198, 180, 36, 'stopb', 9) + T(420, 220, 'Budget: 25 a month', 's b');
-  return fig(svg(600, 252, 'GitHub Actions deploys one resource group: managed identity, Container Apps environment, registry, Azure OpenAI, Postgres, logs and a budget', b),
-    'PR 2. The plan already ran: 15 resources to create. It is applied when the PR is merged, never from a laptop.', 480);
+  b += R(210, 190, 180, 44, 'okb', 9) + T(220, 209, 'Logs + Container Apps', 's b') + T(220, 224, 'environment', 'xs mu') + R(410, 198, 180, 36, 'okb', 9) + T(420, 220, 'Budget: 25 a month', 's b');
+  return fig(svg(600, 252, 'GitHub Actions deploys one resource group: managed identity, registry, Azure OpenAI, Postgres, logs, a Container Apps environment and a budget; the API container is not deployed yet', b),
+    'Green is live since 16 November. Only GitHub Actions changes Azure: a pull request previews, main deploys.', 480);
 }
 function ciFig() {
   let b = T(0, 12, 'ON EVERY PULL REQUEST', 'cap');
   ['ruff check', 'ruff format', 'mypy (strict)', 'pytest on Postgres 17', 'docker build'].forEach((s, i) => { b += R(i * 121, 22, 115, 30, 'box', 8) + T(i * 121 + 57, 41, s, 'xs b', 'middle'); });
   b += T(0, 80, 'WHEN infra/ CHANGES', 'cap') + R(0, 90, 115, 30, 'box', 8) + T(57, 109, 'bicep lint + build', 'xs b', 'middle') + R(121, 90, 115, 30, 'sel', 8) + T(178, 109, 'what-if (the plan)', 'xs b', 'middle');
   b += A(236, 105, 290, 105, 'acc') + T(263, 98, 'merge', 'xs mu', 'middle') + R(292, 90, 150, 30, 'okb', 8) + T(367, 109, 'deploy from main', 'xs b okt', 'middle');
-  return fig(svg(600, 128, 'CI runs lint, types, tests and a container build on every pull request; infrastructure changes also get a what-if', b), 'All ten open pull requests are green. You merge; nobody else can.', 480);
+  return fig(svg(600, 128, 'CI runs lint, types, tests and a container build on every pull request; infrastructure changes also get a what-if', b), 'Every pull request must pass these before Alex merges it.', 480);
 }
 
 /* ============ 2. Code map ============ */
@@ -833,7 +917,7 @@ const NODES = [
   { id: 'tests', c: 2, r: '12', nm: 'tests/', role: '246 automatic tests', layer: 'Around the code', file: 'api/tests/', what: 'Go through HTTP against a real database, and break things on purpose.', fig: testsFig, code: [{ label: 'two real tests', key: 'tests' }] },
   { id: 'evals', c: 3, r: '12', nm: 'evals/', role: 'Offline evaluation', layer: 'Around the code', file: 'api/evals/ · proactive/evaluate.py', what: 'Hand-labelled sets; the scripts print these scores.', fig: evalsFig, code: [{ label: 'the trigger rule tested', key: 'trig_seasonal_switch' }] },
   { id: 'ci', c: 4, r: '12', nm: 'CI', role: 'Checks on every pull request', layer: 'Around the code', file: '.github/workflows/ci.yml', what: 'Lint, types, tests on Postgres and a container build, on every pull request.', fig: ciFig, code: [{ label: 'ci.yml', key: 'ci', lang: 'yaml' }] },
-  { id: 'infra', c: 5, r: '12', nm: 'infra/', role: 'Azure as Bicep (PR 2)', layer: 'Around the code', file: 'infra/main.bicep · .github/workflows/infra.yml', what: 'The whole Azure environment as code. Pull requests can only preview it; main deploys it.', fig: infraFig, code: [{ label: 'main.bicep', key: 'bicep', lang: 'plaintext' }, { label: 'infra.yml', key: 'infra_yml', lang: 'yaml' }] },
+  { id: 'infra', c: 5, r: '12', nm: 'infra/', role: 'Azure as Bicep, live', layer: 'Around the code', file: 'infra/main.bicep · .github/workflows/infra.yml', what: 'The whole Azure environment as code. Pull requests can only preview it; main deploys it.', fig: infraFig, code: [{ label: 'main.bicep', key: 'bicep', lang: 'plaintext' }, { label: 'infra.yml', key: 'infra_yml', lang: 'yaml' }] },
 ];
 const EDGES = [
   ['app', 'coach_js'], ['app', 'proactive_js'], ['coach_js', 'api_js'], ['proactive_js', 'api_js'], ['api_js', 'main'], ['main', 'auth'], ['main', 'ask'], ['main', 'run_today'],
@@ -1087,5 +1171,7 @@ renderTrip();
 renderCoachExamples(); coach.render();
 trigId = pickTrigger(); renderScenarios(); today.render();
 renderMap();
+document.getElementById('infra-fig').replaceChildren(infraFig());
+document.getElementById('infra-code').replaceChildren(codePanel([{ label: 'main.bicep', key: 'bicep', lang: 'plaintext', file: 'infra/main.bicep' }, { label: 'infra.yml', key: 'infra_yml', lang: 'yaml', file: '.github/workflows/infra.yml' }, { label: 'ci.yml', key: 'ci', lang: 'yaml', file: '.github/workflows/ci.yml' }], 470));
 </script>
 
