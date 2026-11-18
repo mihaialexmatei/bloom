@@ -4,11 +4,9 @@ param tags object
 param adminObjectId string
 param adminLogin string
 
-@description('Managed identity the apps sign in to Postgres with. It runs the migrations, so it is an administrator too.')
+@description('Managed identity the app signs in to Postgres with. It runs the migrations, so it is an administrator too.')
 param appIdentityName string
 param appIdentityPrincipalId string
-
-param databases string[]
 
 resource server 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = {
   name: name
@@ -63,18 +61,15 @@ resource extensions 'Microsoft.DBforPostgreSQL/flexibleServers/configurations@20
   dependsOn: [admin]
 }
 
-@batchSize(1)
-resource database 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2024-08-01' = [
-  for name in databases: {
-    parent: server
-    name: name
-    properties: {
-      charset: 'UTF8'
-      collation: 'en_US.utf8'
-    }
-    dependsOn: [extensions]
+resource database 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2024-08-01' = {
+  parent: server
+  name: 'bloom'
+  properties: {
+    charset: 'UTF8'
+    collation: 'en_US.utf8'
   }
-]
+  dependsOn: [extensions]
+}
 
 resource appAdmin 'Microsoft.DBforPostgreSQL/flexibleServers/administrators@2024-08-01' = {
   parent: server

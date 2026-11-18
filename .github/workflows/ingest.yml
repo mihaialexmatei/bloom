@@ -1,22 +1,16 @@
 name: ingest
 
-# Fills the knowledge base of one environment. Run by hand only: it calls the paid embedding
-# model (about one cent for all sources; unchanged sources are skipped and cost nothing).
+# Fills the app's knowledge base. Run by hand only: it calls the paid embedding model (about one
+# cent for all sources; unchanged sources are skipped and cost nothing).
 on:
   workflow_dispatch:
-    inputs:
-      environment:
-        description: Whose knowledge base to fill
-        type: choice
-        options: [dev, prod]
-        default: dev
 
 permissions:
   contents: read
 
 env:
   RESOURCE_GROUP: rg-bloom
-  JOB: ${{ inputs.environment == 'prod' && 'ca-bloom-ingest' || 'ca-bloom-dev-ingest' }}
+  JOB: ca-bloom-ingest
 
 jobs:
   ingest:

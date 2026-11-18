@@ -1,16 +1,13 @@
 targetScope = 'resourceGroup'
 
-// One Bloom app: the container that serves the API and the web app, and a job that fills its
-// knowledge base. Deployed once per environment (app.dev.bicepparam, app.prod.bicepparam) on top
-// of the shared resources from main.bicep.
+// The Bloom app: the container that serves the API and the web app, and a job that fills its
+// knowledge base. Deployed by hand (the deploy workflow) on top of the resources from main.bicep.
 
 param location string = resourceGroup().location
 
-@description('Name of the Container App, for example ca-bloom-dev.')
-param name string
+param name string = 'ca-bloom'
 
-@description('Database on the shared Postgres server.')
-param database string
+param database string = 'bloom'
 
 @description('Tag of the bloom-api image in the registry: the commit it was built from.')
 param imageTag string
