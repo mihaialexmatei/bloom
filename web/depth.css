@@ -1,0 +1,109 @@
+/* Depth: surfaces sit above the page on soft layered shadows and press in when touched. */
+:root {
+  --card: color-mix(in srgb, var(--surface) 90%, #fff);
+  --edge: color-mix(in srgb, #fff 72%, var(--line));
+  --lift: 0 1px 1px #2b20330a, 0 6px 14px -6px #2b203322, 0 20px 36px -24px #2b203347;
+  --lift-press: 0 1px 2px #2b20331f;
+  --spring: cubic-bezier(.2, .9, .3, 1.2);
+}
+[data-time="night"] {
+  --card: color-mix(in srgb, var(--surface) 94%, #fff);
+  --edge: #ffffff17;
+  --lift: 0 1px 1px #00000030, 0 8px 18px -8px #0000007a, 0 22px 38px -24px #000000a6;
+  --lift-press: 0 1px 2px #00000066;
+}
+
+body {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 82%, #fff) 0%, var(--bg) 42%, color-mix(in srgb, var(--bg) 93%, var(--accent)) 100%) no-repeat;
+  min-height: 100svh;
+}
+
+.room-art::before {
+  content: '';
+  position: absolute;
+  left: 7%; right: 7%; bottom: 1.2%;
+  height: 5%;
+  background: radial-gradient(closest-side, #2b203342, transparent);
+  filter: blur(7px);
+  pointer-events: none;
+}
+
+.meal-list { display: grid; gap: 12px; }
+.meal-list .meal,
+.activity-choice,
+.ask-idea,
+.composer,
+.activity-empty,
+.settings-view fieldset,
+.settings-view .appearance {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  box-shadow: var(--lift);
+}
+.meal-list .meal { border-radius: 22px; }
+.meal-open { padding: 16px; border-radius: 22px; grid-template-columns: 48px minmax(0, 1fr) 16px; gap: 14px; }
+.meal-open:hover { background: transparent; }
+.activity-empty { padding: 18px 16px; border-radius: 22px; }
+.settings-view fieldset, .settings-view .appearance { margin: 12px 0 0; padding: 12px 16px; border-radius: 22px; }
+
+.meal-open, .activity-choice, .ask-idea, .primary, .send-button, .navigation a {
+  transition: transform .22s var(--spring), box-shadow .18s ease, background-color .18s;
+}
+.meal-open:active, .activity-choice:active, .ask-idea:active {
+  transform: translateY(1px) scale(.982);
+}
+.meal-list .meal:has(.meal-open:active), .activity-choice:active, .ask-idea:active { box-shadow: var(--lift-press); }
+.navigation a:active { transform: scale(.94); }
+
+.primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 86%, #fff), var(--accent));
+  box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--accent) 70%, #000), inset 0 1px 0 #ffffff47;
+}
+.primary:active { transform: translateY(1px) scale(.985); box-shadow: inset 0 1px 3px #00000033; }
+.send-button { box-shadow: 0 6px 12px -8px #2b203359, inset 0 1px 0 #ffffff80; }
+
+.sheet { box-shadow: 0 -2px 0 #ffffff40 inset, 0 30px 80px -20px #211a3166, 0 8px 24px -10px #211a3140; }
+.composer:focus-within { box-shadow: var(--lift), 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* Tabs slide the way you move through the menu. */
+[data-dir="forward"]::view-transition-old(root) { animation: slide-out-left .2s ease both; }
+[data-dir="forward"]::view-transition-new(root) { animation: slide-in-right .38s cubic-bezier(.2, .8, .2, 1) both; }
+[data-dir="back"]::view-transition-old(root) { animation: slide-out-right .2s ease both; }
+[data-dir="back"]::view-transition-new(root) { animation: slide-in-left .38s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes slide-out-left { to { opacity: 0; transform: translateX(-18px); } }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(22px); } }
+@keyframes slide-out-right { to { opacity: 0; transform: translateX(18px); } }
+@keyframes slide-in-left { from { opacity: 0; transform: translateX(-22px); } }
+
+/* Ask: the question as a bubble, then Bloom's steps arriving one at a time. */
+.bubble, .live-answer .sample-question {
+  align-self: flex-end;
+  width: fit-content;
+  max-width: 86%;
+  margin: 4px 0 18px auto;
+  padding: 12px 16px;
+  border-radius: 20px 20px 6px 20px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 86%, #fff), var(--accent));
+  color: #fffaf6;
+  font-size: .9375rem;
+  line-height: 1.4;
+  box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--accent) 70%, #000);
+  animation: bubble-in .34s var(--spring) both;
+}
+[data-time="night"] .bubble, [data-time="night"] .live-answer .sample-question { color: #302639; }
+.ask-wait { display: flex; flex-direction: column; }
+.ask-wait[hidden] { display: none; }
+.wait-steps { list-style: none; margin: 0; padding: 14px 16px; display: grid; gap: 10px; border-radius: 20px 20px 20px 6px; background: var(--card); border: 1px solid var(--edge); box-shadow: var(--lift); max-width: 92%; }
+.wait-steps li { display: none; align-items: center; gap: 10px; font-size: .875rem; color: var(--muted); }
+.wait-steps li.on { display: flex; animation: bubble-in .3s var(--spring) both; }
+.wait-steps li::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 55%, transparent); }
+.wait-steps li.now { color: var(--ink); }
+.wait-steps li.now::before { background: var(--accent); animation: step-pulse 1s ease-in-out infinite alternate; }
+.ask-waiting .page-heading, .ask-waiting .ask-ideas, .ask-waiting .example-button, .ask-waiting .form-status { display: none !important; }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+@keyframes step-pulse { from { transform: scale(.8); opacity: .6; } to { transform: scale(1.25); opacity: 1; } }
+
+@media (max-width: 760px) {
+  .settings-view .appearance:last-of-type { display: none; }
+  .settings-view .page-heading { margin-bottom: 8px; }
+}

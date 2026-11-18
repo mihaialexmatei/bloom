@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#f6f2eb">
   <meta name="description" content="A little room for you. Bloom's calm, interactive design preview.">
   <title>Bloom — a little room for you</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bloom">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
@@ -17,7 +23,7 @@
   <link rel="stylesheet" href="icons.css">
   <link rel="stylesheet" href="activity.css">
   <link rel="stylesheet" href="coach.css">
-  <link rel="stylesheet" href="tour.css">
+  <link rel="stylesheet" href="depth.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,15 +31,12 @@
     <header class="app-header">
       <a class="wordmark" href="#view=today" data-route="today" aria-label="Bloom home"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 32V16M16 24C4 25 3 14 4 9c9-1 14 6 12 15ZM16 17C15 5 22 2 28 3c1 9-5 15-12 14Z"/></svg>bloom</a>
       <nav class="navigation" aria-label="Main navigation">
-        <a href="#view=today" data-route="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 12 3l8 7v10H4ZM9 20v-7h6v7"/></svg><span>Today</span></a>
-        <a href="#view=ask" data-route="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H5l-3 2 2-6a8 8 0 1 1 16-4Z"/><path d="M8 11h8"/></svg><span>Ask</span></a>
-        <a href="#view=food" data-route="food"><span class="nav-icon" data-icon="food" aria-hidden="true"></span><span>Food</span></a>
-        <a href="#view=log" data-route="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 3v18M11 9h5M13.5 6.5v5M11 15h5"/></svg><span>Log</span></a>
+        <a href="#view=today" data-route="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 10.800 12 4.500l7.500 6.300V19a1 1 0 0 1-1 1h-3.700v-5.200H9.200V20H5.500a1 1 0 0 1-1-1Z"/></svg><span>Today</span></a>
+        <a href="#view=ask" data-route="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.500c4.400 0 8 3 8 6.800s-3.600 6.800-8 6.800c-.9 0-1.800-.1-2.600-.4L5.200 19.500l1-3.500C4.900 14.800 4 13.100 4 11.300c0-3.800 3.600-6.800 8-6.800Z"/></svg><span>Ask</span></a>
+        <a href="#view=food" data-route="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500h16a8 8 0 0 1-16 0ZM9 20h6M9.700 4.300c-.9 1.100.9 2.100 0 3.300M14 4.300c-.9 1.100.9 2.100 0 3.300"/></svg><span>Food</span></a>
+        <a href="#view=log" data-route="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12.500h3.800l2.300-5.700 4 11.400 2.300-5.700h4.600"/></svg><span>Activity</span></a>
+        <a href="#view=settings" data-route="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h7.200m4.600 0H19M5 16h2.200m4.600 0H19"/><circle cx="14.500" cy="8" r="2.300"/><circle cx="9.500" cy="16" r="2.300"/></svg><span>Settings</span></a>
       </nav>
-      <div class="header-actions">
-        <button id="tour-button" class="avatar tour-button" type="button" aria-label="Take a quick tour of Bloom" aria-haspopup="dialog">?</button>
-        <button id="preferences-button" class="avatar" aria-label="Your preferences" aria-haspopup="dialog">A</button>
-      </div>
     </header>
 
     <main id="main" tabindex="-1">
@@ -61,11 +64,27 @@
 
       <section class="view reading-view" data-view="ask" aria-labelledby="ask-title" hidden>
         <header class="page-heading"><p class="eyebrow">A moment with Bloom</p><h1 id="ask-title" tabindex="-1">What's on your mind?</h1><p>Food, movement, or finding your own pace.</p></header>
+        <div class="ask-ideas" aria-label="Things you could ask">
+          <button type="button" class="ask-idea">How much protein do I need after a workout?</button>
+          <button type="button" class="ask-idea">How many minutes should I move each week?</button>
+          <button type="button" class="ask-idea">What counts as moderate exercise?</button>
+        </div>
         <form id="question-form" class="composer">
           <label class="sr-only" for="question">Your question</label>
           <textarea id="question" name="question" rows="3" maxlength="2000" placeholder="Ask me something…" aria-describedby="preview-note"></textarea>
           <div class="composer-bottom"><span id="preview-note">Design preview · questions stay in this tab</span><button class="send-button" type="submit" aria-label="Keep question">↑</button></div>
         </form>
+        <div id="ask-wait" class="ask-wait" hidden>
+          <p id="wait-question" class="bubble"></p>
+          <ol class="wait-steps" aria-label="What Bloom is doing">
+            <li>Checking it is safe to answer</li>
+            <li>Planning what to look up</li>
+            <li>Searching the official guidelines</li>
+            <li>Choosing the sources that fit</li>
+            <li>Writing the answer with exact quotes</li>
+            <li>Checking every quote against its source</li>
+          </ol>
+        </div>
         <p id="question-status" class="form-status" role="status"></p>
         <button id="example-button" class="example-button">Explore a sample answer <span aria-hidden="true">↗</span></button>
         <article id="example-answer" class="example-answer" hidden>
@@ -126,6 +145,28 @@
           <p class="activity-privacy">Kept in this tab for this visit.</p>
         </section>
       </section>
+      <section class="view reading-view settings-view" data-view="settings" aria-labelledby="preferences-title" hidden>
+        <header class="page-heading"><p class="eyebrow">Your space</p><h1 id="preferences-title" tabindex="-1">Make yourself at home.</h1></header>
+    <form id="preferences-form">
+      <fieldset class="pace-options"><legend>When may Bloom reach out?</legend>
+        <label><input type="radio" name="pace" value="gentle" checked><span>A few times a week</span></label>
+        <label><input type="radio" name="pace" value="weekly"><span>Only on Sundays</span></label>
+        <label><input type="radio" name="pace" value="quiet"><span>Only when I ask</span></label>
+      </fieldset>
+      <details class="appearance" open><summary>Light & surroundings <span aria-hidden="true">⌄</span></summary>
+        <label class="live-switch"><span>Follow the real time and weather</span><input type="checkbox" name="live" checked></label>
+        <label>Light<select name="time"><option value="morning">Morning</option><option value="day">Day</option><option value="evening" selected>Evening</option><option value="night">Night</option></select></label>
+        <label>Season<select name="season"><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn" selected>Autumn</option><option value="winter">Winter</option></select></label>
+        <label>View<select name="region"><option value="kortrijk">Kortrijk</option><option value="valencia">Valencia</option></select></label>
+      </details>
+      <details class="appearance" open><summary>Your room’s style <span aria-hidden="true">⌄</span></summary>
+        <label>Style<select name="motion" id="motion-style"><option value="living">Living window</option><option value="paper">Paper & ink</option><option value="ripple">Ripple room</option></select></label>
+        <p class="sheet-note">Use the pause button by the window for a still scene. Your device's reduced-motion setting is always respected.</p>
+              </details>
+      <p class="sheet-note">Saved for this visit. This preview doesn't send notifications.</p>
+      <button class="primary" type="submit">Back to today</button>
+    </form>
+      </section>
     </main>
   </div>
 
@@ -140,30 +181,6 @@
     </div>
   </dialog>
 
-  <dialog id="preferences-dialog" aria-labelledby="preferences-title" class="sheet preferences-sheet">
-    <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close preferences">×</button></div>
-    <div class="sheet-body">
-    <p class="eyebrow">Your space</p><h2 id="preferences-title">Make yourself at home.</h2>
-    <form id="preferences-form">
-      <fieldset class="pace-options"><legend>When may Bloom reach out?</legend>
-        <label><input type="radio" name="pace" value="gentle" checked><span>A few times a week</span></label>
-        <label><input type="radio" name="pace" value="weekly"><span>Only on Sundays</span></label>
-        <label><input type="radio" name="pace" value="quiet"><span>Only when I ask</span></label>
-      </fieldset>
-      <details class="appearance"><summary>Light & surroundings <span aria-hidden="true">⌄</span></summary>
-        <label>Light<select name="time"><option value="morning">Morning</option><option value="day">Day</option><option value="evening" selected>Evening</option><option value="night">Night</option></select></label>
-        <label>Season<select name="season"><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn" selected>Autumn</option><option value="winter">Winter</option></select></label>
-        <label>View<select name="region"><option value="kortrijk">Kortrijk</option><option value="valencia">Valencia</option></select></label>
-      </details>
-      <details class="appearance"><summary>Your room’s style <span aria-hidden="true">⌄</span></summary>
-        <label>Style<select name="motion" id="motion-style"><option value="living">Living window</option><option value="paper">Paper & ink</option><option value="ripple">Ripple room</option></select></label>
-        <p class="sheet-note">Use the pause button by the window for a still scene. Your device's reduced-motion setting is always respected.</p>
-              </details>
-      <p class="sheet-note">Saved for this visit. This preview doesn't send notifications.</p>
-      <button class="primary" type="submit">Done</button>
-    </form>
-    </div>
-  </dialog>
   <dialog id="recipe-dialog" class="sheet recipe-sheet" aria-labelledby="recipe-title">
     <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close recipe">×</button></div>
     <div id="recipe-content" class="sheet-body"></div>

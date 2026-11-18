@@ -10,7 +10,7 @@ uses `POST /coach/ask` and Today uses `POST /proactive/today`; see "Run the web 
 - `api.js`: sign-in and calls to the API. The dev token lives in memory only.
 - `coach.js`: draws an answer, its quoted sources and "How Bloom decided".
 - `proactive.js`: fills the Today card and "Why this idea?" from the engine.
-- `tour.js`: the quick tour behind the ? button (`?tour` in the address starts it).
+- `scenery.js`: draws the window scene; `life.js`: the people outside, on a daily rhythm.
 
 ## What changed
 
@@ -34,9 +34,6 @@ uses `POST /coach/ask` and Today uses `POST /proactive/today`; see "Run the web 
   survive refresh for this visit and remain local to the tab.
 - **A little more character:** food illustrations replace the numbered meal badges. Movement
   choices have matching icons; all use native SVG with restrained colour and tap/hover feedback.
-- **A quick tour:** the ? button beside the avatar walks through the app in eight short steps,
-  moving between the screens by itself. It starts on its own on a first visit; add `?tour` to the
-  address to start it for a demo. Arrow keys step through it (`tour.js`, `tour.css`).
 - **Preferences in one sheet:** the avatar opens the coaching frequency settings. Light, season
   and region sit under a further disclosure. The main screen stays focused on the current task.
 - **Calm interaction:** short transitions and subtle scenery motion respect reduced-motion

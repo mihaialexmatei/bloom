@@ -92,9 +92,12 @@ export function initRoomMotion({ navigate, openDialog }) {
   document.getElementById('water-button').addEventListener('click', event => respond('window', event));
   document.getElementById('mug-button').addEventListener('click', event => {
     respond('mug', event);
-    navigate('ask');
-    if (!document.getElementById('question-form').checkVisibility()) document.getElementById('back-to-question').click();
-    else document.getElementById('question').focus({ preventScroll: true });
+    root.dataset.transition = 'gentle';
+    setTimeout(() => {
+      navigate('ask');
+      if (!document.getElementById('question-form').checkVisibility()) document.getElementById('back-to-question').click();
+      setTimeout(() => root.removeAttribute('data-transition'), 900);
+    }, reduced.matches ? 0 : 260);
   });
   const diary = document.getElementById('diary-dialog');
   const note = document.getElementById('diary-note');

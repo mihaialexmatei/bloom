@@ -28,6 +28,8 @@ from bloom.sport_catalog import load_sports
 from bloom.sport_parser import FakeSportParser, LlmSportParser, SportParser
 from bloom.sport_routes import dev_router as sport_dev_router
 from bloom.sport_routes import router as sport_router
+from bloom.weather import WeatherService
+from bloom.weather import router as weather_router
 
 log = logging.getLogger(__name__)
 
@@ -50,6 +52,7 @@ def create_app(
     llm: AsyncOpenAI | None = None,
     meal_parser: MealParser | None = None,
     sport_parser: SportParser | None = None,
+    weather: WeatherService | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
     llm = llm or make_client(settings)
@@ -82,6 +85,7 @@ def create_app(
     app.state.sport_parser = sport_parser or (
         LlmSportParser(llm, settings) if settings.sport_parser == "model" else FakeSportParser()
     )
+    app.state.weather = weather or WeatherService()
     app.state.jwks = (
         jwt.PyJWKClient(settings.auth_jwks_url, timeout=5) if settings.auth_jwks_url else None
     )
@@ -114,6 +118,7 @@ def create_app(
     app.include_router(meal_router)
     app.include_router(sport_router)
     app.include_router(proactive_router)
+    app.include_router(weather_router)
     if settings.dev_routes:
         app.include_router(meal_dev_router)
         app.include_router(sport_dev_router)
