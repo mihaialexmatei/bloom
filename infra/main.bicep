@@ -84,6 +84,9 @@ module postgres 'modules/postgres.bicep' = {
     tags: tags
     adminObjectId: postgresAdmin.objectId
     adminLogin: postgresAdmin.login
+    appIdentityName: apiIdentity.name
+    appIdentityPrincipalId: apiIdentity.properties.principalId
+    databases: ['bloom', 'bloom_dev']
   }
 }
 

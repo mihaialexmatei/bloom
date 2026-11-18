@@ -16,6 +16,7 @@ from pydantic import BaseModel
 
 from bloom.auth import SignIn, User, current_user, sign_in
 from bloom.coach_api import router as coach_router
+from bloom.db import connect_kwargs
 from bloom.dev_routes import router as dev_router
 from bloom.food_catalog import load_catalog
 from bloom.food_match import EmbeddingMatcher, FoodMatcher, SpellingMatcher, load_synonyms
@@ -66,7 +67,8 @@ def create_app(
         min_size=1,
         max_size=5,
         open=False,
-        kwargs={"connect_timeout": 5},
+        # Called for every new connection, so each one gets a fresh token.
+        kwargs=lambda: {"connect_timeout": 5, **connect_kwargs(settings)},
     )
 
     @asynccontextmanager

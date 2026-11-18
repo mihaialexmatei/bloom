@@ -17,7 +17,9 @@ services:
       retries: 20
 
   api:
-    build: ./api
+    build:
+      context: .
+      dockerfile: api/Dockerfile
     restart: unless-stopped
     environment:
       BLOOM_DATABASE_URL: postgresql://bloom@db:5432/bloom

@@ -14,6 +14,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from bloom.chunk import Chunk, chunk_sections
+from bloom.db import connect_kwargs
 from bloom.errors import IngestError
 from bloom.extract import extract_html, extract_pdf
 from bloom.llm import embed, make_client
@@ -171,7 +172,10 @@ async def run(settings: Settings, only: str | None) -> int:
         make_client(settings) as client,
         httpx.AsyncClient(timeout=30, follow_redirects=True, headers=headers) as http,
         await psycopg.AsyncConnection.connect(
-            settings.database_url, autocommit=True, connect_timeout=10
+            settings.database_url,
+            autocommit=True,
+            connect_timeout=10,
+            **connect_kwargs(settings),
         ) as conn,
     ):
 

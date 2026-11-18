@@ -4,6 +4,12 @@ param tags object
 param adminObjectId string
 param adminLogin string
 
+@description('Managed identity the apps sign in to Postgres with. It runs the migrations, so it is an administrator too.')
+param appIdentityName string
+param appIdentityPrincipalId string
+
+param databases string[]
+
 resource server 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = {
   name: name
   location: location
@@ -57,14 +63,40 @@ resource extensions 'Microsoft.DBforPostgreSQL/flexibleServers/configurations@20
   dependsOn: [admin]
 }
 
-resource database 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2024-08-01' = {
-  parent: server
-  name: 'bloom'
-  properties: {
-    charset: 'UTF8'
-    collation: 'en_US.utf8'
+@batchSize(1)
+resource database 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2024-08-01' = [
+  for name in databases: {
+    parent: server
+    name: name
+    properties: {
+      charset: 'UTF8'
+      collation: 'en_US.utf8'
+    }
+    dependsOn: [extensions]
   }
-  dependsOn: [extensions]
+]
+
+resource appAdmin 'Microsoft.DBforPostgreSQL/flexibleServers/administrators@2024-08-01' = {
+  parent: server
+  name: appIdentityPrincipalId
+  properties: {
+    principalType: 'ServicePrincipal'
+    principalName: appIdentityName
+    tenantId: tenant().tenantId
+  }
+  dependsOn: [database]
+}
+
+// Container Apps on the consumption plan have no fixed outbound addresses, so the firewall lets
+// Azure-hosted callers reach the server. Sign-in still needs an Entra token: there are no passwords.
+resource allowAzure 'Microsoft.DBforPostgreSQL/flexibleServers/firewallRules@2024-08-01' = {
+  parent: server
+  name: 'AllowAllAzureServicesAndResourcesWithinAzureIps'
+  properties: {
+    startIpAddress: '0.0.0.0'
+    endIpAddress: '0.0.0.0'
+  }
+  dependsOn: [appAdmin]
 }
 
 output host string = server.properties.fullyQualifiedDomainName

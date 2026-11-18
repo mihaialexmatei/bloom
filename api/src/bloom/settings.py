@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="BLOOM_")
 
     database_url: str = "postgresql://bloom@localhost:5432/bloom"
+    # Azure Postgres: sign in with the app's Entra identity instead of a password.
+    database_entra: bool = False
     git_commit: str = "dev"
     image_digest: str | None = None
     llm_provider: Literal["ollama", "azure"] = "ollama"

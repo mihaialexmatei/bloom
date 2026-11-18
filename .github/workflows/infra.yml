@@ -25,6 +25,13 @@ jobs:
       - run: az bicep install
       - run: az bicep lint --file infra/main.bicep
       - run: az bicep build-params --file infra/main.bicepparam --stdout > /dev/null
+      - run: az bicep lint --file infra/app.bicep
+      - run: |
+          for target in dev prod; do
+            az bicep build-params --file "infra/app.$target.bicepparam" --stdout > /dev/null
+          done
+        env:
+          IMAGE_TAG: lint
 
   what-if:
     if: github.event_name == 'pull_request'
@@ -52,6 +59,22 @@ jobs:
             echo '|---|---|'
             jq -r '.changes[] | "| \(.changeType) | `\(.resourceId | split("/") | .[-2:] | join("/"))` |"' what-if.json
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: What-if for the apps
+        env:
+          IMAGE_TAG: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for target in dev prod; do
+            az deployment group what-if --resource-group "$RESOURCE_GROUP" \
+              --parameters "infra/app.$target.bicepparam" --validation-level ProviderNoRbac \
+              --no-pretty-print --result-format ResourceIdOnly \
+              > what-if.json
+            {
+              echo "## What-if: $target app"
+              echo '| Change | Resource |'
+              echo '|---|---|'
+              jq -r '.changes[] | "| \(.changeType) | `\(.resourceId | split("/") | .[-2:] | join("/"))` |"' what-if.json
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
 
   deploy:
     if: github.event_name == 'push'

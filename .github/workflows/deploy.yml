@@ -1,0 +1,80 @@
+name: deploy
+
+# A merge to main builds the image and puts it on dev. Prod only changes when someone runs this
+# workflow by hand from main and picks "prod": it gets the image of that same commit.
+on:
+  push:
+    branches: [main]
+    paths: [api/**, web/**, infra/app.bicep, infra/app.*.bicepparam, .github/workflows/deploy.yml]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Where to deploy this commit
+        type: choice
+        options: [dev, prod]
+        default: dev
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment || 'dev' }}
+  cancel-in-progress: false
+
+env:
+  RESOURCE_GROUP: rg-bloom
+  TARGET: ${{ inputs.environment || 'dev' }}
+
+jobs:
+  deploy:
+    # The deploy identity can only sign in from main.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2.3.1
+        with:
+          client-id: ${{ vars.AZURE_DEPLOY_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Build and push the image, unless this commit already has one
+        run: |
+          registry=$(az acr list --resource-group "$RESOURCE_GROUP" --query "[0].name" -o tsv)
+          if ! az acr repository show --name "$registry" --image "bloom-api:$GITHUB_SHA" --output none 2>/dev/null; then
+            az acr login --name "$registry"
+            docker build --file api/Dockerfile --build-arg "GIT_COMMIT=$GITHUB_SHA" \
+              --tag "$registry.azurecr.io/bloom-api:$GITHUB_SHA" .
+            docker push "$registry.azurecr.io/bloom-api:$GITHUB_SHA"
+          fi
+          digest=$(az acr repository show --name "$registry" --image "bloom-api:$GITHUB_SHA" --query digest -o tsv)
+          echo "IMAGE_TAG=$GITHUB_SHA" >> "$GITHUB_ENV"
+          echo "IMAGE_DIGEST=$digest" >> "$GITHUB_ENV"
+      - name: Wait for the infra workflow of this commit
+        # The app needs what main.bicep creates (its database, its Postgres sign-in).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for run in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow infra.yml --commit "$GITHUB_SHA" \
+            --json databaseId --jq '.[].databaseId'); do
+            gh run watch "$run" --repo "$GITHUB_REPOSITORY" --exit-status > /dev/null
+          done
+      - name: Deploy
+        run: |
+          url=$(az deployment group create --resource-group "$RESOURCE_GROUP" \
+            --name "bloom-app-$TARGET-${GITHUB_SHA::7}" --parameters "infra/app.$TARGET.bicepparam" \
+            --query properties.outputs.url.value -o tsv)
+          echo "URL=$url" >> "$GITHUB_ENV"
+      - name: Check the running app
+        run: |
+          # The first request can wake a sleeping app, so retry for a while.
+          curl --fail --silent --show-error --retry 12 --retry-delay 10 --retry-all-errors "$URL/health"
+          curl --fail --silent --show-error --retry 6 --retry-delay 10 --retry-all-errors "$URL/ready"
+          version=$(curl --fail --silent --show-error "$URL/version")
+          echo "$version"
+          test "$(jq -r .git_commit <<<"$version")" = "$GITHUB_SHA"
+          curl --fail --silent --show-error --output /dev/null "$URL/app/"
+          echo "Deployed ${GITHUB_SHA::7} to $TARGET: $URL/app/" >> "$GITHUB_STEP_SUMMARY"
