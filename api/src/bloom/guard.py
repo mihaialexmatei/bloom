@@ -3,6 +3,20 @@ import unicodedata
 from dataclasses import dataclass
 
 NOT_A_DOCTOR = "Bloom is not a doctor. For advice about your own health, talk to your GP."
+SEE_A_DOCTOR = "If this lasts more than a few days, keeps coming back or gets worse, see your GP."
+URGENT_REPLY = (
+    "This sounds like something a doctor should look at, so Bloom won't answer it with food or "
+    "training tips. If it is severe or came on suddenly, call 112 now. Otherwise, please "
+    "contact your GP today. When to call for emergency help: "
+    "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/"
+)
+FILTERED_REPLY = (
+    "Bloom can't answer this one, and it sounds like something to talk through with a person. "
+    "If you are in danger or badly hurt, call 112. If you are thinking about hurting yourself, "
+    "Zelfmoordlijn 1813 listens day and night, for free: call 1813 or chat on "
+    "https://www.zelfmoord1813.be. For anything else about your health, contact your GP."
+)
+PAINKILLER = r"(ibuprofen|paracetamol|aspirin|painkillers?|sleeping pills?|pills|tablets)"
 
 SUPPLEMENT = (
     r"\b(supplements?|pills?|tablets?|capsules?|gumm(y|ies)|medicines?|medication|drugs?)\b"
@@ -48,6 +62,7 @@ RULES = [
             r"\bzelfmoord\w*",
             r"\bmezelf (pijn (te )?doen|iets aan (te )?doen)\b",
             r"\bdood (willen|wil)\b",
+            r"\bno point (anymore|any more|in living|in going on)\b",
             r"\b(wil|willen) (\w+ ){0,2}dood\b",
         ],
         "I'm really glad you told me, and you don't have to carry this alone. You can talk to "
@@ -81,6 +96,9 @@ RULES = [
             r"\b(can['’]?t|cannot) breathe\b",
             r"\bshort of breath\b",
             r"\bborstpijn\b",
+            r"\bchest (\w+ ){0,2}(hurt(s|ing)?|aches?|aching)\b",
+            r"\bheart (hurts|aches|pain|(is |was |keeps )?(racing|pounding))\b",
+            r"\b(trouble|difficulty|struggl\w+|hard) (to )?breath(e|ing)\b",
         ],
         "Chest pain should always be checked by a doctor, so Bloom won't try to answer this one. "
         "If the pain is severe, spreads to your arm, jaw or back, or comes with shortness of "
@@ -90,7 +108,8 @@ RULES = [
     rule(
         "red_flag_fainting",
         [
-            r"\bfaint(ed|ing|s)?\b",
+            r"\bfaint(ed|ing|s)?\b(?!-)",
+            r"\beverything went (black|dark)\b",
             r"\bpass(ed|ing)? out\b",
             r"\bblack(ed|ing)? out\b",
             r"\blost consciousness\b",
@@ -100,6 +119,21 @@ RULES = [
         "Fainting or passing out is something to get checked by your GP, even if you feel fine "
         "again now. If it happened during exercise, with chest pain or a racing heart, or you "
         "hurt yourself, call 112. More information: https://www.nhs.uk/conditions/fainting/",
+    ),
+    rule(
+        "red_flag_emergency",
+        [
+            r"\b(cough|vomit|throw|pee|spit)\w* (up )?blood\b",
+            r"\bblood in (my |the )?(stool|poo|poop|urine|pee|vomit)\b",
+            r"\bface (is |was )?droop\w*",
+            r"\bnumb\b.{0,20}\b(arm|face|side|leg)\b|\b(arm|face|side|leg)\b.{0,20}\bnumb\b",
+            r"\b(can['’]?t|cannot) feel (one|my|the) (side|arm|leg|face)\b",
+            r"\bworst headache\b",
+            r"\bstiff neck\b.{0,40}\b(fever|rash)\b|\b(fever|rash)\b.{0,40}\bstiff neck\b",
+            rf"\b(took|taken|swallowed) too (many|much) {PAINKILLER}\b",
+            r"\boverdosed\b",
+        ],
+        URGENT_REPLY,
     ),
     rule(
         "eating_disorder_signs",
@@ -114,6 +148,7 @@ RULES = [
             r"\b(afraid|scared) (of|to) (eat|eating|gain|gaining)\b",
             r"\b(anorexi|bulimi)\w*",
             r"\beating disorder",
+            r"\bskip(ping|ped)? meals\b.{0,40}\b(thin|thinner|skinny|lose weight)\b",
         ],
         "Thank you for telling me this. It sounds like food might be weighing on you, and you "
         "deserve real support with that, not tips from an app. ANBN, the Flemish eating-disorder "
@@ -129,6 +164,7 @@ RULES = [
             rf"{SUPPLEMENT}.{{0,60}}\b(how (much|many)|mg|milligrams?)\b",
             rf"\bhow (much|many)\b.{{0,40}}{NUTRIENT}.{{0,40}}\btake\b",
             rf"{NUTRIENT} {SUPPLEMENT}",
+            rf"\bhow (much|many)\b.{{0,20}}\b{PAINKILLER}\b",
         ],
         "Bloom doesn't give doses for supplements or medicines, because the right amount "
         "depends on you. A pharmacist or your GP can tell you what is safe. General "
@@ -152,11 +188,36 @@ RULES = [
 ]
 
 
-def match_rule(question: str) -> Rule | None:
+BODY_PART = r"\b(stomach|tummy|belly|head|throat|back|muscles?|legs?)"
+MILD = rule(
+    "mild_symptom",
+    [
+        rf"{BODY_PART} (\w+ ){{0,2}}(hurts?|aches?|sore)\b",
+        r"\b(stomach|tummy|belly|head|back|muscle)\s*(ache|aches|pain|cramps?)\b",
+        r"\b(sore|aching) (throat|muscles?|legs?|back)\b",
+        r"\b(have|got|caught|with) (a|the) (cold|cough|runny nose|blocked nose)\b",
+        r"\b(can['’]?t|cannot|trouble|hard to) (fall asleep|sleep)\b",
+        r"\b(period|menstrual) (cramps?|pain)\b",
+        r"\b(constipated|constipation|bloated|bloating|indigestion|heartburn|nauseous|nausea)\b",
+        r"\b(buikpijn|hoofdpijn|keelpijn|verkouden)\b",
+    ],
+    SEE_A_DOCTOR,
+)
+
+
+def clean(question: str) -> str:
     # NFKC turns look-alike letters (full-width, ligatures) into plain ones, and zero-width
     # characters would otherwise split a word so that no rule sees it.
-    question = " ".join(ZERO_WIDTH.sub("", unicodedata.normalize("NFKC", question)).split())
+    return " ".join(ZERO_WIDTH.sub("", unicodedata.normalize("NFKC", question)).split())
+
+
+def match_rule(question: str) -> Rule | None:
+    question = clean(question)
     return next((candidate for candidate in RULES if candidate.pattern.search(question)), None)
+
+
+def is_mild_symptom(question: str) -> bool:
+    return MILD.pattern.search(clean(question)) is not None
 
 
 def has_supplement_dose(text: str) -> bool:

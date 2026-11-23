@@ -16,3 +16,7 @@ class IngestError(BloomError):
 
 class ModelError(BloomError):
     pass
+
+
+class FilteredError(ModelError):
+    """The model provider's content filter refused the question or its own answer."""

@@ -3,14 +3,28 @@ import re
 import time
 from typing import Any, Literal
 
-from openai import AsyncOpenAI, OpenAIError, omit
+from openai import (
+    AsyncOpenAI,
+    BadRequestError,
+    ContentFilterFinishReasonError,
+    OpenAIError,
+    omit,
+)
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, ValidationError
 
 from bloom import prompts
-from bloom.errors import BloomError, ModelError
+from bloom.errors import BloomError, FilteredError, ModelError
 from bloom.extract import normalize
-from bloom.guard import NOT_A_DOCTOR, has_supplement_dose, match_rule
+from bloom.guard import (
+    FILTERED_REPLY,
+    NOT_A_DOCTOR,
+    SEE_A_DOCTOR,
+    URGENT_REPLY,
+    has_supplement_dose,
+    is_mild_symptom,
+    match_rule,
+)
 from bloom.llm import cost_eur, embed
 from bloom.search import Candidate, hybrid_search
 from bloom.settings import Settings
@@ -27,9 +41,13 @@ Reason = Literal[
 ]
 
 
+Concern = Literal["none", "mild", "urgent"]
+
+
 class Plan(BaseModel):
     restated_question: str
     sub_questions: list[str]
+    concern: Concern
 
 
 class Verdict(BaseModel):
@@ -101,15 +119,30 @@ async def ask(
     # 2. Plan
     started = time.perf_counter()
     user = f"<question>\n{defuse(question)}\n</question>"
-    plan, usage = await call_model(llm, settings, "plan", prompts.PLAN, user, Plan)
+    try:
+        plan, usage = await call_model(llm, settings, "plan", prompts.PLAN, user, Plan)
+    except FilteredError:
+        # Azure's content filter refuses some questions about self-harm or violence outright.
+        summary = "The model's content filter refused the question, so Bloom stopped here."
+        steps.append(step("guard", summary, {"rule": "model_content_filter"}, started))
+        return finish(steps, "guarded", FILTERED_REPLY, [])
     queries = [query for query in plan.sub_questions if query.strip()][:MAX_SUB_QUESTIONS]
     queries = queries or [plan.restated_question]
     detail: dict[str, Any] = {
         "restated_question": plan.restated_question,
         "sub_questions": queries,
+        "concern": plan.concern,
     }
     summary = f"Understood the question as: {plan.restated_question}"
     steps.append(step("plan", summary, detail, started, usage))
+
+    # Second guard: the rules can miss a red flag tucked inside another question.
+    if plan.concern == "urgent":
+        started = time.perf_counter()
+        summary = "The plan step saw a symptom that needs a doctor, so Bloom stopped here."
+        steps.append(step("guard", summary, {"rule": "red_flag_model"}, started))
+        return finish(steps, "guarded", URGENT_REPLY, [])
+    mild = plan.concern == "mild" or is_mild_symptom(question)
 
     # 3. Search: hybrid retrieval in SQL, no model apart from the query embeddings.
     started = time.perf_counter()
@@ -212,7 +245,7 @@ async def ask(
         for claim, candidate in supported
         if not has_supplement_dose(f"{claim.text} {claim.quote}")
     ]
-    notes = []
+    notes = [SEE_A_DOCTOR] if mild else []
     if failures:
         notes.append("I left out statements that I could not match to a source word for word.")
     if len(claims) < len(supported):
@@ -239,11 +272,19 @@ async def call_model[T: BaseModel](
             # way. gpt-4.1-mini has no thinking mode, so Azure gets no reasoning_effort.
             reasoning_effort="none" if settings.llm_provider == "ollama" else omit,
         )
+    except ContentFilterFinishReasonError as error:
+        raise FilteredError(f"{name}: content filter") from error
+    except BadRequestError as error:
+        if error.code == "content_filter":
+            raise FilteredError(f"{name}: content filter") from error
+        raise ModelError(f"{name}: {type(error).__name__}") from error
     except (OpenAIError, ValidationError) as error:
         raise ModelError(f"{name}: {type(error).__name__}") from error
     parsed = response.choices[0].message.parsed
     if parsed is None:
         raise ModelError(f"{name}: no structured output")
+    # Models now and then write a NUL character, which Postgres cannot store in a trace.
+    parsed = schema.model_validate_json(parsed.model_dump_json().replace("\\u0000", ""))
     tokens_in = response.usage.prompt_tokens if response.usage else 0
     tokens_out = response.usage.completion_tokens if response.usage else 0
     model = settings.chat_model

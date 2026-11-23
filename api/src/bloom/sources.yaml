@@ -87,3 +87,99 @@ sources:
     kind: html
     tier: 3
     population: [women, athletes]
+
+  - id: nhs-stomach-ache
+    title: Stomach ache
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-headaches
+    title: Headaches
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/symptoms/headaches/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-common-cold
+    title: Common cold
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/common-cold/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-sore-throat
+    title: Sore throat
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/symptoms/sore-throat/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-insomnia
+    title: Insomnia
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/insomnia/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-constipation
+    title: Constipation
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/constipation/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-indigestion
+    title: Indigestion
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/indigestion/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-diarrhoea-and-vomiting
+    title: Diarrhoea and vomiting
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-dehydration
+    title: Dehydration
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/dehydration/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-period-pain
+    title: Period pain
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/symptoms/period-pain/
+    kind: html
+    tier: 2
+    population: [women]
+
+  - id: nhs-sprains-and-strains
+    title: Sprains and strains
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-tiredness-and-fatigue
+    title: Tiredness and fatigue
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/symptoms/tiredness-and-fatigue/
+    kind: html
+    tier: 2
+    population: [adults]
