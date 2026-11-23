@@ -32,6 +32,8 @@ from bloom.settings import Settings
 MAX_SUB_QUESTIONS = 3
 # A quote of a few words proves nothing; it has to be a real passage.
 MIN_QUOTE_CHARS = 20
+PLAIN = str.maketrans({"–": "-", "—": "-", "‑": "-", "’": "'", "‘": "'", "“": '"', "”": '"'})
+TYPOGRAPHY = re.compile(r"\\|(?:^|(?<=\s))-\s")
 TAG = re.compile(r"<(/?)(document|question)", re.IGNORECASE)
 
 StepName = Literal["guard", "plan", "search", "select", "answer", "check", "reply"]
@@ -355,7 +357,8 @@ def documents_prompt(question: str, documents: dict[str, Candidate]) -> str:
         attributes = " ".join(
             f'{name}="{html.escape(str(value), quote=True)}"' for name, value in values.items()
         )
-        parts.append(f"<document {attributes}>\n{defuse(doc.text)}\n</document>")
+        # Plain dashes and quote marks: the model garbles typographic ones in structured output.
+        parts.append(f"<document {attributes}>\n{defuse(doc.text.translate(PLAIN))}\n</document>")
     return "\n\n".join(parts)
 
 
@@ -387,12 +390,16 @@ def check_claims(
         candidate = selected.get(claim.chunk_id)
         quote = comparable(claim.quote)
         name = f"the claim quoting {claim.quote[:60]!r}"
+        if candidate is not None and quote not in comparable(candidate.text):
+            # Overlapping chunks share text, so the model sometimes names the neighbour.
+            others = (doc for doc in selected.values() if quote in comparable(doc.text))
+            candidate = next(others, candidate)
         if candidate is None:
             failures.append(f"{name} cites {claim.chunk_id[:40]!r}, not a selected document")
         elif len(quote) < MIN_QUOTE_CHARS:
             failures.append(f"{name}: the quote is shorter than {MIN_QUOTE_CHARS} characters")
         elif quote not in comparable(candidate.text):
-            failures.append(f"{name}: the quote is not in {claim.chunk_id}")
+            failures.append(f"{name}: the quote is not in any selected document")
         elif not numbers(claim.text) <= numbers(claim.quote):
             failures.append(f"{name}: a number in the claim is not in its quote")
         else:
@@ -402,7 +409,10 @@ def check_claims(
 
 def comparable(text: str) -> str:
     # Models capitalise the first word of a quote and end it with a full stop, so case and the
-    # punctuation around it are ignored. Every other character has to match.
+    # punctuation around it are ignored. They also write a plain hyphen or quote mark where the
+    # page has a typographic one, and drop the backslashes and list dashes of the stored
+    # Markdown. Every letter and digit still has to match, in order.
+    text = TYPOGRAPHY.sub("", text.translate(PLAIN))
     return normalize(text).casefold().strip(" .,;:!?\"'")
 
 

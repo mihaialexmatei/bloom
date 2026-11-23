@@ -6,7 +6,7 @@ import psycopg
 
 PER_METHOD = 20
 RRF_K = 60
-LIMIT = 8
+LIMIT = 10
 
 
 @dataclass(frozen=True)

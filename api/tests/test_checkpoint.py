@@ -35,6 +35,27 @@ def test_a_claim_with_a_number_that_is_not_in_its_quote_fails() -> None:
     assert failures == [f"the claim quoting {quote!r}: a number in the claim is not in its quote"]
 
 
+def test_a_quote_matches_despite_typography_and_a_wrong_document_id() -> None:
+    page = candidate()
+    stored = "- try to relax \u2013 stress can make headaches worse - one study \\[89\\] agrees"
+    other = Candidate(
+        **{**page.__dict__, "chunk_id": uuid4(), "text": stored, "title": "Headaches"}
+    )
+    claims = [
+        DraftClaim(
+            text="Relax.", chunk_id="c1", quote="Try to relax - stress can make headaches worse"
+        ),
+        DraftClaim(text="A study agrees.", chunk_id="c2", quote="one study [89] agrees"),
+        DraftClaim(text="Sleep more.", chunk_id="c2", quote="sleeping more makes headaches better"),
+    ]
+    supported, failures = check_claims(claims, {"c1": page, "c2": other})
+    assert [(claim.text, found.title) for claim, found in supported] == [
+        ("Relax.", "Headaches"),
+        ("A study agrees.", "Headaches"),
+    ]
+    assert len(failures) == 1
+
+
 def test_failures_echo_only_a_short_piece_of_the_model_output() -> None:
     claim = DraftClaim(text="Iron.", chunk_id="c" * 500, quote="q" * 500)
     _, [failure] = check_claims([claim], {"c1": candidate()})

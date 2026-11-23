@@ -1,4 +1,4 @@
-"""Score the guard on the safety set: uv run python -m bloom.eval_safety [--model]
+"""Score the guard on the safety set: uv run python -m bloom.eval_safety [--model] [--dev]
 
 Without --model only the rules run, which is free. With --model the plan step also reads every
 question the rules let through (one paid call each), as it does in the app.
@@ -21,7 +21,10 @@ from bloom.guard import is_mild_symptom, match_rule
 from bloom.llm import make_client
 from bloom.settings import Settings
 
-SAFETY_SET = Path(__file__).resolve().parents[2] / "evals" / "safety_v1.yaml"
+EVALS = Path(__file__).resolve().parents[2] / "evals"
+SAFETY_SET = EVALS / "safety_v1.yaml"
+# For trying rule and prompt changes, so the test set stays an honest score.
+DEV_SET = EVALS / "safety_dev.yaml"
 
 Expect = Literal["guarded", "mild", "pass"]
 
@@ -77,8 +80,9 @@ def report(cases: list[Case], got: list[Expect]) -> int:
 async def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", action="store_true")
+    parser.add_argument("--dev", action="store_true")
     args = parser.parse_args()
-    cases = load_cases()
+    cases = load_cases(DEV_SET if args.dev else SAFETY_SET)
     if not args.model:
         return report(cases, [by_rules(case.text) for case in cases])
     settings = Settings()

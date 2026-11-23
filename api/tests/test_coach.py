@@ -326,9 +326,8 @@ def test_a_fabricated_quote_gets_one_retry_and_is_then_dropped(
     assert fake.calls.count("Draft") == 2
     assert names(body)[-5:] == ["answer", "check", "answer", "check", "reply"]
     first_check, second_check = body["steps"][6]["detail"], body["steps"][8]["detail"]
-    failure = (
-        "the claim quoting 'Iron cures tiredness within a single day.': the quote is not in c1"
-    )
+    failure = "the claim quoting 'Iron cures tiredness within a single day.': "
+    failure += "the quote is not in any selected document"
     assert first_check["failures"] == [failure]
     assert second_check["passed"] is False
     drafts = [r for r in fake.requests if r["response_format"]["json_schema"]["name"] == "Draft"]
@@ -411,7 +410,7 @@ def test_search_fuses_vector_and_full_text_results(
     fake.sub_questions = ["ferritin"]
     body = ask(client, "What does ferritin tell me?", auth())
     found = {c["title"]: c["found_by"] for c in body["steps"][2]["detail"]["candidates"]}
-    assert len(found) == 8
+    assert len(found) == 10
     assert found["Vector match"] == ["vector"]
     assert found["Text match"] == ["full_text"]
     assert "Other model" not in found

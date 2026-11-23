@@ -183,3 +183,147 @@ sources:
     kind: html
     tier: 2
     population: [adults]
+
+  - id: nhs-iron
+    title: "Iron"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/vitamins-and-minerals/iron/
+    kind: html
+    tier: 2
+    population: [adults, women]
+
+  - id: nhs-iron-deficiency-anaemia
+    title: "Iron deficiency anaemia"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/iron-deficiency-anaemia/
+    kind: html
+    tier: 2
+    population: [adults, women]
+
+  - id: nhs-vitamin-b
+    title: "B vitamins and folic acid"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-vitamin-d
+    title: "Vitamin D"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-calcium
+    title: "Calcium"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/vitamins-and-minerals/calcium/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-eating-a-balanced-diet
+    title: "Eating a balanced diet"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/eating-a-balanced-diet/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-eatwell-guide
+    title: "The Eatwell Guide"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-eight-tips-for-healthy-eating
+    title: "8 tips for healthy eating"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/eight-tips-for-healthy-eating/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-vegetarian-diet
+    title: "The vegetarian diet"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegetarian-diet/
+    kind: html
+    tier: 2
+    population: [vegetarians]
+
+  - id: nhs-vegan-diet
+    title: "The vegan diet"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/
+    kind: html
+    tier: 2
+    population: [vegetarians]
+
+  - id: nhs-water-drinks-nutrition
+    title: "Water, drinks and hydration"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-starchy-foods
+    title: "Starchy foods and carbohydrates"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/eat-well/food-types/starchy-foods-and-carbohydrates/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-meat
+    title: "Meat in your diet"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/eat-well/food-types/meat-nutrition/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-milk-and-dairy
+    title: "Dairy and alternatives in your diet"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/eat-well/food-types/milk-and-dairy-nutrition/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-fish
+    title: "Fish and shellfish"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-5-a-day-what-counts
+    title: "5 A Day: what counts?"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/eat-well/5-a-day/5-a-day-what-counts/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-fight-fatigue
+    title: "Self-help tips to fight tiredness"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-physical-activity-adults
+    title: "Physical activity guidelines for adults aged 19 to 64"
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/
+    kind: html
+    tier: 2
+    population: [adults]
