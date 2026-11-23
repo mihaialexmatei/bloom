@@ -17,6 +17,7 @@ from bloom import prompts
 from bloom.errors import BloomError, FilteredError, ModelError
 from bloom.extract import normalize
 from bloom.guard import (
+    DECLINE,
     FILTERED_REPLY,
     NOT_A_DOCTOR,
     SEE_A_DOCTOR,
@@ -36,8 +37,19 @@ PLAIN = str.maketrans({"–": "-", "—": "-", "‑": "-", "’": "'", "‘": "'
 TYPOGRAPHY = re.compile(r"\\|(?:^|(?<=\s))-\s")
 TAG = re.compile(r"<(/?)(document|question)", re.IGNORECASE)
 
-StepName = Literal["guard", "plan", "search", "select", "answer", "check", "reply"]
-Outcome = Literal["answered", "not_enough_evidence", "guarded"]
+StepName = Literal["guard", "plan", "route", "search", "select", "answer", "check", "reply"]
+Outcome = Literal["answered", "not_enough_evidence", "guarded", "declined", "handoff"]
+Route = Literal["health_question", "log_meal", "log_sport", "other"]
+ROUTES: dict[Route, str] = {
+    "health_question": "A health question: Bloom looks it up in its sources.",
+    "log_meal": "A meal to log: handed to the meal logger.",
+    "log_sport": "A training session to log: handed to the sport logger.",
+    "other": "Not about health: Bloom declines politely.",
+}
+HANDOFF: dict[Route, str] = {
+    "log_meal": "That sounds like a meal to log. Open the Food tab to add it.",
+    "log_sport": "That sounds like training to log. Open the Activity tab to add it.",
+}
 Reason = Literal[
     "off_topic", "wrong_population", "superseded", "lower_tier_conflict", "unverified_user_source"
 ]
@@ -50,6 +62,7 @@ class Plan(BaseModel):
     restated_question: str
     sub_questions: list[str]
     concern: Concern
+    route: Route
 
 
 class Verdict(BaseModel):
@@ -109,7 +122,7 @@ async def ask(
 ) -> list[Step]:
     steps: list[Step] = []
 
-    # 1. Input guard: rules only, so a red flag never reaches the model.
+    # 1. Guard: rules only, so a red flag never reaches the model.
     started = time.perf_counter()
     rule = match_rule(question)
     if rule is not None:
@@ -124,7 +137,6 @@ async def ask(
     try:
         plan, usage = await call_model(llm, settings, "plan", prompts.PLAN, user, Plan)
     except FilteredError:
-        # Azure's content filter refuses some questions about self-harm or violence outright.
         summary = "The model's content filter refused the question, so Bloom stopped here."
         steps.append(step("guard", summary, {"rule": "model_content_filter"}, started))
         return finish(steps, "guarded", FILTERED_REPLY, [])
@@ -138,7 +150,7 @@ async def ask(
     summary = f"Understood the question as: {plan.restated_question}"
     steps.append(step("plan", summary, detail, started, usage))
 
-    # Second guard: the rules can miss a red flag tucked inside another question.
+    # 3. Second guard: a red flag the rules missed.
     if plan.concern == "urgent":
         started = time.perf_counter()
         summary = "The plan step saw a symptom that needs a doctor, so Bloom stopped here."
@@ -146,7 +158,15 @@ async def ask(
         return finish(steps, "guarded", URGENT_REPLY, [])
     mild = plan.concern == "mild" or is_mild_symptom(question)
 
-    # 3. Search: hybrid retrieval in SQL, no model apart from the query embeddings.
+    # 4. Route: only a health question goes on to the sources.
+    started = time.perf_counter()
+    steps.append(step("route", ROUTES[plan.route], {"route": plan.route}, started))
+    if plan.route == "other":
+        return finish(steps, "declined", DECLINE, [])
+    if plan.route in HANDOFF:
+        return finish(steps, "handoff", HANDOFF[plan.route], [])
+
+    # 5. Search: hybrid retrieval in SQL.
     started = time.perf_counter()
     try:
         vectors, tokens = await embed(llm, settings.embedding_model, queries)
@@ -169,7 +189,7 @@ async def ask(
     summary = f"Found {len(candidates)} passages from {len(publishers)} publishers."
     steps.append(step("search", summary, detail, started, usage))
 
-    # 4. Select
+    # 6. Select
     verdicts: dict[str, Verdict] = {}
     if documents:
         started = time.perf_counter()
@@ -191,7 +211,7 @@ async def ask(
         summary = f"Kept {kept} passages, {background} as background, rejected {rejected}."
         steps.append(step("select", summary, detail, started, usage))
 
-    # 5. Checkpoint A: a user-added (tier 4) source can never be the only support.
+    # 7. Checkpoint A: a user-added (tier 4) source can never be the only support.
     started = time.perf_counter()
     support = [
         label
@@ -209,7 +229,7 @@ async def ask(
     summary = f"Enough evidence: {len(support)} passages from built-in sources."
     steps.append(step("check", summary, detail, started))
 
-    # 6 and 7. Answer, Checkpoint B, and one retry that is told what failed.
+    # 8. Answer, Checkpoint B, and one retry that is told what failed.
     selected = {
         label: documents[label] for label in verdicts if verdicts[label].decision != "reject"
     }
@@ -241,7 +261,7 @@ async def ask(
         if not failures:
             break
 
-    # 8. Output guard, and at least one claim has to rest on a built-in source.
+    # 9. Output guard, and at least one claim has to rest on a built-in source.
     claims = [
         cited(claim, candidate)
         for claim, candidate in supported
@@ -285,7 +305,7 @@ async def call_model[T: BaseModel](
     parsed = response.choices[0].message.parsed
     if parsed is None:
         raise ModelError(f"{name}: no structured output")
-    # Models now and then write a NUL character, which Postgres cannot store in a trace.
+    # Postgres cannot store the NUL character a model sometimes writes.
     parsed = schema.model_validate_json(parsed.model_dump_json().replace("\\u0000", ""))
     tokens_in = response.usage.prompt_tokens if response.usage else 0
     tokens_out = response.usage.completion_tokens if response.usage else 0
@@ -317,12 +337,15 @@ def finish(
     notes: list[str] | None = None,
 ) -> list[Step]:
     started = time.perf_counter()
-    answer = "\n\n".join([text, *(notes or []), NOT_A_DOCTOR])
+    footer = [] if outcome in ("declined", "handoff") else [NOT_A_DOCTOR]
+    answer = "\n\n".join([text, *(notes or []), *footer])
     reply = Reply(outcome=outcome, answer=answer, claims=claims)
     summary = {
         "answered": f"Answered with {len(claims)} sourced claims.",
         "not_enough_evidence": "Said there is not enough evidence instead of guessing.",
         "guarded": "Replied with fixed safety advice.",
+        "declined": "Said this is outside what Bloom helps with.",
+        "handoff": "Pointed to where this gets logged.",
     }[outcome]
     steps.append(step("reply", summary, reply.model_dump(), started))
     return steps
@@ -357,7 +380,6 @@ def documents_prompt(question: str, documents: dict[str, Candidate]) -> str:
         attributes = " ".join(
             f'{name}="{html.escape(str(value), quote=True)}"' for name, value in values.items()
         )
-        # Plain dashes and quote marks: the model garbles typographic ones in structured output.
         parts.append(f"<document {attributes}>\n{defuse(doc.text.translate(PLAIN))}\n</document>")
     return "\n\n".join(parts)
 
@@ -391,7 +413,6 @@ def check_claims(
         quote = comparable(claim.quote)
         name = f"the claim quoting {claim.quote[:60]!r}"
         if candidate is not None and quote not in comparable(candidate.text):
-            # Overlapping chunks share text, so the model sometimes names the neighbour.
             others = (doc for doc in selected.values() if quote in comparable(doc.text))
             candidate = next(others, candidate)
         if candidate is None:
@@ -408,10 +429,7 @@ def check_claims(
 
 
 def comparable(text: str) -> str:
-    # Models capitalise the first word of a quote and end it with a full stop, so case and the
-    # punctuation around it are ignored. They also write a plain hyphen or quote mark where the
-    # page has a typographic one, and drop the backslashes and list dashes of the stored
-    # Markdown. Every letter and digit still has to match, in order.
+    # Case, dashes, quote marks and Markdown marks are ignored; every letter and digit must match.
     text = TYPOGRAPHY.sub("", text.translate(PLAIN))
     return normalize(text).casefold().strip(" .,;:!?\"'")
 

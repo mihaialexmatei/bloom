@@ -239,7 +239,7 @@
   100% { transform: translate(-2px, -21px) scaleX(.96); opacity: 0; }
 }
 @keyframes cloud-pass { from { transform: translateX(-5px); } to { transform: translateX(8px); } }
-@keyframes living-arrival { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes living-arrival { from { opacity: .6; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes paper-arrival { from { opacity: 0; transform: translateY(4px) rotate(-.2deg); } to { opacity: 1; transform: none; } }
 @keyframes ripple-arrival { from { opacity: 0; transform: translateY(4px) scale(.992); } to { opacity: 1; transform: none; } }
 @keyframes diary-lift { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
