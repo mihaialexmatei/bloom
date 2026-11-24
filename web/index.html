@@ -124,6 +124,7 @@
         <form id="meal-form" class="meal-form" novalidate>
           <label for="meal-text">What did you eat?</label>
           <div class="meal-form-row"><input id="meal-text" name="meal" type="text" maxlength="500" autocomplete="off" placeholder="Pasta with tomato sauce and a salad" aria-describedby="meal-note"><button type="submit" class="primary">Log</button></div>
+          <label class="meal-photo-button secondary">Add a photo<input id="meal-photo" type="file" accept="image/*" capture="environment" hidden></label>
           <p id="meal-note" class="meal-form-note" role="status"></p>
         </form>
         <div id="meal-card" class="meal-confirm meal-card" hidden></div>
