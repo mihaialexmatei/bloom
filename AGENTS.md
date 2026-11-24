@@ -75,7 +75,7 @@ test page `/dev/sport`. MET values come from `api/src/bloom/data/sport_catalog.c
 codes per intensity, validated by `sport_catalog.py`); kcal needs the optional `weight_kg` on the request.
 
 Photo logging: `POST /meals/photo` takes a base64 JPEG in JSON (at most 1.5 MB; the browser shrinks and
-re-encodes it, so EXIF/GPS is gone) and returns the same confirm card as a sentence, with a `meal-photo-v1`
+re-encodes it, so EXIF/GPS is gone) and returns the same confirm card as a sentence, with a `meal-photo-v2`
 trace. The photo is never stored. `BLOOM_PHOTO_PARSER=fake|model` (`fake` is the default),
 `BLOOM_VISION_MODEL` (default `qwen2.5vl`) and `BLOOM_FOOD_MATCHER=spelling|meaning` choose the readers.
 `uv run python -m bloom.eval_suggestions` scores the food suggestions; `uv run python -m bloom.nutrition5k

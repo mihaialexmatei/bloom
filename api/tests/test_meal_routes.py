@@ -10,6 +10,7 @@ from bloom.errors import ModelError
 from bloom.food_catalog import FoodItem
 from bloom.food_match import FoodMatcher, Match
 from bloom.main import create_app
+from bloom.meal_card import ParsedFood, ParsedMeal
 from bloom.meal_parser import FakeMealParser, MealParser, ParseResult
 from bloom.settings import Settings
 
@@ -138,6 +139,27 @@ def test_suggestions_fall_back_to_spelling(database_url: str, jwks_url: str) -> 
     body = response.json()
     assert body["card"]["items"][0]["suggestions"]
     assert match_detail(database_url, body["trace_id"])["suggested_by"] == "spelling"
+
+
+class SpaghettiParser:
+    async def parse(self, text: str, catalog: Sequence[FoodItem]) -> ParseResult:
+        meal = ParsedMeal(foods=[ParsedFood(words="spaghetti", grams=200)])
+        return ParseResult(meal=meal, usage=None, duration_ms=0)
+
+
+def test_synonym_fills_in_the_catalog_food(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url, SpaghettiParser(), food_matcher=OliveOilMatcher()) as c:
+        body = c.post("/meals/parse", json={"text": "200 g spaghetti"}, headers=auth()).json()
+    (item,) = body["card"]["items"]
+    assert (item["catalog_id"], item["grams"], item["amount_source"]) == ("pasta", 200, "said")
+    detail = match_detail(database_url, body["trace_id"])
+    assert detail["synonym"] == ["pasta"]
+    assert detail["matched"] == ["pasta"]
+    assert (
+        one(database_url, "select policy_version from trace where id = %s", (body["trace_id"],))
+        == "meal-parse-v2"
+    )
+    assert "spaghetti" not in str(detail)
 
 
 def confirm(database_url: str, jwks_url: str, items: list[dict[str, Any]]) -> Any:

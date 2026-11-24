@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from bloom.auth import User, current_user
 from bloom.errors import ModelError
 from bloom.food_catalog import FoodItem
-from bloom.food_match import FoodMatcher, Match, rank_or_spell
+from bloom.food_match import FoodMatcher, Match, MatchKind, match_names
 from bloom.meal_card import MAX_GRAMS, Lang, MealCard, ParsedFood, ParsedMeal, build_card
 from bloom.meal_routes import ParseResponse, plural
 from bloom.meal_trace import PHOTO_POLICY_VERSION, LogStep, save_log_trace
@@ -47,6 +47,7 @@ def decode_photo(text: str) -> bytes:
 def photo_steps(
     result: PhotoResult,
     ranks: Sequence[Sequence[Match]],
+    kinds: Sequence[MatchKind],
     matcher: FoodMatcher,
     card: MealCard,
 ) -> list[LogStep]:
@@ -77,8 +78,9 @@ def photo_steps(
                         if ranked and ranked[0].score >= matcher.threshold
                         else None,
                         "score": ranked[0].score if ranked else None,
+                        "by": kind,
                     }
-                    for ranked in ranks
+                    for ranked, kind in zip(ranks, kinds, strict=True)
                 ],
             },
         ),
@@ -105,13 +107,20 @@ def photo_steps(
 
 
 async def card_from_foods(
-    foods: Sequence[PhotoFood], catalog: Mapping[str, FoodItem], matcher: FoodMatcher, lang: Lang
-) -> tuple[MealCard, list[list[Match]], FoodMatcher]:
-    """Match the seen foods to the catalog and build the card. Also returns the matcher used."""
+    foods: Sequence[PhotoFood],
+    catalog: Mapping[str, FoodItem],
+    matcher: FoodMatcher,
+    lang: Lang,
+    *,
+    synonyms: Mapping[str, str],
+) -> tuple[MealCard, list[list[Match]], list[MatchKind], FoodMatcher]:
+    """Match the seen foods to the catalog (synonym list first) and build the card. Also returns
+    how each food was matched and the matcher used."""
     ranks: list[list[Match]] = []
+    kinds: list[MatchKind] = []
     if foods:
-        ranks, matcher = await rank_or_spell(
-            matcher, list(catalog.values()), [food.name for food in foods]
+        ranks, kinds, matcher = await match_names(
+            matcher, list(catalog.values()), synonyms, [food.name for food in foods]
         )
     parsed: list[ParsedFood] = []
     first_of: dict[str, int] = {}
@@ -131,7 +140,7 @@ async def card_from_foods(
             parsed.append(ParsedFood(words=food.name, grams=food.grams))
             suggestions[food.name] = [catalog[match.catalog_id] for match in ranked]
     card = build_card(ParsedMeal(foods=parsed), catalog, lang, suggestions, "estimated")
-    return card, ranks, matcher
+    return card, ranks, kinds, matcher
 
 
 @router.post(
@@ -154,13 +163,15 @@ async def parse_photo(
         raise HTTPException(503, "Bloom can't read that photo right now") from None
     foods = cleaned(result.foods)
     result = result.model_copy(update={"foods": foods})
-    card, ranks, matcher = await card_from_foods(foods, catalog, state.food_matcher, body.lang)
+    card, ranks, kinds, matcher = await card_from_foods(
+        foods, catalog, state.food_matcher, body.lang, synonyms=state.synonyms
+    )
     async with state.pool.connection() as conn:
         trace_id = await save_log_trace(
             conn,
             user.id,
             state.settings,
-            photo_steps(result, ranks, matcher, card),
+            photo_steps(result, ranks, kinds, matcher, card),
             policy_version=PHOTO_POLICY_VERSION,
         )
     return ParseResponse(card=card, trace_id=trace_id)

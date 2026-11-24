@@ -1,7 +1,7 @@
 -- Edits per photo meal: how much did the user change what the photo guessed?
 -- Run it against the database, for example: psql -f api/evals/photo_edits.sql
 --
--- One row per saved meal whose trace has policy_version 'meal-photo-v1'. The guess is the trace's
+-- One row per saved meal whose trace has policy_version 'meal-photo-v1' or 'meal-photo-v2'. The guess is the trace's
 -- `amounts` step; the saved meal is log_entry.payload.items. Items with the same catalog id are
 -- added up per meal on both sides first (null grams count as nothing), then compared. Rules:
 --   * a guessed catalog id missing from the saved meal is removed;
@@ -15,7 +15,7 @@ with meals as (
     from log_entry l
     join trace t on t.id = l.trace_id
     join trace_step s on s.trace_id = t.id and s.step = 'amounts'
-    where l.kind = 'meal' and t.policy_version = 'meal-photo-v1'
+    where l.kind = 'meal' and t.policy_version in ('meal-photo-v1', 'meal-photo-v2')
 ),
 guess_raw as (
     select m.meal_id, g.item ->> 'catalog_id' as catalog_id, (g.item ->> 'grams')::numeric as grams

@@ -22,7 +22,7 @@ from pydantic import BaseModel
 
 from bloom.errors import ModelError
 from bloom.food_catalog import load_catalog
-from bloom.food_match import EmbeddingMatcher, FoodMatcher, SpellingMatcher
+from bloom.food_match import EmbeddingMatcher, FoodMatcher, SpellingMatcher, load_synonyms
 from bloom.llm import PRICES_EUR_PER_MILLION, cost_eur, embed, make_client
 from bloom.nutrition5k import DISH_LIST, IMAGES
 from bloom.photo_parser import (
@@ -182,7 +182,9 @@ async def score_dish(dish: Dish, parsed: CachedParse, matcher: FoodMatcher) -> D
     if parsed.error:
         return base
     catalog = {item.id: item for item in load_catalog()}
-    card, _, _ = await card_from_foods(parsed.foods, catalog, matcher, "en")
+    card, _, _, _ = await card_from_foods(
+        parsed.foods, catalog, matcher, "en", synonyms=load_synonyms(list(catalog.values()))
+    )
     base.kcal = round(sum(item.kcal or 0 for item in card.items), 1)
     base.mass_g = round(sum(item.grams or 0 for item in card.items), 1)
     base.foods = len(card.items)

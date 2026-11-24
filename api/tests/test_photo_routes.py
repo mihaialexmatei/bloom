@@ -23,6 +23,9 @@ IDS = {
     "white rice": "white_rice",
     "grilled chicken": "chicken_breast",
     "broccoli": "broccoli",
+    "pale grain": "white_rice",
+    "pale bird": "chicken_breast",
+    "green floret": "broccoli",
 }
 
 
@@ -49,9 +52,27 @@ class BrokenMatcher:
         raise ModelError("embedding failed: APIConnectionError")
 
 
+class PlatePhotoParser:
+    """The usual plate, named with words that are not in the synonym list."""
+
+    async def parse(self, image: bytes, media_type: str) -> PhotoResult:
+        foods = [
+            PhotoFood(name="pale grain", grams=150),
+            PhotoFood(name="pale bird", grams=120),
+            PhotoFood(name="green floret", grams=80),
+        ]
+        return PhotoResult(foods=foods, usage=None, duration_ms=0)
+
+
 class RicePhotoParser:
     async def parse(self, image: bytes, media_type: str) -> PhotoResult:
         foods = [PhotoFood(name="rice", grams=150), PhotoFood(name="white rice", grams=80)]
+        return PhotoResult(foods=foods, usage=None, duration_ms=0)
+
+
+class PastaPhotoParser:
+    async def parse(self, image: bytes, media_type: str) -> PhotoResult:
+        foods = [PhotoFood(name="spaghetti", grams=150), PhotoFood(name="pasta", grams=80)]
         return PhotoResult(foods=foods, usage=None, duration_ms=0)
 
 
@@ -79,7 +100,7 @@ def client(
             auth_jwks_url=jwks_url,
         ),
         food_matcher=food_matcher or PlateMatcher(),
-        photo_parser=photo_parser,
+        photo_parser=photo_parser or PlatePhotoParser(),
     )
     return TestClient(app)
 
@@ -119,14 +140,18 @@ def test_photo_gives_a_card_and_a_trace(database_url: str, jwks_url: str) -> Non
     trace_id = body["trace_id"]
     assert (
         one(database_url, "select policy_version from trace where id = %s", (trace_id,))
-        == "meal-photo-v1"
+        == "meal-photo-v2"
     )
     rows = trace_rows(database_url, trace_id)
     assert [step for step, _ in rows] == ["parse", "match", "amounts", "line"]
     assert rows[0][1]["detail"] == {"foods": 3, "with_grams": 3}
     assert rows[2][1]["summary"] == "3 estimated, 0 assumed"
     assert rows[1][1]["detail"]["matcher"] == "meaning"
-    assert rows[1][1]["detail"]["foods"][0] == {"catalog_id": "white_rice", "score": 0.9}
+    assert rows[1][1]["detail"]["foods"][0] == {
+        "catalog_id": "white_rice",
+        "score": 0.9,
+        "by": "meaning",
+    }
     outputs = " ".join(str(output) for _, output in rows)
     assert "grilled chicken" not in outputs
     assert "white rice " not in outputs
@@ -141,7 +166,7 @@ def test_low_score_becomes_unknown_with_suggestions(database_url: str, jwks_url:
     assert first["catalog_id"] is None
     assert first["suggestions"][0]["catalog_id"] == "white_rice"
     detail = trace_rows(database_url, body["trace_id"])[1][1]["detail"]
-    assert detail["foods"][0] == {"catalog_id": None, "score": 0.3}
+    assert detail["foods"][0] == {"catalog_id": None, "score": 0.3, "by": "meaning"}
     amounts = trace_rows(database_url, body["trace_id"])[2][1]["detail"]["items"]
     assert amounts[0] == {"catalog_id": None, "grams": None, "amount_source": "assumed"}
     assert trace_rows(database_url, body["trace_id"])[2][1]["summary"] == "0 estimated, 3 assumed"
@@ -154,6 +179,35 @@ def test_foods_matched_to_the_same_catalog_food_become_one_item(
         response = c.post("/meals/photo", json={"image": PHOTO}, headers=auth(str(uuid4())))
     items = response.json()["card"]["items"]
     assert [(item["catalog_id"], item["grams"]) for item in items] == [("white_rice", 230)]
+
+
+def test_synonyms_fill_in_foods_the_matcher_would_miss(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url, PlateMatcher(score=0.3), PastaPhotoParser()) as c:
+        response = c.post("/meals/photo", json={"image": PHOTO}, headers=auth(str(uuid4())))
+    body = response.json()
+    items = body["card"]["items"]
+    assert [(item["catalog_id"], item["grams"]) for item in items] == [("pasta", 230)]
+    detail = trace_rows(database_url, body["trace_id"])[1][1]["detail"]
+    assert [food["by"] for food in detail["foods"]] == ["synonym", "synonym"]
+    assert [food["catalog_id"] for food in detail["foods"]] == ["pasta", "pasta"]
+
+
+def test_match_step_says_how_each_food_was_matched(database_url: str, jwks_url: str) -> None:
+    class MixedParser:
+        async def parse(self, image: bytes, media_type: str) -> PhotoResult:
+            foods = [
+                PhotoFood(name="spaghetti", grams=150),
+                PhotoFood(name="pale grain", grams=None),
+            ]
+            return PhotoResult(foods=foods, usage=None, duration_ms=0)
+
+    with client(database_url, jwks_url, photo_parser=MixedParser()) as c:
+        body = c.post("/meals/photo", json={"image": PHOTO}, headers=auth(str(uuid4()))).json()
+    detail = trace_rows(database_url, body["trace_id"])[1][1]["detail"]
+    assert detail["foods"] == [
+        {"catalog_id": "pasta", "score": 1.0, "by": "synonym"},
+        {"catalog_id": "white_rice", "score": 0.9, "by": "meaning"},
+    ]
 
 
 def test_bad_images_are_refused(database_url: str, jwks_url: str) -> None:
@@ -232,6 +286,20 @@ def test_photo_edits_query(database_url: str, jwks_url: str) -> None:
     assert saved.status_code == 201
     added, removed, changed, grams = edits_for(database_url, saved.json()["id"])
     assert (added, removed, changed, grams) == (0, 1, 1, 50)
+
+
+def test_photo_edits_query_still_counts_a_v1_meal(database_url: str, jwks_url: str) -> None:
+    headers = auth(str(uuid4()))
+    with client(database_url, jwks_url) as c:
+        trace_id = c.post("/meals/photo", json={"image": PHOTO}, headers=headers).json()["trace_id"]
+        with psycopg.connect(database_url) as conn:
+            conn.execute(
+                "update trace set policy_version = 'meal-photo-v1' where id = %s", (trace_id,)
+            )
+        item = {"catalog_id": "white_rice", "grams": 200, "amount_source": "estimated"}
+        saved = c.post("/meals", json={"items": [item], "trace_id": trace_id}, headers=headers)
+    assert saved.status_code == 201
+    assert edits_for(database_url, saved.json()["id"])[0] == 0
 
 
 def test_photo_edits_pair_unknown_guesses_with_picked_foods(

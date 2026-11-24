@@ -18,7 +18,7 @@ from bloom.auth import User, current_user
 from bloom.coach_api import router as coach_router
 from bloom.dev_routes import router as dev_router
 from bloom.food_catalog import load_catalog
-from bloom.food_match import EmbeddingMatcher, FoodMatcher, SpellingMatcher
+from bloom.food_match import EmbeddingMatcher, FoodMatcher, SpellingMatcher, load_synonyms
 from bloom.llm import embed, make_client
 from bloom.meal_parser import FakeMealParser, LlmMealParser, MealParser
 from bloom.meal_routes import dev_router as meal_dev_router
@@ -84,6 +84,7 @@ def create_app(
     app.state.llm = llm
     items = load_catalog()
     app.state.catalog = {item.id: item for item in items}
+    app.state.synonyms = load_synonyms(items)
 
     async def embed_vectors(texts: list[str]) -> list[list[float]]:
         vectors, _ = await embed(llm, settings.embedding_model, texts)
