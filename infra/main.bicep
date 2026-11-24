@@ -15,6 +15,9 @@ param models modelDeployment[]
 @description('Monthly budget in the billing currency, with alerts at 80% spent and 100% forecast.')
 param budget budgetSettings
 
+@description('Entra object ids of developers who may call the Azure OpenAI models from their own machine (in addition to the Postgres admin).')
+param developerIds string[] = []
+
 type entraUser = {
   objectId: string
   login: string
@@ -72,7 +75,7 @@ module openai 'modules/openai.bicep' = {
     tags: tags
     models: models
     userIdentityName: apiIdentity.name
-    developerIds: [postgresAdmin.objectId]
+    developerIds: union([postgresAdmin.objectId], developerIds)
   }
 }
 
