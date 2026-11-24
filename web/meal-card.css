@@ -33,5 +33,7 @@
 
 /* Today sits under the box, before the recipe ideas. */
 #food-log { margin: 0 0 28px; padding-top: 0; border-top: 0; }
-.meal-form label.meal-photo-button { display: inline-flex; align-items: center; justify-content: center; margin: 10px 0 0; cursor: pointer; }
+.meal-form label.meal-photo-button { position: relative; display: inline-flex; align-items: center; justify-content: center; margin: 10px 0 0; cursor: pointer; }
 .meal-form label.meal-photo-button:has(input:disabled) { opacity: .55; cursor: default; pointer-events: none; }
+.meal-form input.meal-photo-input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; flex: none; }
+.meal-form label.meal-photo-button:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
