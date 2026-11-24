@@ -8,7 +8,7 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
@@ -276,6 +276,22 @@ async def list_meals(
             for row in rows
         ]
     )
+
+
+@router.delete("/meals/{meal_id}", status_code=204, response_class=Response)
+async def delete_meal(
+    meal_id: UUID, request: Request, user: Annotated[User, Depends(current_user)]
+) -> Response:
+    """Delete one of the user's meals. Its parse trace stays: it records how the card was made."""
+    async with request.app.state.pool.connection() as conn:
+        # Someone else's meal looks exactly like a missing one.
+        cur = await conn.execute(
+            "delete from log_entry where id = %s and user_id = %s and kind = 'meal' returning id",
+            (meal_id, user.id),
+        )
+        if await cur.fetchone() is None:
+            raise HTTPException(404, "unknown meal")
+    return Response(status_code=204)
 
 
 @dev_router.get("/dev/meal", response_class=HTMLResponse)

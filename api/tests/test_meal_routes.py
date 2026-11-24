@@ -276,3 +276,43 @@ def test_list_ignores_other_kinds(database_url: str, jwks_url: str) -> None:
         meal = save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
         add_sport(database_url, subject)
         assert [m["id"] for m in listed(c, alice, DAY)] == [meal]
+
+
+def test_delete_needs_a_token(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        assert c.delete(f"/meals/{uuid4()}").status_code == 401
+
+
+def test_delete_removes_own_meal_and_keeps_its_trace(database_url: str, jwks_url: str) -> None:
+    alice = auth()
+    with client(database_url, jwks_url) as c:
+        trace_id = c.post("/meals/parse", json={"text": MEAL}, headers=alice).json()["trace_id"]
+        body = {"items": [PASTA], "occurred_at": "2026-11-24T08:00:00+01:00", "trace_id": trace_id}
+        meal = c.post("/meals", json=body, headers=alice).json()["id"]
+        response = c.delete(f"/meals/{meal}", headers=alice)
+        assert response.status_code == 204
+        assert listed(c, alice, DAY) == []
+    assert one(database_url, "select count(*) from trace where id = %s", (trace_id,)) == 1
+
+
+def test_delete_hides_other_users_meals(database_url: str, jwks_url: str) -> None:
+    alice, bob = auth(), auth()
+    with client(database_url, jwks_url) as c:
+        meal = save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
+        assert c.delete(f"/meals/{meal}", headers=bob).status_code == 404
+        assert [m["id"] for m in listed(c, alice, DAY)] == [meal]
+
+
+def test_delete_unknown_id_is_404(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        assert c.delete(f"/meals/{uuid4()}", headers=auth()).status_code == 404
+
+
+def test_delete_leaves_other_kinds(database_url: str, jwks_url: str) -> None:
+    subject = str(uuid4())
+    alice = auth(subject)
+    with client(database_url, jwks_url) as c:
+        save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
+        sport = add_sport(database_url, subject)
+        assert c.delete(f"/meals/{sport}", headers=alice).status_code == 404
+    assert one(database_url, "select count(*) from log_entry where id = %s", (sport,)) == 1
