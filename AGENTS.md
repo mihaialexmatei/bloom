@@ -80,7 +80,9 @@ trace. The photo is never stored. `BLOOM_PHOTO_PARSER=fake|model` (`fake` is the
 `BLOOM_VISION_MODEL` (default `qwen2.5vl`) and `BLOOM_FOOD_MATCHER=spelling|meaning` choose the readers.
 `uv run python -m bloom.eval_suggestions` scores the food suggestions; `uv run python -m bloom.nutrition5k
 pick|download` prepares the 100 dishes; `uv run python -m bloom.eval_photos ... --limit 15` scores the
-photos (local runs load the GPU heavily, so run them in batches). Any Azure run needs `--yes-paid` and
+photos (local runs load the GPU heavily, so run them in batches; after the last `--limit` batch, one run
+without `--limit` writes the result file from the cache, and pass `BLOOM_GIT_COMMIT=$(git rev-parse HEAD)`
+so results name their code; never use `--no-cache` casually). Any Azure run needs `--yes-paid` and
 Alex's approval of the cost estimate first. `api/evals/photo_edits.sql` counts, per saved photo meal, the
 foods added, removed and changed against the guess.
 

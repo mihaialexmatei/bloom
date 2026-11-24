@@ -12,7 +12,11 @@ export async function shrinkPhoto(file, longest = 1024) {
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
-    canvas.getContext('2d').drawImage(bitmap, 0, 0, width, height);
+    const context = canvas.getContext('2d');
+    // JPEG has no transparency: paint white first so transparent PNGs don't turn black.
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, width, height);
+    context.drawImage(bitmap, 0, 0, width, height);
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85));
     if (!blob) throw new Error('The photo could not be encoded.');
     const bytes = new Uint8Array(await blob.arrayBuffer());
