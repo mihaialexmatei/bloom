@@ -16,12 +16,13 @@ from pydantic import BaseModel
 
 from bloom.food_catalog import load_catalog
 from bloom.food_match import EmbeddingMatcher, FoodMatcher, Match, SpellingMatcher
-from bloom.llm import embed, make_client
+from bloom.llm import PRICES_EUR_PER_MILLION, embed, make_client
 from bloom.settings import Settings
 
 EVALS = Path(__file__).resolve().parents[2] / "evals"
 TEST_SET = EVALS / "suggestions_v1.yaml"
 RESULTS = EVALS / "results"
+ASSUMED_TOKENS_PER_TEXT = 20
 
 
 class Case(BaseModel):
@@ -57,10 +58,20 @@ def score(cases: Sequence[Case], ranks: Sequence[Sequence[Match]]) -> float:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--matcher", choices=["spelling", "meaning"], default="spelling")
+    parser.add_argument("--yes-paid", action="store_true", help="allow calls that cost money")
     args = parser.parse_args(argv)
     settings = Settings()
     catalog = load_catalog()
     cases = load_cases()
+    if settings.llm_provider == "azure" and args.matcher == "meaning":
+        texts = len(catalog) + len(cases)
+        price_in = PRICES_EUR_PER_MILLION.get(settings.embedding_model, (0.0, 0.0))[0]
+        print(
+            f"Estimate: {texts} embedded texts x {ASSUMED_TOKENS_PER_TEXT} tokens x {price_in} "
+            f"/ 1e6 = EUR {texts * ASSUMED_TOKENS_PER_TEXT * price_in / 1e6:.4f}"
+        )
+        if not args.yes_paid:
+            parser.error("this run would use a paid model; pass --yes-paid to allow it")
     matcher: FoodMatcher
     if args.matcher == "meaning":
         client = make_client(settings)
