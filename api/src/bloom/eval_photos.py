@@ -198,14 +198,18 @@ async def run(
     matcher: FoodMatcher,
     cache_path: Path | None,
     limit: int | None = None,
+    refresh: bool = False,
 ) -> list[DishResult]:
     """Score the dishes. With a limit, at most that many uncached dishes are read; the run then
-    stops with the cache saved and returns only what it scored, so a long run can go in batches."""
+    stops with the cache saved and returns only what it scored, so a long run can go in batches.
+    With refresh, the cached entries of these dishes are ignored and read again; the new outputs
+    replace them and the cache keeps every other dish."""
     cache = load_cache(cache_path) if cache_path else {}
+    fresh: set[str] = set()
     results: list[DishResult] = []
     read = 0
     for number, dish in enumerate(dishes, 1):
-        if dish.id not in cache:
+        if dish.id not in cache or (refresh and dish.id not in fresh):
             if limit is not None and read >= limit:
                 break
             read += 1
@@ -214,6 +218,7 @@ async def run(
             # A failure is scored in this run but never cached, so the next run retries it.
             if parsed.error is None:
                 cache[dish.id] = parsed
+                fresh.add(dish.id)
                 if cache_path:
                     save_cache(cache_path, cache)
         else:
@@ -229,7 +234,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--split", choices=["tune", "test"], default="tune")
     parser.add_argument("--threshold", type=float)
     parser.add_argument("--limit", type=int, help="read at most N uncached photos, then stop")
-    parser.add_argument("--no-cache", action="store_true", help="ignore cached model output")
+    parser.add_argument(
+        "--no-cache",
+        action="store_true",
+        help="read this run's dishes again, ignoring their cached output",
+    )
     parser.add_argument("--yes-paid", action="store_true", help="allow calls that cost money")
     args = parser.parse_args(argv)
     settings = Settings()
@@ -271,10 +280,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         matcher = SpellingMatcher(catalog)
     if args.threshold is not None:
         matcher.threshold = args.threshold
-    if cache_path and args.no_cache and cache_path.exists():
-        cache_path.unlink()
     started_at = datetime.now(UTC)
-    results = asyncio.run(run(dishes, photo_parser, matcher, cache_path, args.limit))
+    results = asyncio.run(run(dishes, photo_parser, matcher, cache_path, args.limit, args.no_cache))
     if args.limit is not None:
         left = sum(dish.id not in load_cache(cache_path) for dish in dishes) if cache_path else 0
         print(f"batch done: {left} {args.split} photos still to read; no result file saved")

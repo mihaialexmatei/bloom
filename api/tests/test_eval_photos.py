@@ -164,3 +164,17 @@ def test_failed_parse_is_scored_but_not_cached(images: Path, tmp_path: Path) -> 
     cached = load_cache(cache_path)
     assert list(cached) == ["d0"]
     assert cached["d0"].error is None
+
+
+def test_refresh_rereads_the_selection_and_keeps_other_dishes(images: Path, tmp_path: Path) -> None:
+    cache_path = tmp_path / "cache.json"
+    old = CachedParse(foods=[PhotoFood(name="old", grams=1)])
+    save_cache(cache_path, {"d0": old, "d1": old, "other": old})
+    parser = CountingParser()
+    dishes = three_dishes()[:2]
+    asyncio.run(run(dishes, parser, SpellingMatcher(load_catalog()), cache_path, refresh=True))
+    assert parser.calls == 2
+    cached = load_cache(cache_path)
+    assert set(cached) == {"d0", "d1", "other"}
+    assert cached["d0"].foods[0].name == "rice"
+    assert cached["other"].foods[0].name == "old"
