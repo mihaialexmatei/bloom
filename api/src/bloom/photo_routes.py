@@ -1,0 +1,151 @@
+"""Log a meal from a photo: the vision model names the foods, the catalog gives the numbers."""
+
+import base64
+import binascii
+import logging
+from collections.abc import Mapping, Sequence
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import BaseModel, Field
+
+from bloom.auth import User, current_user
+from bloom.errors import ModelError
+from bloom.food_catalog import FoodItem
+from bloom.food_match import FoodMatcher, Match, rank_or_spell
+from bloom.meal_card import Lang, MealCard, ParsedFood, ParsedMeal, build_card
+from bloom.meal_routes import ParseResponse, plural
+from bloom.meal_trace import PHOTO_POLICY_VERSION, LogStep, save_log_trace
+from bloom.photo_parser import PhotoParser, PhotoResult, cleaned
+
+log = logging.getLogger(__name__)
+router = APIRouter()
+
+MAX_PHOTO_BYTES = 1_572_864
+JPEG_SIGNATURE = b"\xff\xd8\xff"
+
+
+class PhotoRequest(BaseModel):
+    # The photo as base64 text (the app sends a JPEG it has already shrunk); room for 1.5 MiB.
+    image: str = Field(max_length=2_100_000)
+    lang: Lang = "en"
+
+
+def decode_photo(text: str) -> bytes:
+    """The photo's bytes, or a 422 before any model is called."""
+    try:
+        image = base64.b64decode(text, validate=True)
+    except binascii.Error:
+        raise HTTPException(422, "the photo is not valid base64") from None
+    if len(image) > MAX_PHOTO_BYTES:
+        raise HTTPException(422, "the photo is too big")
+    if not image.startswith(JPEG_SIGNATURE):
+        raise HTTPException(422, "the photo must be a JPEG")
+    return image
+
+
+def photo_steps(
+    result: PhotoResult,
+    ranks: Sequence[Sequence[Match]],
+    matcher: FoodMatcher,
+    card: MealCard,
+) -> list[LogStep]:
+    """The trace of a photo: catalog ids and numbers only, never what the model called a food."""
+    foods = result.foods
+    known = [item for item in card.items if item.catalog_id]
+    unknown = len(card.items) - len(known)
+    with_grams = sum(food.grams is not None for food in foods)
+    matched = f"Matched {plural(len(known), 'food')}" + (f", {unknown} unknown" if unknown else "")
+    return [
+        LogStep(
+            name="parse",
+            summary=f"Saw {plural(len(foods), 'food')} in the photo",
+            detail={"foods": len(foods), "with_grams": with_grams},
+            duration_ms=result.duration_ms,
+            usage=result.usage,
+        ),
+        LogStep(
+            name="match",
+            summary=matched,
+            detail={
+                "matcher": matcher.kind,
+                "threshold": matcher.threshold,
+                "foods": [
+                    {
+                        "catalog_id": ranked[0].catalog_id
+                        if ranked and ranked[0].score >= matcher.threshold
+                        else None,
+                        "score": ranked[0].score if ranked else None,
+                    }
+                    for ranked in ranks
+                ],
+            },
+        ),
+        LogStep(
+            name="amounts",
+            summary=f"{len(card.items)} amounts estimated from the photo",
+            detail={
+                "items": [
+                    {
+                        "catalog_id": item.catalog_id,
+                        "grams": item.grams,
+                        "amount_source": item.amount_source,
+                    }
+                    for item in card.items
+                ]
+            },
+        ),
+        LogStep(
+            name="line",
+            summary=f"Line: {card.line_rule}" if card.line_rule else "No line",
+            detail={"rule": card.line_rule},
+        ),
+    ]
+
+
+@router.post(
+    "/meals/photo",
+    response_model=ParseResponse,
+    responses={503: {"description": "Model unavailable"}},
+)
+async def parse_photo(
+    body: PhotoRequest, request: Request, user: Annotated[User, Depends(current_user)]
+) -> ParseResponse:
+    state = request.app.state
+    catalog: Mapping[str, FoodItem] = state.catalog
+    parser: PhotoParser = state.photo_parser
+    image = decode_photo(body.image)
+    try:
+        result = await parser.parse(image, "image/jpeg")
+    except ModelError as error:
+        # The message names the error type, never the photo.
+        log.warning("photo parse failed: %s", error)
+        raise HTTPException(503, "Bloom can't read that photo right now") from None
+    foods = cleaned(result.foods)
+    result = result.model_copy(update={"foods": foods})
+    matcher: FoodMatcher = state.food_matcher
+    ranks: list[list[Match]] = []
+    if foods:
+        ranks, matcher = await rank_or_spell(
+            matcher, list(catalog.values()), [food.name for food in foods]
+        )
+    parsed: list[ParsedFood] = []
+    suggestions: dict[str, list[FoodItem]] = {}
+    for food, ranked in zip(foods, ranks, strict=True):
+        if ranked and ranked[0].score >= matcher.threshold:
+            parsed.append(
+                ParsedFood(words=food.name, catalog_id=ranked[0].catalog_id, grams=food.grams)
+            )
+        else:
+            parsed.append(ParsedFood(words=food.name, grams=food.grams))
+            suggestions[food.name] = [catalog[match.catalog_id] for match in ranked]
+    card = build_card(ParsedMeal(foods=parsed), catalog, body.lang, suggestions, "estimated")
+    async with state.pool.connection() as conn:
+        trace_id = await save_log_trace(
+            conn,
+            user.id,
+            state.settings,
+            photo_steps(result, ranks, matcher, card),
+            policy_version=PHOTO_POLICY_VERSION,
+        )
+    return ParseResponse(card=card, trace_id=trace_id)

@@ -23,6 +23,8 @@ from bloom.llm import embed, make_client
 from bloom.meal_parser import FakeMealParser, LlmMealParser, MealParser
 from bloom.meal_routes import dev_router as meal_dev_router
 from bloom.meal_routes import router as meal_router
+from bloom.photo_parser import FakePhotoParser, LlmPhotoParser, PhotoParser
+from bloom.photo_routes import router as photo_router
 from bloom.proactive.routes import router as proactive_router
 from bloom.settings import Settings
 from bloom.sport_catalog import load_sports
@@ -55,6 +57,7 @@ def create_app(
     sport_parser: SportParser | None = None,
     weather: WeatherService | None = None,
     food_matcher: FoodMatcher | None = None,
+    photo_parser: PhotoParser | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
     llm = llm or make_client(settings)
@@ -94,6 +97,9 @@ def create_app(
     app.state.meal_parser = meal_parser or (
         LlmMealParser(llm, settings) if settings.meal_parser == "model" else FakeMealParser()
     )
+    app.state.photo_parser = photo_parser or (
+        LlmPhotoParser(llm, settings) if settings.photo_parser == "model" else FakePhotoParser()
+    )
     app.state.sports = {sport.id: sport for sport in load_sports()}
     app.state.sport_parser = sport_parser or (
         LlmSportParser(llm, settings) if settings.sport_parser == "model" else FakeSportParser()
@@ -129,6 +135,7 @@ def create_app(
 
     app.include_router(coach_router)
     app.include_router(meal_router)
+    app.include_router(photo_router)
     app.include_router(sport_router)
     app.include_router(proactive_router)
     app.include_router(weather_router)
