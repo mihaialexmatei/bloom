@@ -2,12 +2,12 @@
 
 import logging
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
@@ -25,6 +25,8 @@ router = APIRouter()
 dev_router = APIRouter()
 
 NAME_MAX = 60
+# The longest window GET /meals reads at once.
+MAX_WINDOW = timedelta(days=7)
 DEV_PAGE = Path(__file__).parent / "static" / "dev_meal.html"
 
 
@@ -69,6 +71,22 @@ class MealPayload(BaseModel):
 class ConfirmResponse(BaseModel):
     id: UUID
     items: list[StoredItem]
+
+
+class ListedItem(StoredItem):
+    """A stored food plus the name to show: the catalog name, or the name the user kept."""
+
+    display_name: str
+
+
+class ListedMeal(BaseModel):
+    id: UUID
+    occurred_at: datetime
+    items: list[ListedItem]
+
+
+class MealList(BaseModel):
+    meals: list[ListedMeal]
 
 
 def stored_item(item: ConfirmItem, catalog: Mapping[str, FoodItem]) -> StoredItem:
@@ -211,6 +229,53 @@ async def confirm_meal(
     if row is None:
         raise RuntimeError("insert returned no row")
     return ConfirmResponse(id=row[0], items=payload.items)
+
+
+def listed_item(item: StoredItem, catalog: Mapping[str, FoodItem]) -> ListedItem:
+    if item.catalog_id is None:
+        name = item.name or ""
+    else:
+        food = catalog.get(item.catalog_id)
+        # A food that has since left the catalog still shows, by its id.
+        name = food.name_en if food else item.catalog_id
+    return ListedItem(**item.model_dump(), display_name=name)
+
+
+@router.get("/meals", response_model=MealList)
+async def list_meals(
+    request: Request,
+    user: Annotated[User, Depends(current_user)],
+    since: Annotated[datetime, Query(alias="from")],
+    until: Annotated[datetime, Query(alias="to")],
+) -> MealList:
+    """The user's meals with from <= occurred_at < to, oldest first. The browser sends its own
+    local midnights, so the server needs no time zone."""
+    if since.tzinfo is None or until.tzinfo is None:
+        raise HTTPException(422, "from and to need a time zone offset")
+    if not since < until <= since + MAX_WINDOW:
+        raise HTTPException(422, "to must be after from, at most 7 days later")
+    state = request.app.state
+    async with state.pool.connection() as conn:
+        cur = await conn.execute(
+            "select id, occurred_at, payload from log_entry"
+            " where user_id = %s and kind = 'meal' and occurred_at >= %s and occurred_at < %s"
+            " order by occurred_at",
+            (user.id, since, until),
+        )
+        rows = await cur.fetchall()
+    return MealList(
+        meals=[
+            ListedMeal(
+                id=row[0],
+                occurred_at=row[1],
+                items=[
+                    listed_item(item, state.catalog)
+                    for item in MealPayload.model_validate(row[2]).items
+                ],
+            )
+            for row in rows
+        ]
+    )
 
 
 @dev_router.get("/dev/meal", response_class=HTMLResponse)
