@@ -258,7 +258,7 @@ def test_photo_edits_add_up_items_with_the_same_id(database_url: str, jwks_url: 
     ]
     with client(database_url, jwks_url) as c:
         trace_id = c.post("/meals/photo", json={"image": PHOTO}, headers=headers).json()["trace_id"]
-        # The photo flow merges same-id foods now, so write the two-row guess straight into the trace.
+        # The photo flow merges same-id foods, so write the two-row guess into the trace.
         with psycopg.connect(database_url) as conn:
             conn.execute(
                 "update trace_step set output = %s::jsonb where trace_id = %s and step = 'amounts'",
