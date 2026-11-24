@@ -1,0 +1,28 @@
+# Food words that are not in the catalog, each with the catalog foods a student would call a fair
+# suggestion. A case is a hit when one fair food is in the matcher's top 3.
+cases:
+  - {word: pesto, fair: [olive_oil, gouda_cheese, parmesan]}
+  - {word: pizza, fair: [mozzarella, tomato_passata, white_bread]}
+  - {word: burrito, fair: [wholemeal_wrap, minced_beef, canned_black_beans]}
+  - {word: granola, fair: [muesli, oats]}
+  - {word: spaghetti, fair: [pasta, wholewheat_pasta]}
+  - {word: lasagna, fair: [pasta, minced_beef, mozzarella]}
+  - {word: sushi, fair: [white_rice, salmon]}
+  - {word: croissant, fair: [butter, white_bread]}
+  - {word: pancake, fair: [eggs, milk]}
+  - {word: lemonade, fair: [soft_drink, orange_juice]}
+  - {word: cheddar, fair: [gouda_cheese, parmesan]}
+  - {word: meatballs, fair: [minced_beef, mixed_mince]}
+  - {word: frikandel, fair: [minced_beef, mixed_mince]}
+  - {word: stamppot, fair: [potatoes, sauerkraut, leek]}
+  - {word: hagelslag, fair: [chocolate_spread, dark_chocolate, milk_chocolate]}
+  - {word: bitterbal, fair: [mixed_mince, frozen_fries]}
+  - {word: boterham, fair: [white_bread, wholemeal_bread]}
+  - {word: roerei, fair: [eggs]}
+  - {word: frietjes, fair: [frozen_fries, potatoes]}
+  - {word: stroopwafel, fair: [liege_waffle, speculoos, cookies]}
+  - {word: kibbeling, fair: [frozen_white_fish]}
+  - {word: rookworst, fair: [pork_chop, cooked_ham]}
+  - {word: vla, fair: [milk, yoghurt, quark]}
+  - {word: ontbijtkoek, fair: [rye_bread, cake]}
+  - {word: erwtensoep, fair: [dried_split_peas]}

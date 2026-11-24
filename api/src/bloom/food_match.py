@@ -18,6 +18,11 @@ SPELLING_THRESHOLD = 0.8
 # Starting values, retuned against real photos and meals.
 MATCH_THRESHOLDS: dict[str, float] = {"qwen3-embedding:0.6b": 0.6, "text-embedding-3-small": 0.5}
 DEFAULT_THRESHOLD = 0.6
+# qwen3-embedding expects queries (not documents) to carry a task instruction.
+QWEN3_QUERY = (
+    "Instruct: Given a food name, find the same or the most similar food in a food list\n"
+    "Query: {name}"
+)
 
 Embed = Callable[[list[str]], Awaitable[list[list[float]]]]
 
@@ -64,6 +69,7 @@ class EmbeddingMatcher:
         self.embed = embed
         self.catalog = list(catalog)
         self.threshold = MATCH_THRESHOLDS.get(model, DEFAULT_THRESHOLD)
+        self._query = QWEN3_QUERY if model.startswith("qwen3-embedding") else "{name}"
         self._vectors: list[list[float]] | None = None
         self._lock = asyncio.Lock()
 
@@ -84,7 +90,7 @@ class EmbeddingMatcher:
         catalog_vectors = await self._catalog_vectors()
         if not names:
             return []
-        name_vectors = await self._embed(list(names))
+        name_vectors = await self._embed([self._query.format(name=name) for name in names])
         ranks: list[list[Match]] = []
         for vector in name_vectors:
             scored = [

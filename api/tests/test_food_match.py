@@ -75,3 +75,14 @@ def test_rank_or_spell_falls_back() -> None:
 def test_threshold_per_model() -> None:
     assert EmbeddingMatcher(FakeEmbed(), CATALOG, "text-embedding-3-small").threshold == 0.5
     assert EmbeddingMatcher(FakeEmbed(), CATALOG, "other").threshold == DEFAULT_THRESHOLD
+
+
+def test_qwen3_embedding_queries_get_the_instruction_but_catalog_texts_do_not() -> None:
+    embed = FakeEmbed()
+    matcher = EmbeddingMatcher(embed, CATALOG, "qwen3-embedding:0.6b")
+    asyncio.run(matcher.rank(["pesto"]))
+    sent = [text for call in embed.calls for text in call]
+    assert "Leek / Prei" in sent
+    [query] = [text for text in sent if "pesto" in text]
+    assert query.startswith("Instruct: Given a food name")
+    assert query.endswith("\nQuery: pesto")

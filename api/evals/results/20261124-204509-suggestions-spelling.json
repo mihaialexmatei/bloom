@@ -1,0 +1,33 @@
+{
+  "cases": 25,
+  "hit_at_3": 0.08,
+  "matcher": "spelling",
+  "model": "spelling",
+  "git_commit": "dev",
+  "started_at": "2026-11-24T20:45:09.331481Z",
+  "misses": [
+    "pesto",
+    "pizza",
+    "burrito",
+    "granola",
+    "spaghetti",
+    "sushi",
+    "croissant",
+    "pancake",
+    "lemonade",
+    "cheddar",
+    "meatballs",
+    "frikandel",
+    "stamppot",
+    "hagelslag",
+    "bitterbal",
+    "boterham",
+    "roerei",
+    "frietjes",
+    "kibbeling",
+    "rookworst",
+    "vla",
+    "ontbijtkoek",
+    "erwtensoep"
+  ]
+}
