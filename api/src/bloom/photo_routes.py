@@ -16,7 +16,7 @@ from bloom.food_match import FoodMatcher, Match, rank_or_spell
 from bloom.meal_card import Lang, MealCard, ParsedFood, ParsedMeal, build_card
 from bloom.meal_routes import ParseResponse, plural
 from bloom.meal_trace import PHOTO_POLICY_VERSION, LogStep, save_log_trace
-from bloom.photo_parser import PhotoParser, PhotoResult, cleaned
+from bloom.photo_parser import PhotoFood, PhotoParser, PhotoResult, cleaned
 
 log = logging.getLogger(__name__)
 router = APIRouter()
@@ -103,6 +103,29 @@ def photo_steps(
     ]
 
 
+async def card_from_foods(
+    foods: Sequence[PhotoFood], catalog: Mapping[str, FoodItem], matcher: FoodMatcher, lang: Lang
+) -> tuple[MealCard, list[list[Match]], FoodMatcher]:
+    """Match the seen foods to the catalog and build the card. Also returns the matcher used."""
+    ranks: list[list[Match]] = []
+    if foods:
+        ranks, matcher = await rank_or_spell(
+            matcher, list(catalog.values()), [food.name for food in foods]
+        )
+    parsed: list[ParsedFood] = []
+    suggestions: dict[str, list[FoodItem]] = {}
+    for food, ranked in zip(foods, ranks, strict=True):
+        if ranked and ranked[0].score >= matcher.threshold:
+            parsed.append(
+                ParsedFood(words=food.name, catalog_id=ranked[0].catalog_id, grams=food.grams)
+            )
+        else:
+            parsed.append(ParsedFood(words=food.name, grams=food.grams))
+            suggestions[food.name] = [catalog[match.catalog_id] for match in ranked]
+    card = build_card(ParsedMeal(foods=parsed), catalog, lang, suggestions, "estimated")
+    return card, ranks, matcher
+
+
 @router.post(
     "/meals/photo",
     response_model=ParseResponse,
@@ -123,23 +146,7 @@ async def parse_photo(
         raise HTTPException(503, "Bloom can't read that photo right now") from None
     foods = cleaned(result.foods)
     result = result.model_copy(update={"foods": foods})
-    matcher: FoodMatcher = state.food_matcher
-    ranks: list[list[Match]] = []
-    if foods:
-        ranks, matcher = await rank_or_spell(
-            matcher, list(catalog.values()), [food.name for food in foods]
-        )
-    parsed: list[ParsedFood] = []
-    suggestions: dict[str, list[FoodItem]] = {}
-    for food, ranked in zip(foods, ranks, strict=True):
-        if ranked and ranked[0].score >= matcher.threshold:
-            parsed.append(
-                ParsedFood(words=food.name, catalog_id=ranked[0].catalog_id, grams=food.grams)
-            )
-        else:
-            parsed.append(ParsedFood(words=food.name, grams=food.grams))
-            suggestions[food.name] = [catalog[match.catalog_id] for match in ranked]
-    card = build_card(ParsedMeal(foods=parsed), catalog, body.lang, suggestions, "estimated")
+    card, ranks, matcher = await card_from_foods(foods, catalog, state.food_matcher, body.lang)
     async with state.pool.connection() as conn:
         trace_id = await save_log_trace(
             conn,
