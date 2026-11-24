@@ -120,10 +120,12 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
   async function removeMeal(id) {
     const meal = meals.find(item => item.id === id);
     if (!meal) return;
-    try { await del(`/meals/${id}`); }
-    catch { listStatus = 'Couldn’t remove that, try again.'; renderToday(); return; }
-    forgetRemoved();
+    // Out of the list before the request, so a second click finds nothing to remove.
+    const before = meals;
     meals = meals.filter(item => item.id !== id);
+    try { await del(`/meals/${id}`); }
+    catch { meals = before; listStatus = 'Couldn’t remove that, try again.'; renderToday(); return; }
+    forgetRemoved();
     removed = meal;
     listStatus = '';
     removedTimer = setTimeout(() => { removed = null; renderToday(); }, 8000);
@@ -191,6 +193,7 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     });
     made.addEventListener('click', async () => {
       status.textContent = '';
+      made.disabled = true;
       await openMealCard({
         text: recipe.title,
         container: card,
@@ -200,6 +203,7 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
           loadToday();
         },
       });
+      made.disabled = !isOnline();
       // After the card has loaded, so all of it comes into view.
       card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
     });
@@ -246,12 +250,15 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     focus(mealNote);
     loadToday();
   }
-  mealForm.addEventListener('submit', event => {
+  mealForm.addEventListener('submit', async event => {
     event.preventDefault();
     const text = mealText.value.trim();
     if (!text) { mealNote.textContent = 'Write what you ate first.'; mealText.focus(); return; }
     mealNote.textContent = '';
-    openMealCard({ text, container: mealCard, onSaved: mealSaved });
+    // One parse at a time: each one is a model call with the real parser.
+    for (const control of mealForm.elements) control.disabled = true;
+    await openMealCard({ text, container: mealCard, onSaved: mealSaved });
+    updateMealForm();
   });
   updateMealForm();
   const goOnline = () => { updateMealForm(); loadToday(); };

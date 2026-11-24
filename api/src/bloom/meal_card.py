@@ -14,6 +14,9 @@ AmountSource = Literal["said", "assumed", "edited"]
 
 SIZE_FACTORS: dict[SizeWord, float] = {"small": 0.5, "normal": 1.0, "big": 1.5}
 PROTEIN_LINE_G = 25
+# What POST /meals accepts: a card never offers more, or Save could never succeed.
+MAX_GRAMS = 5000
+MAX_ITEMS = 30
 
 # Rule id → copy per language. Kind lines only, never about eating less.
 LINES: dict[str, dict[Lang, str]] = {
@@ -63,10 +66,10 @@ class MealCard(BaseModel):
 
 def resolve_amount(food: ParsedFood, item: FoodItem) -> tuple[float, AmountSource]:
     if food.grams is not None:
-        return food.grams, "said"
+        return min(food.grams, MAX_GRAMS), "said"
     if food.size is not None or food.count is not None:
         factor = SIZE_FACTORS[food.size or "normal"]
-        return item.portion_g * factor * (food.count or 1), "said"
+        return min(item.portion_g * factor * (food.count or 1), MAX_GRAMS), "said"
     return float(item.portion_g), "assumed"
 
 
@@ -99,7 +102,9 @@ def gentle_line(foods: Sequence[tuple[FoodItem, float]], lang: Lang) -> tuple[st
 def build_card(parsed: ParsedMeal, catalog: Mapping[str, FoodItem], lang: Lang) -> MealCard:
     items: list[CardItem] = []
     known: list[tuple[FoodItem, float]] = []
-    for food in parsed.foods:
+    # A blank unknown food could not be saved by name; the card keeps what can be saved.
+    foods = [food for food in parsed.foods if food.words.strip() or food.catalog_id in catalog]
+    for food in foods[:MAX_ITEMS]:
         item = catalog.get(food.catalog_id) if food.catalog_id else None
         if item is None:
             suggestions = [

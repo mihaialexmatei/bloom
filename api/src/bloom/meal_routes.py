@@ -15,7 +15,15 @@ from pydantic import BaseModel, Field
 from bloom.auth import User, current_user
 from bloom.errors import ModelError
 from bloom.food_catalog import FoodItem
-from bloom.meal_card import AmountSource, Lang, MealCard, build_card, nutrition
+from bloom.meal_card import (
+    MAX_GRAMS,
+    MAX_ITEMS,
+    AmountSource,
+    Lang,
+    MealCard,
+    build_card,
+    nutrition,
+)
 from bloom.meal_parser import MealParser, ParseResult
 from bloom.meal_trace import LogStep, save_log_trace
 
@@ -43,14 +51,14 @@ class ParseResponse(BaseModel):
 class ConfirmItem(BaseModel):
     catalog_id: str | None = None
     name: str | None = None
-    grams: float | None = Field(default=None, gt=0, le=5000)
+    grams: float | None = Field(default=None, gt=0, le=MAX_GRAMS)
     amount_source: AmountSource
 
 
 class ConfirmRequest(BaseModel):
     occurred_at: datetime | None = None
     trace_id: UUID | None = None
-    items: list[ConfirmItem] = Field(min_length=1, max_length=30)
+    items: list[ConfirmItem] = Field(min_length=1, max_length=MAX_ITEMS)
 
 
 class StoredItem(BaseModel):

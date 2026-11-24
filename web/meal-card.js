@@ -6,6 +6,8 @@ import { post } from './api.js';
 
 const SIZES = { small: 0.5, normal: 1, big: 1.5 };
 const MAX_GRAMS = 5000;
+// The latest card opened in each container. An answer for an older card leaves a newer one alone.
+const latest = new WeakMap();
 
 function node(tag, className, text) {
   const element = document.createElement(tag);
@@ -104,7 +106,7 @@ function payload(items) {
   }));
 }
 
-function render(container, card, traceId, items, onSaved) {
+function render(container, session, card, traceId, items, onSaved) {
   const title = node('h3', 'meal-card-title', card.title);
   title.tabIndex = -1;
   const parts = [title];
@@ -117,7 +119,7 @@ function render(container, card, traceId, items, onSaved) {
     const redraw = changed => {
       items[index] = changed;
       const open = details.open;
-      render(container, card, traceId, items, onSaved);
+      render(container, session, card, traceId, items, onSaved);
       container.querySelector('.meal-card-details').open = open;
     };
     list.append(item.catalog_id
@@ -136,44 +138,55 @@ function render(container, card, traceId, items, onSaved) {
   details.append(list);
   parts.push(details);
 
-  const status = node('p', 'form-status');
+  const status = node('p', 'form-status meal-card-status');
   status.setAttribute('role', 'status');
   const actions = node('div', 'recipe-confirm-actions');
   const cancel = button('quiet-link', 'Cancel', () => close(container));
   const save = button('primary', 'Save', async () => {
-    if (save.disabled) return;
+    // The flag lives on the session, not the button: changing an amount redraws the button.
+    if (session.saving) return;
+    session.saving = true;
     save.disabled = true;
     status.textContent = '';
     try {
       const saved = await post('/meals', { items: payload(items), trace_id: traceId });
-      close(container);
+      if (latest.get(container) === session) close(container);
       onSaved(saved);
     } catch {
-      status.textContent = 'Something went wrong. Try saving again.';
-      save.disabled = false;
+      session.saving = false;
+      if (latest.get(container) !== session) return;
+      const now = container.querySelector('.recipe-confirm-actions .primary');
+      if (now) now.disabled = false;
+      const note = container.querySelector('.meal-card-status');
+      if (note) note.textContent = 'Something went wrong. Try saving again.';
     }
   });
+  save.disabled = session.saving;
   actions.append(save, cancel);
   parts.push(actions, status);
   container.replaceChildren(...parts);
 }
 
 export async function openMealCard({ text, container, onSaved }) {
+  const session = { saving: false };
+  latest.set(container, session);
   container.hidden = false;
   message(container, 'Reading your meal…');
   let body;
   try {
     body = await post('/meals/parse', { text, lang: 'en' }, 20000);
   } catch (error) {
+    if (latest.get(container) !== session) return;
     message(container, error.status === 503
       ? 'Bloom can’t read that right now, try again in a moment.'
       : 'Something went wrong. Your text is still here.');
     return;
   }
+  if (latest.get(container) !== session) return;
   if (!body.card.items.length) {
     message(container, 'I couldn’t find a food in that. Try naming what was on the plate.');
     return;
   }
-  render(container, body.card, body.trace_id, body.card.items.map(withRates), onSaved);
+  render(container, session, body.card, body.trace_id, body.card.items.map(withRates), onSaved);
   container.querySelector('.meal-card-title').focus({ preventScroll: true });
 }
