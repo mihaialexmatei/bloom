@@ -210,10 +210,15 @@ async def run(
                 break
             read += 1
             print(f"[{number}/{len(dishes)}] reading {dish.id}", flush=True)
-            cache[dish.id] = await parse_dish(parser, dish.id)
-            if cache_path:
-                save_cache(cache_path, cache)
-        results.append(await score_dish(dish, cache[dish.id], matcher))
+            parsed = await parse_dish(parser, dish.id)
+            # A failure is scored in this run but never cached, so the next run retries it.
+            if parsed.error is None:
+                cache[dish.id] = parsed
+                if cache_path:
+                    save_cache(cache_path, cache)
+        else:
+            parsed = cache[dish.id]
+        results.append(await score_dish(dish, parsed, matcher))
     return results
 
 
@@ -231,15 +236,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     dishes = load_dishes(args.split)
     model = settings.vision_model if args.parser == "model" else "fake"
     cache_path = None if args.parser == "fake" else CACHE / f"{model.replace(':', '_')}.json"
-    if args.parser == "model" and settings.llm_provider == "azure":
-        cached = {} if args.no_cache or not cache_path else load_cache(cache_path)
-        calls = sum(dish.id not in cached for dish in dishes)
-        if args.limit is not None:
-            calls = min(calls, args.limit)
+    if settings.llm_provider == "azure" and (args.parser == "model" or args.matcher == "meaning"):
+        calls = 0
+        if args.parser == "model":
+            cached = {} if args.no_cache or not cache_path else load_cache(cache_path)
+            calls = sum(dish.id not in cached for dish in dishes)
+            if args.limit is not None:
+                calls = min(calls, args.limit)
         price_in, price_out = PRICES_EUR_PER_MILLION[PAID_MODEL]
         print(
-            f"Estimate: {calls} calls x ({ASSUMED_TOKENS_IN} x {price_in} + "
+            f"Estimate: {calls} vision calls x ({ASSUMED_TOKENS_IN} x {price_in} + "
             f"{ASSUMED_TOKENS_OUT} x {price_out}) / 1e6 = EUR {paid_estimate(calls):.2f}"
+            + (" plus embedding calls" if args.matcher == "meaning" else "")
         )
         if not args.yes_paid:
             parser.error("this run would use a paid model; pass --yes-paid to allow it")

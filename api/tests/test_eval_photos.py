@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from bloom import eval_photos
+from bloom.errors import ModelError
 from bloom.eval_photos import (
     CachedParse,
     Dish,
@@ -80,11 +81,19 @@ def test_empty_and_failed_are_counted() -> None:
     assert summary["mean_kcal_error_pct_matched"] == pytest.approx(0.0)
 
 
-def test_paid_run_needs_the_flag(monkeypatch: pytest.MonkeyPatch, capsys) -> None:  # type: ignore[no-untyped-def]
+@pytest.mark.parametrize(
+    "args",
+    [["--parser", "model"], ["--parser", "fake", "--matcher", "meaning"]],
+)
+def test_paid_run_needs_the_flag(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    args: list[str],
+) -> None:
     monkeypatch.setenv("BLOOM_LLM_PROVIDER", "azure")
     monkeypatch.setenv("BLOOM_LLM_BASE_URL", "https://example.invalid")
     with pytest.raises(SystemExit) as exit_info:
-        main(["--parser", "model", "--split", "test"])
+        main([*args, "--split", "test"])
     assert exit_info.value.code != 0
     assert "--yes-paid" in capsys.readouterr().err
 
@@ -131,3 +140,27 @@ def test_limit_reads_a_batch_then_stops_and_resumes(images: Path, tmp_path: Path
     second = asyncio.run(run(three_dishes(), parser, matcher, cache_path, limit=2))
     assert parser.calls == 3
     assert [r.id for r in second] == ["d0", "d1", "d2"]
+
+
+class FlakyParser(CountingParser):
+    async def parse(self, image: bytes, media_type: str) -> PhotoResult:
+        self.calls += 1
+        if self.calls == 1:
+            raise ModelError("down")
+        return PhotoResult(foods=[PhotoFood(name="rice", grams=100)], usage=None, duration_ms=5)
+
+
+def test_failed_parse_is_scored_but_not_cached(images: Path, tmp_path: Path) -> None:
+    cache_path = tmp_path / "cache.json"
+    matcher = SpellingMatcher(load_catalog())
+    parser = FlakyParser()
+    dishes = three_dishes()[:1]
+    first = asyncio.run(run(dishes, parser, matcher, cache_path))
+    assert first[0].error is not None
+    assert load_cache(cache_path) == {}
+    second = asyncio.run(run(dishes, parser, matcher, cache_path))
+    assert second[0].error is None
+    assert parser.calls == 2
+    cached = load_cache(cache_path)
+    assert list(cached) == ["d0"]
+    assert cached["d0"].error is None
