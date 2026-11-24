@@ -11,13 +11,18 @@ from fastapi.testclient import TestClient
 from bloom.errors import ModelError
 from bloom.food_match import FoodMatcher, Match
 from bloom.main import create_app
-from bloom.photo_parser import PhotoParser, PhotoResult
+from bloom.photo_parser import PhotoFood, PhotoParser, PhotoResult
 from bloom.photo_routes import MAX_PHOTO_BYTES
 from bloom.settings import Settings
 
 JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 64
 PHOTO = base64.b64encode(JPEG).decode()
-IDS = {"white rice": "white_rice", "grilled chicken": "chicken_breast", "broccoli": "broccoli"}
+IDS = {
+    "rice": "white_rice",
+    "white rice": "white_rice",
+    "grilled chicken": "chicken_breast",
+    "broccoli": "broccoli",
+}
 
 
 class PlateMatcher:
@@ -41,6 +46,12 @@ class BrokenMatcher:
 
     async def rank(self, names: Sequence[str], n: int = 3) -> list[list[Match]]:
         raise ModelError("embedding failed: APIConnectionError")
+
+
+class RicePhotoParser:
+    async def parse(self, image: bytes, media_type: str) -> PhotoResult:
+        foods = [PhotoFood(name="rice", grams=150), PhotoFood(name="white rice", grams=80)]
+        return PhotoResult(foods=foods, usage=None, duration_ms=0)
 
 
 class BrokenPhotoParser:
@@ -112,6 +123,7 @@ def test_photo_gives_a_card_and_a_trace(database_url: str, jwks_url: str) -> Non
     rows = trace_rows(database_url, trace_id)
     assert [step for step, _ in rows] == ["parse", "match", "amounts", "line"]
     assert rows[0][1]["detail"] == {"foods": 3, "with_grams": 3}
+    assert rows[2][1]["summary"] == "3 estimated, 0 assumed"
     assert rows[1][1]["detail"]["matcher"] == "meaning"
     assert rows[1][1]["detail"]["foods"][0] == {"catalog_id": "white_rice", "score": 0.9}
     outputs = " ".join(str(output) for _, output in rows)
@@ -131,6 +143,16 @@ def test_low_score_becomes_unknown_with_suggestions(database_url: str, jwks_url:
     assert detail["foods"][0] == {"catalog_id": None, "score": 0.3}
     amounts = trace_rows(database_url, body["trace_id"])[2][1]["detail"]["items"]
     assert amounts[0] == {"catalog_id": None, "grams": None, "amount_source": "assumed"}
+    assert trace_rows(database_url, body["trace_id"])[2][1]["summary"] == "0 estimated, 3 assumed"
+
+
+def test_foods_matched_to_the_same_catalog_food_become_one_item(
+    database_url: str, jwks_url: str
+) -> None:
+    with client(database_url, jwks_url, photo_parser=RicePhotoParser()) as c:
+        response = c.post("/meals/photo", json={"image": PHOTO}, headers=auth(str(uuid4())))
+    items = response.json()["card"]["items"]
+    assert [(item["catalog_id"], item["grams"]) for item in items] == [("white_rice", 230)]
 
 
 def test_bad_images_are_refused(database_url: str, jwks_url: str) -> None:

@@ -13,7 +13,7 @@ from bloom.auth import User, current_user
 from bloom.errors import ModelError
 from bloom.food_catalog import FoodItem
 from bloom.food_match import FoodMatcher, Match, rank_or_spell
-from bloom.meal_card import Lang, MealCard, ParsedFood, ParsedMeal, build_card
+from bloom.meal_card import MAX_GRAMS, Lang, MealCard, ParsedFood, ParsedMeal, build_card
 from bloom.meal_routes import ParseResponse, plural
 from bloom.meal_trace import PHOTO_POLICY_VERSION, LogStep, save_log_trace
 from bloom.photo_parser import PhotoFood, PhotoParser, PhotoResult, cleaned
@@ -55,6 +55,7 @@ def photo_steps(
     known = [item for item in card.items if item.catalog_id]
     unknown = len(card.items) - len(known)
     with_grams = sum(food.grams is not None for food in foods)
+    estimated = sum(item.amount_source == "estimated" for item in card.items)
     matched = f"Matched {plural(len(known), 'food')}" + (f", {unknown} unknown" if unknown else "")
     return [
         LogStep(
@@ -83,7 +84,7 @@ def photo_steps(
         ),
         LogStep(
             name="amounts",
-            summary=f"{len(card.items)} amounts estimated from the photo",
+            summary=f"{estimated} estimated, {len(card.items) - estimated} assumed",
             detail={
                 "items": [
                     {
@@ -113,12 +114,19 @@ async def card_from_foods(
             matcher, list(catalog.values()), [food.name for food in foods]
         )
     parsed: list[ParsedFood] = []
+    first_of: dict[str, int] = {}
     suggestions: dict[str, list[FoodItem]] = {}
     for food, ranked in zip(foods, ranks, strict=True):
         if ranked and ranked[0].score >= matcher.threshold:
-            parsed.append(
-                ParsedFood(words=food.name, catalog_id=ranked[0].catalog_id, grams=food.grams)
-            )
+            catalog_id = ranked[0].catalog_id
+            if catalog_id in first_of:
+                # Two foods matched the same catalog food: one item, their amounts added.
+                same = parsed[first_of[catalog_id]]
+                if food.grams is not None:
+                    same.grams = min((same.grams or 0) + food.grams, MAX_GRAMS)
+                continue
+            first_of[catalog_id] = len(parsed)
+            parsed.append(ParsedFood(words=food.name, catalog_id=catalog_id, grams=food.grams))
         else:
             parsed.append(ParsedFood(words=food.name, grams=food.grams))
             suggestions[food.name] = [catalog[match.catalog_id] for match in ranked]
