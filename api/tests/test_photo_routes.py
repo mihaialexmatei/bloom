@@ -1,5 +1,6 @@
 import base64
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Any, Literal
 from uuid import uuid4
 
@@ -184,3 +185,43 @@ def test_saved_photo_meal_keeps_estimated(database_url: str, jwks_url: str) -> N
         response = c.post("/meals", json={"items": [item], "trace_id": trace_id}, headers=headers)
     assert response.status_code == 201
     assert response.json()["items"][0]["amount_source"] == "estimated"
+
+
+EDITS_SQL = Path(__file__).parent.parent / "evals" / "photo_edits.sql"
+
+
+def edits_for(database_url: str, meal_id: str) -> tuple[int, int, int, int]:
+    with psycopg.connect(database_url) as conn:
+        rows = conn.execute(EDITS_SQL.read_text(encoding="utf-8")).fetchall()
+    (row,) = [r for r in rows if str(r[0]) == meal_id]
+    return row[1], row[2], row[3], row[4]
+
+
+def test_photo_edits_query(database_url: str, jwks_url: str) -> None:
+    headers = auth(str(uuid4()))
+    with client(database_url, jwks_url) as c:
+        trace_id = c.post("/meals/photo", json={"image": PHOTO}, headers=headers).json()["trace_id"]
+        item = {"catalog_id": "white_rice", "grams": 200, "amount_source": "estimated"}
+        chicken = {"catalog_id": "chicken_breast", "grams": 120, "amount_source": "estimated"}
+        saved = c.post(
+            "/meals", json={"items": [item, chicken], "trace_id": trace_id}, headers=headers
+        )
+    assert saved.status_code == 201
+    added, removed, changed, grams = edits_for(database_url, saved.json()["id"])
+    assert (added, removed, changed, grams) == (0, 1, 1, 50)
+
+
+def test_photo_edits_pair_unknown_guesses_with_picked_foods(
+    database_url: str, jwks_url: str
+) -> None:
+    headers = auth(str(uuid4()))
+    with client(database_url, jwks_url, PlateMatcher(score=0.3)) as c:
+        trace_id = c.post("/meals/photo", json={"image": PHOTO}, headers=headers).json()["trace_id"]
+        picked = [
+            {"catalog_id": "white_rice", "grams": 150, "amount_source": "estimated"},
+            {"catalog_id": "banana", "grams": 100, "amount_source": "estimated"},
+        ]
+        saved = c.post("/meals", json={"items": picked, "trace_id": trace_id}, headers=headers)
+    assert saved.status_code == 201
+    # three unknown guesses, two picked foods: two changed, one dropped, none added
+    assert edits_for(database_url, saved.json()["id"]) == (0, 1, 2, 0)

@@ -74,6 +74,16 @@ Sport logging (UC3) works the same way: `POST /sport/parse` and `POST /sport`, `
 test page `/dev/sport`. MET values come from `api/src/bloom/data/sport_catalog.csv` (2024 Adult Compendium
 codes per intensity, validated by `sport_catalog.py`); kcal needs the optional `weight_kg` on the request.
 
+Photo logging: `POST /meals/photo` takes a base64 JPEG in JSON (at most 1.5 MB; the browser shrinks and
+re-encodes it, so EXIF/GPS is gone) and returns the same confirm card as a sentence, with a `meal-photo-v1`
+trace. The photo is never stored. `BLOOM_PHOTO_PARSER=fake|model` (`fake` is the default),
+`BLOOM_VISION_MODEL` (default `qwen2.5vl`) and `BLOOM_FOOD_MATCHER=spelling|meaning` choose the readers.
+`uv run python -m bloom.eval_suggestions` scores the food suggestions; `uv run python -m bloom.nutrition5k
+pick|download` prepares the 100 dishes; `uv run python -m bloom.eval_photos ... --limit 15` scores the
+photos (local runs load the GPU heavily, so run them in batches). Any Azure run needs `--yes-paid` and
+Alex's approval of the cost estimate first. `api/evals/photo_edits.sql` counts, per saved photo meal, the
+foods added, removed and changed against the guess.
+
 On Windows, point tests at `BLOOM_DATABASE_URL=postgresql://bloom@127.0.0.1:5432/bloom`: `localhost` costs
 about 5 s per connection, which makes the test suite look stuck. Running uvicorn directly on Windows fails (async psycopg can't
 use Windows' default event loop), so on Windows run the API in Docker; the container reaches the key
