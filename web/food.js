@@ -1,4 +1,6 @@
 import { getRecipe } from './recipes.js';
+import { isOnline, probe } from './api.js';
+import { openMealCard } from './meal-card.js';
 
 // A local preview of choosing meals and confirming a cooked-meal diary entry.
 // There are no network calls. Storage failure leaves the current page usable.
@@ -222,6 +224,36 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
       focus(container.hidden ? fallback : container.querySelector('h3'));
     });
   }
+  // "What did you eat?": a sentence becomes the confirm card. Needs the Bloom server.
+  const mealForm = document.getElementById('meal-form');
+  const mealText = document.getElementById('meal-text');
+  const mealNote = document.getElementById('meal-note');
+  const mealCard = document.getElementById('meal-card');
+  function updateMealForm() {
+    const online = isOnline();
+    for (const control of mealForm.elements) control.disabled = !online;
+    if (!online) mealNote.textContent = 'Logging needs the Bloom server.';
+    else if (mealNote.textContent === 'Logging needs the Bloom server.') mealNote.textContent = '';
+  }
+  function mealSaved() {
+    mealText.value = '';
+    mealNote.textContent = 'Saved to today.';
+    focus(mealNote);
+  }
+  mealForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const text = mealText.value.trim();
+    if (!text) { mealNote.textContent = 'Write what you ate first.'; mealText.focus(); return; }
+    mealNote.textContent = '';
+    openMealCard({ text, container: mealCard, onSaved: mealSaved });
+  });
+  updateMealForm();
+  if (!isOnline()) probe().then(updateMealForm);
+  // The server may start later: try again when the Food tab opens.
+  addEventListener('hashchange', () => {
+    if (!isOnline() && location.hash.includes('view=food')) probe().then(updateMealForm);
+  });
+
   refreshLogs();
   return { isSelected, refreshLogs };
 }
