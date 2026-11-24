@@ -27,7 +27,6 @@ This follows Alex's flow design (`diagrams/flows.js`, UC3/UC4): one confirm card
 
 - Activity / sport in the app: same pattern, separate piece of work afterwards.
 - Showing the card inside Ask: waits for Alex's answer (Ask and the router are his).
-- Editing a saved meal (delete it and log it again instead).
 - Photos (UC4 vision), barcodes, day totals or targets.
 
 ## Anti-goals
@@ -116,4 +115,13 @@ When `probe()` finds no API or no sign-in, the box stays visible but disabled wi
 
 - Activity tab → `/sport/parse` + `/sport` with a sport card.
 - The card in Ask after the router says `log_meal` (with Alex).
-- Editing a saved meal in place.
+
+## Addendum (Ada, 24 Nov): correct a meal from today's list
+
+- Tapping a meal in the Food tab's Today list opens it in the same card, labelled "Changing a meal", with the
+  details open. Save writes over the meal with `PUT /meals/{id}` (body `{items}`, checked like `POST /meals`,
+  404 for someone else's meal or a non-meal row). The meal keeps its time and its parse trace.
+- Every food in the card, new or saved, has a "Leave out" button. With everything left out there is no Save.
+- `GET /meals` items carry `portion_g` (catalog normal portion) so the edit card can offer small / normal / big.
+- Only today's meals can be corrected; browsing earlier days is not in scope. The home diary only lists.
+- The Today list moved under the "What did you eat?" box, so the card opens next to the meal you tapped.

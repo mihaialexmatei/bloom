@@ -57,3 +57,13 @@ export async function del(path, ms = 10000) {
   const response = await timed(`${API}${path}`, { method: 'DELETE', headers: { authorization: `Bearer ${token}` } }, ms);
   if (!response.ok) throw failure(response);
 }
+
+export async function put(path, body, ms = 10000) {
+  const response = await timed(`${API}${path}`, {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    body: JSON.stringify(body),
+  }, ms);
+  if (!response.ok) throw failure(response);
+  return response.json();
+}

@@ -30,7 +30,8 @@ uses `POST /coach/ask` and Today uses `POST /proactive/today`; see "Run the web 
   recipes on your shopping list, with ingredient amounts combined by store section. “What did
   you eat?” and “I made this” both open the meal confirm card; nothing is saved before Save.
   Today's meals come from `GET /meals`, so they survive a reload, and appear in the Food tab and
-  the diary, each with Remove (and a short Undo). Logging needs the API; without it the box is off. The seasonal catalogue covers all 24 ideas across two regions and four seasons.
+  the diary, each with Remove (and a short Undo). Tapping a meal in the Food tab opens it in the
+  card to correct amounts or leave a food out (`PUT /meals/{id}`). Logging needs the API; without it the box is off. The seasonal catalogue covers all 24 ideas across two regions and four seasons.
 - **Movement notes:** Log has Walk, Workout, Run and Something else. Enter the time, date and
   effort, with optional distance or a note. Workouts can include exercise names, sets, reps and
   weight. Review the details before saving; edit a saved entry or remove it with Undo. Notes

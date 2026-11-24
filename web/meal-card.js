@@ -1,8 +1,9 @@
-import { post } from './api.js';
+import { post, put } from './api.js';
 
 // The meal confirm card (design of 3 Nov, "summary first"): one sentence in, a short summary out,
 // and nothing is saved until Save. Calories and protein only appear inside the details.
-// Any entry point can open it: the Food tab box, a cooked recipe, later Ask.
+// Any entry point can open it: the Food tab box, a cooked recipe, later Ask. A saved meal from
+// today's list opens in the same card to be corrected (editMealCard).
 
 const SIZES = { small: 0.5, normal: 1, big: 1.5 };
 const MAX_GRAMS = 5000;
@@ -51,9 +52,17 @@ function numbers(item) {
   return `≈ ${kcal} kcal · ${protein} g protein`;
 }
 
-function knownRow(item, onChange) {
+function nameLine(item, text, onLeaveOut) {
+  const line = node('div', 'meal-card-name-row');
+  const leave = button('quiet-link meal-card-leave', 'Leave out', onLeaveOut);
+  leave.setAttribute('aria-label', `Leave out ${item.name}`);
+  line.append(node('p', 'meal-card-name', text), leave);
+  return line;
+}
+
+function knownRow(item, onChange, onLeaveOut) {
   const row = node('li', 'meal-card-item');
-  row.append(node('p', 'meal-card-name', item.name));
+  row.append(nameLine(item, item.name, onLeaveOut));
   const sizes = node('div', 'meal-card-sizes');
   sizes.setAttribute('role', 'group');
   sizes.setAttribute('aria-label', `Portion of ${item.name}`);
@@ -86,9 +95,14 @@ function knownRow(item, onChange) {
   return row;
 }
 
-function unknownRow(item, onPick) {
+function unknownRow(item, onPick, onLeaveOut) {
   const row = node('li', 'meal-card-item');
-  row.append(node('p', 'meal-card-name', `I don’t know “${item.name}” yet. Is it one of these?`));
+  // A saved meal has no suggestions left: the food stays as it was saved, by name.
+  if (!item.suggestions?.length) {
+    row.append(nameLine(item, item.name, onLeaveOut), node('p', 'meal-card-numbers', 'Saved by name.'));
+    return row;
+  }
+  row.append(nameLine(item, `I don’t know “${item.name}” yet. Is it one of these?`, onLeaveOut));
   const choices = node('div', 'meal-card-sizes');
   for (const suggestion of item.suggestions) {
     choices.append(button('size-choice', suggestion.name, () => onPick(suggestion)));
@@ -106,10 +120,10 @@ function payload(items) {
   }));
 }
 
-function render(container, session, card, traceId, items, onSaved) {
+function render(container, session, card, items, onSaved) {
   const title = node('h3', 'meal-card-title', card.title);
   title.tabIndex = -1;
-  const parts = [title];
+  const parts = session.editing ? [node('p', 'eyebrow', 'Changing a meal'), title] : [title];
   if (card.line) parts.push(node('p', 'meal-card-line', card.line));
 
   const details = node('details', 'meal-card-details');
@@ -117,13 +131,15 @@ function render(container, session, card, traceId, items, onSaved) {
   const list = node('ul', 'meal-card-items');
   items.forEach((item, index) => {
     const redraw = changed => {
-      items[index] = changed;
+      if (changed) items[index] = changed;
+      else items.splice(index, 1);
       const open = details.open;
-      render(container, session, card, traceId, items, onSaved);
+      render(container, session, card, items, onSaved);
       container.querySelector('.meal-card-details').open = open;
     };
+    const leaveOut = () => redraw(null);
     list.append(item.catalog_id
-      ? knownRow(item, grams => redraw({ ...item, grams, amount_source: 'edited' }))
+      ? knownRow(item, grams => redraw({ ...item, grams, amount_source: 'edited' }), leaveOut)
       : unknownRow(item, suggestion => redraw({
         ...item,
         catalog_id: suggestion.catalog_id,
@@ -133,10 +149,12 @@ function render(container, session, card, traceId, items, onSaved) {
         amount_source: 'edited',
         kcalPerGram: null,
         proteinPerGram: null,
-      })));
+      }), leaveOut));
   });
   details.append(list);
+  details.open = session.editing;
   parts.push(details);
+  if (!items.length) parts.push(node('p', 'meal-card-line', 'Everything is left out. Cancel to keep the meal as it was.'));
 
   const status = node('p', 'form-status meal-card-status');
   status.setAttribute('role', 'status');
@@ -149,7 +167,7 @@ function render(container, session, card, traceId, items, onSaved) {
     save.disabled = true;
     status.textContent = '';
     try {
-      const saved = await post('/meals', { items: payload(items), trace_id: traceId });
+      const saved = await session.save(payload(items));
       if (latest.get(container) === session) close(container);
       onSaved(saved);
     } catch {
@@ -162,13 +180,14 @@ function render(container, session, card, traceId, items, onSaved) {
     }
   });
   save.disabled = session.saving;
-  actions.append(save, cancel);
+  if (items.length) actions.append(save);
+  actions.append(cancel);
   parts.push(actions, status);
   container.replaceChildren(...parts);
 }
 
 export async function openMealCard({ text, container, onSaved }) {
-  const session = { saving: false };
+  const session = { saving: false, editing: false };
   latest.set(container, session);
   container.hidden = false;
   message(container, 'Reading your meal…');
@@ -187,6 +206,28 @@ export async function openMealCard({ text, container, onSaved }) {
     message(container, 'I couldn’t find a food in that. Try naming what was on the plate.');
     return;
   }
-  render(container, session, body.card, body.trace_id, body.card.items.map(withRates), onSaved);
+  session.save = items => post('/meals', { items, trace_id: body.trace_id });
+  render(container, session, body.card, body.card.items.map(withRates), onSaved);
+  container.querySelector('.meal-card-title').focus({ preventScroll: true });
+}
+
+// A meal from today's list, back in the card: Save writes over it (its time and trace stay).
+export function editMealCard({ meal, container, onSaved }) {
+  const session = { saving: false, editing: true };
+  session.save = items => put(`/meals/${meal.id}`, { items });
+  latest.set(container, session);
+  container.hidden = false;
+  const items = meal.items.map(item => withRates({
+    catalog_id: item.catalog_id,
+    name: item.display_name,
+    grams: item.grams,
+    amount_source: item.amount_source,
+    kcal: item.kcal,
+    protein_g: item.protein_g,
+    portion_g: item.portion_g,
+    suggestions: [],
+  }));
+  const card = { title: items.map(item => item.name).join(', '), line: null };
+  render(container, session, card, items, onSaved);
   container.querySelector('.meal-card-title').focus({ preventScroll: true });
 }

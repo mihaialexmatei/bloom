@@ -1,9 +1,9 @@
 import { getRecipe } from './recipes.js';
 import { del, get, isOnline, post, probe } from './api.js';
-import { openMealCard } from './meal-card.js';
+import { editMealCard, openMealCard } from './meal-card.js';
 
-// A local preview of choosing meals and confirming a cooked-meal diary entry.
-// There are no network calls. Storage failure leaves the current page usable.
+// The Food tab: seasonal recipe ideas and the shopping list (kept in this tab), and meal logging
+// through the API: "What did you eat?", "I made this", and today's meals with change, remove and undo.
 export function initFood({ getState, openDialog, onShoppingChange = () => {} }) {
   const selectionKey = 'bloom-room-food-selection-v1';
   const dialog = document.getElementById('recipe-dialog');
@@ -78,8 +78,15 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
       const list = node('ul', 'meal-log-list');
       for (const meal of meals) {
         const item = node('li', 'meal-log-item');
-        const text = node('div');
+        // In the Food tab a meal opens in the card to be corrected; the diary only lists.
+        const editable = container.id === 'food-log';
+        const text = node(editable ? 'button' : 'div', editable ? 'meal-log-edit' : '');
         const names = mealNames(meal);
+        if (editable) {
+          text.type = 'button';
+          text.dataset.editMeal = meal.id;
+          text.setAttribute('aria-label', `Change ${names}`);
+        }
         const time = node('time', '', new Date(meal.occurred_at).toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' }));
         time.dateTime = meal.occurred_at;
         text.append(node('p', '', names), time);
@@ -223,7 +230,18 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     container.addEventListener('click', async event => {
       const remove = event.target.closest('[data-remove-meal]');
       const undo = event.target.closest('[data-undo-meal]');
-      if (remove) {
+      const edit = event.target.closest('[data-edit-meal]');
+      if (edit) {
+        const meal = meals.find(item => item.id === edit.dataset.editMeal);
+        if (!meal) return;
+        mealNote.textContent = '';
+        editMealCard({
+          meal,
+          container: mealCard,
+          onSaved: () => { mealNote.textContent = 'Changes saved.'; focus(mealNote); loadToday(); },
+        });
+        mealCard.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+      } else if (remove) {
         await removeMeal(remove.dataset.removeMeal);
         const again = container.querySelector('[data-undo-meal]');
         focus(again || container.querySelector('h3') || document.getElementById('food-title'));
