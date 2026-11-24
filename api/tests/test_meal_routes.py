@@ -316,3 +316,64 @@ def test_delete_leaves_other_kinds(database_url: str, jwks_url: str) -> None:
         sport = add_sport(database_url, subject)
         assert c.delete(f"/meals/{sport}", headers=alice).status_code == 404
     assert one(database_url, "select count(*) from log_entry where id = %s", (sport,)) == 1
+
+
+def test_list_gives_the_normal_portion(database_url: str, jwks_url: str) -> None:
+    # The edit card offers small, normal and big from it.
+    alice = auth()
+    with client(database_url, jwks_url) as c:
+        save(c, alice, [PASTA, {"name": "kapsalon", "amount_source": "assumed"}], DAY["from"])
+        items = listed(c, alice, DAY)[0]["items"]
+    assert [item["portion_g"] for item in items] == [80, None]
+
+
+def test_update_needs_a_token(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        assert c.put(f"/meals/{uuid4()}", json={"items": [PASTA]}).status_code == 401
+
+
+def test_update_replaces_items_and_keeps_time_and_trace(database_url: str, jwks_url: str) -> None:
+    alice = auth()
+    with client(database_url, jwks_url) as c:
+        trace_id = c.post("/meals/parse", json={"text": MEAL}, headers=alice).json()["trace_id"]
+        body = {"items": [PASTA], "occurred_at": "2026-11-24T08:00:00+01:00", "trace_id": trace_id}
+        meal = c.post("/meals", json=body, headers=alice).json()["id"]
+        edited = {"catalog_id": "pasta", "grams": 200, "amount_source": "edited"}
+        response = c.put(f"/meals/{meal}", json={"items": [edited]}, headers=alice)
+        assert response.status_code == 200
+        assert response.json()["items"][0]["kcal"] == 712  # recomputed: 356 kcal per 100 g
+        meals = listed(c, alice, DAY)
+    assert [m["id"] for m in meals] == [meal]
+    assert meals[0]["items"][0]["grams"] == 200
+    assert meals[0]["occurred_at"].startswith("2026-11-24T07:00:00")
+    assert (
+        str(one(database_url, "select trace_id from log_entry where id = %s", (meal,))) == trace_id
+    )
+
+
+def test_update_hides_other_users_meals(database_url: str, jwks_url: str) -> None:
+    alice, bob = auth(), auth()
+    with client(database_url, jwks_url) as c:
+        meal = save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
+        edited = {"catalog_id": "pasta", "grams": 200, "amount_source": "edited"}
+        assert c.put(f"/meals/{meal}", json={"items": [edited]}, headers=bob).status_code == 404
+        assert listed(c, alice, DAY)[0]["items"][0]["grams"] == 80
+
+
+def test_update_checks_items_like_a_new_meal(database_url: str, jwks_url: str) -> None:
+    alice = auth()
+    with client(database_url, jwks_url) as c:
+        meal = save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
+        unknown = {"catalog_id": "not_a_food", "grams": 10, "amount_source": "edited"}
+        assert c.put(f"/meals/{meal}", json={"items": [unknown]}, headers=alice).status_code == 422
+        assert c.put(f"/meals/{meal}", json={"items": []}, headers=alice).status_code == 422
+
+
+def test_update_leaves_other_kinds(database_url: str, jwks_url: str) -> None:
+    subject = str(uuid4())
+    alice = auth(subject)
+    with client(database_url, jwks_url) as c:
+        save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
+        sport = add_sport(database_url, subject)
+        assert c.put(f"/meals/{sport}", json={"items": [PASTA]}, headers=alice).status_code == 404
+    assert one(database_url, "select payload from log_entry where id = %s", (sport,)) == {}

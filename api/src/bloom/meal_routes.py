@@ -76,6 +76,12 @@ class MealPayload(BaseModel):
     items: list[StoredItem]
 
 
+class UpdateRequest(BaseModel):
+    """A saved meal's new foods. Its time and its parse trace stay as they were."""
+
+    items: list[ConfirmItem] = Field(min_length=1, max_length=MAX_ITEMS)
+
+
 class ConfirmResponse(BaseModel):
     id: UUID
     items: list[StoredItem]
@@ -85,6 +91,8 @@ class ListedItem(StoredItem):
     """A stored food plus the name to show: the catalog name, or the name the user kept."""
 
     display_name: str
+    # The catalog's normal portion, so an edit card can offer small, normal and big.
+    portion_g: int | None = None
 
 
 class ListedMeal(BaseModel):
@@ -240,13 +248,15 @@ async def confirm_meal(
 
 
 def listed_item(item: StoredItem, catalog: Mapping[str, FoodItem]) -> ListedItem:
+    food = catalog.get(item.catalog_id) if item.catalog_id else None
     if item.catalog_id is None:
         name = item.name or ""
     else:
-        food = catalog.get(item.catalog_id)
         # A food that has since left the catalog still shows, by its id.
         name = food.name_en if food else item.catalog_id
-    return ListedItem(**item.model_dump(), display_name=name)
+    return ListedItem(
+        **item.model_dump(), display_name=name, portion_g=food.portion_g if food else None
+    )
 
 
 @router.get("/meals", response_model=MealList)
@@ -284,6 +294,28 @@ async def list_meals(
             for row in rows
         ]
     )
+
+
+@router.put("/meals/{meal_id}", response_model=ConfirmResponse)
+async def update_meal(
+    meal_id: UUID,
+    body: UpdateRequest,
+    request: Request,
+    user: Annotated[User, Depends(current_user)],
+) -> ConfirmResponse:
+    """Replace one of the user's meals with what they corrected; numbers come from the catalog."""
+    state = request.app.state
+    payload = MealPayload(items=[stored_item(item, state.catalog) for item in body.items])
+    async with state.pool.connection() as conn:
+        # Someone else's meal looks exactly like a missing one.
+        cur = await conn.execute(
+            "update log_entry set payload = %s"
+            " where id = %s and user_id = %s and kind = 'meal' returning id",
+            (Jsonb(payload.model_dump()), meal_id, user.id),
+        )
+        if await cur.fetchone() is None:
+            raise HTTPException(404, "unknown meal")
+    return ConfirmResponse(id=meal_id, items=payload.items)
 
 
 @router.delete("/meals/{meal_id}", status_code=204, response_class=Response)
