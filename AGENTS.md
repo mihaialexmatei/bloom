@@ -64,7 +64,8 @@ Users are keyed on the token `sub`, which is only unique per issuer. The dev iss
 databases only; switching or adding a real issuer needs a migration to `unique (issuer, subject)`.
 
 Meal logging: `POST /meals/parse` turns a sentence into a card (and a `log` trace), `POST /meals` saves
-what the user confirms in `log_entry`. Both need a token. `BLOOM_MEAL_PARSER=fake` (the default) reads
+what the user confirms in `log_entry`. `GET /meals?from=&to=` reads a window of at most 7 days back (the
+web app sends its own local midnights) and `DELETE /meals/{id}` removes one meal. All need a token. `BLOOM_MEAL_PARSER=fake` (the default) reads
 meals without a model; `model` uses the chat model above. `BLOOM_DEV_ROUTES=true` adds the test page
 `/dev/meal`, where you paste a dev token.
 

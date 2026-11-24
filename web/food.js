@@ -9,9 +9,7 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
   const dialog = document.getElementById('recipe-dialog');
   const content = document.getElementById('recipe-content');
   const excludedIds = new Set();
-  let entries = [];
   let currentRecipe = null;
-  let latestEntryId = null;
 
   try {
     const saved = JSON.parse(sessionStorage.getItem(selectionKey));
@@ -34,13 +32,6 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     try { sessionStorage.setItem(key, JSON.stringify(value)); return true; }
     catch { return false; }
   }
-  function localDay(value) {
-    const date = new Date(value);
-    return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
-  }
-  function entryToday(recipeId) {
-    return entries.find(entry => entry.recipeId === recipeId && localDay(entry.createdAt) === localDay(Date.now()));
-  }
   function isSelected(id) { return !excludedIds.has(id); }
   function focus(element) {
     element.tabIndex = -1;
@@ -52,13 +43,6 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     selection.setAttribute('aria-pressed', String(selected));
     selection.textContent = selected ? 'On your shopping list ✓' : 'Add to shopping list';
   }
-  function updateMadeButton() {
-    const made = document.getElementById('recipe-made');
-    if (!made || !currentRecipe) return;
-    made.disabled = Boolean(entryToday(currentRecipe.id));
-    made.textContent = made.disabled ? 'In your diary ✓' : 'I made this';
-  }
-
   // Today's meals come from the server, so they survive a reload. Shown in the Food tab and the diary.
   const logContainers = [document.getElementById('food-log'), document.getElementById('diary-meals')].filter(Boolean);
   let meals = [];
@@ -161,15 +145,8 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     await loadToday();
   }
 
-  function removeEntry(id) {
-    entries = entries.filter(entry => entry.id !== id);
-    updateMadeButton();
-    if (id === latestEntryId) latestEntryId = null;
-  }
-
   function showRecipe(recipe, opener) {
     currentRecipe = recipe;
-    latestEntryId = null;
     const eyebrow = node('p', 'eyebrow', 'From the seasonal kitchen');
     const title = node('h2', '', recipe.title);
     title.id = 'recipe-title';
@@ -192,29 +169,18 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     method.append(node('h3', '', 'At your pace'), steps);
     const actions = node('div', 'recipe-actions');
     const made = button('recipe-made', 'primary', 'I made this');
-    const confirmation = node('div', 'meal-confirm');
-    confirmation.id = 'meal-confirm';
-    confirmation.hidden = true;
-    confirmation.setAttribute('role', 'group');
-    confirmation.setAttribute('aria-labelledby', 'meal-confirm-title');
-    const confirmTitle = node('h3', '', 'Keep a cooking note?');
-    confirmTitle.id = 'meal-confirm-title';
-    const confirmText = node('p', '', `Add “${recipe.title}” to today’s diary as something you made.`);
-    const confirmActions = node('div', 'recipe-confirm-actions');
-    const save = button('meal-save', 'primary', 'Save to diary');
-    const cancel = button('meal-cancel', 'quiet-link', 'Cancel');
-    confirmActions.append(save, cancel);
-    confirmation.append(confirmTitle, confirmText, confirmActions);
+    const card = node('div', 'meal-confirm meal-card');
+    card.hidden = true;
     const status = node('p', 'form-status');
     status.id = 'recipe-status';
     status.setAttribute('role', 'status');
-    const undo = button('recipe-undo', 'quiet-link', 'Undo');
-    undo.hidden = true;
-    actions.append(made, confirmation, status, undo);
+    // A cooked recipe is logged through the same card as a typed meal, from its name.
+    made.disabled = !isOnline();
+    if (made.disabled) status.textContent = 'Logging needs the Bloom server.';
+    actions.append(made, card, status);
     const note = node('p', 'sheet-note', 'Example recipe · quantities make the whole recipe.');
     content.replaceChildren(eyebrow, title, meta, description, selection, ingredients, method, actions, note);
     updateSelection();
-    updateMadeButton();
 
     selection.addEventListener('click', () => {
       if (isSelected(recipe.id)) excludedIds.add(recipe.id);
@@ -223,43 +189,19 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
       updateSelection();
       onShoppingChange();
     });
-    made.addEventListener('click', () => {
+    made.addEventListener('click', async () => {
       status.textContent = '';
-      undo.hidden = true;
-      made.hidden = true;
-      confirmation.hidden = false;
-      focus(confirmTitle);
-      confirmation.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
-    });
-    cancel.addEventListener('click', () => {
-      confirmation.hidden = true;
-      made.hidden = false;
-      made.focus({ preventScroll: true });
-    });
-    save.addEventListener('click', () => {
-      // Repeated clicks or reopening a recipe cannot add the same meal twice today.
-      if (!entryToday(recipe.id)) {
-        const entry = {
-          id: globalThis.crypto?.randomUUID?.() || `meal-${Date.now()}-${entries.length}`,
-          recipeId: recipe.id,
-          createdAt: new Date().toISOString(),
-        };
-        entries = [...entries, entry].slice(-50);
-        latestEntryId = entry.id;
-        status.textContent = 'Added to your diary while this page stays open.';
-      } else status.textContent = 'This recipe is already in today’s diary.';
-      confirmation.hidden = true;
-      made.hidden = false;
-      updateMadeButton();
-      undo.hidden = !latestEntryId;
-      focus(status);
-    });
-    undo.addEventListener('click', () => {
-      if (!latestEntryId) return;
-      removeEntry(latestEntryId);
-      undo.hidden = true;
-      status.textContent = 'Cooking note removed.';
-      made.focus({ preventScroll: true });
+      await openMealCard({
+        text: recipe.title,
+        container: card,
+        onSaved: () => {
+          status.textContent = 'Saved to today.';
+          focus(status);
+          loadToday();
+        },
+      });
+      // After the card has loaded, so all of it comes into view.
+      card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
     });
     openDialog('recipe-dialog', opener);
     dialog.scrollTop = 0;
