@@ -137,13 +137,30 @@ def test_load_synonyms_names_the_line_of_a_malformed_row(tmp_path: Path) -> None
             load_synonyms(catalog, bad)
 
 
+def test_accents_are_folded() -> None:
+    assert synonym_for("Maïs", SYNONYMS) == "canned_sweetcorn"
+    assert synonym_for("mais", SYNONYMS) == "canned_sweetcorn"
+
+
 def test_es_plural_branch() -> None:
     assert synonym_for("tomatoes", SYNONYMS) == "tomato"
     assert synonym_for("cherry tomatoes", SYNONYMS) == "tomato"
 
 
 def test_ambiguous_names_stay_out() -> None:
-    for name in ("pepper", "noodles", "chicken", "cheese", "sauce", "bread", "lentils"):
+    for name in (
+        "pepper",
+        "paprika",
+        "frisdrank",
+        "oatmeal",
+        "pasta sauce",
+        "noodles",
+        "chicken",
+        "cheese",
+        "sauce",
+        "bread",
+        "lentils",
+    ):
         assert synonym_for(name, SYNONYMS) is None
 
 

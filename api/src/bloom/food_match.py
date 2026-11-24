@@ -4,6 +4,7 @@ import asyncio
 import csv
 import logging
 import math
+import unicodedata
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Literal, NamedTuple, Protocol
@@ -119,7 +120,9 @@ async def rank_or_spell(
 
 
 def normalize(name: str) -> str:
-    return " ".join(name.replace("_", " ").lower().split())
+    folded = unicodedata.normalize("NFKD", name.replace("_", " ").lower())
+    plain = "".join(c for c in folded if not unicodedata.combining(c))
+    return " ".join(plain.split())
 
 
 def load_synonyms(catalog: Sequence[FoodItem], path: Path = SYNONYMS_PATH) -> dict[str, str]:

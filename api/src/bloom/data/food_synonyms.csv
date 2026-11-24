@@ -6,7 +6,6 @@ tagliatelle,pasta
 fusilli,pasta
 tomato sauce,tomato_passata
 tomatensaus,tomato_passata
-pasta sauce,tomato_passata
 passata,tomato_passata
 grilled chicken,chicken_breast
 chicken fillet,chicken_breast
@@ -14,7 +13,6 @@ kippenborst,chicken_breast
 bell pepper,red_pepper
 bell peppers,red_pepper
 peppers,red_pepper
-paprika,red_pepper
 rice,white_rice
 rijst,white_rice
 basmati rice,white_rice
@@ -93,7 +91,6 @@ raisin,raisins
 cola,soft_drink
 coca cola,soft_drink
 coke,soft_drink
-frisdrank,soft_drink
 bier,beer
 pils,beer
 melk,milk
@@ -104,7 +101,6 @@ soya milk,soy_drink
 sojadrink,soy_drink
 oat milk,oat_drink
 haverdrink,oat_drink
-oatmeal,oats
 pindakaas,peanut_butter
 potato chips,crisps
 potato crisps,crisps
