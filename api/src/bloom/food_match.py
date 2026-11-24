@@ -137,9 +137,12 @@ def load_synonyms(catalog: Sequence[FoodItem], path: Path = SYNONYMS_PATH) -> di
             add(name, item.id, "catalog")
     with path.open(newline="", encoding="utf-8") as f:
         for line, row in enumerate(csv.DictReader(f), start=2):
-            if row["catalog_id"] not in ids:
-                raise ValueError(f"{path.name} line {line}: unknown id {row['catalog_id']!r}")
-            add(row["words"], row["catalog_id"], f"{path.name} line {line}")
+            words, catalog_id = row.get("words"), row.get("catalog_id")
+            if not words or not words.strip() or not catalog_id or None in row:
+                raise ValueError(f"{path.name} line {line}: needs words and a catalog_id")
+            if catalog_id not in ids:
+                raise ValueError(f"{path.name} line {line}: unknown id {catalog_id!r}")
+            add(words, catalog_id, f"{path.name} line {line}")
     return table
 
 

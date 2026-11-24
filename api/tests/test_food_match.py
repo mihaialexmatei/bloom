@@ -128,6 +128,25 @@ def test_load_synonyms_rejects_unknown_ids_and_conflicts(tmp_path: Path) -> None
         load_synonyms(catalog, conflict)
 
 
+def test_load_synonyms_names_the_line_of_a_malformed_row(tmp_path: Path) -> None:
+    catalog = list(ALL.values())
+    for body in (",pasta", "foo,", "foo", "foo,pasta,extra", " ,pasta"):
+        bad = tmp_path / "bad.csv"
+        bad.write_text(f"words,catalog_id\nspaghetti,pasta\n{body}\n")
+        with pytest.raises(ValueError, match="line 3"):
+            load_synonyms(catalog, bad)
+
+
+def test_es_plural_branch() -> None:
+    assert synonym_for("tomatoes", SYNONYMS) == "tomato"
+    assert synonym_for("cherry tomatoes", SYNONYMS) == "tomato"
+
+
+def test_ambiguous_names_stay_out() -> None:
+    for name in ("pepper", "noodles", "chicken", "cheese", "sauce", "bread", "lentils"):
+        assert synonym_for(name, SYNONYMS) is None
+
+
 def test_csv_is_valid() -> None:
     table = load_synonyms(list(ALL.values()))
     assert table["spaghetti"] == "pasta"
