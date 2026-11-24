@@ -24,6 +24,7 @@ services:
       # The /dev/meal and /dev/sport test pages, local only: BLOOM_DEV_ROUTES=true docker compose up -d api
       BLOOM_DEV_ROUTES: ${BLOOM_DEV_ROUTES:-false}
       BLOOM_MEAL_PARSER: ${BLOOM_MEAL_PARSER:-fake}
+      BLOOM_FOOD_MATCHER: ${BLOOM_FOOD_MATCHER:-spelling}
       BLOOM_SPORT_PARSER: ${BLOOM_SPORT_PARSER:-fake}
       # Ollama runs on the host, not in a container.
       BLOOM_LLM_BASE_URL: ${BLOOM_LLM_BASE_URL:-http://host.docker.internal:11434/v1}

@@ -18,7 +18,8 @@ from bloom.auth import User, current_user
 from bloom.coach_api import router as coach_router
 from bloom.dev_routes import router as dev_router
 from bloom.food_catalog import load_catalog
-from bloom.llm import make_client
+from bloom.food_match import EmbeddingMatcher, FoodMatcher, SpellingMatcher
+from bloom.llm import embed, make_client
 from bloom.meal_parser import FakeMealParser, LlmMealParser, MealParser
 from bloom.meal_routes import dev_router as meal_dev_router
 from bloom.meal_routes import router as meal_router
@@ -53,6 +54,7 @@ def create_app(
     meal_parser: MealParser | None = None,
     sport_parser: SportParser | None = None,
     weather: WeatherService | None = None,
+    food_matcher: FoodMatcher | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
     llm = llm or make_client(settings)
@@ -77,7 +79,18 @@ def create_app(
     app.state.settings = settings
     app.state.pool = pool
     app.state.llm = llm
-    app.state.catalog = {item.id: item for item in load_catalog()}
+    items = load_catalog()
+    app.state.catalog = {item.id: item for item in items}
+
+    async def embed_vectors(texts: list[str]) -> list[list[float]]:
+        vectors, _ = await embed(llm, settings.embedding_model, texts)
+        return vectors
+
+    app.state.food_matcher = food_matcher or (
+        EmbeddingMatcher(embed_vectors, items, settings.embedding_model)
+        if settings.food_matcher == "meaning"
+        else SpellingMatcher(items)
+    )
     app.state.meal_parser = meal_parser or (
         LlmMealParser(llm, settings) if settings.meal_parser == "model" else FakeMealParser()
     )

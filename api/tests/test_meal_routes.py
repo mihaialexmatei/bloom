@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, Literal
 from uuid import uuid4
 
 import psycopg
@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 
 from bloom.errors import ModelError
 from bloom.food_catalog import FoodItem
+from bloom.food_match import FoodMatcher, Match
 from bloom.main import create_app
 from bloom.meal_parser import FakeMealParser, MealParser, ParseResult
 from bloom.settings import Settings
@@ -21,7 +22,11 @@ class BrokenParser:
 
 
 def client(
-    database_url: str, jwks_url: str, parser: MealParser | None = None, **settings: Any
+    database_url: str,
+    jwks_url: str,
+    parser: MealParser | None = None,
+    food_matcher: FoodMatcher | None = None,
+    **settings: Any,
 ) -> TestClient:
     settings = {"dev_routes": True} | settings
     app = create_app(
@@ -33,6 +38,7 @@ def client(
             **settings,
         ),
         meal_parser=parser or FakeMealParser(),
+        food_matcher=food_matcher,
     )
     return TestClient(app)
 
@@ -90,6 +96,48 @@ def test_parser_failure_is_503_and_saves_nothing(database_url: str, jwks_url: st
     assert response.status_code == 503
     assert response.json() == {"detail": "Bloom can't read that meal right now"}
     assert one(database_url, "select count(*) from trace") == before
+
+
+class OliveOilMatcher:
+    kind: Literal["meaning", "spelling"] = "meaning"
+    threshold = 0.6
+
+    async def rank(self, names: Sequence[str], n: int = 3) -> list[list[Match]]:
+        return [[Match("olive_oil", 0.9), Match("pasta", 0.5)] for _ in names]
+
+
+class BrokenMatcher:
+    kind: Literal["meaning", "spelling"] = "meaning"
+    threshold = 0.6
+
+    async def rank(self, names: Sequence[str], n: int = 3) -> list[list[Match]]:
+        raise ModelError("embedding failed: APIConnectionError")
+
+
+def match_detail(database_url: str, trace_id: str) -> Any:
+    return one(
+        database_url,
+        "select output->'detail' from trace_step where trace_id = %s and step = 'match'",
+        (trace_id,),
+    )
+
+
+def test_unknown_food_gets_suggestions_by_meaning(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url, food_matcher=OliveOilMatcher()) as c:
+        body = c.post("/meals/parse", json={"text": "pesto"}, headers=auth()).json()
+    item = body["card"]["items"][0]
+    assert item["catalog_id"] is None
+    assert item["suggestions"][0]["catalog_id"] == "olive_oil"
+    assert match_detail(database_url, body["trace_id"])["suggested_by"] == "meaning"
+
+
+def test_suggestions_fall_back_to_spelling(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url, food_matcher=BrokenMatcher()) as c:
+        response = c.post("/meals/parse", json={"text": "pesto"}, headers=auth())
+    assert response.status_code == 200
+    body = response.json()
+    assert body["card"]["items"][0]["suggestions"]
+    assert match_detail(database_url, body["trace_id"])["suggested_by"] == "spelling"
 
 
 def confirm(database_url: str, jwks_url: str, items: list[dict[str, Any]]) -> Any:

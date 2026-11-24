@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from bloom.auth import User, current_user
 from bloom.errors import ModelError
 from bloom.food_catalog import FoodItem
+from bloom.food_match import FoodMatcher, rank_or_spell
 from bloom.meal_card import (
     MAX_GRAMS,
     MAX_ITEMS,
@@ -140,7 +141,7 @@ def plural(count: int, word: str) -> str:
 
 
 def log_steps(
-    result: ParseResult, card: MealCard, catalog: Mapping[str, FoodItem]
+    result: ParseResult, card: MealCard, catalog: Mapping[str, FoodItem], suggested_by: str
 ) -> list[LogStep]:
     foods = result.meal.foods
     known = [item for item in card.items if item.catalog_id]
@@ -168,7 +169,11 @@ def log_steps(
         LogStep(
             name="match",
             summary=matched,
-            detail={"matched": [item.catalog_id for item in known], "unknown": unknown},
+            detail={
+                "matched": [item.catalog_id for item in known],
+                "unknown": unknown,
+                "suggested_by": suggested_by,
+            },
         ),
         LogStep(
             name="amounts",
@@ -209,10 +214,25 @@ async def parse_meal(
         # The message names the error type, never the user's words.
         log.warning("meal parse failed: %s", error)
         raise HTTPException(503, "Bloom can't read that meal right now") from None
-    card = build_card(result.meal, catalog, body.lang)
+    matcher: FoodMatcher = state.food_matcher
+    words = list(
+        dict.fromkeys(
+            food.words
+            for food in result.meal.foods
+            if food.catalog_id not in catalog and food.words.strip()
+        )
+    )
+    suggestions: dict[str, list[FoodItem]] = {}
+    if words:
+        ranks, matcher = await rank_or_spell(matcher, list(catalog.values()), words)
+        suggestions = {
+            word: [catalog[match.catalog_id] for match in ranked]
+            for word, ranked in zip(words, ranks, strict=True)
+        }
+    card = build_card(result.meal, catalog, body.lang, suggestions)
     async with state.pool.connection() as conn:
         trace_id = await save_log_trace(
-            conn, user.id, state.settings, log_steps(result, card, catalog)
+            conn, user.id, state.settings, log_steps(result, card, catalog, matcher.kind)
         )
     return ParseResponse(card=card, trace_id=trace_id)
 
