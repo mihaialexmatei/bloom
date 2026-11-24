@@ -114,3 +114,15 @@ def test_an_unreachable_model_is_a_model_error_without_the_image() -> None:
         run_vision(respond)
     assert "APIConnectionError" in str(error.value)
     assert base64.b64encode(IMAGE).decode() not in str(error.value)
+
+
+def test_the_vision_call_is_not_retried() -> None:
+    calls: list[int] = []
+
+    def respond(request: httpx2.Request) -> httpx2.Response:
+        calls.append(1)
+        return httpx2.Response(500, json={"error": {"message": "busy"}})
+
+    with pytest.raises(ModelError):
+        run_vision(respond)
+    assert len(calls) == 1

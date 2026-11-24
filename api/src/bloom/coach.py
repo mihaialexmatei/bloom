@@ -308,8 +308,9 @@ async def call_vision_model[T: BaseModel](
     url = f"data:{media_type};base64,{base64.b64encode(image).decode('ascii')}"
     part = {"type": "image_url", "image_url": {"url": url, "detail": "low"}}
     # qwen2.5vl has no thinking mode, so no reasoning_effort.
+    # No SDK retry: the browser gives up after 60 s, so the server must too.
     return await _parse_call(
-        llm,
+        llm.with_options(max_retries=0),
         name,
         settings.vision_model,
         [{"role": "system", "content": system}, {"role": "user", "content": [part]}],
