@@ -1,12 +1,11 @@
 import { getRecipe } from './recipes.js';
-import { isOnline, probe } from './api.js';
+import { del, get, isOnline, post, probe } from './api.js';
 import { openMealCard } from './meal-card.js';
 
 // A local preview of choosing meals and confirming a cooked-meal diary entry.
 // There are no network calls. Storage failure leaves the current page usable.
 export function initFood({ getState, openDialog, onShoppingChange = () => {} }) {
   const selectionKey = 'bloom-room-food-selection-v1';
-  const logKey = 'bloom-room-meals-v1';
   const dialog = document.getElementById('recipe-dialog');
   const content = document.getElementById('recipe-content');
   const excludedIds = new Set();
@@ -18,13 +17,6 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     const saved = JSON.parse(sessionStorage.getItem(selectionKey));
     if (Array.isArray(saved)) saved.filter(id => typeof id === 'string' && getRecipe(id)).forEach(id => excludedIds.add(id));
   } catch { /* Default to all three ideas in the shopping list. */ }
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(logKey));
-    if (Array.isArray(saved)) entries = saved.filter(entry => entry
-      && typeof entry.id === 'string'
-      && typeof entry.recipeId === 'string' && getRecipe(entry.recipeId)
-      && typeof entry.createdAt === 'string' && Number.isFinite(Date.parse(entry.createdAt))).slice(-50);
-  } catch { /* Keep new entries in memory if storage is unavailable. */ }
 
   const node = (tag, className, text) => {
     const element = document.createElement(tag);
@@ -67,42 +59,110 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     made.textContent = made.disabled ? 'In your diary ✓' : 'I made this';
   }
 
-  function refreshLogs() {
-    for (const container of [document.getElementById('food-log'), document.getElementById('diary-meals')].filter(Boolean)) {
+  // Today's meals come from the server, so they survive a reload. Shown in the Food tab and the diary.
+  const logContainers = [document.getElementById('food-log'), document.getElementById('diary-meals')].filter(Boolean);
+  let meals = [];
+  let removed = null;
+  let removedTimer = null;
+  let listStatus = '';
+
+  // An ISO date-time in local time with its offset: the server counts the day the way the user does.
+  function localIso(date) {
+    const pad = n => String(n).padStart(2, '0');
+    const offset = -date.getTimezoneOffset();
+    const abs = Math.abs(offset);
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+      + `${offset >= 0 ? '+' : '-'}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
+  }
+  function todayWindow() {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(start);
+    end.setDate(end.getDate() + 1);
+    return `from=${encodeURIComponent(localIso(start))}&to=${encodeURIComponent(localIso(end))}`;
+  }
+  const mealNames = meal => meal.items.map(item => item.display_name).join(', ');
+
+  function renderToday() {
+    for (const container of logContainers) {
       container.replaceChildren();
-      container.hidden = !entries.length;
-      if (!entries.length) continue;
+      container.hidden = !meals.length && !removed && !listStatus;
+      if (container.hidden) continue;
       container.classList.add('meal-log');
-      const heading = node('h3', '', container.id === 'diary-meals' ? 'From your kitchen' : 'Your cooking notes');
+      const heading = node('h3', '', container.id === 'diary-meals' ? 'From your kitchen' : 'Today');
       heading.tabIndex = -1;
       const list = node('ul', 'meal-log-list');
-      for (const entry of [...entries].reverse()) {
-        const recipe = getRecipe(entry.recipeId);
+      for (const meal of meals) {
         const item = node('li', 'meal-log-item');
         const text = node('div');
-        const name = node('p', '', recipe.title);
-        const date = new Date(entry.createdAt);
-        const dateLabel = localDay(entry.createdAt) === localDay(Date.now())
-          ? `Today, ${date.toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' })}`
-          : date.toLocaleDateString('en', { month: 'short', day: 'numeric' });
-        const time = node('time', '', `Made ${dateLabel}`);
-        time.dateTime = entry.createdAt;
-        text.append(name, time);
-        const undo = node('button', 'quiet-link', 'Undo');
-        undo.type = 'button';
-        undo.dataset.removeMeal = entry.id;
-        undo.setAttribute('aria-label', `Remove ${recipe.title} from your diary`);
-        item.append(text, undo);
+        const names = mealNames(meal);
+        const time = node('time', '', new Date(meal.occurred_at).toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' }));
+        time.dateTime = meal.occurred_at;
+        text.append(node('p', '', names), time);
+        const remove = node('button', 'quiet-link', 'Remove');
+        remove.type = 'button';
+        remove.dataset.removeMeal = meal.id;
+        remove.setAttribute('aria-label', `Remove ${names}`);
+        item.append(text, remove);
         list.append(item);
       }
-      container.append(heading, list, node('p', 'sheet-note', 'Cooking notes stay in this tab for this visit.'));
+      const status = node('p', 'meal-log-status', listStatus);
+      status.setAttribute('role', 'status');
+      if (removed) {
+        status.textContent = 'Removed. ';
+        const undo = node('button', 'quiet-link', 'Undo');
+        undo.type = 'button';
+        undo.dataset.undoMeal = removed.id;
+        status.append(undo);
+      }
+      container.append(heading, list, status);
     }
+  }
+
+  async function loadToday() {
+    if (!isOnline()) { meals = []; renderToday(); return; }
+    try {
+      meals = (await get(`/meals?${todayWindow()}`)).meals;
+      listStatus = '';
+    } catch { listStatus = 'Bloom couldn’t load today’s meals.'; }
+    renderToday();
+  }
+
+  function forgetRemoved() {
+    clearTimeout(removedTimer);
+    removed = null;
+  }
+
+  async function removeMeal(id) {
+    const meal = meals.find(item => item.id === id);
+    if (!meal) return;
+    try { await del(`/meals/${id}`); }
+    catch { listStatus = 'Couldn’t remove that, try again.'; renderToday(); return; }
+    forgetRemoved();
+    meals = meals.filter(item => item.id !== id);
+    removed = meal;
+    listStatus = '';
+    removedTimer = setTimeout(() => { removed = null; renderToday(); }, 8000);
+    renderToday();
+  }
+
+  async function undoRemove() {
+    const meal = removed;
+    if (!meal) return;
+    forgetRemoved();
+    const items = meal.items.map(item => ({
+      catalog_id: item.catalog_id,
+      name: item.catalog_id ? null : item.name,
+      grams: item.catalog_id ? item.grams : null,
+      amount_source: item.amount_source,
+    }));
+    try { await post('/meals', { items, occurred_at: meal.occurred_at }); }
+    catch { listStatus = 'Couldn’t put that back, try again.'; removed = meal; }
+    await loadToday();
   }
 
   function removeEntry(id) {
     entries = entries.filter(entry => entry.id !== id);
-    persist(logKey, entries);
-    refreshLogs();
     updateMadeButton();
     if (id === latestEntryId) latestEntryId = null;
   }
@@ -186,9 +246,7 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
         };
         entries = [...entries, entry].slice(-50);
         latestEntryId = entry.id;
-        const stored = persist(logKey, entries);
-        status.textContent = stored ? 'Added to your diary for this visit.' : 'Added to your diary while this page stays open.';
-        refreshLogs();
+        status.textContent = 'Added to your diary while this page stays open.';
       } else status.textContent = 'This recipe is already in today’s diary.';
       confirmation.hidden = true;
       made.hidden = false;
@@ -215,13 +273,18 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     const state = getState();
     if (recipe && recipe.region === state.region && recipe.season === state.season) showRecipe(recipe, opener);
   });
-  for (const container of [document.getElementById('food-log'), document.getElementById('diary-meals')].filter(Boolean)) {
-    container.addEventListener('click', event => {
-      const undo = event.target.closest('[data-remove-meal]');
-      if (!undo) return;
-      removeEntry(undo.dataset.removeMeal);
-      const fallback = container.closest('dialog')?.querySelector('h2') || document.getElementById('food-title');
-      focus(container.hidden ? fallback : container.querySelector('h3'));
+  for (const container of logContainers) {
+    container.addEventListener('click', async event => {
+      const remove = event.target.closest('[data-remove-meal]');
+      const undo = event.target.closest('[data-undo-meal]');
+      if (remove) {
+        await removeMeal(remove.dataset.removeMeal);
+        const again = container.querySelector('[data-undo-meal]');
+        focus(again || container.querySelector('h3') || document.getElementById('food-title'));
+      } else if (undo) {
+        await undoRemove();
+        focus(container.hidden ? document.getElementById('food-title') : container.querySelector('h3'));
+      }
     });
   }
   // "What did you eat?": a sentence becomes the confirm card. Needs the Bloom server.
@@ -239,6 +302,7 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     mealText.value = '';
     mealNote.textContent = 'Saved to today.';
     focus(mealNote);
+    loadToday();
   }
   mealForm.addEventListener('submit', event => {
     event.preventDefault();
@@ -248,12 +312,13 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     openMealCard({ text, container: mealCard, onSaved: mealSaved });
   });
   updateMealForm();
-  if (!isOnline()) probe().then(updateMealForm);
+  const goOnline = () => { updateMealForm(); loadToday(); };
+  if (!isOnline()) probe().then(goOnline);
   // The server may start later: try again when the Food tab opens.
   addEventListener('hashchange', () => {
-    if (!isOnline() && location.hash.includes('view=food')) probe().then(updateMealForm);
+    if (!isOnline() && location.hash.includes('view=food')) probe().then(goOnline);
   });
 
-  refreshLogs();
-  return { isSelected, refreshLogs };
+  loadToday();
+  return { isSelected, refreshLogs: loadToday };
 }
