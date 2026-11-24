@@ -152,6 +152,7 @@ def test_ambiguous_names_stay_out() -> None:
         "pepper",
         "paprika",
         "frisdrank",
+        "ijs",
         "oatmeal",
         "pasta sauce",
         "noodles",

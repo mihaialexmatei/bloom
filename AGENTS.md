@@ -85,6 +85,8 @@ without `--limit` writes the result file from the cache, and pass `BLOOM_GIT_COM
 so results name their code; never use `--no-cache` casually). Any Azure run needs `--yes-paid` and
 Alex's approval of the cost estimate first. `api/evals/photo_edits.sql` counts, per saved photo meal, the
 foods added, removed and changed against the guess.
+Names in `api/src/bloom/data/food_synonyms.csv` (English and Dutch) are matched before matching by meaning,
+for typed and photo meals; ambiguous names stay off the list so the user is asked.
 
 On Windows, point tests at `BLOOM_DATABASE_URL=postgresql://bloom@127.0.0.1:5432/bloom`: `localhost` costs
 about 5 s per connection, which makes the test suite look stuck. Running uvicorn directly on Windows fails (async psycopg can't

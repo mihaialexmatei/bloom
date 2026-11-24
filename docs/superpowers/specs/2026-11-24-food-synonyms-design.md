@@ -65,3 +65,17 @@ automatically, for photos and typed meals.
 
 - The exact first list, within the rules above.
 - How the plural rule is written.
+
+## Results (25 Nov 2026)
+
+Local qwen2.5vl photo evaluation, threshold 0.6, before (commits `dev` / `6880590`) and after (commit `f15354e`). Files: `api/evals/results/20261124-211415-photos-qwen2.5vl-tune.json`, `20261124-231405-photos-qwen2.5vl-tune.json`, `20261124-220457-photos-qwen2.5vl-test.json`, `20261124-231413-photos-qwen2.5vl-test.json`.
+
+| Split | Median kcal error | Matched-only median | Unknown share |
+|---|---|---|---|
+| tune (20 dishes) | 47.8 % to 42.9 % | 47.8 % to 36.8 % | 25.4 % to 22.2 % |
+| test (80 dishes) | 56.5 % to 57.3 % | 58.3 % to 57.6 % | 24.1 % to 19.2 % |
+
+- Fewer foods stay unknown, but the calorie error barely moves on the test photos, because most error comes from the model's gram estimates, not from matching.
+- Of the 25 words in `api/evals/suggestions_v1.yaml`, "spaghetti" is now answered by the list, so the suggestions score for it no longer reflects what users see.
+- Caveat: 11 list names occur in the test photos' cached answers but not in the tuning photos' ("tomato sauce", "bell peppers", "toast", "potato", "shrimp", "parmesan cheese", "feta cheese", "cherry tomatoes", "strawberry", "blueberry", "yogurt"). They are general food words (and "tomato sauce" comes from this design), but it cannot be proven they were not influenced by the test answers, so read the drop in unknown share on the test split with care.
+- "soft drink" matches the catalog's cola-with-sugar entry through the catalog id rule, so diet drinks are over-counted; the user can correct it on the card.
