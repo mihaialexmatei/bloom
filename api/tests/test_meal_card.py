@@ -110,3 +110,19 @@ def test_food_without_words_is_left_out() -> None:
     foods = [ParsedFood(words="  "), ParsedFood(words="pasta", catalog_id="pasta")]
     card = build_card(ParsedMeal(foods=foods), CATALOG, "en")
     assert [item.catalog_id for item in card.items] == ["pasta"]
+
+
+def test_suggestions_come_from_the_mapping() -> None:
+    meal = ParsedMeal(foods=[ParsedFood(words="pesto")])
+    mapping = {"pesto": [CATALOG["olive_oil"]]}
+    [item] = build_card(meal, CATALOG, "en", suggestions=mapping).items
+    assert [s.catalog_id for s in item.suggestions] == ["olive_oil"]
+
+
+def test_estimated_grams() -> None:
+    with_grams = ParsedMeal(foods=[ParsedFood(words="rice", catalog_id="white_rice", grams=150)])
+    [item] = build_card(with_grams, CATALOG, "en", grams_source="estimated").items
+    assert item.amount_source == "estimated"
+    without = ParsedMeal(foods=[ParsedFood(words="rice", catalog_id="white_rice")])
+    [item] = build_card(without, CATALOG, "en", grams_source="estimated").items
+    assert item.amount_source == "assumed"
