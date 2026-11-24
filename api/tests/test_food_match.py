@@ -1,4 +1,7 @@
 import asyncio
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Literal
 
 import pytest
 
@@ -7,8 +10,12 @@ from bloom.food_catalog import load_catalog
 from bloom.food_match import (
     DEFAULT_THRESHOLD,
     EmbeddingMatcher,
+    Match,
     SpellingMatcher,
+    load_synonyms,
+    match_names,
     rank_or_spell,
+    synonym_for,
 )
 
 ALL = {item.id: item for item in load_catalog()}
@@ -86,3 +93,79 @@ def test_qwen3_embedding_queries_get_the_instruction_but_catalog_texts_do_not() 
     [query] = [text for text in sent if "pesto" in text]
     assert query.startswith("Instruct: Given a food name")
     assert query.endswith("\nQuery: pesto")
+
+
+SYNONYMS = load_synonyms(list(ALL.values()))
+
+
+def test_synonym_case_spaces_and_plural() -> None:
+    assert synonym_for("Spaghetti ", SYNONYMS) == "pasta"
+    assert synonym_for("TOMATO  SAUCE", SYNONYMS) == "tomato_passata"
+    assert synonym_for("peppers", SYNONYMS) == "red_pepper"
+    assert synonym_for("tomato_sauce", SYNONYMS) == "tomato_passata"
+
+
+def test_plural_rule_needs_the_short_form_in_the_table() -> None:
+    assert synonym_for("pass", SYNONYMS) is None
+    assert synonym_for("quinoass", SYNONYMS) is None
+
+
+def test_catalog_names_are_synonyms() -> None:
+    assert synonym_for("pasta", SYNONYMS) == "pasta"
+    assert synonym_for("Pasta (wit)", SYNONYMS) == "pasta"
+    assert synonym_for("white rice", SYNONYMS) == "white_rice"
+
+
+def test_load_synonyms_rejects_unknown_ids_and_conflicts(tmp_path: Path) -> None:
+    catalog = list(ALL.values())
+    unknown = tmp_path / "unknown.csv"
+    unknown.write_text("words,catalog_id\nfoo,no_such_food\n")
+    with pytest.raises(ValueError, match="no_such_food"):
+        load_synonyms(catalog, unknown)
+    conflict = tmp_path / "conflict.csv"
+    conflict.write_text("words,catalog_id\nfoo,pasta\nFoo,white_rice\n")
+    with pytest.raises(ValueError, match="foo"):
+        load_synonyms(catalog, conflict)
+
+
+def test_csv_is_valid() -> None:
+    table = load_synonyms(list(ALL.values()))
+    assert table["spaghetti"] == "pasta"
+    assert set(table.values()) <= set(ALL)
+
+
+class FakeMatcher:
+    kind: Literal["meaning", "spelling"] = "meaning"
+    threshold = 0.6
+
+    def __init__(self, fail: bool = False) -> None:
+        self.fail = fail
+        self.calls: list[list[str]] = []
+
+    async def rank(self, names: Sequence[str], n: int = 3) -> list[list[Match]]:
+        self.calls.append(list(names))
+        if self.fail:
+            raise ModelError("down")
+        return [[Match("olive_oil", 0.9)] for _ in names]
+
+
+def test_match_names_mixes_synonyms_and_meaning() -> None:
+    matcher = FakeMatcher()
+    ranks, kinds, used = asyncio.run(
+        match_names(matcher, CATALOG, SYNONYMS, ["spaghetti", "pesto", "Rice"])
+    )
+    assert matcher.calls == [["pesto"]]
+    assert kinds == ["synonym", "meaning", "synonym"]
+    assert ranks[0] == [Match("pasta", 1.0)]
+    assert ranks[1] == [Match("olive_oil", 0.9)]
+    assert ranks[2] == [Match("white_rice", 1.0)]
+    assert used is matcher
+
+
+def test_match_names_falls_back_to_spelling() -> None:
+    matcher = FakeMatcher(fail=True)
+    ranks, kinds, used = asyncio.run(match_names(matcher, CATALOG, SYNONYMS, ["rice", "lekk"]))
+    assert kinds == ["synonym", "spelling"]
+    assert ranks[0] == [Match("white_rice", 1.0)]
+    assert ranks[1][0].catalog_id == "leek"
+    assert used.kind == "spelling"

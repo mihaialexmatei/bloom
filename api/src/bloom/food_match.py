@@ -1,9 +1,11 @@
 """Rank catalog foods for a name: by meaning (embeddings) or, as a fallback, by spelling."""
 
 import asyncio
+import csv
 import logging
 import math
-from collections.abc import Awaitable, Callable, Sequence
+from collections.abc import Awaitable, Callable, Mapping, Sequence
+from pathlib import Path
 from typing import Literal, NamedTuple, Protocol
 
 from openai import OpenAIError
@@ -24,6 +26,9 @@ QWEN3_QUERY = (
     "Query: {name}"
 )
 
+SYNONYMS_PATH = Path(__file__).parent / "data" / "food_synonyms.csv"
+
+MatchKind = Literal["synonym", "meaning", "spelling"]
 Embed = Callable[[list[str]], Awaitable[list[list[float]]]]
 
 
@@ -111,3 +116,62 @@ async def rank_or_spell(
         log.warning("Embedding failed, matching foods by spelling instead")
         fallback = SpellingMatcher(catalog)
         return await fallback.rank(names), fallback
+
+
+def normalize(name: str) -> str:
+    return " ".join(name.replace("_", " ").lower().split())
+
+
+def load_synonyms(catalog: Sequence[FoodItem], path: Path = SYNONYMS_PATH) -> dict[str, str]:
+    """Normalized name -> catalog id, from the catalog's own names and the synonym CSV."""
+    ids = {item.id for item in catalog}
+    table: dict[str, str] = {}
+
+    def add(name: str, catalog_id: str, where: str) -> None:
+        key = normalize(name)
+        if table.setdefault(key, catalog_id) != catalog_id:
+            raise ValueError(f"{where}: {key!r} maps to both {table[key]} and {catalog_id}")
+
+    for item in catalog:
+        for name in (item.id, item.name_en, item.name_nl):
+            add(name, item.id, "catalog")
+    with path.open(newline="", encoding="utf-8") as f:
+        for line, row in enumerate(csv.DictReader(f), start=2):
+            if row["catalog_id"] not in ids:
+                raise ValueError(f"{path.name} line {line}: unknown id {row['catalog_id']!r}")
+            add(row["words"], row["catalog_id"], f"{path.name} line {line}")
+    return table
+
+
+def synonym_for(name: str, synonyms: Mapping[str, str]) -> str | None:
+    key = normalize(name)
+    for candidate in (key, key.removesuffix("es"), key.removesuffix("s")):
+        if candidate in synonyms:
+            return synonyms[candidate]
+    return None
+
+
+async def match_names(
+    matcher: FoodMatcher,
+    catalog: Sequence[FoodItem],
+    synonyms: Mapping[str, str],
+    names: Sequence[str],
+) -> tuple[list[list[Match]], list[MatchKind], FoodMatcher]:
+    """Look names up in the synonym table first; rank the rest by meaning (or spelling)."""
+    hits = [synonym_for(name, synonyms) for name in names]
+    rest = [name for name, hit in zip(names, hits, strict=True) if hit is None]
+    ranked: list[list[Match]] = []
+    used = matcher
+    if rest:
+        ranked, used = await rank_or_spell(matcher, catalog, rest)
+    queue = iter(ranked)
+    ranks: list[list[Match]] = []
+    kinds: list[MatchKind] = []
+    for hit in hits:
+        if hit is None:
+            ranks.append(next(queue))
+            kinds.append(used.kind)
+        else:
+            ranks.append([Match(hit, 1.0)])
+            kinds.append("synonym")
+    return ranks, kinds, used
