@@ -2,7 +2,8 @@
 -- Run it against the database, for example: psql -f api/evals/photo_edits.sql
 --
 -- One row per saved meal whose trace has policy_version 'meal-photo-v1'. The guess is the trace's
--- `amounts` step; the saved meal is log_entry.payload.items. Rules:
+-- `amounts` step; the saved meal is log_entry.payload.items. Items with the same catalog id are
+-- added up per meal on both sides first (null grams count as nothing), then compared. Rules:
 --   * a guessed catalog id missing from the saved meal is removed;
 --   * a guessed id saved with different grams is changed (same grams: unchanged);
 --   * unknown guesses (catalog_id null) are paired with saved items whose ids were not among the
@@ -16,13 +17,27 @@ with meals as (
     join trace_step s on s.trace_id = t.id and s.step = 'amounts'
     where l.kind = 'meal' and t.policy_version = 'meal-photo-v1'
 ),
-guess as (
+guess_raw as (
     select m.meal_id, g.item ->> 'catalog_id' as catalog_id, (g.item ->> 'grams')::numeric as grams
     from meals m, jsonb_array_elements(m.guessed) as g (item)
 ),
-saved as (
+saved_raw as (
     select m.meal_id, i.item ->> 'catalog_id' as catalog_id, (i.item ->> 'grams')::numeric as grams
     from meals m, jsonb_array_elements(m.payload -> 'items') as i (item)
+),
+guess as (
+    select meal_id, catalog_id, sum(grams) as grams
+    from guess_raw where catalog_id is not null
+    group by meal_id, catalog_id
+    union all
+    select meal_id, catalog_id, grams from guess_raw where catalog_id is null
+),
+saved as (
+    select meal_id, catalog_id, sum(grams) as grams
+    from saved_raw where catalog_id is not null
+    group by meal_id, catalog_id
+    union all
+    select meal_id, catalog_id, grams from saved_raw where catalog_id is null
 ),
 known as (
     select

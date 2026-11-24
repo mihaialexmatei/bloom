@@ -1,4 +1,5 @@
 import base64
+import json
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, Literal
@@ -247,3 +248,22 @@ def test_photo_edits_pair_unknown_guesses_with_picked_foods(
     assert saved.status_code == 201
     # three unknown guesses, two picked foods: two changed, one dropped, none added
     assert edits_for(database_url, saved.json()["id"]) == (0, 1, 2, 0)
+
+
+def test_photo_edits_add_up_items_with_the_same_id(database_url: str, jwks_url: str) -> None:
+    headers = auth(str(uuid4()))
+    rice = [
+        {"catalog_id": "white_rice", "grams": 150, "amount_source": "estimated"},
+        {"catalog_id": "white_rice", "grams": 80, "amount_source": "estimated"},
+    ]
+    with client(database_url, jwks_url) as c:
+        trace_id = c.post("/meals/photo", json={"image": PHOTO}, headers=headers).json()["trace_id"]
+        # The photo flow merges same-id foods now, so write the two-row guess straight into the trace.
+        with psycopg.connect(database_url) as conn:
+            conn.execute(
+                "update trace_step set output = %s::jsonb where trace_id = %s and step = 'amounts'",
+                (json.dumps({"summary": "x", "detail": {"items": rice}}), trace_id),
+            )
+        saved = c.post("/meals", json={"items": rice, "trace_id": trace_id}, headers=headers)
+    assert saved.status_code == 201
+    assert edits_for(database_url, saved.json()["id"]) == (0, 0, 0, 0)
