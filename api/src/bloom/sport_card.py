@@ -132,12 +132,32 @@ def closest(words: str, sports: Sequence[Sport], n: int = 3) -> list[Sport]:
     return sorted(sports, key=score, reverse=True)[:n]
 
 
+# The four buttons, and the effort words people use for them.
+RATING_WORDS: dict[str, Rating] = {
+    "too much": "too_much",
+    "te zwaar": "too_much",
+    "easy": "easy",
+    "makkelijk": "easy",
+    "light": "easy",
+    "licht": "easy",
+    "rustig": "easy",
+    "good": "good",
+    "goed": "good",
+    "moderate": "good",
+    "medium": "good",
+    "gemiddeld": "good",
+    "okay": "good",
+    "ok": "good",
+    "fine": "good",
+    "hard": "hard",
+    "zwaar": "hard",
+}
 # What a parser may copy along with an exercise's name: "3x8", "at 40 kg", "@ 10kg", ", easy".
 NOISE = re.compile(
     r"\d+\s*[x×]\s*\d+"
     r"|(?:\b(?:at|op|met)\b|@)\s*\d+(?:[.,]\d+)?\s*(?:kg|kilo)?"
     r"|\d+(?:[.,]\d+)?\s*(?:kg|kilo)\b"
-    r"|\b(?:too much|te zwaar|easy|makkelijk|good|goed|hard|zwaar)\b",
+    r"|\b(?:" + "|".join(sorted(RATING_WORDS, key=len, reverse=True)) + r")\b",
     re.IGNORECASE,
 )
 

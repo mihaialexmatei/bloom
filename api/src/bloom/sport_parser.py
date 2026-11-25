@@ -2,16 +2,24 @@
 
 import re
 import time
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Protocol
 
 from openai import AsyncOpenAI
 from pydantic import BaseModel
 
 from bloom.coach import Usage, call_model
+from bloom.exercise_catalog import load_exercises
+from bloom.exercise_match import load_aliases, match_exercise
 from bloom.progression import Rating
 from bloom.settings import Settings
-from bloom.sport_card import MAX_MINUTES, ParsedActivity, ParsedExercise, ParsedSession
+from bloom.sport_card import (
+    MAX_MINUTES,
+    RATING_WORDS,
+    ParsedActivity,
+    ParsedExercise,
+    ParsedSession,
+)
 from bloom.sport_catalog import Intensity, Sport
 
 PROMPT = """You read what a student says they did for sport and list each activity they mention.
@@ -31,7 +39,8 @@ Strength exercises the student names go in exercises, never in activities:
 - sets, reps, kg: only the numbers the student said ("3x8 at 40" is 3 sets of 8 reps
   at 40 kg). Null if not said.
 - rating: easy, good, hard or too_much, only if the student said how the exercise felt
-  (makkelijk is easy, goed is good, zwaar is hard, te zwaar is too_much). Null if they didn't say.
+  (makkelijk, light, licht is easy and rustig is easy; goed, ok, moderate is good and gemiddeld
+  is good; zwaar is hard; te zwaar is too_much). Null if they didn't say.
 A bare "gym" or "weights" with no exercise named stays one strength_training activity.
 Never give calories, MET values or any number the student didn't say.
 If no activity or exercise is mentioned, return empty lists.
@@ -165,10 +174,20 @@ INTENSITY = re.compile(r"\b(" + "|".join(INTENSITY_WORDS) + r")\b", re.IGNORECAS
 
 
 class FakeSportParser:
-    """A free stand-in for tests and local work: finds sport names, minutes and intensity words."""
+    """A free stand-in for tests and local work: finds sport names, minutes and intensity words,
+    and gym exercises ("bench 3x8 at 40", or a known exercise name on its own)."""
+
+    def __init__(self, aliases: Mapping[str, str] | None = None) -> None:
+        self._aliases = aliases
+
+    @property
+    def aliases(self) -> Mapping[str, str]:
+        if self._aliases is None:
+            self._aliases = load_aliases(load_exercises())
+        return self._aliases
 
     async def parse(self, text: str, sports: Sequence[Sport]) -> ParseResult:
-        exercises, rest = _read_gym(text, sports)
+        exercises, rest = _read_gym(text, sports, self.aliases)
         activities = [
             activity
             for part in SEPARATORS.split(rest)
@@ -181,27 +200,20 @@ class FakeSportParser:
         )
 
 
-RATING_WORDS: dict[str, Rating] = {
-    "too much": "too_much",
-    "te zwaar": "too_much",
-    "easy": "easy",
-    "makkelijk": "easy",
-    "good": "good",
-    "goed": "good",
-    "hard": "hard",
-    "zwaar": "hard",
-}
-RATING = "|".join(RATING_WORDS)
-# One whole part of the sentence: "bench 3x8 at 40 kg", maybe "easy" after it. Not "2x45 min" or
-# "6x400m": a unit after the reps makes it sport intervals.
+# Longest first, so "te zwaar" wins over "zwaar".
+RATING = "|".join(sorted(RATING_WORDS, key=len, reverse=True))
+RATING_WORD = re.compile(r"\b(" + RATING + r")\b", re.IGNORECASE)
+# One part of the sentence: "bench 3x8 at 40 kg", then any words without numbers ("moderate",
+# "with a friend"). Not "2x45 min" or "6x400m": a unit after the reps makes it sport intervals.
 GYM = re.compile(
     r"^\s*(?P<name>[^\W\d_][^\d]*?)\s+(?P<sets>\d+)\s*[x×]\s*(?P<reps>\d+)"
     r"(?!\s*(?:min|minutes?|minuten|m|km|uur|h|sec|s)\b)"
     r"(?:\s*(?:at|@|op|met)\s*(?P<kg>\d+(?:[.,]\d+)?)\s*(?:kg|kilo)?)?"
-    r"(?:\s+(?P<rating>" + RATING + r"))?\s*[.!]?\s*$",
+    r"(?P<tail>[^\d]*)$",
     re.IGNORECASE,
 )
-RATING_ONLY = re.compile(r"^\s*(?P<rating>" + RATING + r")\s*[.!]?\s*$", re.IGNORECASE)
+# A short part with an effort word and no numbers, right after an exercise: "pretty light".
+MAX_RATING_PART_WORDS = 4
 # Where a sentence splits into parts: commas too, unlike SEPARATORS (a sport part keeps its commas).
 PARTS = re.compile(r",|;|\+|\b(?:and then|then|and|daarna|en)\b", re.IGNORECASE)
 
@@ -214,7 +226,32 @@ def _number(value: str | None, high: float) -> float | None:
     return number if 0 <= number <= high else None
 
 
-def _read_gym(text: str, sports: Sequence[Sport]) -> tuple[list[ParsedExercise], str]:
+def _rating(text: str) -> Rating | None:
+    found = RATING_WORD.search(text)
+    return RATING_WORDS[found.group(1).lower()] if found else None
+
+
+def _rating_part(part: str) -> Rating | None:
+    if any(c.isdigit() for c in part) or len(part.split()) > MAX_RATING_PART_WORDS:
+        return None
+    return _rating(part)
+
+
+def _known_exercise(
+    part: str, sports: Sequence[Sport], aliases: Mapping[str, str]
+) -> ParsedExercise | None:
+    """A part that is just an exercise's name, maybe with an effort word: "lat pulldown, ok"."""
+    if any(c.isdigit() for c in part):
+        return None
+    name = " ".join(RATING_WORD.sub(" ", part).split()).strip(" .!")
+    if not name or match_exercise(name, aliases) is None or _match(name.lower(), sports)[0]:
+        return None
+    return ParsedExercise(words=name, rating=_rating(part))
+
+
+def _read_gym(
+    text: str, sports: Sequence[Sport], aliases: Mapping[str, str]
+) -> tuple[list[ParsedExercise], str]:
     """The gym exercises in the text, part by part, and the text without them for the sport
     reader. A part whose name is a sport ("cycling 2x20") stays sport."""
     spans: list[tuple[int, int]] = []
@@ -228,25 +265,30 @@ def _read_gym(text: str, sports: Sequence[Sport]) -> tuple[list[ParsedExercise],
     last_was_gym = False
     for begin, end in spans:
         part = text[begin:end]
-        rating_only = RATING_ONLY.match(part)
-        if rating_only and last_was_gym and exercises[-1].rating is None:
-            word = rating_only.group("rating").lower()
-            exercises[-1] = exercises[-1].model_copy(update={"rating": RATING_WORDS[word]})
+        rating = _rating_part(part)
+        if rating and last_was_gym and exercises[-1].rating is None:
+            exercises[-1] = exercises[-1].model_copy(update={"rating": rating})
             used.append((begin, end))
             continue
         found = GYM.match(part)
         last_was_gym = False
-        if found is None or _match(found.group("name").strip().lower(), sports)[0]:
+        if found is None:
+            known = _known_exercise(part, sports, aliases)
+            if known is not None:
+                exercises.append(known)
+                used.append((begin, end))
+                last_was_gym = True
+            continue
+        if _match(found.group("name").strip().lower(), sports)[0]:
             continue
         sets, reps = _number(found.group("sets"), 20), _number(found.group("reps"), 100)
-        rating = found.group("rating")
         exercises.append(
             ParsedExercise(
                 words=found.group("name").strip(),
                 sets=int(sets) if sets else None,
                 reps=int(reps) if reps else None,
                 kg=_number(found.group("kg"), 500),
-                rating=RATING_WORDS[rating.lower()] if rating else None,
+                rating=_rating(found.group("tail")),
             )
         )
         used.append((begin, end))

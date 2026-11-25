@@ -110,7 +110,9 @@ def create_app(
     app.state.exercises = {exercise.id: exercise for exercise in exercises}
     app.state.exercise_aliases = load_aliases(exercises)
     app.state.sport_parser = sport_parser or (
-        LlmSportParser(llm, settings) if settings.sport_parser == "model" else FakeSportParser()
+        LlmSportParser(llm, settings)
+        if settings.sport_parser == "model"
+        else FakeSportParser(app.state.exercise_aliases)
     )
     app.state.weather = weather or WeatherService()
     app.state.jwks = (

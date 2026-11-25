@@ -141,3 +141,8 @@ def test_numbers_copied_into_the_name_are_cleaned_off() -> None:
 def test_a_name_with_a_rating_word_still_matches() -> None:
     [exercise] = gym_card(ParsedExercise(words="Good mornings", sets=3, reps=8)).exercises
     assert exercise.exercise_id == "good_morning"
+
+
+def test_effort_words_copied_into_the_name_are_cleaned_off() -> None:
+    [exercise] = gym_card(ParsedExercise(words="lat pulldown 3x12 moderate")).exercises
+    assert exercise.exercise_id == "wide_grip_lat_pulldown"

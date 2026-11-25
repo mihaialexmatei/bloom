@@ -203,3 +203,51 @@ def test_fake_parser_splits_gym_on_separator_words() -> None:
 def test_fake_parser_drops_impossible_numbers_instead_of_clamping() -> None:
     [exercise] = fake_session("bench 30x8 at 900").exercises
     assert (exercise.sets, exercise.reps, exercise.kg) == (None, 8, None)
+
+
+@pytest.mark.parametrize(
+    ("text", "rating"),
+    [
+        ("lat pulldown 3x12 moderate", "good"),
+        ("lat pulldown 3x12, moderate", "good"),
+        ("lat pulldown 3x12 felt ok", "good"),
+        ("bench 3x8 at 40 kg, pretty light", "easy"),
+        ("bankdrukken 3x8 op 40 rustig", "easy"),
+        ("squat 5x5 at 60 with a friend", None),
+    ],
+)
+def test_fake_parser_forgives_extra_words_after_the_numbers(text: str, rating: str | None) -> None:
+    session = fake_session(text)
+    assert session.activities == []
+    [exercise] = session.exercises
+    assert (exercise.sets is not None, exercise.rating) == (True, rating)
+
+
+@pytest.mark.parametrize(
+    ("text", "words", "rating"),
+    [
+        ("lat pulldown, moderate", "lat pulldown", "good"),
+        ("deadlift", "deadlift", None),
+        ("bankdrukken, zwaar", "bankdrukken", "hard"),
+        ("hip thrust hard", "hip thrust", "hard"),
+    ],
+)
+def test_fake_parser_knows_an_exercise_name_without_numbers(
+    text: str, words: str, rating: str | None
+) -> None:
+    session = fake_session(text)
+    assert session.activities == []
+    assert session.exercises == [
+        ParsedExercise(words=words, sets=None, reps=None, kg=None, rating=rating)
+    ]
+
+
+def test_a_sport_name_without_numbers_stays_sport() -> None:
+    session = fake_session("running, moderate")
+    assert session.exercises == []
+    assert [a.sport_id for a in session.activities] == ["running"]
+
+
+def test_prompt_maps_effort_words_to_ratings() -> None:
+    system = system_prompt(SPORTS)
+    assert "moderate is good" in system and "licht is easy" in system
