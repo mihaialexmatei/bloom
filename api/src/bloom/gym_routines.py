@@ -4,7 +4,7 @@ A routine isn't a log, so it has its own table. Names are matched like a logged 
 routine is saved, so starting it later finds the same history.
 """
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import datetime
 from typing import Annotated, Any
 from uuid import UUID
@@ -92,13 +92,9 @@ def stored(
     return result
 
 
-def as_routine(
-    routine_id: UUID,
-    name: str,
-    updated_at: datetime,
-    raw: list[dict[str, Any]],
-    exercises: Mapping[str, Exercise],
-) -> Routine:
+def as_routine(row: Sequence[Any], exercises: Mapping[str, Exercise]) -> Routine:
+    """A routine from its row: id, name, updated_at, exercises."""
+    routine_id, name, updated_at, raw = row
     listed: list[ListedRoutineExercise] = []
     for item in map(StoredRoutineExercise.model_validate, raw):
         catalog = exercises.get(item.exercise_id) if item.exercise_id else None
@@ -123,7 +119,7 @@ async def list_routines(
             (user.id,),
         )
         rows = await cur.fetchall()
-    return RoutineList(routines=[as_routine(*row, state.exercises) for row in rows])
+    return RoutineList(routines=[as_routine(row, state.exercises) for row in rows])
 
 
 @router.post("/gym/routines", response_model=Routine, status_code=201)
@@ -168,7 +164,7 @@ async def make_routine(
         made = await cur.fetchone()
     if made is None:
         raise RuntimeError("insert returned no row")
-    return as_routine(*made, state.exercises)
+    return as_routine(made, state.exercises)
 
 
 @router.put("/gym/routines/{routine_id}", response_model=Routine)
@@ -193,7 +189,7 @@ async def change_routine(
     if row is None:
         # Someone else's routine looks exactly like a missing one.
         raise HTTPException(404, "unknown routine")
-    return as_routine(*row, state.exercises)
+    return as_routine(row, state.exercises)
 
 
 @router.delete("/gym/routines/{routine_id}", status_code=204, response_class=Response)
