@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..700,100,1&family=Lexend:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="details.css">
@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="depth.css">
   <link rel="stylesheet" href="room.css">
   <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="soft.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,7 +52,7 @@
       </section>
 
       <section class="view chat-view" data-view="ask" aria-labelledby="ask-title" hidden>
-        <header class="chat-head"><h1 id="ask-title" tabindex="-1">Bloom chat</h1><p>Ask about food, training or how you feel, or tell me what you ate.</p></header>
+        <header class="chat-head"><h1 id="ask-title" tabindex="-1">Bloom chat</h1><p>Ask anything, or tell me what you ate.</p></header>
         <div id="chat-thread" class="chat-thread" role="log" aria-live="polite" aria-label="Your conversation with Bloom"></div>
         <div id="chat-ideas" class="chat-ideas" aria-label="Things you could say">
           <button type="button" class="ask-idea">Breakfast ideas for low iron</button>
@@ -66,10 +67,10 @@
       </section>
 
       <section class="view reading-view" data-view="food" aria-labelledby="food-title" hidden>
-        <header class="page-heading"><p class="eyebrow" data-copy="food-season">From the autumn kitchen</p><h1 id="food-title" tabindex="-1">A few good things.</h1><p>Simple, seasonal, and room for what you like.</p></header>
+        <header class="page-heading"><p class="eyebrow" data-copy="food-season">From the autumn kitchen</p><h1 id="food-title" tabindex="-1">A few good things.</h1><p>Simple and seasonal.</p></header>
         <form id="meal-form" class="meal-form" novalidate>
           <label for="meal-text">What did you eat?</label>
-          <div class="meal-form-row"><input id="meal-text" name="meal" type="text" maxlength="500" autocomplete="off" placeholder="Pasta with tomato sauce and a salad" aria-describedby="meal-note"><button type="submit" class="primary">Log</button></div>
+          <div class="meal-form-row"><input id="meal-text" name="meal" type="text" maxlength="500" autocomplete="off" placeholder="Pasta and a salad" aria-describedby="meal-note"><button type="submit" class="primary">Log</button></div>
           <label class="meal-photo-button secondary">Add a photo<input id="meal-photo" class="meal-photo-input" type="file" accept="image/*"></label>
           <p id="meal-note" class="meal-form-note" role="status"></p>
         </form>
@@ -81,55 +82,55 @@
         <div id="shopping-panel" hidden><p class="list-note">A starting list for these meal ideas. Check what you have at home.</p><div id="shopping-items"></div></div>
       </section>
       <section class="view reading-view activity-view" data-view="log" aria-labelledby="log-title" hidden>
-        <header class="page-heading"><p class="eyebrow">Your log</p><h1 id="log-title" tabindex="-1">Your day, at your pace.</h1><p>Walks, workouts, and the movement in between.</p></header>
+        <header class="page-heading"><p class="eyebrow">Your log</p><h1 id="log-title" tabindex="-1">Your day, at your pace.</h1><p>Type it, or pick one below.</p></header>
         <form id="sport-form" class="meal-form" novalidate>
           <label for="sport-text">What did you do?</label>
-          <div class="meal-form-row"><input id="sport-text" name="sport" type="text" maxlength="500" autocomplete="off" placeholder="Football for an hour, pretty hard" aria-describedby="sport-note"><button type="submit" class="primary">Log</button></div>
+          <div class="meal-form-row"><input id="sport-text" name="sport" type="text" maxlength="500" autocomplete="off" placeholder="Football, 1 hour, hard" aria-describedby="sport-note"><button type="submit" class="primary">Log</button></div>
           <p id="sport-note" class="meal-form-note" role="status"></p>
         </form>
         <div id="sport-card" class="meal-confirm meal-card" hidden></div>
         <div id="activity-types" class="activity-types" role="group" aria-label="Or choose an activity to log">
-          <button type="button" class="activity-choice" data-activity-type="walk" aria-haspopup="dialog"><span class="activity-icon" data-icon="walk"></span><span class="activity-choice-title">Walk</span><span class="activity-choice-note">A little fresh air</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
-          <button type="button" class="activity-choice" data-activity-type="workout" aria-haspopup="dialog"><span class="activity-icon" data-icon="workout"></span><span class="activity-choice-title">Workout</span><span class="activity-choice-note">A session, big or small</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
-          <button type="button" class="activity-choice" data-activity-type="run" aria-haspopup="dialog"><span class="activity-icon" data-icon="run"></span><span class="activity-choice-title">Run</span><span class="activity-choice-note">Find your own rhythm</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
-          <button type="button" class="activity-choice" data-activity-type="other" aria-haspopup="dialog"><span class="activity-icon" data-icon="other"></span><span class="activity-choice-title">Something else</span><span class="activity-choice-note">A swim, a ride, your thing</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="activity-choice" data-activity-type="walk" aria-haspopup="dialog"><span class="activity-icon" data-icon="walk"></span><span class="activity-choice-title">Walk</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="activity-choice" data-activity-type="workout" aria-haspopup="dialog"><span class="activity-icon" data-icon="workout"></span><span class="activity-choice-title">Workout</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="activity-choice" data-activity-type="run" aria-haspopup="dialog"><span class="activity-icon" data-icon="run"></span><span class="activity-choice-title">Run</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="activity-choice" data-activity-type="other" aria-haspopup="dialog"><span class="activity-icon" data-icon="other"></span><span class="activity-choice-title">Other</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
         </div>
         <section class="activity-recent" aria-labelledby="activity-recent-title">
-          <h2 id="activity-recent-title">Your recent movement</h2>
+          <h2 id="activity-recent-title">Last 7 days</h2>
           <div id="activity-status" class="activity-status" role="status" aria-live="polite"></div>
-          <div id="activity-empty" class="activity-empty"><span data-icon="journal" aria-hidden="true"></span><p>A little space for what you do.<br><span>Write what you did, or choose an activity above.</span></p></div>
+          <div id="activity-empty" class="activity-empty"><span data-icon="journal" aria-hidden="true"></span><p>Nothing logged yet.</p></div>
           <div id="activity-list"></div>
-          <p class="activity-privacy">The last 7 days. Saved with your Bloom account.</p>
+          <p class="activity-privacy">Saved to your account.</p>
         </section>
       </section>
       <section class="view reading-view cycle-view" data-view="cycle" aria-labelledby="cycle-title" hidden>
-        <header class="page-heading"><p class="eyebrow">Only if you want to</p><h1 id="cycle-title" tabindex="-1">Your cycle.</h1><p>Tell Bloom where you are in your cycle, and it can keep that in mind.</p></header>
+        <header class="page-heading"><p class="eyebrow">Only if you want to</p><h1 id="cycle-title" tabindex="-1">Your cycle.</h1><p>So Bloom can keep it in mind.</p></header>
         <form id="cycle-form" class="soft-card">
-          <label class="live-switch"><span>Keep track of my cycle</span><input type="checkbox" name="on"></label>
+          <label class="live-switch"><span>Track my cycle</span><input type="checkbox" name="on"></label>
           <div id="cycle-fields" class="cycle-fields" hidden>
-            <label>First day of your last period<input type="date" name="start"></label>
-            <label>Usual length, in days<input type="number" name="days" min="21" max="40" value="28" inputmode="numeric"></label>
+            <label>Last period started<input type="date" name="start"></label>
+            <label>Cycle length (days)<input type="number" name="days" min="21" max="40" value="28" inputmode="numeric"></label>
           </div>
         </form>
         <div id="cycle-today" class="soft-card cycle-today" hidden>
           <div id="cycle-ring" class="cycle-ring"></div>
           <div><p id="cycle-day" class="eyebrow"></p><h2 id="cycle-phase"></h2><p id="cycle-note"></p></div>
         </div>
-        <p class="fine-print">Kept on this device only. The phase is an estimate from your dates, not a medical reading. Bloom will use it for suggestions once that part is connected, and only where an official source backs it.</p>
+        <p class="fine-print">Your dates stay on this device. The phase is an estimate, not medical advice.</p>
       </section>
 
       <section class="view reading-view settings-view" data-view="settings" aria-labelledby="preferences-title" hidden>
         <header class="page-heading"><p class="eyebrow">Your space</p><h1 id="preferences-title" tabindex="-1">Make yourself at home.</h1></header>
         <form id="preferences-form">
           <div class="soft-card setting-list">
-            <label class="live-switch"><span>Follow the real time and weather</span><input type="checkbox" name="live" checked></label>
+            <label class="live-switch"><span>Follow real time and weather</span><input type="checkbox" name="live" checked></label>
             <label>Light<select name="time"><option value="morning">Morning</option><option value="day">Day</option><option value="evening" selected>Evening</option><option value="night">Night</option></select></label>
             <label>Season<select name="season"><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn" selected>Autumn</option><option value="winter">Winter</option></select></label>
             <label>View<select name="region"><option value="kortrijk">Kortrijk</option><option value="valencia">Valencia</option></select></label>
           </div>
         </form>
         <div id="account-card" class="soft-card account-card" hidden></div>
-        <p class="fine-print">Bloom is not a doctor. Its advice comes only from official sources, and it shows you which ones.</p>
+        <p class="fine-print">Bloom is not a doctor. Its advice comes only from official sources, always shown.</p>
       </section>
     </main>
   </div>
@@ -142,8 +143,8 @@
     <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close">×</button></div>
     <div class="sheet-body">
       <p class="eyebrow">Welcome to Bloom</p>
-      <h2 id="signin-title">Sign in with your Howest account</h2>
-      <p>Chatting and logging need an account, so your meals and questions stay yours. Every Howest teacher and student can sign in.</p>
+      <h2 id="signin-title">Sign in to chat and log</h2>
+      <p>For every Howest student and teacher. Your meals and questions stay yours.</p>
       <div class="signin-actions">
         <button type="button" class="primary" data-sign-in>Sign in with Howest</button>
         <button type="button" class="quiet-link" data-close-dialog>Look around first</button>

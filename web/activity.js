@@ -230,22 +230,22 @@ export function initActivity({ openDialog }) {
     effortLabel.append(node('span', '', 'How did it feel?'));
     const effort = node('select');
     effort.id = 'activity-effort'; effort.name = 'effort'; effort.required = true;
-    const placeholder = node('option', '', 'Choose a feeling'); placeholder.value = '';
+    const placeholder = node('option', '', 'Choose'); placeholder.value = '';
     effort.append(placeholder);
     for (const [value, label] of Object.entries(EFFORTS)) {
       const option = node('option', '', label); option.value = value; effort.append(option);
     }
     effortLabel.append(effort); form.append(effortLabel);
     let distance;
-    if (definition.distance) distance = field(form, 'activity-distance', 'Distance in km (optional)', 'number', '', { min: .01, max: 1000, step: .01, inputmode: 'decimal', placeholder: 'Leave blank if you’re not sure' });
-    const note = field(form, 'activity-note', 'A note for yourself (optional)', 'textarea', '', { rows: 3, maxlength: 500, placeholder: 'The route you liked, a small win, how you felt…' });
+    if (definition.distance) distance = field(form, 'activity-distance', 'Distance (km)', 'number', '', { min: .01, max: 1000, step: .01, inputmode: 'decimal', placeholder: 'Optional' });
+    const note = field(form, 'activity-note', 'Note (optional)', 'textarea', '', { rows: 3, maxlength: 500, placeholder: 'How it went…' });
     const formStatus = node('p', 'form-status');
     formStatus.setAttribute('role', 'status');
     const actions = node('div', 'activity-form-actions');
-    const save = button('activity-save', 'primary', 'Save activity'); save.type = 'submit';
+    const save = button('activity-save', 'primary', 'Save'); save.type = 'submit';
     const cancel = button('activity-cancel', 'quiet-link', 'Cancel'); cancel.addEventListener('click', () => dialog.close());
     actions.append(save, cancel);
-    form.append(node('p', 'sheet-note', 'Just your own record. No targets to catch up with.'), actions, formStatus);
+    form.append(node('p', 'sheet-note', 'Just for you. No targets.'), actions, formStatus);
     content.replaceChildren(eyebrow, title, intro, form);
 
     // Clear custom errors as fields are edited; native constraints handle numeric ranges.

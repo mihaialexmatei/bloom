@@ -152,7 +152,7 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     const title = node('h2', '', recipe.title);
     title.id = 'recipe-title';
     title.tabIndex = -1;
-    const meta = node('p', 'recipe-meta', `About ${recipe.minutes} min · Makes ${recipe.servings} portions`);
+    const meta = node('p', 'recipe-meta', `${recipe.minutes} min · ${recipe.servings} portions`);
     const description = node('p', 'recipe-description', recipe.description);
     const selection = button('recipe-shopping', 'quiet-link recipe-selection', '');
     const ingredients = node('section', 'recipe-section');
@@ -179,7 +179,7 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     made.disabled = !isOnline();
     if (made.disabled) status.textContent = 'Logging needs the Bloom server.';
     actions.append(made, card, status);
-    const note = node('p', 'sheet-note', 'Example recipe · quantities make the whole recipe.');
+    const note = node('p', 'sheet-note', 'Quantities are for the whole recipe.');
     content.replaceChildren(eyebrow, title, meta, description, selection, ingredients, method, actions, note);
     updateSelection();
 

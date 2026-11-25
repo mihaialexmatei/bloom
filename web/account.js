@@ -16,7 +16,7 @@ function renderCard(card) {
       el('button', { type: 'button', class: 'quiet-link', 'data-sign-out': '', text: 'Sign out' }));
   } else {
     card.replaceChildren(
-      el('p', { text: 'Sign in to chat with Bloom and keep your log.' }),
+      el('p', { text: 'Sign in to chat and log.' }),
       el('button', { type: 'button', class: 'primary', 'data-sign-in': '', text: 'Sign in with Howest' }));
   }
 }

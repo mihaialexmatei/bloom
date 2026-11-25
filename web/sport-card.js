@@ -40,7 +40,7 @@ function message(container, text) {
 
 function numbers(item) {
   if (item.changed) return 'Numbers update after saving.';
-  if (item.met === null) return 'Saved by name, without a MET value.';
+  if (item.met === null) return 'Saved by name.';
   const parts = [`MET ${item.met}`, `Compendium ${item.compendium_code}`];
   if (item.kcal !== null) parts.push(`≈ ${item.kcal} kcal`);
   return parts.join(' · ');
@@ -50,7 +50,7 @@ function guessed(item) {
   const parts = [];
   if (item.duration_source === 'assumed') parts.push('the minutes');
   if (item.intensity_source === 'assumed') parts.push('the effort');
-  return parts.length ? `Bloom guessed ${parts.join(' and ')}. Change them if they’re off.` : null;
+  return parts.length ? `Bloom guessed ${parts.join(' and ')}.` : null;
 }
 
 function numberInput(className, label, value, { min, max, step, unit, onChange }) {
@@ -74,7 +74,7 @@ function activityRow(item, update, onLeaveOut) {
   const leave = button('quiet-link meal-card-leave', 'Leave out', onLeaveOut);
   leave.setAttribute('aria-label', `Leave out ${item.name}`);
   const askName = !item.sport_id && item.suggestions?.length;
-  line.append(node('p', 'meal-card-name', askName ? `I don’t know “${item.name}” yet. Is it one of these?` : item.name), leave);
+  line.append(node('p', 'meal-card-name', askName ? `Is “${item.name}” one of these?` : item.name), leave);
   row.append(line);
   if (askName) {
     const choices = node('div', 'meal-card-sizes sport-card-suggestions');
@@ -141,7 +141,7 @@ function render(container, session, card, items, onSaved) {
   const parts = session.editing ? [node('p', 'eyebrow', 'Changing an activity'), title] : [title];
 
   const details = node('details', 'meal-card-details');
-  details.append(node('summary', '', 'Show time and effort'));
+  details.append(node('summary', '', 'Time and effort'));
   const list = node('ul', 'meal-card-items');
   // Redraw keeps the details open and the focus near where it was.
   const redraw = () => {
@@ -157,7 +157,7 @@ function render(container, session, card, items, onSaved) {
     ));
   });
   const noteLabel = node('label', 'sport-card-note');
-  noteLabel.append(node('span', '', 'A note for yourself (optional)'));
+  noteLabel.append(node('span', '', 'Note (optional)'));
   const note = node('textarea');
   note.rows = 2;
   note.maxLength = NOTE_MAX;
