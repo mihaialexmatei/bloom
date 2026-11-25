@@ -57,4 +57,7 @@ jobs:
           echo "$version"
           test "$(jq -r .git_commit <<<"$version")" = "$GITHUB_SHA"
           curl --fail --silent --show-error --output /dev/null "$URL/app/"
+          # Howest sign-in, never the local dev sign-in.
+          curl --fail --silent --show-error "$URL/auth/config" | jq -e '.mode == "microsoft"'
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' "$URL/dev/token")" = 404
           echo "Deployed ${GITHUB_SHA::7}: $URL/app/" >> "$GITHUB_STEP_SUMMARY"

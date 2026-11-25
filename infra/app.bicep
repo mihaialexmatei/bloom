@@ -22,6 +22,9 @@ param minReplicas int = 0
 param chatModel string = 'gpt-4.1-mini'
 param embeddingModel string = 'text-embedding-3-small'
 
+@description('App id of the "Bloom sign-in" registration in this tenant (infra/signin.sh).')
+param signInClientId string
+
 var tags = {
   project: 'bloom'
 }
@@ -60,9 +63,18 @@ var managedIdentity = {
     '${identity.id}': {}
   }
 }
-// No sign-in settings (BLOOM_AUTH_*) and no BLOOM_DEV_ROUTES: every protected route answers 401
-// until real sign-in is added. The local dev sign-in must never be switched on here.
+// Sign-in with a Howest account: tokens from this tenant for the "Bloom sign-in" app only.
+// No BLOOM_DEV_ROUTES: the local dev sign-in must never be switched on here.
+var signInAuthority = '${az.environment().authentication.loginEndpoint}${tenant().tenantId}'
 var settings = [
+  { name: 'BLOOM_AUTH_ISSUER', value: '${signInAuthority}/v2.0' }
+  { name: 'BLOOM_AUTH_AUDIENCE', value: signInClientId }
+  { name: 'BLOOM_AUTH_JWKS_URL', value: '${signInAuthority}/discovery/v2.0/keys' }
+  // Ada's meal, sport and photo readers on the chat model, which also reads images.
+  { name: 'BLOOM_MEAL_PARSER', value: 'model' }
+  { name: 'BLOOM_SPORT_PARSER', value: 'model' }
+  { name: 'BLOOM_PHOTO_PARSER', value: 'model' }
+  { name: 'BLOOM_VISION_MODEL', value: chatModel }
   {
     name: 'BLOOM_DATABASE_URL'
     value: 'postgresql://${identity.name}@${postgres.properties.fullyQualifiedDomainName}:5432/${database}?sslmode=require'

@@ -21,13 +21,16 @@ There is one app. It changes only when someone runs the `deploy` workflow by han
 a merge deploys nothing. UI work is tested locally.
 
 `deploy.yml` builds the image of that commit (tagged with the commit), deploys `app.bicep`, then
-checks `/health`, `/ready`, `/version` and `/app/` on the public address. The app sleeps when
-idle (`minReplicas = 0`): free, but the first request after a pause takes several seconds. Set
-`minReplicas = 1` in `app.bicepparam` to keep it awake.
+checks `/health`, `/ready`, `/version`, `/app/` and the Howest sign-in on the public address
+(https://ca-bloom.greenriver-5e52dcae.polandcentral.azurecontainerapps.io/app/). It stays awake
+(`minReplicas = 1` in `app.bicepparam`) until the final defense; `0` lets it sleep for free, with
+a slow first request after a pause.
 
-The app has **no sign-in configured**, so every protected route answers 401 and the web app
-shows its preview content. `BLOOM_DEV_ROUTES` (the local sign-in) must never be set here: on a
-public address it would hand a token to anyone.
+Sign-in is a Howest account: the app trusts ID tokens from this tenant for the "Bloom sign-in"
+registration (`signInClientId`). `infra/signin.sh` keeps that registration and its sign-in
+addresses, the public one included; run it again if the address changes. `BLOOM_DEV_ROUTES` (the
+local sign-in) must never be set here: on a public address it would hand a token to anyone, and
+the deploy check fails if `/dev/token` answers.
 
 The firewall rule lets any Azure-hosted caller reach the Postgres port, because Container Apps on
 the consumption plan have no fixed outbound addresses. The server has no passwords; a caller
