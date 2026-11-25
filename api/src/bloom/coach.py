@@ -48,8 +48,8 @@ ROUTES: dict[Route, str] = {
     "other": "Not about health: Bloom declines politely.",
 }
 HANDOFF: dict[Route, str] = {
-    "log_meal": "That sounds like a meal to log. Open the Food tab to add it.",
-    "log_sport": "That sounds like training to log. Open the Activity tab to add it.",
+    "log_meal": "That sounds like a meal to log. Open your log to add it.",
+    "log_sport": "That sounds like training to log. Open your log to add it.",
 }
 Reason = Literal[
     "off_topic", "wrong_population", "superseded", "lower_tier_conflict", "unverified_user_source"

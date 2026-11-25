@@ -1,0 +1,84 @@
+:root { --room-wall: #efebe4; }
+[data-time="morning"] { --room-wall: #f1ede6; }
+[data-time="evening"] { --room-wall: #e9e2d8; }
+[data-time="night"] { --room-wall: #d9d4cc; }
+.stage { position: fixed; inset: 0; overflow: hidden; container-type: size; background: var(--room-wall); }
+
+.camera { position: absolute; left: 50%; top: 0; width: max(100cqw, 100cqh * .4615); aspect-ratio: 480 / 1040; translate: -50% 0; transform-origin: 50% 80%; transition: transform .95s cubic-bezier(.6, 0, .3, 1), filter .5s; will-change: transform; }
+.camera .room-art { position: absolute; left: 5%; top: 3.846%; width: 90%; margin: 0; }
+.camera .scene-weather { border-radius: 0; }
+.camera .room-art::before { display: none; }
+.camera .room-art [data-room-art] > svg.scene-front { display: none; }
+#room-front, #room-front > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.thing { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.2, .9, .3, 1.3), filter .3s; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .thing:hover { transform: translateY(-3px) scale(1.03); filter: drop-shadow(0 6px 5px #2b203338); } }
+.thing:focus-visible { filter: drop-shadow(0 0 5px #fff3c4) drop-shadow(0 0 2px #fff3c4); }
+.thing:active { transform: translateY(1px) scale(.98); }
+
+.tag { font: 500 17px 'Caveat', cursive; fill: #4a3f55; opacity: 0; transition: opacity .6s; pointer-events: none; paint-order: stroke; stroke: #fff8ea; stroke-width: 4px; stroke-linejoin: round; }
+.tag-line { stroke: #4a3f55; stroke-width: 1.2; fill: none; stroke-linecap: round; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.show-tags .tag, .show-tags .tag-line { opacity: .92; }
+[data-time="evening"] .tag, [data-time="night"] .tag { fill: #fff3d6; stroke: #2a2431; }
+[data-time="evening"] .tag-line, [data-time="night"] .tag-line { stroke: #fff3d6; }
+
+
+.lamp-glow, .lamp-cone, .lamp-pool { opacity: 0; transition: opacity .45s; pointer-events: none; }
+.lamp-on .lamp-glow { opacity: 1; }
+.lamp-on .lamp-cone { opacity: .3; }
+.lamp-on .lamp-pool { opacity: .55; }
+.lamp-bulb { fill: #cfc4b2; transition: fill .3s; }
+.lamp-on .lamp-bulb { fill: #fff0b8; }
+.room-dim { opacity: 0; transition: opacity .6s; pointer-events: none; }
+[data-time="evening"]:not(.lamp-on) .dim-off { opacity: .26; }
+[data-time="night"]:not(.lamp-on) .dim-off { opacity: .56; }
+[data-time="evening"].lamp-on .dim-on { opacity: .24; }
+[data-time="night"].lamp-on .dim-on { opacity: .54; }
+.lamp-wash { opacity: 0; transition: opacity .45s; }
+.lamp-on .lamp-wash { opacity: .3; }
+[data-time="night"].lamp-on .lamp-wash, [data-time="evening"].lamp-on .lamp-wash { opacity: .5; }
+.cast { opacity: 0; transition: opacity .45s; filter: blur(4px); }
+.lamp-on .cast { opacity: .12; }
+[data-time="night"].lamp-on .cast, [data-time="evening"].lamp-on .cast { opacity: .26; }
+.tea-only { display: none; }
+[data-time="evening"] .tea-only, [data-time="night"] .tea-only { display: inline; }
+.candle-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: candle 1.7s ease-in-out infinite alternate; }
+.candle-glow { opacity: .35; animation: candle-glow 2.3s ease-in-out infinite alternate; }
+[data-time="evening"] .candle-glow, [data-time="night"] .candle-glow { opacity: .8; }
+@keyframes candle { 0% { transform: scale(1, 1) rotate(-2deg); } 40% { transform: scale(.92, 1.1) rotate(2deg); } 100% { transform: scale(1.05, .94) rotate(-1deg); } }
+@keyframes candle-glow { from { transform: scale(1); } to { transform: scale(1.06); } }
+.candle-glow { transform-box: fill-box; transform-origin: center; }
+
+.cup-lift, .book-page, .knob, .food-top { transform-box: fill-box; transition: transform .8s cubic-bezier(.4, 0, .2, 1); }
+.book-page { transform-origin: 0 50%; }
+.knob { transform-origin: 50% 50%; }
+.acting-ask .cup-lift { transform: translateY(-58px) rotate(-14deg) scale(1.12); }
+.acting-log .book-page { transform: scaleX(-.92); }
+.acting-settings .knob { transform: rotate(140deg); }
+.acting-food .food-top { transform: translateY(-9px) rotate(-5deg); }
+.acting-cycle .sprout { animation: sprout-reach .9s cubic-bezier(.3, 0, .2, 1) both; }
+@keyframes sprout-reach { 50% { transform: scale(1.14) rotate(3deg); } }
+.going .camera { transform: scale(2.3); }
+
+.veil { position: absolute; inset: 0; background: var(--bg); opacity: 0; pointer-events: none; transition: opacity .32s ease-in; }
+.leaving .veil { opacity: 1; }
+
+.sun-patch { opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+[data-weather="clear"][data-sky="open"][data-time="morning"] .sun-patch, [data-weather="clear"][data-sky="open"][data-time="day"] .sun-patch { opacity: 1; }
+.moth { opacity: 0; transition: opacity .8s; pointer-events: none; }
+[data-time="night"].lamp-on .moth, [data-time="evening"].lamp-on .moth { opacity: .9; }
+.moth-orbit { animation: moth-orbit 3.1s linear infinite; }
+.moth-body { animation: moth-bob .37s ease-in-out infinite alternate; }
+@keyframes moth-orbit { from { transform: rotate(0) translateX(24px) rotate(0); } to { transform: rotate(360deg) translateX(24px) rotate(-360deg); } }
+@keyframes moth-bob { from { transform: translateY(-3px) scaleX(1); } to { transform: translateY(3px) scaleX(.5); } }
+.page-breath { transform-box: fill-box; transform-origin: 0 100%; animation: page-breath 13s ease-in-out infinite; }
+@keyframes page-breath { 0%, 84%, 100% { transform: none; } 90% { transform: rotate(-5deg) scaleX(.96); } 95% { transform: rotate(-1.5deg); } }
+.event { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) { .camera, .thing, .cup-lift, .book-page { transition: none; } .going .camera { transform: none; } .moth, .event { display: none; } }
+[data-time="evening"] .lace-edge { opacity: .6; }
+[data-time="night"] .lace-edge { opacity: .3; }
+.arriving .camera { animation: room-arrive .75s cubic-bezier(.2, .8, .2, 1); }
+.arriving .veil { animation: veil-lift .5s ease-out; }
+@keyframes room-arrive { from { transform: scale(1.14); } }
+@keyframes veil-lift { from { opacity: .9; } to { opacity: 0; } }
