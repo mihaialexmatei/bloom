@@ -263,3 +263,22 @@ Web: checked by hand in the browser with the fake parser.
 - Layout details of the live workout screen and charts, in the app's existing style.
 - Splitting the work into PRs; a reasonable order is catalog and matching, rule, API, sentence
   parsing, workout screen, progress and routines.
+
+## Recognising more exercises (added 25 Nov, after Ada tried "lat pulldown 3x12 moderate")
+
+The name matched, but the test-mode reader dropped the whole part because "moderate" isn't one of
+the four rating words, so the card offered sports. Ada chose all three improvements:
+
+1. **A forgiving test-mode reader.** Words after "3x12" no longer block a part. Effort words count
+   as the nearest button: moderate, medium, ok, fine, gemiddeld → Good; light, licht, rustig →
+   Easy. A unit after the reps ("2x45 min", "6x400m") still means sport intervals. The model
+   prompt gets the same mapping.
+2. **A known exercise name is gym, even without numbers.** A part that is exactly a catalog name
+   or alias (after dropping effort words), and not a sport name, becomes an exercise with empty set
+   rows: "lat pulldown, moderate". Plain table lookup; the test-mode reader gets the alias table.
+3. **Suggestions by meaning for unknown names.** For an own exercise, the three closest catalog
+   exercises come from embeddings (the food matcher's approach: one embedding call per sentence,
+   catalog vectors computed once), with spelling as the fallback when the embedder fails.
+   `BLOOM_EXERCISE_MATCHER=spelling|meaning`, default `spelling` like food. These are only
+   suggestions the student taps; nothing is matched by meaning without a tap (anti-goal: no silent
+   wrong match). The parse trace says which way the suggestions were found.
