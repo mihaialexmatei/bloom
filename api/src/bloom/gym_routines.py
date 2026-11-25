@@ -17,6 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from bloom.auth import User, current_user
 from bloom.exercise_catalog import Exercise
+from bloom.exercise_match import own_key
 from bloom.gym_models import MAX_EXERCISES, GymPayload
 from bloom.gym_routes import resolve
 
@@ -36,6 +37,8 @@ class RoutineExercise(BaseModel):
 
     exercise_id: str | None = None
     name: str | None = Field(default=None, max_length=200)
+    # The key from a listed routine: a saved own exercise stays own (see gym_routes.resolve).
+    key: str | None = Field(default=None, max_length=100)
     sets: int = Field(ge=1, le=MAX_PLANNED_SETS)
 
 
@@ -68,6 +71,7 @@ class StoredRoutineExercise(BaseModel):
 
 
 class ListedRoutineExercise(StoredRoutineExercise):
+    key: str
     display_name: str
 
 
@@ -87,7 +91,7 @@ def stored(
 ) -> list[StoredRoutineExercise]:
     result: list[StoredRoutineExercise] = []
     for item in items:
-        _, exercise_id, name = resolve(item.exercise_id, item.name, exercises, aliases)
+        _, exercise_id, name = resolve(item.exercise_id, item.name, exercises, aliases, item.key)
         result.append(StoredRoutineExercise(exercise_id=exercise_id, name=name, sets=item.sets))
     return result
 
@@ -99,7 +103,8 @@ def as_routine(row: Sequence[Any], exercises: Mapping[str, Exercise]) -> Routine
     for item in map(StoredRoutineExercise.model_validate, raw):
         catalog = exercises.get(item.exercise_id) if item.exercise_id else None
         shown = catalog.name if catalog else (item.name or item.exercise_id or "")
-        listed.append(ListedRoutineExercise(**item.model_dump(), display_name=shown))
+        key = item.exercise_id or own_key(item.name or "")
+        listed.append(ListedRoutineExercise(**item.model_dump(), key=key, display_name=shown))
     return Routine(id=routine_id, name=name, updated_at=updated_at, exercises=listed)
 
 

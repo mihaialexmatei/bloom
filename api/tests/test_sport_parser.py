@@ -176,3 +176,30 @@ def test_model_parser_reads_exercises_and_drops_impossible_numbers() -> None:
         ParsedExercise(words="bench", sets=3, reps=8, kg=40, rating="easy"),
         ParsedExercise(words="squat", sets=None, reps=None, kg=None, rating=None),
     ]
+
+
+@pytest.mark.parametrize(
+    ("text", "sport_id"),
+    [
+        ("played football 2x45 min", "football"),
+        ("cycling 2x20 min hard", "cycling"),
+        ("cycling 2x20", "cycling"),
+        ("ran 6x400m intervals", None),
+    ],
+)
+def test_fake_parser_leaves_sport_intervals_alone(text: str, sport_id: str | None) -> None:
+    session = fake_session(text)
+    assert session.exercises == []
+    if sport_id:
+        assert [a.sport_id for a in session.activities] == [sport_id]
+
+
+def test_fake_parser_splits_gym_on_separator_words() -> None:
+    session = fake_session("run 5 km then bench 3x8 at 40")
+    assert [a.sport_id for a in session.activities] == ["running"]
+    assert [e.words for e in session.exercises] == ["bench"]
+
+
+def test_fake_parser_drops_impossible_numbers_instead_of_clamping() -> None:
+    [exercise] = fake_session("bench 30x8 at 900").exercises
+    assert (exercise.sets, exercise.reps, exercise.kg) == (None, 8, None)

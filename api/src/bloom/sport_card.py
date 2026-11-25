@@ -163,7 +163,8 @@ def card_exercise(
     count, source = (parsed.sets, "said") if parsed.sets is not None else (1, "assumed")
     sets = [CardSet(reps=parsed.reps, kg=parsed.kg)] * count
     name = exercise_name(parsed.words)
-    found = match_exercise(name, aliases)
+    # The words as given first: "Good mornings" is an exercise, not a rating plus "mornings".
+    found = match_exercise(parsed.words, aliases) or match_exercise(name, aliases)
     exercise = exercises.get(found) if found else None
     summary_ = set_summary(count, parsed.reps, parsed.kg)
     if exercise is not None:

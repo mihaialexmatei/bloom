@@ -28,9 +28,16 @@ def test_make_list_change_and_remove(database_url: str, jwks_url: str) -> None:
                 "exercise_id": BENCH_ID,
                 "name": None,
                 "sets": 3,
+                "key": BENCH_ID,
                 "display_name": "Barbell Bench Press - Medium Grip",
             },
-            {"exercise_id": None, "name": "Cable Thing", "sets": 2, "display_name": "Cable Thing"},
+            {
+                "exercise_id": None,
+                "name": "Cable Thing",
+                "sets": 2,
+                "key": "own:cable thing",
+                "display_name": "Cable Thing",
+            },
         ]
         c.post("/gym/routines", headers=h, json={"name": "  Arms ", "exercises": PUSH["exercises"]})
         names = [
@@ -100,3 +107,14 @@ def test_routine_limits(database_url: str, jwks_url: str) -> None:
             {"name": "Blank", "exercises": [{"name": "  ", "sets": 3}]},
         ):
             assert c.post("/gym/routines", headers=h, json=body).status_code == 422, body
+
+
+def test_routine_keeps_an_own_exercise_own(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        h = auth()
+        body = {"name": "Mine", "exercises": [{"name": "bench", "key": "own:bench", "sets": 3}]}
+        made = c.post("/gym/routines", headers=h, json=body).json()
+        assert made["exercises"][0]["exercise_id"] is None
+        assert made["exercises"][0]["key"] == "own:bench"
+        changed = c.put(f"/gym/routines/{made['id']}", headers=h, json=body).json()
+        assert changed["exercises"][0]["key"] == "own:bench"

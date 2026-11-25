@@ -25,6 +25,8 @@ class ExerciseIn(BaseModel):
 
     exercise_id: str | None = None
     name: str | None = Field(default=None, max_length=200)
+    # The stored key sent back when a saved own exercise comes round again: it stays own.
+    key: str | None = Field(default=None, max_length=100)
     sets: list[SetLog] = Field(min_length=1, max_length=MAX_SETS)
     rating: Rating | None = None
     pain: bool = False

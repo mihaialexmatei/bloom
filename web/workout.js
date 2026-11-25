@@ -57,6 +57,7 @@ export function workoutSummary(workout) {
 
 function fromStart(exercise) {
   return {
+    key: exercise.key,
     exercise_id: exercise.exercise_id,
     name: exercise.name,
     sets: exercise.sets.map(set => ({ reps: set.reps, kg: set.kg, done: false })),
@@ -67,6 +68,7 @@ function fromStart(exercise) {
 }
 function fromStored(exercise) {
   return {
+    key: exercise.key,
     exercise_id: exercise.exercise_id,
     name: exercise.display_name,
     sets: exercise.sets.map(set => ({ ...set })),
@@ -76,7 +78,7 @@ function fromStored(exercise) {
   };
 }
 function blankExercise() {
-  return { exercise_id: null, name: '', sets: [{ reps: 8, kg: null, done: false }], rating: null, pain: false, last_time: null };
+  return { key: null, exercise_id: null, name: '', sets: [{ reps: 8, kg: null, done: false }], rating: null, pain: false, last_time: null };
 }
 // What POST /gym and PUT /gym/{id} accept.
 export function workoutBody(exercises, note) {
@@ -85,6 +87,8 @@ export function workoutBody(exercises, note) {
     exercises: exercises.map(exercise => ({
       exercise_id: exercise.exercise_id,
       name: exercise.exercise_id ? null : exercise.name.trim(),
+      // A saved own exercise sends its key back, so it stays own (not matched to the catalog).
+      key: exercise.exercise_id ? null : exercise.key ?? null,
       sets: exercise.sets.map(set => ({ reps: set.reps, kg: set.kg, done: set.done })),
       rating: exercise.rating,
       pain: exercise.pain,
@@ -170,8 +174,9 @@ export function openWorkout(content, { entry = null, onSaved, onClose, onJustMin
     name.addEventListener('input', () => {
       exercise.name = name.value;
       exercise.exercise_id = null;
+      exercise.key = null;
       const hit = hits.find(found => found.name === name.value);
-      if (hit) exercise.exercise_id = hit.exercise_id;
+      if (hit) { exercise.exercise_id = hit.exercise_id; exercise.key = hit.key; }
       save();
       clearTimeout(timer);
       const query = name.value.trim();

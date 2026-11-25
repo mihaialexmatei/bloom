@@ -18,7 +18,7 @@ from psycopg.types.json import Jsonb
 from bloom import cycle
 from bloom.auth import User, current_user
 from bloom.exercise_catalog import Exercise
-from bloom.exercise_match import match_exercise, own_key, search
+from bloom.exercise_match import OWN_PREFIX, match_exercise, own_key, search
 from bloom.gym_models import (
     NAME_MAX,
     ConfirmWorkout,
@@ -85,8 +85,13 @@ def resolve(
     typed: str | None,
     exercises: Mapping[str, Exercise],
     aliases: Mapping[str, str],
+    key: str | None = None,
 ) -> tuple[str, str | None, str | None]:
-    """(key, exercise_id, name): a catalog exercise, or the user's own one under its own name."""
+    """(key, exercise_id, name): a catalog exercise, or the user's own one under its own name.
+
+    A saved own exercise that comes back with its own key and the same name stays own, even if
+    an alias for that name was added since: matching it now would mix two exercises' records.
+    """
     if exercise_id is not None:
         if exercise_id not in exercises:
             raise HTTPException(422, f"unknown exercise_id {exercise_id!r}")
@@ -94,6 +99,8 @@ def resolve(
     name = " ".join((typed or "").split())[:NAME_MAX]
     if not name:
         raise HTTPException(422, "an exercise needs an exercise_id or a name")
+    if key is not None and key.startswith(OWN_PREFIX) and own_key(name) == key:
+        return key, None, name
     matched = match_exercise(name, aliases)
     if matched is not None:
         return matched, matched, None
@@ -224,7 +231,7 @@ async def build_payload(
     stored: list[StoredExercise] = []
     for item in body.exercises:
         key, exercise_id, name = resolve(
-            item.exercise_id, item.name, exercises, state.exercise_aliases
+            item.exercise_id, item.name, exercises, state.exercise_aliases, item.key
         )
         catalog = exercises.get(exercise_id) if exercise_id else None
         history = await past_sessions(conn, user.id, key, occurred_at, skip)

@@ -18,8 +18,6 @@ close grip bench press,close_grip_barbell_bench_press,own
 cgbp,close_grip_barbell_bench_press,own
 db bench,dumbbell_bench_press,own
 db bench press,dumbbell_bench_press,own
-dumbbell press,dumbbell_bench_press,own
-db press,dumbbell_bench_press,own
 dumbbell bankdrukken,dumbbell_bench_press,own
 incline db press,incline_dumbbell_press,own
 incline dumbbell bench press,incline_dumbbell_press,own
@@ -46,7 +44,6 @@ romanian deadlifts,romanian_deadlift,own
 roemeense deadlift,romanian_deadlift,own
 stiff leg deadlift,stiff_legged_barbell_deadlift,own
 sldl,stiff_legged_barbell_deadlift,own
-sumo,sumo_deadlift,own
 sumo deadlifts,sumo_deadlift,own
 rack pull,rack_pulls,own
 ohp,standing_military_press,own
@@ -93,7 +90,6 @@ bench dip,bench_dips,own
 barbell row,bent_over_barbell_row,own
 bent over row,bent_over_barbell_row,own
 bb row,bent_over_barbell_row,own
-pendlay row,bent_over_barbell_row,own
 roeien met halter,bent_over_barbell_row,own
 voorovergebogen roeien,bent_over_barbell_row,own
 dumbbell row,one_arm_dumbbell_row,own
@@ -135,8 +131,6 @@ heupstoot,barbell_hip_thrust,own
 glute bridge,barbell_glute_bridge,own
 glute bridges,barbell_glute_bridge,own
 bilbrug,barbell_glute_bridge,own
-lunge,dumbbell_lunges,own
-lunges,dumbbell_lunges,own
 dumbbell lunge,dumbbell_lunges,own
 uitvalspas,dumbbell_lunges,own
 uitvalspassen,dumbbell_lunges,own
@@ -149,8 +143,6 @@ step up,dumbbell_step_ups,own
 step ups,dumbbell_step_ups,own
 step-up,dumbbell_step_ups,own
 opstappen,dumbbell_step_ups,own
-curl,barbell_curl,own
-curls,barbell_curl,own
 bicep curl,barbell_curl,own
 biceps curl,barbell_curl,own
 bb curl,barbell_curl,own
@@ -185,7 +177,6 @@ overhead triceps extension,cable_rope_overhead_triceps_extension,own
 cable overhead extension,cable_rope_overhead_triceps_extension,own
 tricep kickback,tricep_dumbbell_kickback,own
 triceps kickback,tricep_dumbbell_kickback,own
-kickbacks,tricep_dumbbell_kickback,own
 lateral raise,side_lateral_raise,own
 lateral raises,side_lateral_raise,own
 side raise,side_lateral_raise,own
@@ -227,16 +218,11 @@ zijplank,side_bridge,own
 crunch,crunches,own
 buikspieroefening,crunches,own
 hanging leg raises,hanging_leg_raise,own
-hanging knee raise,hanging_leg_raise,own
-leg raise,hanging_leg_raise,own
 russian twists,russian_twist,own
 ab wheel,ab_roller,own
 ab rollout,ab_roller,own
 ab wheel rollout,ab_roller,own
 mountain climber,mountain_climbers,own
-kettlebell swing,one_arm_kettlebell_swings,own
-kb swing,one_arm_kettlebell_swings,own
-kettlebell swings,one_arm_kettlebell_swings,own
 power cleans,power_clean,own
 clean and jerk,clean_and_jerk,own
 c and j,clean_and_jerk,own
@@ -246,8 +232,6 @@ farmer carry,farmers_walk,own
 good mornings,good_morning,own
 straight arm pulldown,straight_arm_pulldown,own
 straight arm pushdown,straight_arm_pulldown,own
-upright row,upright_cable_row,own
-upright rows,upright_cable_row,own
 supermans,superman,own
 donkey kick,glute_kickback,own
 donkey kicks,glute_kickback,own

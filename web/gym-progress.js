@@ -151,6 +151,7 @@ export function initGymProgress(root) {
         event.preventDefault();
         const exercises = routine.exercises.map((exercise, index) => ({
           exercise_id: exercise.exercise_id, name: exercise.exercise_id ? null : exercise.name,
+          key: exercise.exercise_id ? null : exercise.key,
           sets: Math.min(Math.max(Math.round(Number(counts[index].value)) || 1, 1), 10),
         }));
         try {

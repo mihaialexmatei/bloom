@@ -252,3 +252,21 @@ def test_limits(database_url: str, jwks_url: str) -> None:
         assert c.post("/gym", headers=h, json=heavy).status_code == 422
         long_note = {"exercises": [bench()], "note": "x" * 501}
         assert c.post("/gym", headers=h, json=long_note).status_code == 422
+
+
+def test_own_exercise_keeps_its_key_on_a_round_trip(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        h = auth()
+        # "bench" is a catalog alias now, but this exercise was saved as the user's own.
+        own = {"name": "bench", "key": "own:bench", "sets": sets(3), "rating": "hard"}
+        first = save(c, h, own)
+        assert (first["exercises"][0]["key"], first["exercises"][0]["exercise_id"]) == (
+            "own:bench",
+            None,
+        )
+        r = c.put(f"/gym/{first['id']}", headers=h, json={"exercises": [own]})
+        assert r.json()["exercises"][0]["key"] == "own:bench"
+        renamed = save(c, h, {"name": "bench", "key": "own:something else", "sets": sets(1)})
+        assert renamed["exercises"][0]["exercise_id"] == BENCH_ID
+        catalog_key = save(c, h, {"name": "bench", "key": BENCH_ID, "sets": sets(1)})
+        assert catalog_key["exercises"][0]["exercise_id"] == BENCH_ID

@@ -130,3 +130,26 @@ def test_closest_gives_three() -> None:
     found = closest("benchpress", EXERCISES, TABLE)
     assert len(found) == 3
     assert any("bench" in exercise.name.lower() for exercise in found)
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "curl",
+        "curls",
+        "db press",
+        "dumbbell press",
+        "kickbacks",
+        "sumo",
+        "leg raise",
+        "hanging knee raise",
+        "pendlay row",
+        "kettlebell swing",
+        "kb swing",
+        "lunge",
+        "lunges",
+        "upright row",
+    ],
+)
+def test_names_with_more_than_one_meaning_stay_unmatched(words: str) -> None:
+    assert match_exercise(words, TABLE) is None

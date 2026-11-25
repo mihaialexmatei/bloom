@@ -23,6 +23,10 @@ Rows with source `own` are our hand list (English and Dutch). Rows with source `
 names from [wger](https://wger.de) (licence: CC BY-SA 4.0), so the alias file is shared under
 CC BY-SA 4.0 too, and the app and the report credit wger.
 
+One rule for every row: a name goes on the list only if it means one exercise to nearly everyone.
+"curl", "db press", "lunge" or "kettlebell swing" stay off it, so the student picks from the
+closest exercises instead of Bloom silently mixing two exercises' records.
+
 Build the wger rows (after changing the `own` rows, run it again; it keeps them):
 
 ```sh

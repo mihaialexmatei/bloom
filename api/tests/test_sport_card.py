@@ -136,3 +136,8 @@ def test_numbers_copied_into_the_name_are_cleaned_off() -> None:
     assert bench.exercise_id == "barbell_bench_press_medium_grip"
     [own] = gym_card(ParsedExercise(words="landmine twist 3 x 12 @ 10kg, easy")).exercises
     assert own.name == "landmine twist"
+
+
+def test_a_name_with_a_rating_word_still_matches() -> None:
+    [exercise] = gym_card(ParsedExercise(words="Good mornings", sets=3, reps=8)).exercises
+    assert exercise.exercise_id == "good_morning"

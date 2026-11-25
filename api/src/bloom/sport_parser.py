@@ -168,7 +168,7 @@ class FakeSportParser:
     """A free stand-in for tests and local work: finds sport names, minutes and intensity words."""
 
     async def parse(self, text: str, sports: Sequence[Sport]) -> ParseResult:
-        exercises, rest = _read_gym(text)
+        exercises, rest = _read_gym(text, sports)
         activities = [
             activity
             for part in SEPARATORS.split(rest)
@@ -191,33 +191,70 @@ RATING_WORDS: dict[str, Rating] = {
     "hard": "hard",
     "zwaar": "hard",
 }
-# "bench 3x8 at 40 kg, easy": a name, sets x reps, maybe a weight, maybe how it felt right after.
+RATING = "|".join(RATING_WORDS)
+# One whole part of the sentence: "bench 3x8 at 40 kg", maybe "easy" after it. Not "2x45 min" or
+# "6x400m": a unit after the reps makes it sport intervals.
 GYM = re.compile(
-    r"(?P<name>[^\W\d_][^\d,;+]*?)\s+(?P<sets>\d+)\s*[x×]\s*(?P<reps>\d+)"
+    r"^\s*(?P<name>[^\W\d_][^\d]*?)\s+(?P<sets>\d+)\s*[x×]\s*(?P<reps>\d+)"
+    r"(?!\s*(?:min|minutes?|minuten|m|km|uur|h|sec|s)\b)"
     r"(?:\s*(?:at|@|op|met)\s*(?P<kg>\d+(?:[.,]\d+)?)\s*(?:kg|kilo)?)?"
-    r"(?:\s*,?\s*\b(?P<rating>" + "|".join(RATING_WORDS) + r")\b)?",
+    r"(?:\s+(?P<rating>" + RATING + r"))?\s*[.!]?\s*$",
     re.IGNORECASE,
 )
-LEADING_SEPARATOR = re.compile(r"^(?:(?:and then|then|and|daarna|en)\s+)+", re.IGNORECASE)
+RATING_ONLY = re.compile(r"^\s*(?P<rating>" + RATING + r")\s*[.!]?\s*$", re.IGNORECASE)
+# Where a sentence splits into parts: commas too, unlike SEPARATORS (a sport part keeps its commas).
+PARTS = re.compile(r",|;|\+|\b(?:and then|then|and|daarna|en)\b", re.IGNORECASE)
 
 
-def _read_gym(text: str) -> tuple[list[ParsedExercise], str]:
-    """The gym exercises in the text, and the text without them (for the sport reader)."""
+def _number(value: str | None, high: float) -> float | None:
+    """An impossible number is dropped, not clamped: the student fills it in."""
+    if value is None:
+        return None
+    number = float(value.replace(",", "."))
+    return number if 0 <= number <= high else None
+
+
+def _read_gym(text: str, sports: Sequence[Sport]) -> tuple[list[ParsedExercise], str]:
+    """The gym exercises in the text, part by part, and the text without them for the sport
+    reader. A part whose name is a sport ("cycling 2x20") stays sport."""
+    spans: list[tuple[int, int]] = []
+    start = 0
+    for cut in PARTS.finditer(text):
+        spans.append((start, cut.start()))
+        start = cut.end()
+    spans.append((start, len(text)))
     exercises: list[ParsedExercise] = []
-    for found in GYM.finditer(text):
-        name = LEADING_SEPARATOR.sub("", found.group("name").strip())
-        kg = found.group("kg")
+    used: list[tuple[int, int]] = []
+    last_was_gym = False
+    for begin, end in spans:
+        part = text[begin:end]
+        rating_only = RATING_ONLY.match(part)
+        if rating_only and last_was_gym and exercises[-1].rating is None:
+            word = rating_only.group("rating").lower()
+            exercises[-1] = exercises[-1].model_copy(update={"rating": RATING_WORDS[word]})
+            used.append((begin, end))
+            continue
+        found = GYM.match(part)
+        last_was_gym = False
+        if found is None or _match(found.group("name").strip().lower(), sports)[0]:
+            continue
+        sets, reps = _number(found.group("sets"), 20), _number(found.group("reps"), 100)
         rating = found.group("rating")
         exercises.append(
             ParsedExercise(
-                words=name,
-                sets=min(max(int(found.group("sets")), 1), 20),
-                reps=min(max(int(found.group("reps")), 1), 100),
-                kg=min(float(kg.replace(",", ".")), 500) if kg else None,
+                words=found.group("name").strip(),
+                sets=int(sets) if sets else None,
+                reps=int(reps) if reps else None,
+                kg=_number(found.group("kg"), 500),
                 rating=RATING_WORDS[rating.lower()] if rating else None,
             )
         )
-    return exercises, GYM.sub(" ; ", text)
+        used.append((begin, end))
+        last_was_gym = True
+    rest = text
+    for begin, end in reversed(used):
+        rest = rest[:begin] + " ; " + rest[end:]
+    return exercises, rest
 
 
 def _read(part: str, sports: Sequence[Sport]) -> ParsedActivity | None:
