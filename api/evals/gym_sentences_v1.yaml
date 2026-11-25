@@ -1,0 +1,75 @@
+# Gym sentence test set, version 1: 20 things a student might type after a workout.
+#
+# exercises: the gym exercises the card should show, in order. exercise is the catalog id, or
+#            "own" when the name must stay the student's own. sets, reps, kg and rating are what
+#            the sentence says; null where it says nothing (the card must not guess them).
+# sport:     sport ids the card should also show, if the sentence mixes sport and gym.
+#
+# Never edit a case once a run has used it: add gym_sentences_v2.yaml instead.
+version: 1
+cases:
+  - text: "bench 3x8 at 40, easy"
+    exercises:
+      - {exercise: barbell_bench_press_medium_grip, sets: 3, reps: 8, kg: 40, rating: easy}
+  - text: "squat 5x5 at 60 kg"
+    exercises:
+      - {exercise: barbell_squat, sets: 5, reps: 5, kg: 60, rating: null}
+  - text: "deadlift 3x5 at 80, hard"
+    exercises:
+      - {exercise: barbell_deadlift, sets: 3, reps: 5, kg: 80, rating: hard}
+  - text: "pull-ups 3x8, good"
+    exercises:
+      - {exercise: pullups, sets: 3, reps: 8, kg: null, rating: good}
+  - text: "push-ups 4x15"
+    exercises:
+      - {exercise: pushups, sets: 4, reps: 15, kg: null, rating: null}
+  - text: "OHP 3x10 at 25, too much"
+    exercises:
+      - {exercise: standing_military_press, sets: 3, reps: 10, kg: 25, rating: too_much}
+  - text: "lat pulldown 3x12 at 45 and seated row 3x12 at 40"
+    exercises:
+      - {exercise: wide_grip_lat_pulldown, sets: 3, reps: 12, kg: 45, rating: null}
+      - {exercise: seated_cable_rows, sets: 3, reps: 12, kg: 40, rating: null}
+  - text: "leg press 4x10 at 120, easy and leg curl 3x12 at 35, good"
+    exercises:
+      - {exercise: leg_press, sets: 4, reps: 10, kg: 120, rating: easy}
+      - {exercise: lying_leg_curls, sets: 3, reps: 12, kg: 35, rating: good}
+  - text: "RDL 3x8 at 50"
+    exercises:
+      - {exercise: romanian_deadlift, sets: 3, reps: 8, kg: 50, rating: null}
+  - text: "hip thrust 3x10 at 70, makkelijk"
+    exercises:
+      - {exercise: barbell_hip_thrust, sets: 3, reps: 10, kg: 70, rating: easy}
+  - text: "bankdrukken 3x8 op 40, zwaar"
+    exercises:
+      - {exercise: barbell_bench_press_medium_grip, sets: 3, reps: 8, kg: 40, rating: hard}
+  - text: "squatten 4x6 op 70 kg, goed"
+    exercises:
+      - {exercise: barbell_squat, sets: 4, reps: 6, kg: 70, rating: good}
+  - text: "optrekken 3x5, te zwaar"
+    exercises:
+      - {exercise: pullups, sets: 3, reps: 5, kg: null, rating: too_much}
+  - text: "30 min fietsen, bankdrukken 3x8 op 40, zwaar"
+    sport: [cycling]
+    exercises:
+      - {exercise: barbell_bench_press_medium_grip, sets: 3, reps: 8, kg: 40, rating: hard}
+  - text: "run 5 km, then squat 3x8 at 50"
+    sport: [running]
+    exercises:
+      - {exercise: barbell_squat, sets: 3, reps: 8, kg: 50, rating: null}
+  - text: "landmine twist 3x12 at 10"
+    exercises:
+      - {exercise: own, sets: 3, reps: 12, kg: 10, rating: null}
+  - text: "bicep curls 3x12 at 12.5 and tricep pushdown 3x15 at 20, easy"
+    exercises:
+      - {exercise: barbell_curl, sets: 3, reps: 12, kg: 12.5, rating: null}
+      - {exercise: triceps_pushdown, sets: 3, reps: 15, kg: 20, rating: easy}
+  - text: "lateral raises 4x15 at 6"
+    exercises:
+      - {exercise: side_lateral_raise, sets: 4, reps: 15, kg: 6, rating: null}
+  - text: "did bench today, felt hard"
+    exercises:
+      - {exercise: barbell_bench_press_medium_grip, sets: null, reps: null, kg: null, rating: hard}
+  - text: "gym, an hour"
+    sport: [strength_training]
+    exercises: []

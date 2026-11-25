@@ -127,3 +127,12 @@ def test_sport_and_gym_card_title_names_both() -> None:
         activities=[ParsedActivity(words="ran", sport_id="running", duration_min=30)],
     )
     assert card_.title == "Running, Barbell Bench Press - Medium Grip"
+
+
+def test_numbers_copied_into_the_name_are_cleaned_off() -> None:
+    [squat] = gym_card(ParsedExercise(words="squat 5x5 at 60 kg", sets=5, reps=5, kg=60)).exercises
+    assert squat.exercise_id == "barbell_squat"
+    [bench] = gym_card(ParsedExercise(words="bankdrukken 3x8 op 40, zwaar")).exercises
+    assert bench.exercise_id == "barbell_bench_press_medium_grip"
+    [own] = gym_card(ParsedExercise(words="landmine twist 3 x 12 @ 10kg, easy")).exercises
+    assert own.name == "landmine twist"

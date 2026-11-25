@@ -4,6 +4,7 @@ Gym exercises in the same sentence get their own part of the card: the server ma
 names (bloom.exercise_match); the model only copied the words and numbers.
 """
 
+import re
 from collections.abc import Mapping, Sequence
 from difflib import SequenceMatcher
 from typing import Literal
@@ -131,6 +132,22 @@ def closest(words: str, sports: Sequence[Sport], n: int = 3) -> list[Sport]:
     return sorted(sports, key=score, reverse=True)[:n]
 
 
+# What a parser may copy along with an exercise's name: "3x8", "at 40 kg", "@ 10kg", ", easy".
+NOISE = re.compile(
+    r"\d+\s*[x×]\s*\d+"
+    r"|(?:\b(?:at|op|met)\b|@)\s*\d+(?:[.,]\d+)?\s*(?:kg|kilo)?"
+    r"|\d+(?:[.,]\d+)?\s*(?:kg|kilo)\b"
+    r"|\b(?:too much|te zwaar|easy|makkelijk|good|goed|hard|zwaar)\b",
+    re.IGNORECASE,
+)
+
+
+def exercise_name(words: str) -> str:
+    """The exercise's name without the numbers and rating words a parser copied along."""
+    cleaned = " ".join(NOISE.sub(" ", words).split()).strip(" ,;.-")
+    return cleaned or " ".join(words.split())
+
+
 def set_summary(count: int, reps: int | None, kg: float | None) -> str:
     """3 × 8 × 40 kg; numbers the sentence didn't give are left out."""
     parts = [str(count)] + ([str(reps)] if reps is not None else [])
@@ -145,7 +162,8 @@ def card_exercise(
 ) -> CardExercise:
     count, source = (parsed.sets, "said") if parsed.sets is not None else (1, "assumed")
     sets = [CardSet(reps=parsed.reps, kg=parsed.kg)] * count
-    found = match_exercise(parsed.words, aliases)
+    name = exercise_name(parsed.words)
+    found = match_exercise(name, aliases)
     exercise = exercises.get(found) if found else None
     summary_ = set_summary(count, parsed.reps, parsed.kg)
     if exercise is not None:
@@ -158,7 +176,6 @@ def card_exercise(
             sets_source=source,
             rating=parsed.rating,
         )
-    name = " ".join(parsed.words.split())
     return CardExercise(
         key=own_key(name),
         exercise_id=None,

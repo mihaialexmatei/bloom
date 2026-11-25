@@ -27,7 +27,7 @@ For each activity:
   Null if they didn't say.
 An activity with no match on the list still gets an entry, with sport_id null: never drop it.
 Strength exercises the student names go in exercises, never in activities:
-- words: the student's own words for the exercise, copied exactly.
+- words: the student's own words for the exercise's name only, without numbers or how it felt.
 - sets, reps, kg: only the numbers the student said ("3x8 at 40" is 3 sets of 8 reps
   at 40 kg). Null if not said.
 - rating: easy, good, hard or too_much, only if the student said how the exercise felt
