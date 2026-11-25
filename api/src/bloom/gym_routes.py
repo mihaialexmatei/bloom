@@ -7,7 +7,7 @@ Exercise names are matched by name and alias only (bloom.exercise_match). The pr
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime, timedelta
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
 import psycopg
@@ -18,24 +18,40 @@ from psycopg.types.json import Jsonb
 from bloom import cycle
 from bloom.auth import User, current_user
 from bloom.exercise_catalog import Exercise
-from bloom.exercise_match import match_exercise, own_key
+from bloom.exercise_match import match_exercise, own_key, search
 from bloom.gym_models import (
     NAME_MAX,
     ConfirmWorkout,
     ExerciseIn,
     GymPayload,
+    History,
+    HistoryPoint,
+    HitList,
     ListedExercise,
+    ListedRecord,
     ListedWorkout,
     NewRecord,
+    RecordList,
+    StartExercise,
+    StartList,
     StoredExercise,
+    Summary,
     UpdateWorkout,
     WorkoutBody,
     WorkoutList,
     WorkoutSaved,
 )
-from bloom.gym_stats import LoggedExercise, Workout, new_records, records
+from bloom.gym_stats import (
+    SPLIT_TEXT,
+    LoggedExercise,
+    Workout,
+    detect_split,
+    new_records,
+    records,
+    sets_per_muscle,
+)
 from bloom.meal_trace import LogStep, save_log_trace
-from bloom.progression import POLICY_VERSION, PastSession, suggest
+from bloom.progression import POLICY_VERSION, PastSession, SetLog, suggest
 
 router = APIRouter()
 
@@ -43,6 +59,26 @@ router = APIRouter()
 MAX_WINDOW = timedelta(days=7)
 # How many earlier sessions of an exercise the rule looks at.
 HISTORY = 5
+# The split is read from this many days before the end of the summary window.
+SPLIT_DAYS = 28
+# A routine exercise never logged before starts with this many reps and no weight.
+START_REPS = 8
+
+
+def top_done(sets: Sequence[SetLog]) -> SetLog | None:
+    """The heaviest ticked set, then the one with most reps; None when nothing was ticked."""
+    return max(
+        (s for s in sets if s.done),
+        key=lambda s: (s.kg if s.kg is not None else -1.0, s.reps),
+        default=None,
+    )
+
+
+def check_window(since: datetime, until: datetime) -> None:
+    if since.tzinfo is None or until.tzinfo is None:
+        raise HTTPException(422, "from and to need a time zone offset")
+    if not since < until <= since + MAX_WINDOW:
+        raise HTTPException(422, "to must be after from, at most 7 days later")
 
 
 def resolve(
@@ -142,11 +178,7 @@ async def all_workouts(
 def rule_steps(stored: Sequence[StoredExercise], expected_dip: bool | None) -> list[LogStep]:
     steps: list[LogStep] = []
     for exercise in stored:
-        top = max(
-            (s for s in exercise.sets if s.done),
-            key=lambda s: (s.kg if s.kg is not None else -1.0, s.reps),
-            default=None,
-        )
+        top = top_done(exercise.sets)
         steps.append(
             LogStep(
                 name="rule",
@@ -283,10 +315,7 @@ async def list_workouts(
     until: Annotated[datetime, Query(alias="to")],
 ) -> WorkoutList:
     """The user's workouts with from <= occurred_at < to, oldest first."""
-    if since.tzinfo is None or until.tzinfo is None:
-        raise HTTPException(422, "from and to need a time zone offset")
-    if not since < until <= since + MAX_WINDOW:
-        raise HTTPException(422, "to must be after from, at most 7 days later")
+    check_window(since, until)
     state = request.app.state
     async with state.pool.connection() as conn:
         cur = await conn.execute(
@@ -354,3 +383,173 @@ async def delete_workout(
         if await cur.fetchone() is None:
             raise HTTPException(404, "unknown workout")
     return Response(status_code=204)
+
+
+async def gym_rows(
+    conn: psycopg.AsyncConnection[Any],
+    user_id: UUID,
+    since: datetime | None = None,
+    until: datetime | None = None,
+) -> list[tuple[UUID, datetime, GymPayload]]:
+    """The user's workouts, oldest first, optionally with since <= occurred_at < until."""
+    cur = await conn.execute(
+        "select id, occurred_at, payload from log_entry where user_id = %s and kind = 'gym'"
+        " and (%s::timestamptz is null or occurred_at >= %s)"
+        " and (%s::timestamptz is null or occurred_at < %s) order by occurred_at",
+        (user_id, since, since, until, until),
+    )
+    return [
+        (log_id, occurred_at, GymPayload.model_validate(raw))
+        for log_id, occurred_at, raw in await cur.fetchall()
+    ]
+
+
+@router.get("/gym/exercises", response_model=HitList)
+async def search_exercises(
+    request: Request,
+    user: Annotated[User, Depends(current_user)],
+    q: Annotated[str, Query(min_length=1, max_length=60)],
+) -> HitList:
+    """Catalog exercises and the user's own ones whose name or alias contains q (autocomplete)."""
+    state = request.app.state
+    async with state.pool.connection() as conn:
+        cur = await conn.execute(
+            "select distinct e->>'name' from log_entry,"
+            " jsonb_array_elements(payload->'exercises') e"
+            " where user_id = %s and kind = 'gym' and e->>'exercise_id' is null",
+            (user.id,),
+        )
+        own = sorted(row[0] for row in await cur.fetchall() if row[0])
+    hits = search(q, list(state.exercises.values()), state.exercise_aliases, own)
+    return HitList(hits=hits)
+
+
+def last_time(sets: Sequence[SetLog]) -> str | None:
+    top = top_done(sets)
+    if top is None:
+        return None
+    count = sum(s.done for s in sets)
+    if top.kg is None:
+        return f"last time: {count} × {top.reps}"
+    return f"last time: {count} × {top.reps} × {top.kg:g} kg"
+
+
+@router.get("/gym/start", response_model=StartList)
+async def start_workout(
+    request: Request,
+    user: Annotated[User, Depends(current_user)],
+    routine_id: UUID | None = None,
+    repeat: Literal["last"] | None = None,
+) -> StartList:
+    """The exercises to start with, from a routine or the last workout, each filled in with its
+    newest suggestion (or, never logged, the routine's sets with 8 reps and no weight)."""
+    if (routine_id is None) == (repeat is None):
+        raise HTTPException(422, "give either routine_id or repeat=last")
+    state = request.app.state
+    exercises: Mapping[str, Exercise] = state.exercises
+    planned: list[tuple[str, str | None, str | None, int | None]] = []
+    async with state.pool.connection() as conn:
+        rows = await gym_rows(conn, user.id)
+        if routine_id is not None:
+            cur = await conn.execute(
+                "select exercises from routine where id = %s and user_id = %s",
+                (routine_id, user.id),
+            )
+            row = await cur.fetchone()
+            if row is None:
+                raise HTTPException(404, "unknown routine")
+            for item in row[0]:
+                key = item["exercise_id"] or own_key(item["name"])
+                planned.append((key, item["exercise_id"], item["name"], item["sets"]))
+        elif rows:
+            planned = [(e.key, e.exercise_id, e.name, None) for e in rows[-1][2].exercises]
+    newest: dict[str, StoredExercise] = {}
+    for _, _, payload in rows:
+        for exercise in payload.exercises:
+            newest[exercise.key] = exercise
+    started: list[StartExercise] = []
+    for key, exercise_id, name, count in planned:
+        found = newest.get(key)
+        if found is None:
+            sets = [SetLog(reps=START_REPS, kg=None, done=False)] * (count or 1)
+        else:
+            target = found.suggestion.target
+            sets = [SetLog(reps=target.reps, kg=target.kg, done=False)] * (count or target.sets)
+        catalog = exercises.get(exercise_id) if exercise_id else None
+        started.append(
+            StartExercise(
+                key=key,
+                exercise_id=exercise_id,
+                name=catalog.name if catalog else (name or exercise_id or key),
+                sets=sets,
+                last_time=last_time(found.sets) if found else None,
+                rule_id=found.suggestion.rule_id if found else None,
+            )
+        )
+    return StartList(exercises=started)
+
+
+@router.get("/gym/history", response_model=History)
+async def exercise_history(
+    request: Request,
+    user: Annotated[User, Depends(current_user)],
+    exercise: Annotated[str, Query(min_length=1, max_length=100)],
+    weeks: Annotated[int, Query(ge=1, le=26)] = 12,
+) -> History:
+    """One exercise's top set per workout over the last weeks, oldest first (for its chart)."""
+    since = datetime.now(UTC) - timedelta(weeks=weeks)
+    async with request.app.state.pool.connection() as conn:
+        rows = await gym_rows(conn, user.id, since=since)
+    points: list[HistoryPoint] = []
+    for _, occurred_at, payload in rows:
+        for logged in payload.exercises:
+            top = top_done(logged.sets) if logged.key == exercise else None
+            if top is not None:
+                points.append(
+                    HistoryPoint(occurred_at=occurred_at, top_kg=top.kg, top_reps=top.reps)
+                )
+                break
+    return History(points=points)
+
+
+@router.get("/gym/records", response_model=RecordList)
+async def list_records(
+    request: Request, user: Annotated[User, Depends(current_user)]
+) -> RecordList:
+    state = request.app.state
+    async with state.pool.connection() as conn:
+        rows = await gym_rows(conn, user.id)
+    names: dict[str, str] = {}
+    for _, _, payload in rows:
+        for exercise in payload.exercises:
+            names[exercise.key] = display_name(exercise, state.exercises)
+    found = records([as_workout(at, payload, state.exercises) for _, at, payload in rows])
+    listed_records = [
+        ListedRecord(**record.model_dump(), display_name=names[key])
+        for key, record in found.items()
+    ]
+    return RecordList(records=sorted(listed_records, key=lambda r: (r.display_name.lower(), r.key)))
+
+
+@router.get("/gym/summary", response_model=Summary)
+async def week_summary(
+    request: Request,
+    user: Annotated[User, Depends(current_user)],
+    since: Annotated[datetime, Query(alias="from")],
+    until: Annotated[datetime, Query(alias="to")],
+) -> Summary:
+    """Sets per muscle in the window (a week), and the split of the 4 weeks before its end."""
+    check_window(since, until)
+    state = request.app.state
+    async with state.pool.connection() as conn:
+        rows = await gym_rows(conn, user.id, since=until - timedelta(days=SPLIT_DAYS), until=until)
+    workouts = [as_workout(at, payload, state.exercises) for _, at, payload in rows]
+    week = sets_per_muscle([w for w in workouts if w.occurred_at >= since])
+    split = detect_split(workouts)
+    return Summary(
+        sets_per_muscle=week.sets,
+        left_out=week.left_out,
+        split=split,
+        split_text=SPLIT_TEXT[split],
+        workouts_counted=len(workouts),
+    )

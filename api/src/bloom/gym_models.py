@@ -5,8 +5,9 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from bloom.gym_stats import RecordKind
-from bloom.progression import Rating, SetLog, Suggestion
+from bloom.exercise_match import ExerciseHit
+from bloom.gym_stats import Record, RecordKind, Split
+from bloom.progression import Rating, RuleId, SetLog, Suggestion
 from bloom.sport_routes import clean_note
 
 NAME_MAX = 60
@@ -101,3 +102,48 @@ class WorkoutSaved(BaseModel):
     rule_trace_id: UUID
     exercises: list[ListedExercise]
     new_records: list[NewRecord]
+
+
+class StartExercise(BaseModel):
+    """One exercise to start a workout with, filled in from its newest suggestion."""
+
+    key: str
+    exercise_id: str | None
+    name: str
+    sets: list[SetLog]
+    last_time: str | None
+    rule_id: RuleId | None
+
+
+class StartList(BaseModel):
+    exercises: list[StartExercise]
+
+
+class HitList(BaseModel):
+    hits: list[ExerciseHit]
+
+
+class HistoryPoint(BaseModel):
+    occurred_at: datetime
+    top_kg: float | None
+    top_reps: int
+
+
+class History(BaseModel):
+    points: list[HistoryPoint]
+
+
+class ListedRecord(Record):
+    display_name: str
+
+
+class RecordList(BaseModel):
+    records: list[ListedRecord]
+
+
+class Summary(BaseModel):
+    sets_per_muscle: dict[str, float]
+    left_out: int
+    split: Split
+    split_text: str
+    workouts_counted: int
