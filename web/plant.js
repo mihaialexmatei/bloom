@@ -27,14 +27,14 @@ export function plantDrawing(stage) {
   const flower = stage === 4
     ? `<g transform="translate(0 ${top - 6})"><g fill="#f0c9b8">${[0, 60, 120, 180, 240, 300].map((turn) => `<ellipse cy="-8" rx="4.600" ry="7.400" transform="rotate(${turn})"/>`).join('')}</g><circle r="4.400" fill="#f1cb94"/></g>`
     : '';
+  const dots = [[-13, -28], [0, -30], [13, -28], [-7, -19], [7, -19], [-11, -9], [0, -8], [11, -9]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.200" fill="#e7b75f"/>`).join('');
   return `<ellipse cx="0" cy="1.500" rx="31" ry="5.200" fill="#6b575b" opacity=".12"/>
-    <ellipse cx="0" cy="-.5" rx="24" ry="4.200" fill="#c9a888"/><ellipse cx="0" cy="-1.400" rx="20" ry="3" fill="#b4916f"/>
-    <path d="M-23-35l5.400 31q.8 3.600 5.600 3.600h24q4.800 0 5.600-3.600l5.400-31Z" fill="#6f8a86"/>
-    <path d="M9-35l-3.400 34.600h6.400q4.800 0 5.600-3.600l5.400-31Z" fill="#5b7673" opacity=".7"/>
-    <path d="M-16-28l3.600 22" stroke="#a9c0bb" stroke-width="2.600" stroke-linecap="round" opacity=".7"/>
-    <path d="M-23.400-36h46.800l-1.200 7q-3 6-6.400.4-2.600-4.400-5.400.6-3.200 6.400-7 0-2.800-4.400-5.600 1-3.200 5.600-6.400-.8-2.800-4.800-5.800.4-3.400 5.400-7.800-1.200Z" fill="#f1e6d2"/>
-    <path d="M-24-39.600h48q1.600 0 1.600 1.800t-1.600 1.800h-48q-1.600 0-1.600-1.800t1.600-1.800Z" fill="#fbf5ea"/>
-    <ellipse cx="0" cy="-38" rx="20" ry="2.400" fill="#6e5546"/>
+    <ellipse cx="0" cy="-.500" rx="20" ry="3.600" fill="#5c4f6c"/>
+    <path d="M-24-36C-28-26-18-20-22-12C-25-5-16-1-12-1H12C16-1 25-5 22-12C18-20 28-26 24-36Z" fill="#8d7aa0"/>
+    <path d="M10-36H24C28-26 18-20 22-12C25-5 16-1 12-1H8C14-6 12-14 15-22C17-28 14-33 10-36Z" fill="#6f5d86" opacity=".55"/>
+    ${dots}<path d="M-16-31l3 20" stroke="#b6a8c5" stroke-width="2.400" stroke-linecap="round" opacity=".6"/>
+    <path d="M-26-40h52v3.500q-4.333 4-8.667 0q-4.333 4-8.667 0q-4.333 4-8.667 0q-4.333 4-8.667 0q-4.333 4-8.667 0q-4.333 4-8.667 0Z" fill="#a08ab4"/>
+    <ellipse cx="0" cy="-40" rx="26" ry="3" fill="#b6a8c5"/><ellipse cx="0" cy="-39.600" rx="21" ry="2.200" fill="#6e5546"/>
     <g class="sprout" stroke="#6f8a67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
       <path d="M0-38V${top}" fill="none"/>${drawn}${bud}${flower}
     </g>`;
