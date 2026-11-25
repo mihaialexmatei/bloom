@@ -27,6 +27,7 @@ from bloom.meal_routes import router as meal_router
 from bloom.photo_parser import FakePhotoParser, LlmPhotoParser, PhotoParser
 from bloom.photo_routes import router as photo_router
 from bloom.proactive.routes import router as proactive_router
+from bloom.profile import router as profile_router
 from bloom.settings import Settings
 from bloom.sport_catalog import load_sports
 from bloom.sport_parser import FakeSportParser, LlmSportParser, SportParser
@@ -146,6 +147,7 @@ def create_app(
     app.include_router(sport_router)
     app.include_router(proactive_router)
     app.include_router(weather_router)
+    app.include_router(profile_router)
     if settings.dev_routes:
         app.include_router(meal_dev_router)
         app.include_router(sport_dev_router)

@@ -28,6 +28,7 @@ from bloom.guard import (
     match_rule,
 )
 from bloom.llm import cost_eur, embed
+from bloom.profile import DIETS, GOALS, Profile
 from bloom.search import Candidate, hybrid_search
 from bloom.settings import Settings
 
@@ -36,9 +37,12 @@ MAX_SUB_QUESTIONS = 3
 MIN_QUOTE_CHARS = 20
 PLAIN = str.maketrans({"–": "-", "—": "-", "‑": "-", "’": "'", "‘": "'", "“": '"', "”": '"'})
 TYPOGRAPHY = re.compile(r"\\|(?:^|(?<=\s))-\s")
-TAG = re.compile(r"<(/?)(document|question)", re.IGNORECASE)
+TAG = re.compile(r"<(/?)(document|question|context)", re.IGNORECASE)
+HISTORY_CHARS = 400
 
-StepName = Literal["guard", "plan", "route", "search", "select", "answer", "check", "reply"]
+StepName = Literal[
+    "guard", "context", "plan", "route", "search", "select", "answer", "check", "reply"
+]
 Outcome = Literal["answered", "not_enough_evidence", "guarded", "declined", "handoff"]
 Route = Literal["health_question", "log_meal", "log_sport", "other"]
 ROUTES: dict[Route, str] = {
@@ -57,6 +61,24 @@ Reason = Literal[
 
 
 Concern = Literal["none", "mild", "urgent"]
+Phase = Literal["period", "follicular", "ovulation", "luteal"]
+PHASES: dict[Phase, str] = {
+    "period": "on their period",
+    "follicular": "in the follicular phase, between the period and ovulation",
+    "ovulation": "around ovulation",
+    "luteal": "in the luteal phase, between ovulation and the next period",
+}
+
+
+class Exchange(BaseModel):
+    question: str
+    answer: str
+
+
+class Context(BaseModel):
+    profile: Profile = Profile()
+    cycle_phase: Phase | None = None
+    history: list[Exchange] = []
 
 
 class Plan(BaseModel):
@@ -119,9 +141,14 @@ class Reply(BaseModel):
 
 
 async def ask(
-    question: str, llm: AsyncOpenAI, pool: AsyncConnectionPool, settings: Settings
+    question: str,
+    llm: AsyncOpenAI,
+    pool: AsyncConnectionPool,
+    settings: Settings,
+    context: Context | None = None,
 ) -> list[Step]:
     steps: list[Step] = []
+    context = context or Context()
 
     # 1. Guard: rules only, so a red flag never reaches the model.
     started = time.perf_counter()
@@ -132,9 +159,13 @@ async def ask(
         return finish(steps, "guarded", rule.reply, [])
     steps.append(step("guard", "No safety rule matched.", {"rule": None}, started))
 
+    # Context: what Bloom knows about the student, shown in the trace before it is used.
+    started = time.perf_counter()
+    steps.append(step("context", context_summary(context), context_detail(context), started))
+
     # 2. Plan
     started = time.perf_counter()
-    user = f"<question>\n{defuse(question)}\n</question>"
+    user = f"{context_prompt(context)}<question>\n{defuse(question)}\n</question>"
     try:
         plan, usage = await call_model(llm, settings, "plan", prompts.PLAN, user, Plan)
     except FilteredError:
@@ -194,7 +225,7 @@ async def ask(
     verdicts: dict[str, Verdict] = {}
     if documents:
         started = time.perf_counter()
-        user = documents_prompt(question, documents)
+        user = documents_prompt(question, documents, context, plan.restated_question)
         selection, usage = await call_model(
             llm, settings, "select", prompts.SELECT, user, Selection
         )
@@ -234,7 +265,7 @@ async def ask(
     selected = {
         label: documents[label] for label in verdicts if verdicts[label].decision != "reject"
     }
-    user = documents_prompt(question, selected)
+    user = documents_prompt(question, selected, context, plan.restated_question)
     supported: list[tuple[DraftClaim, Candidate]] = []
     failures: list[str] = []
     for attempt in (1, 2):
@@ -406,8 +437,66 @@ def source(label: str, candidate: Candidate) -> dict[str, Any]:
     }
 
 
-def documents_prompt(question: str, documents: dict[str, Candidate]) -> str:
-    parts = [f"<question>\n{defuse(question)}\n</question>"]
+def context_summary(context: Context) -> str:
+    profile = context.profile
+    used = []
+    details = [
+        DIETS[profile.diet] if profile.diet else "",
+        GOALS[profile.goal] if profile.goal else "",
+    ]
+    details.append("your note" if profile.note else "")
+    if any(details):
+        used.append(f"your profile ({', '.join(detail for detail in details if detail)})")
+    if context.cycle_phase:
+        used.append(f"your cycle phase ({context.cycle_phase})")
+    if context.history:
+        count = len(context.history)
+        used.append(f"the last {count} message{'s' if count > 1 else ''} in this chat")
+    if not used:
+        return "Nothing about you was used: no profile, cycle phase or earlier messages."
+    return f"Used {', '.join(used[:-1])} and {used[-1]}." if len(used) > 1 else f"Used {used[0]}."
+
+
+def context_detail(context: Context) -> dict[str, Any]:
+    profile = context.profile.model_dump(exclude={"weight_kg"}, exclude_none=True)
+    return {
+        "profile": profile,
+        "cycle_phase": context.cycle_phase,
+        "history": [exchange.model_dump() for exchange in context.history],
+    }
+
+
+def context_prompt(context: Context) -> str:
+    profile = context.profile
+    about = [f"diet: {DIETS[profile.diet]}" if profile.diet else ""]
+    about.append(f"goal: {GOALS[profile.goal]}" if profile.goal else "")
+    about.append(f"note: {profile.note}" if profile.note else "")
+    lines = (
+        [f"About the student: {'; '.join(part for part in about if part)}."] if any(about) else []
+    )
+    if context.cycle_phase:
+        lines.append(f"Cycle: the student is {PHASES[context.cycle_phase]}.")
+    if context.history:
+        lines.append("Earlier in this chat, oldest first:")
+        for exchange in context.history:
+            lines.append(f"Student: {exchange.question}")
+            lines.append(f"Bloom: {exchange.answer[:HISTORY_CHARS]}")
+    if not lines:
+        return ""
+    return f"<context>\n{defuse(chr(10).join(lines))}\n</context>\n\n"
+
+
+def documents_prompt(
+    question: str,
+    documents: dict[str, Candidate],
+    context: Context | None = None,
+    restated: str = "",
+) -> str:
+    understood = f"\nUnderstood as: {defuse(restated)}" if restated else ""
+    parts = [
+        f"{context_prompt(context or Context())}<question>\n{defuse(question)}\n</question>"
+        f"{understood}"
+    ]
     for label, doc in documents.items():
         values = {
             "id": label,

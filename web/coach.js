@@ -3,8 +3,11 @@
 // Everything from the API is rendered as text, never as HTML.
 
 import { post } from './api.js';
+import { currentPhase } from './cycle.js';
 
-const STEP_TITLES = { guard: 'Check safety', plan: 'Understand', route: 'Route', search: 'Look up', select: 'Choose', answer: 'Answer', reply: 'Reply' };
+const STEP_TITLES = { guard: 'Check safety', context: 'About you', plan: 'Understand', route: 'Route', search: 'Look up', select: 'Choose', answer: 'Answer', reply: 'Reply' };
+const FACTS = { diet: 'Diet', goal: 'Goal', note: 'Note' };
+const GOALS = { energy: 'more energy', eat_better: 'eat better', stronger: 'get stronger', event: 'train for an event' };
 const CHECK_TITLES = { evidence: 'Check the evidence', quotes: 'Check the quotes' };
 const DECISIONS = { use: 'Used', secondary: 'Background', reject: 'Set aside' };
 const REASONS = {
@@ -25,7 +28,8 @@ export function el(tag, options = {}, ...children) {
 
 // A model answer takes a few seconds per step, so this waits longer than the other calls.
 export function ask(question) {
-  return post('/chat', { message: question }, 90000);
+  const phase = currentPhase();
+  return post('/chat', phase ? { message: question, cycle_phase: phase } : { message: question }, 90000);
 }
 
 export function checkpointList(checkpoint) {
@@ -47,6 +51,14 @@ function stepBody(step) {
     case 'guard':
       return [el('p', { text: GUARDS[d.rule] || 'Rules only, checked before anything else. No model is asked.' }),
         d.rule ? el('p', {}, 'Matched ', el('code', { text: d.rule })) : null];
+    case 'context': {
+      const facts = Object.entries(d.profile).map(([key, value]) => el('li', {}, el('strong', { text: FACTS[key] }), ` ${GOALS[value] || value}`));
+      if (d.cycle_phase) facts.push(el('li', {}, el('strong', { text: 'Cycle' }), ` ${d.cycle_phase} phase`));
+      return [el('p', { text: 'What the model was told about you. Your weight is never sent.' }),
+        facts.length ? el('ul', { class: 'plain' }, facts) : null,
+        d.history.length ? el('p', { class: 'list-title', text: 'Earlier questions, as Bloom understood them' }) : null,
+        d.history.length ? el('ol', { class: 'plain' }, d.history.map(h => el('li', { text: h.question }))) : null];
+    }
     case 'plan':
       return [el('p', { class: 'list-title', text: 'Searched for' }),
         el('ul', { class: 'plain' }, d.sub_questions.map(text => el('li', { text }))),

@@ -8,6 +8,7 @@ const PHASES = [
   { name: 'Around ovulation', note: 'The middle of the cycle.', colour: '#f0d58a' },
   { name: 'Luteal phase', note: 'From ovulation until your next period.', colour: '#b6a8c5' },
 ];
+const PHASE_KEYS = ['period', 'follicular', 'ovulation', 'luteal'];
 
 function read() {
   try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
@@ -29,6 +30,13 @@ export function cycleToday({ start, length }, now = Date.now()) {
   const day = (since % length) + 1;
   const phase = phaseEnds(length).findIndex((end) => day <= end);
   return { day, length, phase };
+}
+
+// The phase sent with each chat message, or null when tracking is off.
+export function currentPhase() {
+  const saved = read();
+  const now = saved.on && saved.start ? cycleToday({ start: saved.start, length: saved.length || 28 }) : null;
+  return now ? PHASE_KEYS[now.phase] : null;
 }
 
 function ring({ day, length }) {

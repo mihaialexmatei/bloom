@@ -129,6 +129,14 @@
             <label>View<select name="region"><option value="kortrijk">Kortrijk</option><option value="valencia">Valencia</option></select></label>
           </div>
         </form>
+        <form id="profile-form" class="soft-card profile-card" hidden>
+          <p class="eyebrow">About you</p>
+          <label>Diet<select name="diet"><option value="">Anything</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option><option value="pescatarian">Pescatarian</option></select></label>
+          <label>Goal<select name="goal"><option value="">None</option><option value="energy">More energy</option><option value="eat_better">Eat better</option><option value="stronger">Get stronger</option><option value="event">Train for an event</option></select></label>
+          <label>Weight (kg)<input type="number" name="weight_kg" min="30" max="250" step="0.1" inputmode="decimal" placeholder="–"></label>
+          <label class="profile-note">Anything Bloom should know<textarea name="note" maxlength="200" rows="2" placeholder="Lactose intolerant, knee injury…"></textarea></label>
+          <p id="profile-status" class="profile-status" role="status" aria-live="polite"></p>
+        </form>
         <div id="account-card" class="soft-card account-card" hidden></div>
         <p class="fine-print">Bloom is not a doctor. Its advice comes only from official sources, always shown.</p>
       </section>
