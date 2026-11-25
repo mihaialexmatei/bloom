@@ -2,6 +2,7 @@ import { createIcon } from './icons.js';
 import { del, get, isOnline, localIso, post, probe } from './api.js';
 import { EFFORTS, editSportCard, openSportCard } from './sport-card.js';
 import { openWorkout, setsText, workoutBody } from './workout.js';
+import { initGymProgress } from './gym-progress.js';
 
 // The Activity tab (UC2 and UC3), logged on the server:
 // - "What did you do?": a sentence goes to /sport/parse and opens the sport card.
@@ -101,6 +102,9 @@ export function initActivity({ openDialog }) {
   const sportText = document.getElementById('sport-text');
   const sportNote = document.getElementById('sport-note');
   const sportCard = document.getElementById('sport-card');
+  const progressRoot = document.getElementById('gym-progress');
+  const progress = initGymProgress(progressRoot);
+  progressRoot.append(progressRoot.querySelector('.gym-credit'));
   let entries = [];
   let removed = null;
   let removedTimer = null;
@@ -170,6 +174,7 @@ export function initActivity({ openDialog }) {
       ...(gym.status === 'fulfilled' ? gym.value.workouts.map(workout => ({ ...workout, kind: 'gym' })) : []),
     ].sort((a, b) => new Date(a.occurred_at) - new Date(b.occurred_at));
     render();
+    progress.refresh();
   }
 
   async function removeEntry(entry) {
