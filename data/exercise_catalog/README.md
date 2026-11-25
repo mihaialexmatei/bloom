@@ -22,3 +22,14 @@ It prints the row count; `EXERCISE_COUNT` in `api/src/bloom/exercise_catalog.py`
 Rows with source `own` are our hand list (English and Dutch). Rows with source `wger` are exercise
 names from [wger](https://wger.de) (licence: CC BY-SA 4.0), so the alias file is shared under
 CC BY-SA 4.0 too, and the app and the report credit wger.
+
+Build the wger rows (after changing the `own` rows, run it again; it keeps them):
+
+```sh
+uv run --project api python data/exercise_catalog/build_wger_aliases.py
+```
+
+It links a wger exercise only when one of its English names equals a catalog name, then adds its
+other English and Dutch names. Names already taken, names two wger exercises claim and the names in
+`EXCLUDE` (too general) are left out. `wger_snapshot.json` holds the English and Dutch names from
+the wger API, downloaded on 25 Nov 2026; `--refresh` downloads a new one.

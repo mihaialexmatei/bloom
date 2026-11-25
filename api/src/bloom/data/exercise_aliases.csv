@@ -1,0 +1,271 @@
+words,exercise_id,source
+bench,barbell_bench_press_medium_grip,own
+bench press,barbell_bench_press_medium_grip,own
+barbell bench press,barbell_bench_press_medium_grip,own
+flat bench,barbell_bench_press_medium_grip,own
+flat bench press,barbell_bench_press_medium_grip,own
+bankdrukken,barbell_bench_press_medium_grip,own
+bankdruk,barbell_bench_press_medium_grip,own
+bench pressing,barbell_bench_press_medium_grip,own
+incline bench,barbell_incline_bench_press_medium_grip,own
+incline bench press,barbell_incline_bench_press_medium_grip,own
+incline barbell press,barbell_incline_bench_press_medium_grip,own
+schuin bankdrukken,barbell_incline_bench_press_medium_grip,own
+decline bench,decline_barbell_bench_press,own
+decline bench press,decline_barbell_bench_press,own
+close grip bench,close_grip_barbell_bench_press,own
+close grip bench press,close_grip_barbell_bench_press,own
+cgbp,close_grip_barbell_bench_press,own
+db bench,dumbbell_bench_press,own
+db bench press,dumbbell_bench_press,own
+dumbbell press,dumbbell_bench_press,own
+db press,dumbbell_bench_press,own
+dumbbell bankdrukken,dumbbell_bench_press,own
+incline db press,incline_dumbbell_press,own
+incline dumbbell bench press,incline_dumbbell_press,own
+chest press machine,machine_bench_press,own
+machine chest press,machine_bench_press,own
+squat,barbell_squat,own
+back squat,barbell_squat,own
+barbell back squat,barbell_squat,own
+squatten,barbell_squat,own
+kniebuiging,barbell_squat,own
+front squat,front_squat_clean_grip,own
+front squats,front_squat_clean_grip,own
+goblet squats,goblet_squat,own
+hack squats,hack_squat,own
+hack squat machine,hack_squat,own
+smith squat,smith_machine_squat,own
+deadlift,barbell_deadlift,own
+conventional deadlift,barbell_deadlift,own
+deadlifts,barbell_deadlift,own
+deadliften,barbell_deadlift,own
+rdl,romanian_deadlift,own
+rdls,romanian_deadlift,own
+romanian deadlifts,romanian_deadlift,own
+roemeense deadlift,romanian_deadlift,own
+stiff leg deadlift,stiff_legged_barbell_deadlift,own
+sldl,stiff_legged_barbell_deadlift,own
+sumo,sumo_deadlift,own
+sumo deadlifts,sumo_deadlift,own
+rack pull,rack_pulls,own
+ohp,standing_military_press,own
+overhead press,standing_military_press,own
+military press,standing_military_press,own
+shoulder press barbell,standing_military_press,own
+standing press,standing_military_press,own
+schouderdrukken,standing_military_press,own
+db shoulder press,dumbbell_shoulder_press,own
+dumbbell overhead press,dumbbell_shoulder_press,own
+schouderpers met dumbbells,dumbbell_shoulder_press,own
+arnold press,arnold_dumbbell_press,own
+shoulder press machine,machine_shoulder_military_press,own
+machine shoulder press,machine_shoulder_military_press,own
+lat pulldown,wide_grip_lat_pulldown,own
+lat pull down,wide_grip_lat_pulldown,own
+pulldown,wide_grip_lat_pulldown,own
+lat machine,wide_grip_lat_pulldown,own
+latpulldown,wide_grip_lat_pulldown,own
+close grip pulldown,close_grip_front_lat_pulldown,own
+close grip lat pulldown,close_grip_front_lat_pulldown,own
+pull up,pullups,own
+pull ups,pullups,own
+pull-up,pullups,own
+pullup,pullups,own
+optrekken,pullups,own
+optrekoefening,pullups,own
+chin ups,chin_up,own
+chinup,chin_up,own
+chinups,chin_up,own
+onderhandse optrekken,chin_up,own
+push up,pushups,own
+push-up,pushups,own
+push ups,pushups,own
+pushup,pushups,own
+opdrukken,pushups,own
+opdrukoefening,pushups,own
+dip,dips_triceps_version,own
+dips,dips_triceps_version,own
+tricep dips,dips_triceps_version,own
+chest dip,dips_chest_version,own
+chest dips,dips_chest_version,own
+bench dip,bench_dips,own
+barbell row,bent_over_barbell_row,own
+bent over row,bent_over_barbell_row,own
+bb row,bent_over_barbell_row,own
+pendlay row,bent_over_barbell_row,own
+roeien met halter,bent_over_barbell_row,own
+voorovergebogen roeien,bent_over_barbell_row,own
+dumbbell row,one_arm_dumbbell_row,own
+db row,one_arm_dumbbell_row,own
+one arm row,one_arm_dumbbell_row,own
+single arm dumbbell row,one_arm_dumbbell_row,own
+cable row,seated_cable_rows,own
+seated row,seated_cable_rows,own
+seated cable row,seated_cable_rows,own
+low row,seated_cable_rows,own
+roeien aan de kabel,seated_cable_rows,own
+t bar row,t_bar_row_with_handle,own
+t-bar row,t_bar_row_with_handle,own
+tbar row,t_bar_row_with_handle,own
+australian pull up,inverted_row,own
+body row,inverted_row,own
+beenpers,leg_press,own
+legpress,leg_press,own
+leg press machine,leg_press,own
+leg curl,lying_leg_curls,own
+lying leg curl,lying_leg_curls,own
+hamstring curl,lying_leg_curls,own
+leg curls,lying_leg_curls,own
+seated leg curls,seated_leg_curl,own
+seated hamstring curl,seated_leg_curl,own
+leg extension,leg_extensions,own
+quad extension,leg_extensions,own
+beenstrekker,leg_extensions,own
+leg extension machine,leg_extensions,own
+calf raise,standing_calf_raises,own
+calf raises,standing_calf_raises,own
+standing calf raise,standing_calf_raises,own
+kuitheffen,standing_calf_raises,own
+kuitraises,standing_calf_raises,own
+seated calf raises,seated_calf_raise,own
+hip thrust,barbell_hip_thrust,own
+hip thrusts,barbell_hip_thrust,own
+heupstoot,barbell_hip_thrust,own
+glute bridge,barbell_glute_bridge,own
+glute bridges,barbell_glute_bridge,own
+bilbrug,barbell_glute_bridge,own
+lunge,dumbbell_lunges,own
+lunges,dumbbell_lunges,own
+dumbbell lunge,dumbbell_lunges,own
+uitvalspas,dumbbell_lunges,own
+uitvalspassen,dumbbell_lunges,own
+barbell lunges,barbell_lunge,own
+bulgarian split squat,split_squat_with_dumbbells,own
+bulgarian split squats,split_squat_with_dumbbells,own
+bss,split_squat_with_dumbbells,own
+dumbbell split squat,split_squat_with_dumbbells,own
+step up,dumbbell_step_ups,own
+step ups,dumbbell_step_ups,own
+step-up,dumbbell_step_ups,own
+opstappen,dumbbell_step_ups,own
+curl,barbell_curl,own
+curls,barbell_curl,own
+bicep curl,barbell_curl,own
+biceps curl,barbell_curl,own
+bb curl,barbell_curl,own
+barbell curls,barbell_curl,own
+bicepscurl,barbell_curl,own
+halter curl,barbell_curl,own
+dumbbell curl,dumbbell_bicep_curl,own
+db curl,dumbbell_bicep_curl,own
+dumbbell curls,dumbbell_bicep_curl,own
+db curls,dumbbell_bicep_curl,own
+dumbbell biceps curl,dumbbell_bicep_curl,own
+hammer curl,hammer_curls,own
+hamercurl,hammer_curls,own
+preacher curls,preacher_curl,own
+scott curl,preacher_curl,own
+ez curl,ez_bar_curl,own
+ez bar curls,ez_bar_curl,own
+concentration curl,concentration_curls,own
+tricep pushdown,triceps_pushdown,own
+pushdown,triceps_pushdown,own
+pushdowns,triceps_pushdown,own
+tricep pushdowns,triceps_pushdown,own
+triceps pushdown cable,triceps_pushdown,own
+rope pushdown,triceps_pushdown_rope_attachment,own
+rope pushdowns,triceps_pushdown_rope_attachment,own
+skullcrusher,ez_bar_skullcrusher,own
+skull crusher,ez_bar_skullcrusher,own
+skullcrushers,ez_bar_skullcrusher,own
+skull crushers,ez_bar_skullcrusher,own
+overhead tricep extension,cable_rope_overhead_triceps_extension,own
+overhead triceps extension,cable_rope_overhead_triceps_extension,own
+cable overhead extension,cable_rope_overhead_triceps_extension,own
+tricep kickback,tricep_dumbbell_kickback,own
+triceps kickback,tricep_dumbbell_kickback,own
+kickbacks,tricep_dumbbell_kickback,own
+lateral raise,side_lateral_raise,own
+lateral raises,side_lateral_raise,own
+side raise,side_lateral_raise,own
+side raises,side_lateral_raise,own
+lat raise,side_lateral_raise,own
+zijwaarts heffen,side_lateral_raise,own
+cable lateral raise,cable_seated_lateral_raise,own
+rear delt fly,reverse_flyes,own
+reverse fly,reverse_flyes,own
+rear delt flyes,reverse_flyes,own
+reverse pec deck,reverse_machine_flyes,own
+rear delt machine,reverse_machine_flyes,own
+face pulls,face_pull,own
+shrug,barbell_shrug,own
+shrugs,barbell_shrug,own
+barbell shrugs,barbell_shrug,own
+schouderophalen,barbell_shrug,own
+dumbbell shrugs,dumbbell_shrug,own
+db shrug,dumbbell_shrug,own
+dumbbell fly,dumbbell_flyes,own
+db fly,dumbbell_flyes,own
+chest fly,dumbbell_flyes,own
+flyes,dumbbell_flyes,own
+flies,dumbbell_flyes,own
+pec deck,butterfly,own
+pec dec,butterfly,own
+chest fly machine,butterfly,own
+vlinder,butterfly,own
+cable fly,cable_crossover,own
+cable flyes,cable_crossover,own
+crossover,cable_crossover,own
+cable crossovers,cable_crossover,own
+planks,plank,own
+forearm plank,plank,own
+de plank,plank,own
+planken,plank,own
+side plank,side_bridge,own
+zijplank,side_bridge,own
+crunch,crunches,own
+buikspieroefening,crunches,own
+hanging leg raises,hanging_leg_raise,own
+hanging knee raise,hanging_leg_raise,own
+leg raise,hanging_leg_raise,own
+russian twists,russian_twist,own
+ab wheel,ab_roller,own
+ab rollout,ab_roller,own
+ab wheel rollout,ab_roller,own
+mountain climber,mountain_climbers,own
+kettlebell swing,one_arm_kettlebell_swings,own
+kb swing,one_arm_kettlebell_swings,own
+kettlebell swings,one_arm_kettlebell_swings,own
+power cleans,power_clean,own
+clean and jerk,clean_and_jerk,own
+c and j,clean_and_jerk,own
+farmer walk,farmers_walk,own
+farmers carry,farmers_walk,own
+farmer carry,farmers_walk,own
+good mornings,good_morning,own
+straight arm pulldown,straight_arm_pulldown,own
+straight arm pushdown,straight_arm_pulldown,own
+upright row,upright_cable_row,own
+upright rows,upright_cable_row,own
+supermans,superman,own
+donkey kick,glute_kickback,own
+donkey kicks,glute_kickback,own
+Banded Monster Walk,monster_walk,wger
+Barbell Clean and Press,clean_and_press,wger
+Bent Over Dumbbell Rows (Single Arm),one_arm_dumbbell_row,wger
+Bent-Over Dumbbell Triceps Extension,tricep_dumbbell_kickback,wger
+Bergbeklimmer,mountain_climbers,wger
+Clean & Press,clean_and_press,wger
+Dumbbell Single-Arm Row,one_arm_dumbbell_row,wger
+Extended Arm Child's Pose,childs_pose,wger
+Facepull,face_pull,wger
+Incline Bench Press - Dumbbell,incline_dumbbell_press,wger
+Kindhouding,childs_pose,wger
+Olympic Clean and Press,clean_and_press,wger
+Onderarmplanken,plank,wger
+One Arm DB Rows,one_arm_dumbbell_row,wger
+Prayer pose,childs_pose,wger
+Quadriceps Stretch,quad_stretch,wger
+Thigh Resisted Monster Walk,monster_walk,wger
+horizontal pull-ups,inverted_row,wger
