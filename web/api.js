@@ -30,6 +30,15 @@ export async function probe() {
   } catch { return false; }
 }
 
+// An ISO date-time in local time with its offset: the server counts the day the way the user does.
+export function localIso(date) {
+  const pad = n => String(n).padStart(2, '0');
+  const offset = -date.getTimezoneOffset();
+  const abs = Math.abs(offset);
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+    + `${offset >= 0 ? '+' : '-'}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
+}
+
 // The error carries the status, so a screen can tell 'model busy' (503) from the rest.
 function failure(response) {
   const error = new Error(`Bloom answered ${response.status}`);

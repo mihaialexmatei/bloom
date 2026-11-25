@@ -11,6 +11,8 @@ uses `POST /coach/ask` and Today uses `POST /proactive/today`; see "Run the web 
 - `coach.js`: draws an answer, its quoted sources and "How Bloom decided".
 - `meal-card.js`: the meal confirm card (`POST /meals/parse`, then `POST /meals` on Save), used by
   the Food tab box and "I made this".
+- `sport-card.js`: the sport confirm card (`POST /sport/parse`, then `POST /sport` on Save), used by
+  the Activity tab box and to correct a saved session (`PUT /sport/{id}`).
 - `proactive.js`: fills the Today card and "Why this idea?" from the engine.
 - `scenery.js`: draws the window scene; `life.js`: the people outside, on a daily rhythm.
 
@@ -32,10 +34,12 @@ uses `POST /coach/ask` and Today uses `POST /proactive/today`; see "Run the web 
   Today's meals come from `GET /meals`, so they survive a reload, and appear in the Food tab and
   the diary, each with Remove (and a short Undo). Tapping a meal in the Food tab opens it in the
   card to correct amounts or leave a food out (`PUT /meals/{id}`). Logging needs the API; without it the box is off. The seasonal catalogue covers all 24 ideas across two regions and four seasons.
-- **Movement notes:** Log has Walk, Workout, Run and Something else. Enter the time, date and
-  effort, with optional distance or a note. Workouts can include exercise names, sets, reps and
-  weight. Review the details before saving; edit a saved entry or remove it with Undo. Notes
-  survive refresh for this visit and remain local to the tab.
+- **Movement:** "What did you do?" turns a sentence into the sport card (sport, minutes, effort,
+  distance where it fits, a note; values Bloom guessed are marked). Walk, Workout and Run open a
+  quick form that saves without a model; Something else points at the sentence box. The last 7
+  days come from `GET /sport`, newest first, with Edit (the card, `PUT /sport/{id}`) and Remove
+  with Undo. Logging needs the API; without it the box and buttons are off. Gym sets with reps
+  and kg come back with UC2.
 - **A little more character:** food illustrations replace the numbered meal badges. Movement
   choices have matching icons; all use native SVG with restrained colour and tap/hover feedback.
 - **Preferences in one sheet:** the avatar opens the coaching frequency settings. Light, season
@@ -55,8 +59,8 @@ cooking note. It intentionally keeps one suggestion on Today. Source selection a
 illustrated with authored sample content; no live search or automated verification is claimed.
 The existing API exposes health/readiness/version only. Authentication, live coaching, database
 logs, workout progression, cycle tracking and weekly reviews remain backend/product integration
-work. Manual activity logging follows UC3's list → editable confirmation → saved-entry path;
-workouts also record the sets and reps from UC2 without making progression recommendations.
+work. Activity logging follows UC3: a sentence or a quick form, a confirm card, a saved entry on
+the server. Gym sets and progression are UC2.
 
 The seasonal scene supports morning, day, evening and night, all four seasons, and Kortrijk or
 Valencia. A state can be opened directly, for example

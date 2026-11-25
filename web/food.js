@@ -1,5 +1,5 @@
 import { getRecipe } from './recipes.js';
-import { del, get, isOnline, post, probe } from './api.js';
+import { del, get, isOnline, localIso, post, probe } from './api.js';
 import { editMealCard, openMealCard, openPhotoCard } from './meal-card.js';
 
 // The Food tab: seasonal recipe ideas and the shopping list (kept in this tab), and meal logging
@@ -50,14 +50,6 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
   let removedTimer = null;
   let listStatus = '';
 
-  // An ISO date-time in local time with its offset: the server counts the day the way the user does.
-  function localIso(date) {
-    const pad = n => String(n).padStart(2, '0');
-    const offset = -date.getTimezoneOffset();
-    const abs = Math.abs(offset);
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
-      + `${offset >= 0 ? '+' : '-'}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
-  }
   function todayWindow() {
     const start = new Date();
     start.setHours(0, 0, 0, 0);
