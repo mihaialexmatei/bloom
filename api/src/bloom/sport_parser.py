@@ -14,11 +14,15 @@ from bloom.exercise_match import load_aliases, match_exercise
 from bloom.progression import Rating
 from bloom.settings import Settings
 from bloom.sport_card import (
+    EFFORT,
     MAX_MINUTES,
     RATING_WORDS,
+    SETS_REPS,
+    WEIGHT,
     ParsedActivity,
     ParsedExercise,
     ParsedSession,
+    weight_in,
 )
 from bloom.sport_catalog import Intensity, Sport
 
@@ -203,17 +207,10 @@ class FakeSportParser:
 # Longest first, so "te zwaar" wins over "zwaar".
 RATING = "|".join(sorted(RATING_WORDS, key=len, reverse=True))
 RATING_WORD = re.compile(r"\b(" + RATING + r")\b", re.IGNORECASE)
-# One part of the sentence: "bench 3x8 at 40 kg", then any words without numbers ("moderate",
-# "with a friend"). Not "2x45 min" or "6x400m": a unit after the reps makes it sport intervals.
-GYM = re.compile(
-    r"^\s*(?P<name>[^\W\d_][^\d]*?)\s+(?P<sets>\d+)\s*[x×]\s*(?P<reps>\d+)"
-    r"(?!\s*(?:min|minutes?|minuten|m|km|uur|h|sec|s)\b)"
-    r"(?:\s*(?:at|@|op|met)\s*(?P<kg>\d+(?:[.,]\d+)?)\s*(?:kg|kilo)?)?"
-    r"(?P<tail>[^\d]*)$",
-    re.IGNORECASE,
-)
-# A short part with an effort word and no numbers, right after an exercise: "pretty light".
-MAX_RATING_PART_WORDS = 4
+# A short part after an exercise that only adds a weight or an effort: "20kg", "pretty light".
+MAX_EXTRA_WORDS = 4
+# Small words around an exercise's name that aren't part of it.
+FILLER = re.compile(r"^(?:(?:with|did|some|felt|it|was)\s+)+|(?:\s+(?:with|felt|it|was))+$", re.I)
 # Where a sentence splits into parts: commas too, unlike SEPARATORS (a sport part keeps its commas).
 PARTS = re.compile(r",|;|\+|\b(?:and then|then|and|daarna|en)\b", re.IGNORECASE)
 
@@ -231,10 +228,39 @@ def _rating(text: str) -> Rating | None:
     return RATING_WORDS[found.group(1).lower()] if found else None
 
 
-def _rating_part(part: str) -> Rating | None:
-    if any(c.isdigit() for c in part) or len(part.split()) > MAX_RATING_PART_WORDS:
+def _extra(part: str) -> tuple[float | None, Rating | None]:
+    """A part that only adds a weight and/or an effort to the exercise before it."""
+    if SETS_REPS.search(part) or len(part.split()) > MAX_EXTRA_WORDS:
+        return None, None
+    return weight_in(part), _rating(part)
+
+
+def _read_part(part: str, sports: Sequence[Sport]) -> ParsedExercise | None:
+    """One part with sets x reps somewhere in it: the name around it, a weight and an effort word
+    anywhere. A sport's name ("cycling 2x20") keeps it sport."""
+    found = SETS_REPS.search(part)
+    if found is None:
         return None
-    return _rating(part)
+    before, after = part[: found.start()], part[found.end() :]
+    source, rest = (before, after) if re.search(r"[^\W\d_]", before) else (after, "")
+    name = (
+        " ".join(EFFORT.sub(" ", WEIGHT.sub(" ", source)).split())
+        if source is after
+        else (" ".join(WEIGHT.sub(" ", source).split()))
+    )
+    name = FILLER.sub("", name).strip(" ,;.:-")
+    if not name or any(c.isdigit() for c in name) or _match(name.lower(), sports)[0]:
+        return None
+    kg = found.group("kg")
+    sets, reps = _number(found.group("sets"), 20), _number(found.group("reps"), 100)
+    weight = _number(kg, 500) if kg else weight_in(before + " " + after)
+    return ParsedExercise(
+        words=name,
+        sets=int(sets) if sets else None,
+        reps=int(reps) if reps else None,
+        kg=weight if weight is not None and 0 <= weight <= 500 else None,
+        rating=_rating(rest if source is before else after),
+    )
 
 
 def _known_exercise(
@@ -265,34 +291,22 @@ def _read_gym(
     last_was_gym = False
     for begin, end in spans:
         part = text[begin:end]
-        rating = _rating_part(part)
-        if rating and last_was_gym and exercises[-1].rating is None:
-            exercises[-1] = exercises[-1].model_copy(update={"rating": rating})
+        kg, rating = _extra(part)
+        if last_was_gym and (kg is not None or rating is not None):
+            last = exercises[-1]
+            exercises[-1] = last.model_copy(
+                update={
+                    "kg": last.kg if last.kg is not None else kg,
+                    "rating": last.rating or rating,
+                }
+            )
             used.append((begin, end))
             continue
-        found = GYM.match(part)
-        last_was_gym = False
-        if found is None:
-            known = _known_exercise(part, sports, aliases)
-            if known is not None:
-                exercises.append(known)
-                used.append((begin, end))
-                last_was_gym = True
-            continue
-        if _match(found.group("name").strip().lower(), sports)[0]:
-            continue
-        sets, reps = _number(found.group("sets"), 20), _number(found.group("reps"), 100)
-        exercises.append(
-            ParsedExercise(
-                words=found.group("name").strip(),
-                sets=int(sets) if sets else None,
-                reps=int(reps) if reps else None,
-                kg=_number(found.group("kg"), 500),
-                rating=_rating(found.group("tail")),
-            )
-        )
-        used.append((begin, end))
-        last_was_gym = True
+        exercise = _read_part(part, sports) or _known_exercise(part, sports, aliases)
+        last_was_gym = exercise is not None
+        if exercise is not None:
+            exercises.append(exercise)
+            used.append((begin, end))
     rest = text
     for begin, end in reversed(used):
         rest = rest[:begin] + " ; " + rest[end:]

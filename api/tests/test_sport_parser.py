@@ -251,3 +251,27 @@ def test_a_sport_name_without_numbers_stays_sport() -> None:
 def test_prompt_maps_effort_words_to_ratings() -> None:
     system = system_prompt(SPORTS)
     assert "moderate is good" in system and "licht is easy" in system
+
+
+@pytest.mark.parametrize(
+    ("text", "kg", "rating"),
+    [
+        ("lat pulldown 3x12 moderate 20kg", 20, "good"),
+        ("lat pulldown 3x12 20kg moderate", 20, "good"),
+        ("lat pulldown 3x12 20 kg", 20, None),
+        ("lat pulldown 3x12 with 20kg", 20, None),
+        ("lat pulldown 3x12 moderate, 20kg", 20, "good"),
+        ("lat pulldown 20kg 3x12", 20, None),
+        ("lat pulldown 3x12x20", 20, None),
+        ("lat pulldown 3x12 at 20kg moderate", 20, "good"),
+        ("lat pulldown 3 x 12 @ 22.5 kg, ok", 22.5, "good"),
+        ("latpulldown 3x12 op 20 kilo, gemiddeld", 20, "good"),
+    ],
+)
+def test_fake_parser_finds_the_weight_anywhere(text: str, kg: float, rating: str | None) -> None:
+    session = fake_session(text)
+    assert session.activities == []
+    assert session.exercises == [
+        ParsedExercise(words=session.exercises[0].words, sets=3, reps=12, kg=kg, rating=rating)
+    ]
+    assert session.exercises[0].words.replace(" ", "") == "latpulldown"

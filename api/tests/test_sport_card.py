@@ -146,3 +146,13 @@ def test_a_name_with_a_rating_word_still_matches() -> None:
 def test_effort_words_copied_into_the_name_are_cleaned_off() -> None:
     [exercise] = gym_card(ParsedExercise(words="lat pulldown 3x12 moderate")).exercises
     assert exercise.exercise_id == "wide_grip_lat_pulldown"
+
+
+def test_a_copied_weight_in_any_form_is_cleaned_off() -> None:
+    for words in (
+        "lat pulldown 3x12x20",
+        "lat pulldown with 20kg",
+        "lat pulldown 20 kilo moderate",
+    ):
+        [exercise] = gym_card(ParsedExercise(words=words)).exercises
+        assert exercise.exercise_id == "wide_grip_lat_pulldown", words

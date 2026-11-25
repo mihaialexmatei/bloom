@@ -152,19 +152,37 @@ RATING_WORDS: dict[str, Rating] = {
     "hard": "hard",
     "zwaar": "hard",
 }
-# What a parser may copy along with an exercise's name: "3x8", "at 40 kg", "@ 10kg", ", easy".
-NOISE = re.compile(
-    r"\d+\s*[x×]\s*\d+"
-    r"|(?:\b(?:at|op|met)\b|@)\s*\d+(?:[.,]\d+)?\s*(?:kg|kilo)?"
-    r"|\d+(?:[.,]\d+)?\s*(?:kg|kilo)\b"
-    r"|\b(?:" + "|".join(sorted(RATING_WORDS, key=len, reverse=True)) + r")\b",
+# "3x12", "3 x 12" or "3x12x20" (the last number is kg). Not "2x45 min" or "6x400m": a unit
+# after the reps makes it sport intervals.
+SETS_REPS = re.compile(
+    r"(?<![\d.,])(?P<sets>\d+)\s*[x×]\s*(?P<reps>\d+)"
+    r"(?:\s*[x×]\s*(?P<kg>\d+(?:[.,]\d+)?))?"
+    r"(?![\d.,x×])(?!\s*(?:min|minutes?|minuten|m|km|uur|h|sec|s)\b)",
     re.IGNORECASE,
+)
+# A weight anywhere: "20kg", "20 kilo", "with 20 kg", "at 40", "@ 22.5", "op 40".
+WEIGHT = re.compile(
+    r"(?:\b(?:at|with|op|met)\s+|@\s*)?(?P<kg>\d+(?:[.,]\d+)?)\s*(?:kgs?|kilos?)\b"
+    r"|(?:\b(?:at|op|met)\s+|@\s*)(?P<bare>\d+(?:[.,]\d+)?)\b(?!\s*(?:min|m|km|uur|h)\b)",
+    re.IGNORECASE,
+)
+EFFORT = re.compile(
+    r"\b(?:" + "|".join(sorted(RATING_WORDS, key=len, reverse=True)) + r")\b", re.IGNORECASE
 )
 
 
+def weight_in(text: str) -> float | None:
+    found = WEIGHT.search(text)
+    if found is None:
+        return None
+    return float((found.group("kg") or found.group("bare")).replace(",", "."))
+
+
 def exercise_name(words: str) -> str:
-    """The exercise's name without the numbers and rating words a parser copied along."""
-    cleaned = " ".join(NOISE.sub(" ", words).split()).strip(" ,;.-")
+    """The exercise's name without the numbers, weight and effort words a parser copied along."""
+    cleaned = EFFORT.sub(" ", WEIGHT.sub(" ", SETS_REPS.sub(" ", words)))
+    cleaned = " ".join(cleaned.split()).strip(" ,;.-")
+    cleaned = re.sub(r"\s+\b(?:with|at|op|met)$", "", cleaned, flags=re.IGNORECASE)
     return cleaned or " ".join(words.split())
 
 
