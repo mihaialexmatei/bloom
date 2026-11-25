@@ -1,16 +1,20 @@
+import asyncio
 from pathlib import Path
 
 import pytest
 
-from bloom.errors import CatalogError
+from bloom.errors import CatalogError, ModelError
 from bloom.exercise_catalog import Exercise, load_exercises
 from bloom.exercise_match import (
+    MeaningRanker,
+    SpellingRanker,
     closest,
     load_aliases,
     match_exercise,
     normalize_exercise,
     own_key,
     search,
+    suggest_exercises,
 )
 
 EXERCISES = load_exercises()
@@ -153,3 +157,71 @@ def test_closest_gives_three() -> None:
 )
 def test_names_with_more_than_one_meaning_stay_unmatched(words: str) -> None:
     assert match_exercise(words, TABLE) is None
+
+
+def letters(text: str) -> list[float]:
+    """A toy embedding for tests: how often each letter a-z appears."""
+    lower = text.lower()
+    return [float(lower.count(chr(c))) for c in range(ord("a"), ord("z") + 1)]
+
+
+def test_meaning_ranker_ranks_by_embedding_and_embeds_the_catalog_once() -> None:
+    calls: list[int] = []
+
+    async def embed(texts: list[str]) -> list[list[float]]:
+        calls.append(len(texts))
+        return [letters(text.rsplit("Query: ", 1)[-1]) for text in texts]
+
+    catalog = [
+        exercise("bench_press", "Bench Press"),
+        exercise("row", "Row"),
+        exercise("curl", "Curl"),
+    ]
+    ranker = MeaningRanker(embed, catalog, "test-model")
+    [first] = asyncio.run(ranker.rank(["bench pressing"]))
+    assert first[0] == "bench_press" and len(first) == 3
+    asyncio.run(ranker.rank(["row"]))
+    assert calls == [3, 1, 1]
+    assert ranker.kind == "meaning"
+
+
+def test_suggestions_fall_back_to_spelling_when_the_embedder_fails() -> None:
+    async def broken(texts: list[str]) -> list[list[float]]:
+        raise ModelError("embedding failed: APIConnectionError")
+
+    meaning = MeaningRanker(broken, EXERCISES, "test-model")
+    spelling = SpellingRanker(EXERCISES, TABLE)
+    ids, kind = asyncio.run(suggest_exercises(meaning, spelling, ["benchpress"]))
+    assert kind == "spelling"
+    assert len(ids[0]) == 3
+
+
+def test_no_names_means_no_call() -> None:
+    async def never(texts: list[str]) -> list[list[float]]:
+        raise AssertionError("no call expected")
+
+    ids, kind = asyncio.run(
+        suggest_exercises(
+            MeaningRanker(never, EXERCISES, "m"), SpellingRanker(EXERCISES, TABLE), []
+        )
+    )
+    assert (ids, kind) == ([], None)
+
+
+def test_warm_embeds_the_catalog_ahead_and_survives_a_failure() -> None:
+    calls: list[int] = []
+
+    async def embed(texts: list[str]) -> list[list[float]]:
+        calls.append(len(texts))
+        return [letters(text) for text in texts]
+
+    catalog = [exercise("bench_press", "Bench Press"), exercise("row", "Row")]
+    ranker = MeaningRanker(embed, catalog, "test-model")
+    asyncio.run(ranker.warm())
+    asyncio.run(ranker.rank(["row"]))
+    assert calls == [2, 1]
+
+    async def broken(texts: list[str]) -> list[list[float]]:
+        raise ModelError("embedding failed: APIConnectionError")
+
+    asyncio.run(MeaningRanker(broken, catalog, "test-model").warm())

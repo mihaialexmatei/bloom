@@ -178,7 +178,10 @@ def set_summary(count: int, reps: int | None, kg: float | None) -> str:
 
 
 def card_exercise(
-    parsed: ParsedExercise, exercises: Mapping[str, Exercise], aliases: Mapping[str, str]
+    parsed: ParsedExercise,
+    exercises: Mapping[str, Exercise],
+    aliases: Mapping[str, str],
+    suggested: Mapping[str, list[str]] | None = None,
 ) -> CardExercise:
     count, source = (parsed.sets, "said") if parsed.sets is not None else (1, "assumed")
     sets = [CardSet(reps=parsed.reps, kg=parsed.kg)] * count
@@ -207,7 +210,11 @@ def card_exercise(
         rating=parsed.rating,
         suggestions=[
             ExerciseSuggestion(exercise_id=match.id, name=match.name)
-            for match in closest_exercises(name, list(exercises.values()), aliases)
+            for match in (
+                [exercises[id_] for id_ in suggested[name] if id_ in exercises]
+                if suggested is not None and name in suggested
+                else closest_exercises(name, list(exercises.values()), aliases)
+            )
         ],
     )
 
@@ -219,7 +226,10 @@ def build_card(
     weight_kg: float | None,
     exercises: Mapping[str, Exercise] | None = None,
     aliases: Mapping[str, str] | None = None,
+    suggested: Mapping[str, list[str]] | None = None,
 ) -> SportCard:
+    """suggested: catalog ids per unknown exercise name (cleaned), e.g. ranked by meaning;
+    names missing from it get the closest exercises by spelling."""
     activities: list[CardActivity] = []
     for activity in parsed.activities:
         minutes, minutes_source = (
@@ -270,7 +280,7 @@ def build_card(
                 kcal=kcal(met, weight_kg, minutes),
             )
         )
-    gym = [card_exercise(e, exercises or {}, aliases or {}) for e in parsed.exercises]
+    gym = [card_exercise(e, exercises or {}, aliases or {}, suggested) for e in parsed.exercises]
     if len(activities) == 1 and not gym:
         title = activities[0].summary
     elif len(gym) == 1 and not activities:

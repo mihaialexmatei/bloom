@@ -14,9 +14,10 @@ from pydantic import BaseModel, Field, field_validator
 
 from bloom.auth import User, current_user
 from bloom.errors import ModelError
+from bloom.exercise_match import SuggestionKind, match_exercise, suggest_exercises
 from bloom.meal_card import Lang
 from bloom.meal_trace import LogStep, save_log_trace
-from bloom.sport_card import MAX_MINUTES, Source, SportCard, build_card, kcal
+from bloom.sport_card import MAX_MINUTES, Source, SportCard, build_card, exercise_name, kcal
 from bloom.sport_catalog import Intensity, Sport
 from bloom.sport_parser import ParseResult, SportParser
 
@@ -173,7 +174,11 @@ def plural(count: int, word: str) -> str:
 
 
 def log_steps(
-    result: ParseResult, card: SportCard, sports: Mapping[str, Sport], weight_given: bool
+    result: ParseResult,
+    card: SportCard,
+    sports: Mapping[str, Sport],
+    weight_given: bool,
+    suggestions_by: SuggestionKind | None = None,
 ) -> list[LogStep]:
     read = result.session.activities
     known = [activity for activity in card.activities if activity.sport_id]
@@ -209,6 +214,8 @@ def log_steps(
                 "unknown": unknown,
                 # Own exercises are named by the student: only "own" goes in the trace.
                 "exercises": [e.exercise_id or "own" for e in card.exercises],
+                # How the closest exercises for unknown names were found: meaning or spelling.
+                "suggestions_by": suggestions_by,
             },
         ),
         LogStep(
@@ -265,6 +272,16 @@ async def parse_sport(
         # The message names the error type, never the user's words.
         log.warning("sport parse failed: %s", error)
         raise HTTPException(503, "Bloom can't read that right now") from None
+    unknown = list(
+        dict.fromkeys(
+            name
+            for name in (exercise_name(e.words) for e in result.session.exercises)
+            if match_exercise(name, state.exercise_aliases) is None
+        )
+    )
+    ranked, suggestions_by = await suggest_exercises(
+        state.exercise_ranker, state.exercise_spelling, unknown
+    )
     card = build_card(
         result.session,
         sports,
@@ -272,8 +289,9 @@ async def parse_sport(
         body.weight_kg,
         state.exercises,
         state.exercise_aliases,
+        dict(zip(unknown, ranked, strict=True)),
     )
-    steps = log_steps(result, card, sports, body.weight_kg is not None)
+    steps = log_steps(result, card, sports, body.weight_kg is not None, suggestions_by)
     async with state.pool.connection() as conn:
         trace_id = await save_log_trace(conn, user.id, state.settings, steps, POLICY_VERSION)
     return ParseResponse(card=card, trace_id=trace_id)

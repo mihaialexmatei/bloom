@@ -18,7 +18,7 @@ from bloom.auth import User, current_user
 from bloom.coach_api import router as coach_router
 from bloom.dev_routes import router as dev_router
 from bloom.exercise_catalog import load_exercises
-from bloom.exercise_match import load_aliases
+from bloom.exercise_match import ExerciseRanker, MeaningRanker, SpellingRanker, load_aliases
 from bloom.food_catalog import load_catalog
 from bloom.food_match import EmbeddingMatcher, FoodMatcher, SpellingMatcher, load_synonyms
 from bloom.gym_routes import router as gym_router
@@ -62,6 +62,7 @@ def create_app(
     weather: WeatherService | None = None,
     food_matcher: FoodMatcher | None = None,
     photo_parser: PhotoParser | None = None,
+    exercise_ranker: ExerciseRanker | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
     llm = llm or make_client(settings)
@@ -76,9 +77,16 @@ def create_app(
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         await pool.open(wait=False)
+        warming = None
+        ranker = app.state.exercise_ranker
+        if isinstance(ranker, MeaningRanker):
+            # In the background: the API answers right away; the first sentence finds it ready.
+            warming = asyncio.create_task(ranker.warm())
         try:
             yield
         finally:
+            if warming is not None:
+                warming.cancel()
             await pool.close()
             await llm.close()
 
@@ -109,6 +117,12 @@ def create_app(
     exercises = load_exercises()
     app.state.exercises = {exercise.id: exercise for exercise in exercises}
     app.state.exercise_aliases = load_aliases(exercises)
+    app.state.exercise_spelling = SpellingRanker(exercises, app.state.exercise_aliases)
+    app.state.exercise_ranker = exercise_ranker or (
+        MeaningRanker(embed_vectors, exercises, settings.embedding_model)
+        if settings.exercise_matcher == "meaning"
+        else app.state.exercise_spelling
+    )
     app.state.sport_parser = sport_parser or (
         LlmSportParser(llm, settings)
         if settings.sport_parser == "model"

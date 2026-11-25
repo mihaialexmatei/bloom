@@ -87,7 +87,12 @@ wger's, CC BY-SA); `data/exercise_catalog/README.md` says how to rebuild both. N
 alias only (`exercise_match.py`); anything else stays the user's own exercise (`own:<name>`). The rule
 is `progression.py` (ids P, R, N, E1, G1, H1, H2, T1; policy `progression-v1`), stored per save as a
 `rule` trace. The cycle rule R reads `cycle.expected_dip`, which returns None until cycle tracking
-exists. `/sport/parse` also reads gym exercises from the sentence (`sport-parse-v2`). Score that with
+exists. `/sport/parse` also reads gym exercises from the sentence (`sport-parse-v2`); without a model it
+knows "name NxM [at kg]", effort words (moderate, ok, light, rustig…) and a known exercise name on its
+own. For a name the catalog doesn't know, the card offers the three closest exercises:
+`BLOOM_EXERCISE_MATCHER=meaning` ranks them with the embedding model (the catalog is embedded in the
+background at startup, about 17 s locally), `spelling` (the default) without one. They are only
+suggestions to tap; a name is never matched by meaning on its own. Score that with
 `uv run python -m bloom.eval_gym_sentences [--parser model]` (20 cases in `api/evals/`; a paid model
 needs `--approved` after Alex approves the estimate it prints).
 
