@@ -22,7 +22,6 @@ from bloom.exercise_match import match_exercise, own_key, search
 from bloom.gym_models import (
     NAME_MAX,
     ConfirmWorkout,
-    ExerciseIn,
     GymPayload,
     History,
     HistoryPoint,
@@ -82,14 +81,17 @@ def check_window(since: datetime, until: datetime) -> None:
 
 
 def resolve(
-    item: ExerciseIn, exercises: Mapping[str, Exercise], aliases: Mapping[str, str]
+    exercise_id: str | None,
+    typed: str | None,
+    exercises: Mapping[str, Exercise],
+    aliases: Mapping[str, str],
 ) -> tuple[str, str | None, str | None]:
     """(key, exercise_id, name): a catalog exercise, or the user's own one under its own name."""
-    if item.exercise_id is not None:
-        if item.exercise_id not in exercises:
-            raise HTTPException(422, f"unknown exercise_id {item.exercise_id!r}")
-        return item.exercise_id, item.exercise_id, None
-    name = " ".join((item.name or "").split())[:NAME_MAX]
+    if exercise_id is not None:
+        if exercise_id not in exercises:
+            raise HTTPException(422, f"unknown exercise_id {exercise_id!r}")
+        return exercise_id, exercise_id, None
+    name = " ".join((typed or "").split())[:NAME_MAX]
     if not name:
         raise HTTPException(422, "an exercise needs an exercise_id or a name")
     matched = match_exercise(name, aliases)
@@ -221,7 +223,9 @@ async def build_payload(
     expected_dip = cycle.expected_dip(user.id, occurred_at.date())
     stored: list[StoredExercise] = []
     for item in body.exercises:
-        key, exercise_id, name = resolve(item, exercises, state.exercise_aliases)
+        key, exercise_id, name = resolve(
+            item.exercise_id, item.name, exercises, state.exercise_aliases
+        )
         catalog = exercises.get(exercise_id) if exercise_id else None
         history = await past_sessions(conn, user.id, key, occurred_at, skip)
         suggestion = suggest(

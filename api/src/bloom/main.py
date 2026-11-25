@@ -22,6 +22,7 @@ from bloom.exercise_match import load_aliases
 from bloom.food_catalog import load_catalog
 from bloom.food_match import EmbeddingMatcher, FoodMatcher, SpellingMatcher, load_synonyms
 from bloom.gym_routes import router as gym_router
+from bloom.gym_routines import router as routine_router
 from bloom.llm import embed, make_client
 from bloom.meal_parser import FakeMealParser, LlmMealParser, MealParser
 from bloom.meal_routes import dev_router as meal_dev_router
@@ -144,6 +145,7 @@ def create_app(
     app.include_router(meal_router)
     app.include_router(photo_router)
     app.include_router(sport_router)
+    app.include_router(routine_router)
     app.include_router(gym_router)
     app.include_router(proactive_router)
     app.include_router(weather_router)
