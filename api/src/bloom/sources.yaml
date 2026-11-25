@@ -1,4 +1,5 @@
-# Tiers: 1 EU/BE official, 2 WHO/NIH/NHS, 3 professional societies, 4 user-added.
+# Tiers: 1 EU/BE official, 2 WHO/NIH/NHS and other national public health bodies,
+# 3 professional societies, 4 user-added.
 sources:
   - id: efsa-drv-summary
     title: "Dietary Reference Values for nutrients: Summary report"
@@ -327,3 +328,251 @@ sources:
     kind: html
     tier: 2
     population: [adults]
+
+  - id: efsa-caffeine
+    title: Caffeine
+    publisher: European Food Safety Authority (EFSA)
+    url: https://www.efsa.europa.eu/en/topics/topic/caffeine
+    kind: html
+    tier: 1
+    population: [adults, children, pregnancy]
+
+  - id: nhs-alcohol-units
+    title: Alcohol units
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/live-well/alcohol-advice/calculating-alcohol-units/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-alcohol-risks
+    title: The risks of drinking too much
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/live-well/alcohol-advice/the-risks-of-drinking-too-much/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-alcohol-cutting-down
+    title: Tips on cutting down on alcohol
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/live-well/alcohol-advice/tips-on-cutting-down-alcohol/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-sleep-better
+    title: How to fall asleep faster and sleep better
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-stress
+    title: Stress
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/stress/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-stress-busters
+    title: 10 stress busters
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/tips-to-reduce-stress/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-student-stress
+    title: Student stress
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/mental-health/children-and-young-adults/help-for-teenagers-young-adults-and-students/student-stress-self-help-tips/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-exam-tips
+    title: Tips on preparing for exams
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/mental-health/children-and-young-adults/help-for-teenagers-young-adults-and-students/tips-on-preparing-for-exams/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-low-mood
+    title: "Low mood, sadness and depression"
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-acne
+    title: Acne
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/conditions/acne/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-hay-fever
+    title: Hay fever
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/conditions/hay-fever/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-tension-headaches
+    title: Tension headaches
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/conditions/tension-headaches/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-flu
+    title: Flu
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/conditions/flu/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-bloating
+    title: Bloating
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/symptoms/bloating/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-back-pain
+    title: Back pain
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/conditions/back-pain/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-leg-cramps
+    title: Leg cramps
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/conditions/leg-cramps/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-shin-splints
+    title: Shin splints
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/conditions/shin-splints/
+    kind: html
+    tier: 2
+    population: [adults, athletes]
+
+  - id: nhs-food-poisoning
+    title: Food poisoning
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/conditions/food-poisoning/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-sun-safety
+    title: Sunscreen and sun safety
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/
+    kind: html
+    tier: 2
+    population: [adults, children]
+
+  - id: nhs-missed-periods
+    title: Missed or late periods
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/symptoms/missed-or-late-periods/
+    kind: html
+    tier: 2
+    population: [women]
+
+  - id: nhs-irregular-periods
+    title: Irregular periods
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/symptoms/irregular-periods/
+    kind: html
+    tier: 2
+    population: [women]
+
+  - id: nhs-fibre
+    title: How to get more fibre into your diet
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/live-well/eat-well/digestive-health/how-to-get-more-fibre-into-your-diet/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-sugar
+    title: "Sugar: the facts"
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/live-well/eat-well/food-types/how-does-sugar-in-our-diet-affect-our-health/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-fat
+    title: "Fat: the facts"
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/live-well/eat-well/food-types/different-fats-nutrition/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-salt
+    title: Salt in your diet
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/live-well/eat-well/food-types/salt-in-your-diet/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: nhs-food-labels
+    title: Food labels
+    publisher: "National Health Service (NHS, UK)"
+    url: https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/how-to-read-food-labels/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: hse-how-to-eat-well
+    title: How to eat well
+    publisher: "Health Service Executive (HSE, Ireland)"
+    url: https://www2.hse.ie/living-well/healthy-eating/how-to-eat-well/
+    kind: html
+    tier: 2
+    population: [adults]
+
+  - id: gezondleven-budget-cooking
+    title: Tips om betaalbaar én gezond te koken
+    publisher: "Vlaams Instituut Gezond Leven (Flanders, Belgium)"
+    url: https://www.gezondleven.be/themas/voeding/tips-om-betaalbaar-%C3%A9n-gezond-te-koken
+    kind: html
+    tier: 1
+    population: [adults]
+
+  - id: issn-creatine-2017
+    title: "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine"
+    publisher: International Society of Sports Nutrition (ISSN)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/
+    kind: html
+    tier: 3
+    population: [adults, athletes]
+
+  - id: issn-caffeine-2021
+    title: "International society of sports nutrition position stand: caffeine and exercise performance"
+    publisher: International Society of Sports Nutrition (ISSN)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/
+    kind: html
+    tier: 3
+    population: [adults, athletes]

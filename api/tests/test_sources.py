@@ -22,6 +22,8 @@ def test_the_source_list_in_git_is_valid() -> None:
     sources = load_sources(SOURCES)
     assert len(sources) >= 10
     assert {source.tier for source in sources} == {1, 2, 3}
+    urls = [source.url for source in sources]
+    assert len(urls) == len(set(urls))
 
 
 def test_a_valid_source_is_accepted() -> None:
