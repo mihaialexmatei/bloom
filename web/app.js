@@ -7,6 +7,7 @@ import { initActivity } from './activity.js';
 import { createIcon, foodIcon } from './icons.js';
 import { probe } from './api.js';
 import { initChat } from './chat.js';
+import { initAccount } from './account.js';
 import { initCycle } from './cycle.js';
 import { enterRoom, initRoom, syncRoom } from './room.js';
 import { initLife, setWeather } from './life.js';
@@ -169,7 +170,7 @@ function listen() {
   reduced.addEventListener('change', syncMotion);
   document.querySelector('.skip-link').addEventListener('click', (event) => { event.preventDefault(); document.getElementById('main').focus(); });
   document.querySelectorAll('dialog').forEach((dialog) => {
-    dialog.querySelector('[data-close-dialog]').addEventListener('click', () => dialog.close());
+    dialog.querySelectorAll('[data-close-dialog]').forEach((button) => button.addEventListener('click', () => dialog.close()));
     dialog.addEventListener('close', () => openers.get(dialog)?.focus?.({ preventScroll: true }));
     dialog.addEventListener('click', (event) => {
       const box = dialog.getBoundingClientRect();
@@ -207,6 +208,7 @@ food = initFood({ getState: () => state, openDialog, onShoppingChange: renderSho
 const activity = initActivity({ openDialog });
 initRoom({ navigate });
 initChat({ online: probe, onLogged: () => { food.refreshLogs(); activity.refresh(); } });
+initAccount({ openDialog });
 initCycle();
 listen();
 render();

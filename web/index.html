@@ -128,6 +128,7 @@
             <label>View<select name="region"><option value="kortrijk">Kortrijk</option><option value="valencia">Valencia</option></select></label>
           </div>
         </form>
+        <div id="account-card" class="soft-card account-card" hidden></div>
         <p class="fine-print">Bloom is not a doctor. Its advice comes only from official sources, and it shows you which ones.</p>
       </section>
     </main>
@@ -136,6 +137,18 @@
   <dialog id="recipe-dialog" class="sheet recipe-sheet" aria-labelledby="recipe-title">
     <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close recipe">×</button></div>
     <div id="recipe-content" class="sheet-body"></div>
+  </dialog>
+  <dialog id="signin-dialog" class="sheet signin-sheet" aria-labelledby="signin-title">
+    <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close">×</button></div>
+    <div class="sheet-body">
+      <p class="eyebrow">Welcome to Bloom</p>
+      <h2 id="signin-title">Sign in with your Howest account</h2>
+      <p>Chatting and logging need an account, so your meals and questions stay yours. Every Howest teacher and student can sign in.</p>
+      <div class="signin-actions">
+        <button type="button" class="primary" data-sign-in>Sign in with Howest</button>
+        <button type="button" class="quiet-link" data-close-dialog>Look around first</button>
+      </div>
+    </div>
   </dialog>
   <dialog id="activity-dialog" class="sheet activity-sheet" aria-labelledby="activity-dialog-title">
     <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close activity">×</button></div>

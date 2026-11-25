@@ -1,8 +1,8 @@
 """Local sign-in for the web app: only included with BLOOM_DEV_ROUTES.
 
-The app has no real sign-in yet (Entra comes later), so for local work the API itself hands out
-dev tokens and serves the matching public key. Both routes refuse to work unless the API trusts
-the dev issuer, so switching to a real issuer turns them off.
+For local work the API itself hands out dev tokens and serves the matching public key. Both
+routes refuse to work unless the API trusts the dev issuer, so switching to the Howest issuer
+turns them off.
 """
 
 import json

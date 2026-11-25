@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     embedding_model: str = "qwen3-embedding:0.6b"
     chat_model: str = "qwen3:8b-ctx8k"
     snapshot_dir: Path = Path("snapshots")
+    # Chat answers allowed in the last 24 hours, for everyone and per person, so a public link
+    # cannot run up the model bill. Red flags are always answered: they need no model.
+    daily_answers: int = 300
+    daily_answers_per_user: int = 40
     auth_issuer: str | None = None
     auth_audience: str | None = None
     auth_jwks_url: str | None = None

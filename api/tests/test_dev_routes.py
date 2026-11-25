@@ -37,6 +37,34 @@ def test_local_sign_in_is_off_without_dev_routes(database_url: str) -> None:
         assert c.get("/dev/token").status_code == 404
 
 
+@pytest.mark.parametrize(
+    ("settings", "expected"),
+    [
+        ({"dev_routes": True, "auth_issuer": "bloom-dev"}, {"mode": "dev"}),
+        (
+            {
+                "dev_routes": True,
+                "auth_issuer": "https://login.microsoftonline.com/tenant-id/v2.0",
+                "auth_audience": "client-id",
+            },
+            {
+                "mode": "microsoft",
+                "authority": "https://login.microsoftonline.com/tenant-id",
+                "client_id": "client-id",
+            },
+        ),
+        ({"auth_issuer": "bloom-dev"}, {"mode": "none"}),
+        ({}, {"mode": "none"}),
+    ],
+)
+def test_the_web_app_learns_how_to_sign_in(
+    database_url: str, settings: dict[str, object], expected: dict[str, str]
+) -> None:
+    with client(database_url, **settings) as c:
+        body = c.get("/auth/config").json()
+    assert {key: value for key, value in body.items() if value is not None} == expected
+
+
 def test_the_web_app_is_served_under_app(database_url: str, tmp_path: Path) -> None:
     (tmp_path / "index.html").write_text("<title>Bloom</title>")
     with client(database_url, web_dir=tmp_path) as c:

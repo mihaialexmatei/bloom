@@ -8,10 +8,13 @@ from pydantic import BaseModel, ConfigDict, StringConstraints
 from bloom.auth import User, current_user
 from bloom.coach import Claim, Outcome, Reply, Route, Step, ask
 from bloom.errors import ModelError
+from bloom.guard import match_rule
+from bloom.settings import Settings
 from bloom.traces import load_trace, save_trace
 
 log = logging.getLogger(__name__)
 router = APIRouter()
+LIMITED = "Bloom has answered a lot today. Try again tomorrow."
 
 
 class Question(BaseModel):
@@ -51,7 +54,10 @@ def trace_view(trace_id: UUID, steps: list[Step]) -> Trace:
     )
 
 
-MODEL_DOWN: dict[int | str, dict[str, str]] = {503: {"description": "Model unavailable"}}
+MODEL_DOWN: dict[int | str, dict[str, str]] = {
+    429: {"description": "Daily answer limit reached"},
+    503: {"description": "Model unavailable"},
+}
 
 
 @router.post("/chat", response_model=Trace, responses=MODEL_DOWN)
@@ -68,8 +74,25 @@ async def ask_question(
     return await reply_to(body.question, request, user)
 
 
+async def over_daily_limit(user: User, request: Request) -> bool:
+    settings: Settings = request.app.state.settings
+    async with request.app.state.pool.connection() as conn:
+        cur = await conn.execute(
+            "select count(*) filter (where user_id = %s), count(*) from trace"
+            " where kind = 'answer' and created_at > now() - interval '1 day'",
+            (user.id,),
+        )
+        row = await cur.fetchone()
+    if row is None:
+        raise RuntimeError("count returned no row")
+    mine, everyone = row
+    return bool(mine >= settings.daily_answers_per_user or everyone >= settings.daily_answers)
+
+
 async def reply_to(text: str, request: Request, user: User) -> Trace:
     state = request.app.state
+    if match_rule(text) is None and await over_daily_limit(user, request):
+        raise HTTPException(status_code=429, detail=LIMITED)
     try:
         steps = await ask(text, state.llm, state.pool, state.settings)
     except ModelError as error:
