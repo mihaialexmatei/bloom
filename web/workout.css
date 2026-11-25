@@ -1,0 +1,56 @@
+/* The live workout (UC2) and the gym progress section. Built on the Activity sheet's fields. */
+.workout-starts { display: grid; gap: 10px; }
+.workout-start { display: grid; gap: 4px; width: 100%; min-height: 52px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); text-align: left; font-size: .9375rem; }
+.workout-start:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.workout-start.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.workout-start-note { color: var(--muted); font-size: .75rem; overflow-wrap: anywhere; }
+.workout-routines { display: grid; gap: 10px; margin: 18px 0; }
+.workout-routines:empty { display: none; }
+.workout-subhead { font-family: var(--body); font-size: .875rem; font-weight: 500; color: var(--muted); }
+.workout-exercise { display: grid; gap: 10px; }
+.workout-last { font-size: .8125rem; color: var(--muted); }
+.workout-sets { display: grid; gap: 8px; }
+.workout-set { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.workout-set input[type="number"] { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font-size: 1rem; }
+.workout-set input[type="number"]:focus { border-color: var(--accent); }
+.workout-set-number, .workout-times { color: var(--muted); font-size: .8125rem; text-align: center; }
+.workout-tick { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .8125rem; }
+.workout-tick input { width: 20px; height: 20px; accent-color: var(--accent); }
+.workout-felt { font-size: .8125rem; color: var(--muted); margin-top: 4px; }
+.workout-ratings { flex-wrap: wrap; }
+.workout-hurt { color: var(--muted); }
+.workout-results { list-style: none; padding: 0; margin: 8px 0 0; }
+.workout-result { padding: 14px 0; border-top: 1px solid var(--line); }
+.workout-result-name { font-weight: 500; overflow-wrap: anywhere; }
+.workout-result-target { font: 400 1.25rem/1.3 var(--head); margin-top: 4px; }
+.workout-why { margin-top: 6px; font-size: .8125rem; color: var(--muted); }
+.workout-why summary { min-height: 32px; cursor: pointer; color: var(--accent); }
+.workout-why p { overflow-wrap: anywhere; }
+.workout-records { margin: 16px 0 0; padding: 14px 18px; border-radius: 14px; background: var(--tint); font-size: .875rem; list-style: none; }
+.workout-routine-form { margin-top: 22px; display: grid; gap: 8px; }
+.workout-routine-form .quiet-link { justify-self: start; }
+
+/* Progress: this week's sets, the split, records and one exercise's line. */
+.gym-progress { margin-top: 40px; }
+.gym-progress > h2 { font-size: 1.25rem; margin-bottom: 8px; }
+.gym-progress h3 { font-family: var(--body); font-size: .9375rem; font-weight: 500; margin: 24px 0 10px; }
+.gym-split { font: 400 1.25rem/1.3 var(--head); }
+.gym-note { font-size: .8125rem; color: var(--muted); margin-top: 4px; }
+.gym-chart { width: 100%; height: auto; display: block; color: var(--accent); }
+.gym-chart text { fill: var(--muted); font-size: 11px; font-family: var(--body); }
+.gym-chart .gym-bar { fill: currentColor; opacity: .75; }
+.gym-chart .gym-axis { stroke: var(--line); }
+.gym-chart .gym-line { fill: none; stroke: currentColor; stroke-width: 2; }
+.gym-chart .gym-dot { fill: currentColor; }
+.gym-records { list-style: none; padding: 0; margin: 0; }
+.gym-records li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: .875rem; }
+.gym-records button { padding: 0; border: 0; background: none; color: var(--ink); text-align: left; font: inherit; min-height: 32px; text-decoration: underline; text-decoration-color: var(--line); }
+.gym-records span { color: var(--muted); }
+.gym-routine-list { list-style: none; padding: 0; margin: 0; }
+.gym-routine-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: .875rem; }
+.gym-routine-list li > span { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+.gym-credit { margin-top: 22px; font-size: .75rem; color: var(--muted); }
+@media (max-width: 380px) {
+  .workout-set { grid-template-columns: 1.25rem minmax(0, 1fr) auto minmax(0, 1fr); }
+  .workout-set .workout-tick { grid-column: 2 / -1; }
+}
