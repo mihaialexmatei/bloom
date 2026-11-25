@@ -1,10 +1,16 @@
 // Bloom chat: one thread where you ask questions or tell Bloom what you ate or did.
 import { ask, el, replyMessage } from './coach.js';
+import { openMealCard } from './meal-card.js';
+import { openSportCard } from './sport-card.js';
 
 const WAITING = ['Checking it is safe to answer', 'Understanding what you need', 'Working on a reply'];
 const OFFLINE = 'I can\u2019t reach Bloom right now. Try again in a moment.';
+const CARDS = {
+  log_meal: { open: openMealCard, view: 'food', label: 'See today\u2019s meals' },
+  log_sport: { open: openSportCard, view: 'log', label: 'See your log' },
+};
 
-export function initChat({ online }) {
+export function initChat({ online, onLogged }) {
   const thread = document.getElementById('chat-thread');
   const ideas = document.getElementById('chat-ideas');
   const form = document.getElementById('question-form');
@@ -37,6 +43,22 @@ export function initChat({ online }) {
     input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
   }
 
+  // A logging message gets Ada's confirm card inside Bloom's reply; nothing is saved until Save.
+  async function logCard(reply, route, text) {
+    const { open, view, label } = CARDS[route];
+    const card = el('div', { class: 'meal-confirm meal-card chat-card' });
+    reply.lastElementChild.before(card);
+    await open({
+      text,
+      container: card,
+      onSaved: () => {
+        card.replaceWith(el('p', { class: 'msg-saved' }, 'Saved. ', el('a', { href: `#view=${view}`, 'data-route': view, text: label })));
+        onLogged();
+      },
+    });
+    reply.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
   async function say(text) {
     if (busy || !text) return;
     busy = true;
@@ -49,9 +71,11 @@ export function initChat({ online }) {
     add(wait.node);
     try {
       if (!(await online())) throw new Error('offline');
-      const reply = replyMessage(await ask(text));
+      const trace = await ask(text);
+      const reply = replyMessage(trace);
       wait.node.replaceWith(reply);
       reply.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (CARDS[trace.route]) await logCard(reply, trace.route, text);
     } catch {
       wait.node.replaceWith(el('p', { class: 'msg msg-bloom msg-error', text: OFFLINE }));
       input.value = text;

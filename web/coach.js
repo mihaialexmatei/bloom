@@ -12,11 +12,6 @@ const REASONS = {
   lower_tier_conflict: 'disagrees with a stronger source', unverified_user_source: 'a source you added, not reviewed',
 };
 
-const LOG_TABS = {
-  log_meal: { view: 'log', label: 'Open your log' },
-  log_sport: { view: 'log', label: 'Open your log' },
-};
-
 export function el(tag, options = {}, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(options)) {
@@ -125,8 +120,6 @@ export function replyMessage(trace) {
     rest.forEach(text => message.append(el('p', { class: 'msg-note', text })));
   } else {
     [first, ...rest].forEach(text => message.append(el('p', { text })));
-    const tab = LOG_TABS[trace.route];
-    if (tab) message.append(el('a', { class: 'primary msg-action', href: `#view=${tab.view}`, 'data-route': tab.view, text: tab.label }));
   }
   if (sources) message.append(sources);
   message.append(fold('How Bloom decided', stepList(trace)));

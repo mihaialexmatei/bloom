@@ -55,7 +55,9 @@ main::after { transition: opacity .3s; }
 .msg-note { font-size: .8125rem; color: var(--muted); }
 .msg-error { color: var(--muted); }
 .msg-waiting .wait-steps { padding: 0; border: 0; box-shadow: none; background: none; max-width: none; }
-.msg-action { display: inline-flex; margin-top: 12px; text-decoration: none; }
+.msg-bloom:has(.chat-card:not([hidden])) { width: 100%; max-width: 100%; }
+.msg-bloom .chat-card { margin: 12px 0 2px; padding: 14px; border-radius: 16px; }
+.msg-saved { margin-top: 10px; font-size: .875rem; }
 .cite { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 1px; border-radius: 50%; background: var(--tint); color: var(--ink); font-size: .65rem; font-weight: 500; vertical-align: 2px; }
 .fold { margin-top: 10px; border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .fold > summary { display: flex; justify-content: space-between; align-items: center; min-height: 38px; font-size: .75rem; color: var(--muted); cursor: pointer; list-style: none; }
