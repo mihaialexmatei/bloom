@@ -82,3 +82,27 @@ def test_deleting_a_trace_keeps_the_log(db: psycopg.Connection) -> None:
     assert db.execute("select trace_id from log_entry where id = %s", (log_id,)).fetchone() == (
         None,
     )
+
+
+def test_rule_trace_kind_is_allowed(db: psycopg.Connection) -> None:
+    make_trace(db, kind="rule")
+
+
+def make_routine(db: psycopg.Connection, user_id: UUID, name: str) -> None:
+    db.execute(
+        "insert into routine (user_id, name, exercises) values (%s, %s, '[]')", (user_id, name)
+    )
+
+
+def test_routine_names_are_unique_per_user_in_any_case(db: psycopg.Connection) -> None:
+    user_id, _ = make_trace(db)
+    make_routine(db, user_id, "Push day")
+    with pytest.raises(psycopg.errors.UniqueViolation):
+        make_routine(db, user_id, "push DAY")
+
+
+def test_deleting_a_user_deletes_their_routines(db: psycopg.Connection) -> None:
+    user_id, _ = make_trace(db)
+    make_routine(db, user_id, "Legs")
+    db.execute("delete from app_user where id = %s", (user_id,))
+    assert db.execute("select count(*) from routine").fetchone() == (0,)

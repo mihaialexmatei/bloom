@@ -1,0 +1,103 @@
+"""What the gym routes accept, store and answer. The stored payload is log_entry kind 'gym'."""
+
+from datetime import datetime
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from bloom.gym_stats import RecordKind
+from bloom.progression import Rating, SetLog, Suggestion
+from bloom.sport_routes import clean_note
+
+NAME_MAX = 60
+NOTE_MAX = 500
+MAX_EXERCISES = 20
+MAX_SETS = 20
+
+GymSet = SetLog
+
+
+class ExerciseIn(BaseModel):
+    """One exercise as the user logged it: a catalog id, or a name (matched on save)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    exercise_id: str | None = None
+    name: str | None = Field(default=None, max_length=200)
+    sets: list[SetLog] = Field(min_length=1, max_length=MAX_SETS)
+    rating: Rating | None = None
+    pain: bool = False
+
+
+class WorkoutBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    note: str | None = Field(default=None, max_length=NOTE_MAX)
+    duration_min: int | None = Field(default=None, ge=1, le=600)
+    routine_id: UUID | None = None
+    exercises: list[ExerciseIn] = Field(min_length=1, max_length=MAX_EXERCISES)
+
+    _clean_note = field_validator("note")(clean_note)
+
+
+class ConfirmWorkout(WorkoutBody):
+    occurred_at: datetime | None = None
+    trace_id: UUID | None = None
+
+
+class UpdateWorkout(WorkoutBody):
+    """A saved workout's new exercises. Its parse trace stays; occurred_at moves it."""
+
+    occurred_at: datetime | None = None
+
+
+class StoredExercise(BaseModel):
+    # A catalog id, or own_key(name) for the user's own exercise.
+    key: str
+    exercise_id: str | None
+    name: str | None
+    sets: list[SetLog]
+    rating: Rating | None
+    pain: bool
+    # Computed by the server on save, never taken from the request.
+    suggestion: Suggestion
+
+
+class GymPayload(BaseModel):
+    note: str | None
+    duration_min: int | None
+    routine_id: UUID | None
+    # None while cycle tracking doesn't exist (see bloom.cycle).
+    expected_dip: bool | None
+    rule_trace_id: UUID
+    exercises: list[StoredExercise]
+
+
+class ListedExercise(StoredExercise):
+    display_name: str
+
+
+class ListedWorkout(BaseModel):
+    id: UUID
+    occurred_at: datetime
+    note: str | None
+    duration_min: int | None
+    routine_id: UUID | None
+    exercises: list[ListedExercise]
+
+
+class WorkoutList(BaseModel):
+    workouts: list[ListedWorkout]
+
+
+class NewRecord(BaseModel):
+    key: str
+    display_name: str
+    kind: RecordKind
+
+
+class WorkoutSaved(BaseModel):
+    id: UUID
+    rule_trace_id: UUID
+    exercises: list[ListedExercise]
+    new_records: list[NewRecord]
