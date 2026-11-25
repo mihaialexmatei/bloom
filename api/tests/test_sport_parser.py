@@ -8,7 +8,7 @@ from openai import AsyncOpenAI
 
 from bloom.errors import ModelError
 from bloom.settings import Settings
-from bloom.sport_card import ParsedActivity
+from bloom.sport_card import ParsedActivity, ParsedExercise, ParsedSession
 from bloom.sport_catalog import load_sports
 from bloom.sport_parser import FakeSportParser, LlmSportParser, system_prompt
 
@@ -120,3 +120,59 @@ def test_model_parser_reads_the_answer_and_drops_impossible_minutes() -> None:
 def test_model_failure_is_a_model_error() -> None:
     with pytest.raises(ModelError):
         asyncio.run(model_parser(None).parse("football", SPORTS))
+
+
+def fake_session(text: str) -> ParsedSession:
+    return asyncio.run(FakeSportParser().parse(text, SPORTS)).session
+
+
+def test_fake_parser_reads_a_gym_exercise() -> None:
+    session = fake_session("bench 3x8 at 40, easy")
+    assert session.activities == []
+    assert session.exercises == [
+        ParsedExercise(words="bench", sets=3, reps=8, kg=40, rating="easy")
+    ]
+
+
+def test_fake_parser_reads_sport_and_gym_together() -> None:
+    session = fake_session("run 5 km, then bench 3x8 at 40")
+    assert [a.sport_id for a in session.activities] == ["running"]
+    assert session.exercises == [ParsedExercise(words="bench", sets=3, reps=8, kg=40, rating=None)]
+
+
+def test_fake_parser_gives_a_dutch_rating_to_the_exercise() -> None:
+    session = fake_session("30 min fietsen, bankdrukken 3x8 op 40, zwaar")
+    [cycling] = session.activities
+    assert (cycling.sport_id, cycling.duration_min, cycling.intensity) == ("cycling", 30, None)
+    assert session.exercises == [
+        ParsedExercise(words="bankdrukken", sets=3, reps=8, kg=40, rating="hard")
+    ]
+
+
+def test_fake_parser_reads_two_exercises_without_kg() -> None:
+    session = fake_session("squat 5x5 at 60 kg, too much and pull-ups 3x10")
+    assert [(e.words, e.sets, e.reps, e.kg, e.rating) for e in session.exercises] == [
+        ("squat", 5, 5, 60, "too_much"),
+        ("pull-ups", 3, 10, None, None),
+    ]
+
+
+def test_prompt_lists_no_exercises() -> None:
+    system = system_prompt(SPORTS)
+    assert "Strength exercises the student names go in exercises" in system
+    assert "Barbell Bench Press" not in system
+
+
+def test_model_parser_reads_exercises_and_drops_impossible_numbers() -> None:
+    answer = {
+        "activities": [],
+        "exercises": [
+            {"words": "bench", "sets": 3, "reps": 8, "kg": 40, "rating": "easy"},
+            {"words": "squat", "sets": 0, "reps": 500, "kg": -5, "rating": None},
+        ],
+    }
+    result = asyncio.run(model_parser(answer).parse("bench 3x8 at 40 easy", SPORTS))
+    assert result.session.exercises == [
+        ParsedExercise(words="bench", sets=3, reps=8, kg=40, rating="easy"),
+        ParsedExercise(words="squat", sets=None, reps=None, kg=None, rating=None),
+    ]

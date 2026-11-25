@@ -9,8 +9,9 @@ from openai import AsyncOpenAI
 from pydantic import BaseModel
 
 from bloom.coach import Usage, call_model
+from bloom.progression import Rating
 from bloom.settings import Settings
-from bloom.sport_card import MAX_MINUTES, ParsedActivity, ParsedSession
+from bloom.sport_card import MAX_MINUTES, ParsedActivity, ParsedExercise, ParsedSession
 from bloom.sport_catalog import Intensity, Sport
 
 PROMPT = """You read what a student says they did for sport and list each activity they mention.
@@ -25,8 +26,15 @@ For each activity:
   Easy, chill, rustig and relaxed are light. Hard, intense, zwaar, a match or a race are vigorous.
   Null if they didn't say.
 An activity with no match on the list still gets an entry, with sport_id null: never drop it.
+Strength exercises the student names go in exercises, never in activities:
+- words: the student's own words for the exercise, copied exactly.
+- sets, reps, kg: only the numbers the student said ("3x8 at 40" is 3 sets of 8 reps
+  at 40 kg). Null if not said.
+- rating: easy, good, hard or too_much, only if the student said how the exercise felt
+  (makkelijk is easy, goed is good, zwaar is hard, te zwaar is too_much). Null if they didn't say.
+A bare "gym" or "weights" with no exercise named stays one strength_training activity.
 Never give calories, MET values or any number the student didn't say.
-If no activity is mentioned, return an empty list.
+If no activity or exercise is mentioned, return empty lists.
 
 Sports (id: English name / Dutch name):
 {sports}"""
@@ -58,8 +66,18 @@ class SportActivity(BaseModel):
     intensity: Intensity | None
 
 
+class ExerciseRead(BaseModel):
+    # Plain fields only, like SportActivity. ParsedExercise checks the ranges.
+    words: str
+    sets: int | None
+    reps: int | None
+    kg: float | None
+    rating: Rating | None
+
+
 class SportActivities(BaseModel):
     activities: list[SportActivity]
+    exercises: list[ExerciseRead] = []
 
 
 def _checked(activity: SportActivity) -> ParsedActivity:
@@ -70,6 +88,22 @@ def _checked(activity: SportActivity) -> ParsedActivity:
         sport_id=activity.sport_id,
         duration_min=minutes if minutes is not None and 1 <= minutes <= MAX_MINUTES else None,
         intensity=activity.intensity,
+    )
+
+
+def _checked_exercise(read: ExerciseRead) -> ParsedExercise:
+    """Impossible numbers (0 sets, 500 reps, negative kg) are dropped, so the student fills them."""
+
+    def within(value: float | None, low: float, high: float) -> float | None:
+        return value if value is not None and low <= value <= high else None
+
+    sets, reps = within(read.sets, 1, 20), within(read.reps, 1, 100)
+    return ParsedExercise(
+        words=read.words,
+        sets=int(sets) if sets is not None else None,
+        reps=int(reps) if reps is not None else None,
+        kg=within(read.kg, 0, 500),
+        rating=read.rating,
     )
 
 
@@ -86,7 +120,10 @@ class LlmSportParser:
             self._llm, self._settings, "sport_parse", system_prompt(sports), text, SportActivities
         )
         return ParseResult(
-            session=ParsedSession(activities=[_checked(a) for a in found.activities]),
+            session=ParsedSession(
+                activities=[_checked(a) for a in found.activities],
+                exercises=[_checked_exercise(e) for e in found.exercises],
+            ),
             usage=usage,
             duration_ms=round((time.perf_counter() - started) * 1000),
         )
@@ -131,12 +168,56 @@ class FakeSportParser:
     """A free stand-in for tests and local work: finds sport names, minutes and intensity words."""
 
     async def parse(self, text: str, sports: Sequence[Sport]) -> ParseResult:
+        exercises, rest = _read_gym(text)
         activities = [
             activity
-            for part in SEPARATORS.split(text)
+            for part in SEPARATORS.split(rest)
             if (activity := _read(part, sports)) is not None
         ]
-        return ParseResult(session=ParsedSession(activities=activities), usage=None, duration_ms=0)
+        return ParseResult(
+            session=ParsedSession(activities=activities, exercises=exercises),
+            usage=None,
+            duration_ms=0,
+        )
+
+
+RATING_WORDS: dict[str, Rating] = {
+    "too much": "too_much",
+    "te zwaar": "too_much",
+    "easy": "easy",
+    "makkelijk": "easy",
+    "good": "good",
+    "goed": "good",
+    "hard": "hard",
+    "zwaar": "hard",
+}
+# "bench 3x8 at 40 kg, easy": a name, sets x reps, maybe a weight, maybe how it felt right after.
+GYM = re.compile(
+    r"(?P<name>[^\W\d_][^\d,;+]*?)\s+(?P<sets>\d+)\s*[x×]\s*(?P<reps>\d+)"
+    r"(?:\s*(?:at|@|op|met)\s*(?P<kg>\d+(?:[.,]\d+)?)\s*(?:kg|kilo)?)?"
+    r"(?:\s*,?\s*\b(?P<rating>" + "|".join(RATING_WORDS) + r")\b)?",
+    re.IGNORECASE,
+)
+LEADING_SEPARATOR = re.compile(r"^(?:(?:and then|then|and|daarna|en)\s+)+", re.IGNORECASE)
+
+
+def _read_gym(text: str) -> tuple[list[ParsedExercise], str]:
+    """The gym exercises in the text, and the text without them (for the sport reader)."""
+    exercises: list[ParsedExercise] = []
+    for found in GYM.finditer(text):
+        name = LEADING_SEPARATOR.sub("", found.group("name").strip())
+        kg = found.group("kg")
+        rating = found.group("rating")
+        exercises.append(
+            ParsedExercise(
+                words=name,
+                sets=min(max(int(found.group("sets")), 1), 20),
+                reps=min(max(int(found.group("reps")), 1), 100),
+                kg=min(float(kg.replace(",", ".")), 500) if kg else None,
+                rating=RATING_WORDS[rating.lower()] if rating else None,
+            )
+        )
+    return exercises, GYM.sub(" ; ", text)
 
 
 def _read(part: str, sports: Sequence[Sport]) -> ParsedActivity | None:

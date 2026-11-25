@@ -75,7 +75,7 @@ def test_parse_returns_a_card_and_a_trace(database_url: str, jwks_url: str) -> N
     assert one(database_url, "select kind from trace where id = %s", (trace_id,)) == "log"
     assert (
         one(database_url, "select policy_version from trace where id = %s", (trace_id,))
-        == "sport-parse-v1"
+        == "sport-parse-v2"
     )
     with psycopg.connect(database_url) as conn:
         rows = conn.execute(
@@ -309,3 +309,23 @@ def test_delete_removes_the_session_but_not_its_trace(database_url: str, jwks_ur
         assert c.delete(f"/sport/{log_id}", headers=headers).status_code == 204
     assert one(database_url, "select count(*) from log_entry where id = %s", (log_id,)) == 0
     assert one(database_url, "select count(*) from trace where id = %s", (parsed["trace_id"],)) == 1
+
+
+def test_parse_reads_gym_exercises_and_keeps_words_out(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        text = "run 30 min, then bench 3x8 at 40, easy and secretmove 2x5"
+        response = c.post("/sport/parse", json={"text": text}, headers=auth())
+    assert response.status_code == 200, response.text
+    card = response.json()["card"]
+    assert [a["sport_id"] for a in card["activities"]] == ["running"]
+    exercises = card["exercises"]
+    assert [e["exercise_id"] for e in exercises] == ["barbell_bench_press_medium_grip", None]
+    assert exercises[0]["rating"] == "easy"
+    trace_id = response.json()["trace_id"]
+    with psycopg.connect(database_url) as conn:
+        rows = conn.execute(
+            "select step, output from trace_step where trace_id = %s order by seq", (trace_id,)
+        ).fetchall()
+    match: dict[str, Any] = {step: output for step, output in rows}["match"]
+    assert match["detail"]["exercises"] == ["barbell_bench_press_medium_grip", "own"]
+    assert "secretmove" not in " ".join(str(output) for _, output in rows)

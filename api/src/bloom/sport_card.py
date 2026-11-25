@@ -1,4 +1,8 @@
-"""Turn a parsed sport sentence into the card the user confirms. MET comes from the sport list."""
+"""Turn a parsed sport sentence into the card the user confirms. MET comes from the sport list.
+
+Gym exercises in the same sentence get their own part of the card: the server matches their
+names (bloom.exercise_match); the model only copied the words and numbers.
+"""
 
 from collections.abc import Mapping, Sequence
 from difflib import SequenceMatcher
@@ -6,7 +10,11 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from bloom.exercise_catalog import Exercise
+from bloom.exercise_match import closest as closest_exercises
+from bloom.exercise_match import match_exercise, own_key
 from bloom.meal_card import Lang
+from bloom.progression import Rating
 from bloom.sport_catalog import Intensity, Sport
 
 Source = Literal["said", "assumed", "edited"]
@@ -32,8 +40,19 @@ class ParsedActivity(BaseModel):
     intensity: Intensity | None = None
 
 
+class ParsedExercise(BaseModel):
+    """One gym exercise as the parser read it: words, and numbers or a rating only if said."""
+
+    words: str
+    sets: int | None = Field(default=None, ge=1, le=20)
+    reps: int | None = Field(default=None, ge=1, le=100)
+    kg: float | None = Field(default=None, ge=0, le=500)
+    rating: Rating | None = None
+
+
 class ParsedSession(BaseModel):
     activities: list[ParsedActivity]
+    exercises: list[ParsedExercise] = []
 
 
 class Suggestion(BaseModel):
@@ -57,9 +76,34 @@ class CardActivity(BaseModel):
     suggestions: list[Suggestion] = []
 
 
+class CardSet(BaseModel):
+    # None when the sentence didn't say: the student fills it in, Bloom never guesses it.
+    reps: int | None
+    kg: float | None
+
+
+class ExerciseSuggestion(BaseModel):
+    exercise_id: str
+    name: str
+
+
+class CardExercise(BaseModel):
+    # A catalog id, or own_key(name) for the student's own exercise.
+    key: str
+    exercise_id: str | None
+    name: str
+    summary: str
+    sets: list[CardSet]
+    sets_source: Source
+    rating: Rating | None
+    # The three closest catalog exercises for an own one; empty for a matched one.
+    suggestions: list[ExerciseSuggestion] = []
+
+
 class SportCard(BaseModel):
     title: str
     activities: list[CardActivity]
+    exercises: list[CardExercise] = []
 
 
 def sport_name(sport: Sport, lang: Lang) -> str:
@@ -87,8 +131,56 @@ def closest(words: str, sports: Sequence[Sport], n: int = 3) -> list[Sport]:
     return sorted(sports, key=score, reverse=True)[:n]
 
 
+def set_summary(count: int, reps: int | None, kg: float | None) -> str:
+    """3 × 8 × 40 kg; numbers the sentence didn't give are left out."""
+    parts = [str(count)] + ([str(reps)] if reps is not None else [])
+    text = " × ".join(parts) + (f" × {kg:g} kg" if kg is not None else "")
+    return (
+        text if reps is not None or kg is not None else f"{count} {'set' if count == 1 else 'sets'}"
+    )
+
+
+def card_exercise(
+    parsed: ParsedExercise, exercises: Mapping[str, Exercise], aliases: Mapping[str, str]
+) -> CardExercise:
+    count, source = (parsed.sets, "said") if parsed.sets is not None else (1, "assumed")
+    sets = [CardSet(reps=parsed.reps, kg=parsed.kg)] * count
+    found = match_exercise(parsed.words, aliases)
+    exercise = exercises.get(found) if found else None
+    summary_ = set_summary(count, parsed.reps, parsed.kg)
+    if exercise is not None:
+        return CardExercise(
+            key=exercise.id,
+            exercise_id=exercise.id,
+            name=exercise.name,
+            summary=f"{exercise.name} · {summary_}",
+            sets=sets,
+            sets_source=source,
+            rating=parsed.rating,
+        )
+    name = " ".join(parsed.words.split())
+    return CardExercise(
+        key=own_key(name),
+        exercise_id=None,
+        name=name,
+        summary=f"{name} · {summary_}",
+        sets=sets,
+        sets_source=source,
+        rating=parsed.rating,
+        suggestions=[
+            ExerciseSuggestion(exercise_id=match.id, name=match.name)
+            for match in closest_exercises(name, list(exercises.values()), aliases)
+        ],
+    )
+
+
 def build_card(
-    parsed: ParsedSession, sports: Mapping[str, Sport], lang: Lang, weight_kg: float | None
+    parsed: ParsedSession,
+    sports: Mapping[str, Sport],
+    lang: Lang,
+    weight_kg: float | None,
+    exercises: Mapping[str, Exercise] | None = None,
+    aliases: Mapping[str, str] | None = None,
 ) -> SportCard:
     activities: list[CardActivity] = []
     for activity in parsed.activities:
@@ -140,8 +232,12 @@ def build_card(
                 kcal=kcal(met, weight_kg, minutes),
             )
         )
-    if len(activities) == 1:
+    gym = [card_exercise(e, exercises or {}, aliases or {}) for e in parsed.exercises]
+    if len(activities) == 1 and not gym:
         title = activities[0].summary
+    elif len(gym) == 1 and not activities:
+        title = gym[0].summary
     else:
-        title = ", ".join(dict.fromkeys(activity.name for activity in activities))
-    return SportCard(title=title, activities=activities)
+        names = [activity.name for activity in activities] + [e.name for e in gym]
+        title = ", ".join(dict.fromkeys(names))
+    return SportCard(title=title, activities=activities, exercises=gym)

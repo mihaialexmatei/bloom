@@ -25,7 +25,7 @@ router = APIRouter()
 # Only included with BLOOM_DEV_ROUTES: a plain page to try the routes by hand.
 dev_router = APIRouter()
 
-POLICY_VERSION = "sport-parse-v1"
+POLICY_VERSION = "sport-parse-v2"
 NAME_MAX = 60
 NOTE_MAX = 500
 # The longest window GET /sport reads at once.
@@ -204,7 +204,12 @@ def log_steps(
         LogStep(
             name="match",
             summary=matched,
-            detail={"matched": [activity.sport_id for activity in known], "unknown": unknown},
+            detail={
+                "matched": [activity.sport_id for activity in known],
+                "unknown": unknown,
+                # Own exercises are named by the student: only "own" goes in the trace.
+                "exercises": [e.exercise_id or "own" for e in card.exercises],
+            },
         ),
         LogStep(
             name="defaults",
@@ -260,7 +265,14 @@ async def parse_sport(
         # The message names the error type, never the user's words.
         log.warning("sport parse failed: %s", error)
         raise HTTPException(503, "Bloom can't read that right now") from None
-    card = build_card(result.session, sports, body.lang, body.weight_kg)
+    card = build_card(
+        result.session,
+        sports,
+        body.lang,
+        body.weight_kg,
+        state.exercises,
+        state.exercise_aliases,
+    )
     steps = log_steps(result, card, sports, body.weight_kg is not None)
     async with state.pool.connection() as conn:
         trace_id = await save_log_trace(conn, user.id, state.settings, steps, POLICY_VERSION)

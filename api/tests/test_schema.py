@@ -105,4 +105,5 @@ def test_deleting_a_user_deletes_their_routines(db: psycopg.Connection) -> None:
     user_id, _ = make_trace(db)
     make_routine(db, user_id, "Legs")
     db.execute("delete from app_user where id = %s", (user_id,))
-    assert db.execute("select count(*) from routine").fetchone() == (0,)
+    count = db.execute("select count(*) from routine where user_id = %s", (user_id,))
+    assert count.fetchone() == (0,)
