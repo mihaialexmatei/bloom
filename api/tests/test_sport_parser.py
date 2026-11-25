@@ -35,6 +35,23 @@ def test_fake_parser_reads_hours_and_dutch() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("text", "minutes"),
+    [
+        ("football for an hour, pretty hard", 60),
+        ("one hour of tennis", 60),
+        ("een uur voetbal", 60),
+        ("half an hour of yoga", 30),
+        ("een half uur yoga", 30),
+        ("anderhalf uur zwemmen", 90),
+    ],
+)
+def test_fake_parser_reads_hours_in_words(text: str, minutes: int) -> None:
+    [activity] = fake(text)
+    assert activity.sport_id is not None
+    assert activity.duration_min == minutes
+
+
 def test_fake_parser_splits_activities() -> None:
     activities = fake("ran 20 min and then yoga")
     assert [a.sport_id for a in activities] == [None, "yoga"]

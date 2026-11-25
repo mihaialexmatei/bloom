@@ -95,6 +95,21 @@ class LlmSportParser:
 SEPARATORS = re.compile(r";|\+|\b(?:and then|then|and|daarna|en)\b", re.IGNORECASE)
 MINUTES = re.compile(r"(\d+)\s*(?:min(?:ute)?s?|minuten|m)\b", re.IGNORECASE)
 HOURS = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:h|hours?|hrs?|uur)\b", re.IGNORECASE)
+# Hours in words. "An hour and a half" is not here: "and" splits activities, so the card asks.
+WORD_HOURS: dict[str, int] = {
+    "half an hour": 30,
+    "een half uur": 30,
+    "half uur": 30,
+    "anderhalf uur": 90,
+    "an hour": 60,
+    "a hour": 60,
+    "one hour": 60,
+    "een uur": 60,
+}
+# Longest first, so "half an hour" wins over "an hour".
+HOURS_IN_WORDS = re.compile(
+    r"\b(" + "|".join(sorted(WORD_HOURS, key=len, reverse=True)) + r")\b", re.IGNORECASE
+)
 INTENSITY_WORDS: dict[str, Intensity] = {
     "easy": "light",
     "light": "light",
@@ -130,10 +145,12 @@ def _read(part: str, sports: Sequence[Sport]) -> ParsedActivity | None:
         minutes = int(found.group(1))
     elif found := HOURS.search(part):
         minutes = round(float(found.group(1).replace(",", ".")) * 60)
+    elif found := HOURS_IN_WORDS.search(part):
+        minutes = WORD_HOURS[found.group(1).lower()]
     intensity = None
     if found := INTENSITY.search(part):
         intensity = INTENSITY_WORDS[found.group(1).lower()]
-    rest = INTENSITY.sub("", HOURS.sub("", MINUTES.sub("", part)))
+    rest = INTENSITY.sub("", HOURS_IN_WORDS.sub("", HOURS.sub("", MINUTES.sub("", part))))
     words = re.sub(r"[^\w\s-]", " ", rest).split()
     if not words:
         return None
