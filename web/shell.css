@@ -96,4 +96,6 @@ main::after { transition: opacity .3s; }
 /* A phone-sized frame when Bloom is opened on a wide screen. */
 html { scrollbar-gutter: auto; }
 body.desk { display: grid; place-items: center; height: 100dvh; margin: 0; overflow: hidden; background: #1d1a22; }
-.phone { width: calc(min(100dvh - 32px, 874px) * .46); height: min(100dvh - 32px, 874px); border: 0; border-radius: 44px; box-shadow: 0 0 0 10px #0d0c10, 0 30px 80px -20px #000; background: #efebe4; }
+/* The bezel is the frame's own border and the frame is dark behind the app, so no light seam shows
+   at the edges; whole-pixel sizes keep the right edge crisp. */
+.phone { box-sizing: content-box; width: calc(min(100dvh - 32px, 874px) * .46); width: round(down, calc(min(100dvh - 32px, 874px) * .46), 2px); height: min(100dvh - 32px, 874px); height: round(down, min(100dvh - 32px, 874px), 2px); border: 10px solid #0d0c10; border-radius: 54px; box-shadow: 0 30px 80px -20px #000; background: #0d0c10; }
