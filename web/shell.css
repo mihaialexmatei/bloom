@@ -96,6 +96,7 @@ main::after { transition: opacity .3s; }
 /* A phone-sized frame when Bloom is opened on a wide screen. */
 html { scrollbar-gutter: auto; }
 body.desk { display: grid; place-items: center; height: 100dvh; margin: 0; overflow: hidden; background: #1d1a22; }
-/* The bezel is the frame's own border and the frame is dark behind the app, so no light seam shows
-   at the edges; whole-pixel sizes keep the right edge crisp. */
-.phone { box-sizing: content-box; width: calc(min(100dvh - 32px, 874px) * .46); width: round(down, calc(min(100dvh - 32px, 874px) * .46), 2px); height: min(100dvh - 32px, 874px); height: round(down, min(100dvh - 32px, 874px), 2px); border: 10px solid #0d0c10; border-radius: 54px; box-shadow: 0 30px 80px -20px #000; background: #0d0c10; }
+/* The browser clips the app's corners without smoothing, so a smooth bezel ring is drawn on top. */
+.phone-shell { position: relative; border-radius: 54px; box-shadow: 0 30px 80px -20px #000; }
+.phone-shell::after { content: ''; position: absolute; inset: 10px; border-radius: 46px; box-shadow: 0 0 0 12px #0d0c10; pointer-events: none; }
+.phone { display: block; box-sizing: content-box; width: calc(min(100dvh - 32px, 874px) * .46); width: round(down, calc(min(100dvh - 32px, 874px) * .46), 2px); height: min(100dvh - 32px, 874px); height: round(down, min(100dvh - 32px, 874px), 2px); border: 10px solid #0d0c10; border-radius: 54px; background: #0d0c10; }
