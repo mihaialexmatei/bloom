@@ -93,3 +93,9 @@ def test_swap_amount() -> None:
 
 def test_stage() -> None:
     assert [stage(i, 4) for i in range(4)] == ["seed", "sprout", "sprout", "bloom"]
+
+
+def test_table_labels_start_with_a_capital() -> None:
+    labels = [s.label for s in table_ladder(spec(VEG, 2, 7, kind="food"), None)]
+    assert labels[0] == "Vegetables at 2 meals a day, 3 days a week"
+    assert all(label[0].isupper() for label in labels)

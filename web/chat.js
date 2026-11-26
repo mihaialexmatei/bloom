@@ -3,6 +3,7 @@ import { needsSignIn } from './api.js';
 import { ask, el, replyMessage } from './coach.js';
 import { openMealCard } from './meal-card.js';
 import { openSportCard } from './sport-card.js';
+import { openGoalCard } from './goals.js';
 
 const WAITING = ['Checking it is safe to answer', 'Understanding what you need', 'Working on a reply'];
 const OFFLINE = 'I can\u2019t reach Bloom right now. Try again in a moment.';
@@ -11,6 +12,7 @@ const SIGN_IN = 'Sign in to chat with Bloom.';
 const CARDS = {
   log_meal: { open: openMealCard, view: 'food', label: 'See today\u2019s meals' },
   log_sport: { open: openSportCard, view: 'log', label: 'See your log' },
+  set_goal: { open: openGoalCard, view: 'log', label: 'See your goals' },
 };
 
 export function initChat({ online, onLogged }) {

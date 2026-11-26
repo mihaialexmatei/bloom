@@ -17,6 +17,9 @@ uses `POST /coach/ask` and Today uses `POST /proactive/today`; see "Run the web 
   each exercise), saved with `POST /gym`; the answer shows next time's numbers and "Why?".
 - `gym-progress.js`: this week's sets per muscle, the split, records, one exercise's line (plain
   SVG with text labels) and routines.
+- `goals.js`: "Your goals" in the Log screen (`GET /goals` with the local Monday), the new-goal card
+  (`POST /goals/draft`, then `POST /goals`), the weekly check-in, "Not feeling it today" and archive
+  or delete. The chat opens the same card for a `set_goal` reply.
 - `proactive.js`: fills the Today card and "Why this idea?" from the engine.
 - `scenery.js`: draws the window scene; `life.js`: the people outside, on a daily rhythm.
 

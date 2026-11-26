@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="icons.css">
   <link rel="stylesheet" href="activity.css">
   <link rel="stylesheet" href="workout.css">
+  <link rel="stylesheet" href="goals.css">
   <link rel="stylesheet" href="coach.css">
   <link rel="stylesheet" href="depth.css">
   <link rel="stylesheet" href="room.css">
@@ -96,6 +97,11 @@
           <button type="button" class="activity-choice" data-activity-type="run" aria-haspopup="dialog"><span class="activity-icon" data-icon="run"></span><span class="activity-choice-title">Run</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
           <button type="button" class="activity-choice" data-activity-type="other" aria-haspopup="dialog"><span class="activity-icon" data-icon="other"></span><span class="activity-choice-title">Other</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
         </div>
+        <section id="goals" class="goals" aria-labelledby="goals-title">
+          <div class="goals-head"><h2 id="goals-title">Your goals</h2><button type="button" id="goal-new" class="secondary" aria-haspopup="dialog">New goal</button></div>
+          <p id="goal-status" class="activity-status" role="status" aria-live="polite"></p>
+          <div id="goal-list" class="goal-list"></div>
+        </section>
         <section class="activity-recent" aria-labelledby="activity-recent-title">
           <h2 id="activity-recent-title">Last 7 days</h2>
           <div id="activity-status" class="activity-status" role="status" aria-live="polite"></div>
@@ -167,6 +173,10 @@
   <dialog id="activity-dialog" class="sheet activity-sheet" aria-labelledby="activity-dialog-title">
     <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close activity">×</button></div>
     <div id="activity-content" class="sheet-body"></div>
+  </dialog>
+  <dialog id="goal-dialog" class="sheet goal-sheet" aria-labelledby="goal-dialog-title">
+    <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close new goal">×</button></div>
+    <div class="sheet-body"><p class="eyebrow">A new goal</p><h2 id="goal-dialog-title">Grow it step by step.</h2><div id="goal-content" class="meal-confirm meal-card goal-sheet-card"></div></div>
   </dialog>
   <script src="boot.js"></script>
 </body>

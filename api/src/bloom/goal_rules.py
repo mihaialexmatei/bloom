@@ -159,7 +159,7 @@ def step_label(measure: Measure, amount: float, times: int) -> str:
             text = f"{what} at {amount:g} kg × {measure.min_reps}, {days}"
         case "food_group":
             text = f"{what} at {amount:g} {'meal' if amount == 1 else 'meals'} a day, {days}"
-    return text[:80]
+    return (text[:1].upper() + text[1:])[:80]
 
 
 def table_ladder(spec: GoalSpec, current: float | None) -> list[GoalStep]:
