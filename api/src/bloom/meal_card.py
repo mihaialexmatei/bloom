@@ -55,6 +55,9 @@ class CardItem(BaseModel):
     # The normal portion lets a screen offer small, normal and big.
     portion_g: int | None = None
     suggestions: list[Suggestion] = []
+    # A scanned product: its barcode, and where its numbers come from.
+    barcode: str | None = None
+    source: str | None = None
 
 
 class MealCard(BaseModel):

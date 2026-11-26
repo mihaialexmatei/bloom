@@ -451,3 +451,106 @@ def test_update_leaves_other_kinds(database_url: str, jwks_url: str) -> None:
         sport = add_sport(database_url, subject)
         assert c.put(f"/meals/{sport}", json={"items": [PASTA]}, headers=alice).status_code == 404
     assert one(database_url, "select payload from log_entry where id = %s", (sport,)) == {}
+
+
+SOYA_CODE = "5411188112709"
+
+
+def seed_product(database_url: str, barcode: str = SOYA_CODE, kcal: float = 39) -> None:
+    with psycopg.connect(database_url) as conn:
+        conn.execute(
+            "insert into product (barcode, name, brand, kcal_100g, protein_g_100g, serving_g)"
+            " values (%s, 'Alpro Soya Plain', 'Alpro', %s, 3.0, 250)"
+            " on conflict (barcode) do update set kcal_100g = excluded.kcal_100g",
+            (barcode, kcal),
+        )
+
+
+def product_item(grams: float | None = 250, **extra: Any) -> dict[str, Any]:
+    return {"barcode": SOYA_CODE, "grams": grams, "amount_source": "assumed", **extra}
+
+
+def test_confirm_product_recomputes_numbers(database_url: str, jwks_url: str) -> None:
+    seed_product(database_url)
+    response = confirm(database_url, jwks_url, [product_item(kcal=1)])
+    assert response.status_code == 201
+    [item] = response.json()["items"]
+    assert item["barcode"] == SOYA_CODE
+    assert item["kcal"] == 98
+    assert item["protein_g"] == 7.5
+    assert item["name"] is None
+
+
+def test_confirm_rejects_unknown_product(database_url: str, jwks_url: str) -> None:
+    item = {"barcode": "4006381333931", "grams": 100, "amount_source": "assumed"}
+    assert confirm(database_url, jwks_url, [item]).status_code == 422
+    bad = {"barcode": "12ab", "grams": 100, "amount_source": "assumed"}
+    assert confirm(database_url, jwks_url, [bad]).status_code == 422
+
+
+def test_confirm_rejects_catalog_and_barcode_together(database_url: str, jwks_url: str) -> None:
+    seed_product(database_url)
+    response = confirm(database_url, jwks_url, [product_item(catalog_id="pasta")])
+    assert response.status_code == 422
+
+
+def test_product_needs_grams(database_url: str, jwks_url: str) -> None:
+    seed_product(database_url)
+    assert confirm(database_url, jwks_url, [product_item(grams=None)]).status_code == 422
+
+
+WINDOW = {"from": "2026-11-26T00:00:00+01:00", "to": "2026-11-27T00:00:00+01:00"}
+
+
+def test_list_shows_product_name_and_portion(database_url: str, jwks_url: str) -> None:
+    seed_product(database_url)
+    headers = auth()
+    with client(database_url, jwks_url) as c:
+        body = {"items": [product_item()], "occurred_at": "2026-11-26T08:00:00+01:00"}
+        assert c.post("/meals", json=body, headers=headers).status_code == 201
+        meals = c.get("/meals", params=WINDOW, headers=headers).json()["meals"]
+    [item] = meals[0]["items"]
+    assert item["display_name"] == "Alpro Soya Plain (Alpro)"
+    assert item["portion_g"] == 250
+
+
+def test_update_product_meal_uses_the_current_row(database_url: str, jwks_url: str) -> None:
+    seed_product(database_url)
+    headers = auth()
+    with client(database_url, jwks_url) as c:
+        meal_id = c.post("/meals", json={"items": [product_item()]}, headers=headers).json()["id"]
+        seed_product(database_url, kcal=50)
+        response = c.put(
+            f"/meals/{meal_id}", json={"items": [product_item(grams=125)]}, headers=headers
+        )
+    seed_product(database_url, kcal=39)
+    assert response.status_code == 200
+    assert response.json()["items"][0]["kcal"] == 62
+
+
+def test_old_meals_without_barcode_still_list(database_url: str, jwks_url: str) -> None:
+    subject = str(uuid4())
+    headers = auth(subject)
+    with client(database_url, jwks_url) as c:
+        c.get("/me", headers=headers)
+        user_id = one(database_url, "select id from app_user where entra_subject = %s", (subject,))
+        old = {
+            "items": [
+                {
+                    "catalog_id": "pasta",
+                    "name": None,
+                    "grams": 80,
+                    "kcal": 285,
+                    "protein_g": 10.0,
+                    "amount_source": "said",
+                }
+            ]
+        }
+        with psycopg.connect(database_url) as conn:
+            conn.execute(
+                "insert into log_entry (user_id, kind, occurred_at, payload)"
+                " values (%s, 'meal', '2026-11-26T09:00:00+01:00', %s)",
+                (user_id, psycopg.types.json.Jsonb(old)),
+            )
+        meals = c.get("/meals", params=WINDOW, headers=headers).json()["meals"]
+    assert meals[0]["items"][0]["barcode"] is None
