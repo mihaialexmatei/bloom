@@ -44,16 +44,18 @@ StepName = Literal[
     "guard", "context", "plan", "route", "search", "select", "answer", "check", "reply"
 ]
 Outcome = Literal["answered", "not_enough_evidence", "guarded", "declined", "handoff"]
-Route = Literal["health_question", "log_meal", "log_sport", "other"]
+Route = Literal["health_question", "log_meal", "log_sport", "set_goal", "other"]
 ROUTES: dict[Route, str] = {
     "health_question": "A health question: Bloom looks it up in its sources.",
     "log_meal": "A meal to log: handed to the meal logger.",
     "log_sport": "A training session to log: handed to the sport logger.",
+    "set_goal": "A goal to set: handed to the goal planner.",
     "other": "Not about health: Bloom declines politely.",
 }
 HANDOFF: dict[Route, str] = {
     "log_meal": "That sounds like a meal to log. Check what I read, then save it.",
     "log_sport": "That sounds like training to log. Check what I read, then save it.",
+    "set_goal": "That sounds like a goal. Let's turn it into small steps.",
 }
 Reason = Literal[
     "off_topic", "wrong_population", "superseded", "lower_tier_conflict", "unverified_user_source"
