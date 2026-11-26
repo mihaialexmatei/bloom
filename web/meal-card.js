@@ -261,14 +261,14 @@ export function openPhotoCard({ file, container, onSaved }) {
 
 // A scanned or typed barcode: the server looks the product up and answers the same card.
 // Unknown, or known without kcal (404): the card closes and onNotFound(name or null) takes over.
-export function openBarcodeCard({ code, container, onSaved, onNotFound }) {
+export function openBarcodeCard({ code, format = null, container, onSaved, onNotFound }) {
   return openRequestCard({
     container,
     onSaved,
     waiting: 'Looking it up…',
     request: async () => {
       try {
-        return await post('/meals/barcode', { code, lang: 'en' }, 10000);
+        return await post('/meals/barcode', { code, format, lang: 'en' }, 10000);
       } catch (error) {
         if (error.status === 404) {
           close(container);

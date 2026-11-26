@@ -4,7 +4,11 @@ A phone may read the same pack as UPC-A (12 digits), EAN-13 or, on small packs, 
 `normalise` turns each into the form Open Food Facts uses as its key, so one product has one row.
 """
 
+from typing import Literal
+
 LENGTHS = (8, 12, 13, 14)
+# The format a scanner reported; a typed number has none.
+BarcodeFormat = Literal["ean_13", "ean_8", "upc_a", "upc_e"]
 
 
 def gtin_ok(code: str) -> bool:
@@ -35,10 +39,16 @@ def upce_to_upca(code: str) -> str | None:
     return upca if gtin_ok(upca) else None
 
 
-def normalise(code: str) -> str | None:
-    """The code as stored: EAN-13 for UPC-A, UPC-E and GTIN-14 with a leading 0; None if invalid."""
+def normalise(code: str, scanned: BarcodeFormat | None = None) -> str | None:
+    """The code as stored: EAN-13 for UPC-A, UPC-E and GTIN-14 with a leading 0; None if invalid.
+
+    Many 8-digit codes are valid both as EAN-8 and as UPC-E. A scanner says which it read; a typed
+    number is taken as EAN-8 first (the common form in Belgium)."""
     code = "".join(code.split())
     if len(code) == 8:
+        if scanned == "upc_e":
+            upca = upce_to_upca(code)
+            return "0" + upca if upca else None
         if gtin_ok(code):
             return code
         upca = upce_to_upca(code)

@@ -226,3 +226,38 @@ def test_scanned_meal_saves_and_lists(database_url: str, jwks_url: str) -> None:
         meals = c.get("/meals", params=window, headers=headers).json()["meals"]
     assert saved.status_code == 201
     assert meals[0]["items"][0]["display_name"] == "Alpro Soya Plain (Alpro)"
+
+
+def test_scanned_upce_is_stored_as_ean13(database_url: str, jwks_url: str) -> None:
+    lookup = CountingLookup()
+    lookup.fake.answers["0010000000009"] = lookup.fake.answers[SOYA]
+    forget(database_url, "0010000000009")
+    with client(database_url, jwks_url, lookup) as c:
+        response = c.post(
+            "/meals/barcode", json={"code": "01000009", "format": "upc_e"}, headers=auth()
+        )
+    assert response.status_code == 200
+    assert response.json()["card"]["items"][0]["barcode"] == "0010000000009"
+
+
+class PoolCheckingLookup(CountingLookup):
+    """Fails the scan if the route holds a pool connection while the lookup runs."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.pool: Any = None
+        self.free_during_lookup: bool | None = None
+
+    async def lookup(self, barcode: str, lang: Lang) -> LookupResult:
+        stats = self.pool.get_stats()
+        self.free_during_lookup = stats["pool_size"] == stats["pool_available"]
+        return await super().lookup(barcode, lang)
+
+
+def test_lookup_runs_without_holding_a_connection(database_url: str, jwks_url: str) -> None:
+    forget(database_url, GRANOLA)
+    lookup = PoolCheckingLookup()
+    with client(database_url, jwks_url, lookup) as c:
+        lookup.pool = c.app.state.pool  # type: ignore[attr-defined]
+        assert scan(c, GRANOLA).status_code == 200
+    assert lookup.free_during_lookup is True

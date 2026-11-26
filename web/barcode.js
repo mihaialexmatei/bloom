@@ -70,8 +70,10 @@ function node(tag, className, text) {
   return element;
 }
 
-// Opens the sheet; calls onCode(code) at most once, with a code read twice in a row or typed and
-// checked. Every camera track stops whenever the sheet closes, however it closes.
+// Opens the sheet; calls onCode(code, format) at most once, with a code read twice in a row (format
+// as the reader reported it, which settles 8-digit codes valid as EAN-8 and UPC-E) or typed and
+// checked (format null). Every camera track stops whenever the sheet closes, however it closes,
+// and the sheet closes when the page is hidden (another tab, a locked screen).
 export function openScanner({ openDialog, opener, onCode }) {
   const dialog = document.getElementById('barcode-dialog');
   const body = document.getElementById('barcode-content');
@@ -118,14 +120,16 @@ export function openScanner({ openDialog, opener, onCode }) {
     stream = null;
     video.srcObject = null;
   }
-  function finish(code) {
+  function finish(code, format = null) {
     if (done) return;
     done = true;
     stop();
     navigator.vibrate?.(60);
     dialog.close();
-    onCode(code);
+    onCode(code, format);
   }
+  const hidden = () => { if (document.hidden) dialog.close(); };
+  document.addEventListener('visibilitychange', hidden);
   function noCamera() {
     stop();
     viewer.hidden = true;
@@ -138,7 +142,11 @@ export function openScanner({ openDialog, opener, onCode }) {
     if (!codeOk(code)) { note.textContent = BAD_NUMBER; input.focus(); return; }
     finish(code);
   });
-  dialog.addEventListener('close', () => { done = true; stop(); }, { once: true });
+  dialog.addEventListener('close', () => {
+    done = true;
+    stop();
+    document.removeEventListener('visibilitychange', hidden);
+  }, { once: true });
 
   openDialog('barcode-dialog', opener);
   start();
@@ -163,7 +171,7 @@ export function openScanner({ openDialog, opener, onCode }) {
         const [found] = await detector.detect(video);
         const code = found?.rawValue?.replace(/\s/g, '');
         // The same valid value twice in a row: a misread rarely repeats.
-        if (code && codeOk(code) && code === previous) { finish(code); return; }
+        if (code && codeOk(code) && code === previous) { finish(code, FORMATS.includes(found.format) ? found.format : null); return; }
         previous = code ?? null;
       } catch { /* a frame that isn't ready yet */ }
       if (!done) timer = setTimeout(tick, EVERY_MS);

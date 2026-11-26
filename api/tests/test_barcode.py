@@ -37,3 +37,10 @@ def test_bad_codes_are_none() -> None:
     assert normalise("54111881127ab") is None
     assert normalise("541118811") is None
     assert upce_to_upca("12345678") is None
+
+
+def test_ambiguous_8_digits_follow_the_scanned_format() -> None:
+    # Valid as EAN-8 and as UPC-E: the scanner's format decides; typed, it stays EAN-8.
+    assert normalise("01000009", "upc_e") == "0010000000009"
+    assert normalise("01000009", "ean_8") == "01000009"
+    assert normalise("01000009") == "01000009"

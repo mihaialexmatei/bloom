@@ -290,10 +290,11 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     openScanner({
       openDialog,
       opener: scanButton,
-      onCode: async code => {
+      onCode: async (code, format) => {
         for (const control of mealForm.elements) control.disabled = true;
         await openBarcodeCard({
           code,
+          format,
           container: mealCard,
           onSaved: mealSaved,
           onNotFound: name => {

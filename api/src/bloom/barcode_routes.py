@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from bloom.auth import User, current_user
-from bloom.barcode import normalise
+from bloom.barcode import BarcodeFormat, normalise
 from bloom.meal_card import Lang, MealCard
 from bloom.meal_routes import ParseResponse
 from bloom.meal_trace import BARCODE_POLICY_VERSION, LogStep, save_log_trace
@@ -23,6 +23,8 @@ router = APIRouter()
 class BarcodeRequest(BaseModel):
     code: str = Field(min_length=8, max_length=14, pattern=r"^[0-9]+$")
     lang: Lang = "en"
+    # What the scanner read; it settles 8-digit codes that are valid as EAN-8 and UPC-E.
+    format: BarcodeFormat | None = None
 
 
 def lookup_step(
@@ -72,34 +74,39 @@ async def scan_barcode(
 ) -> ParseResponse:
     state = request.app.state
     lookup: ProductLookup = state.product_lookup
-    code = normalise(body.code)
+    code = normalise(body.code, body.format)
     if code is None:
         raise HTTPException(422, "not a valid barcode")
+    # Three steps, so no pool connection waits on Open Food Facts (up to 5 s): read the cache,
+    # look the product up with no connection held, then save the product and the trace.
     async with state.pool.connection() as conn:
         cached = (await read_products(conn, [code])).get(code)
-        product: Product | None
-        stale = False
-        duration_ms = 0
-        if cached is not None and cached.fresh(datetime.now(UTC)):
-            product, source = cached.product, "cache"
+    product: Product | None
+    stale = False
+    duration_ms = 0
+    fetched = False
+    if cached is not None and cached.fresh(datetime.now(UTC)):
+        product, source = cached.product, "cache"
+    else:
+        try:
+            result = await lookup.lookup(code, body.lang)
+        except ProductLookupError as error:
+            log.warning("product lookup failed: %s", error)
+            if cached is None:
+                raise HTTPException(503, "Bloom can't look that up right now") from None
+            # Better an old label than no card.
+            product, source, stale = cached.product, "cache", True
         else:
-            try:
-                result = await lookup.lookup(code, body.lang)
-            except ProductLookupError as error:
-                log.warning("product lookup failed: %s", error)
-                if cached is None:
-                    raise HTTPException(503, "Bloom can't look that up right now") from None
-                # Better an old label than no card.
-                product, source, stale = cached.product, "cache", True
-            else:
-                product, source, duration_ms = result.product, lookup.kind, result.duration_ms
-                if product is not None and product.kcal_100g is not None:
-                    await save_product(conn, product)
-        steps = [lookup_step(code, source, product, stale, duration_ms)]
-        card: MealCard | None = None
-        if product is not None and product.kcal_100g is not None:
-            card, rule = product_card(product, body.lang)
-            steps.append(card_step(code, card, rule))
+            product, source, duration_ms = result.product, lookup.kind, result.duration_ms
+            fetched = True
+    steps = [lookup_step(code, source, product, stale, duration_ms)]
+    card: MealCard | None = None
+    if product is not None and product.kcal_100g is not None:
+        card, rule = product_card(product, body.lang)
+        steps.append(card_step(code, card, rule))
+    async with state.pool.connection() as conn:
+        if fetched and card is not None and product is not None:
+            await save_product(conn, product)
         trace_id = await save_log_trace(
             conn, user.id, state.settings, steps, policy_version=BARCODE_POLICY_VERSION
         )
