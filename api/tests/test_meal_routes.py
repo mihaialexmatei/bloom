@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from datetime import datetime
 from typing import Any
 from uuid import uuid4
 
@@ -345,7 +346,10 @@ def test_update_replaces_items_and_keeps_time_and_trace(database_url: str, jwks_
         meals = listed(c, alice, DAY)
     assert [m["id"] for m in meals] == [meal]
     assert meals[0]["items"][0]["grams"] == 200
-    assert meals[0]["occurred_at"].startswith("2026-11-24T07:00:00")
+    # Compare moments, not text: the database may answer in another time zone.
+    assert datetime.fromisoformat(meals[0]["occurred_at"]) == datetime.fromisoformat(
+        "2026-11-24T07:00:00+00:00"
+    )
     assert (
         str(one(database_url, "select trace_id from log_entry where id = %s", (meal,))) == trace_id
     )
