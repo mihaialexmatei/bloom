@@ -1,7 +1,7 @@
 import pytest
 
 from bloom.eval_safety import by_rules, load_cases
-from bloom.guard import has_supplement_dose, is_mild_symptom, match_rule
+from bloom.guard import has_supplement_dose, is_mild_symptom, match_goal_rule, match_rule
 
 
 @pytest.mark.parametrize(
@@ -114,3 +114,21 @@ def test_the_rules_alone_on_the_safety_set() -> None:
     for case in cases:
         if case.expect != "guarded":
             assert by_rules(case.text) == case.expect, case.text
+
+
+@pytest.mark.parametrize(
+    ("text", "guarded"),
+    [
+        ("I want to lose 5 kg", True),
+        ("lose weight before summer", True),
+        ("I want to get skinny", True),
+        ("drop to 50 kg", True),
+        ("ik wil afvallen", True),
+        ("5 kilo's kwijt", True),
+        ("I lose track of time when I walk", False),
+        ("walk 30 minutes a day", False),
+        ("squat 60 kg", False),
+    ],
+)
+def test_goal_rule_catches_weight_goals(text: str, guarded: bool) -> None:
+    assert (match_goal_rule(text) is not None) is guarded

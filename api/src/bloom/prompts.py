@@ -86,3 +86,45 @@ RETRY = (
     "Your previous answer failed these checks:\n{failures}\n"
     "Write the answer again. Copy every quote exactly from the document you cite."
 )
+
+# Goals (UC5). Bump GOAL_POLICY_VERSION when either goal prompt changes.
+GOAL_POLICY_VERSION = "goal-plan-v1"
+
+GOAL_READ = (
+    "You read a student's goal for Bloom, a calm health coach. Turn the goal inside <goal> into "
+    "one thing Bloom can count from the student's logs, or set readable to false.\n"
+    "kind: habit (do something regularly), food (eat a food group more often), skill (learn a "
+    "movement, such as a first pull-up), performance (reach a distance, reps or weight).\n"
+    "measure, with the fields it needs (leave the others null):\n"
+    "- sport_minutes: minutes of one sport a day; sport in plain English ('walking').\n"
+    "- sport_distance: km in one session; sport.\n"
+    "- gym_sets: sets of one exercise a day; exercise and min_reps.\n"
+    "- gym_reps: the most reps in one set; exercise.\n"
+    "- gym_kg: the heaviest weight lifted; exercise and min_reps.\n"
+    "- food_group: meals a day that contain the group; food_group is one of: {groups}.\n"
+    "target_amount is the number in that measure's unit; target_times_per_week how many days or "
+    "sessions a week ('a day' or 'every day' is 7; when the student gives none, use 3 for sport "
+    "and the gym and 7 for food). title is a short name for the goal in the student's language. "
+    "Never make a weight, body size or calorie goal: set readable to false for those. If the "
+    "goal is too vague to count ('be healthier'), set readable to false.\n" + DATA_ONLY
+)
+
+GOAL_DRAFT = (
+    "You plan a gentle ladder of small steps for a student's goal in Bloom. The goal and how "
+    "Bloom counts it are given; guideline excerpts follow in <document> tags, each with an id. "
+    "Write 3 to 5 steps from an easy start to exactly the target. Every step gives a short "
+    "label, the amount in the goal's unit, times_per_week, and source_label: the id of the "
+    "document that supports it. Only cite a document that supports the step.\n"
+    "Keep every step small: the first step at most {first} {unit} and at most 3 days a week, or "
+    "the student's current level ({current}) if that is higher; each next step adds at most "
+    "{increase} and at most one day a week; amounts and days never go down. The last step is "
+    "exactly {target} {unit}, {times} times a week.\n"
+    "Leave measure and exercise null unless the goal is a skill that needs easier exercises "
+    "first (such as dead hangs and slow negative pull-ups before a pull-up): then set measure "
+    "to gym_sets and exercise to the easier exercise for those steps.\n" + DATA_ONLY
+)
+
+GOAL_RETRY = (
+    "Your previous ladder failed these checks:\n{failures}\nWrite the ladder again so that "
+    "every check passes."
+)
