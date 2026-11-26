@@ -107,3 +107,21 @@ def test_deleting_a_user_deletes_their_routines(db: psycopg.Connection) -> None:
     db.execute("delete from app_user where id = %s", (user_id,))
     count = db.execute("select count(*) from routine where user_id = %s", (user_id,))
     assert count.fetchone() == (0,)
+
+
+def test_goal_tables_take_a_goal_trace(db: psycopg.Connection) -> None:
+    user_id, trace_id = make_trace(db, kind="goal")
+    goal = db.execute(
+        "insert into goal (user_id, kind, title, spec, steps, trace_id)"
+        " values (%s, 'habit', 'Walk', '{}', '[]', %s) returning id",
+        (user_id, trace_id),
+    ).fetchone()
+    assert goal
+    db.execute(
+        "insert into goal_week (goal_id, week_start, feeling, count, rule, step_before, step_after)"
+        " values (%s, '2026-11-23', 'easy', 3, 'G-UP', 0, 1)",
+        (goal[0],),
+    )
+    db.execute("insert into goal_swap (goal_id, day) values (%s, '2026-11-26')", (goal[0],))
+    with pytest.raises(psycopg.errors.UniqueViolation):
+        db.execute("insert into goal_swap (goal_id, day) values (%s, '2026-11-26')", (goal[0],))
