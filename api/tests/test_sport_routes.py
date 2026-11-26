@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from datetime import datetime
 from typing import Any
 from uuid import uuid4
 
@@ -269,7 +270,10 @@ def test_update_recomputes_and_keeps_the_trace(database_url: str, jwks_url: str)
         session = c.get(f"/sport?{DAY}", headers=headers).json()["sessions"][0]
     assert session["note"] == "Easy one"
     assert session["activities"][0]["intensity"] == "light"
-    assert session["occurred_at"].startswith("2026-11-24T11:00:00")
+    # Compare moments, not text: the database may answer in another time zone.
+    assert datetime.fromisoformat(session["occurred_at"]) == datetime.fromisoformat(
+        "2026-11-24T11:00:00+00:00"
+    )
     trace = one(database_url, "select trace_id from log_entry where id = %s", (log_id,))
     assert str(trace) == parsed["trace_id"]
 
