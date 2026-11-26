@@ -36,19 +36,23 @@ function message(container, text) {
   container.replaceChildren(note);
 }
 
+// A food with numbers: a catalog food or a scanned product.
+const counted = item => Boolean(item.catalog_id || item.barcode);
+
 // Numbers per gram from the parse, so the details follow the sizes without another request.
 function withRates(item) {
-  const known = item.catalog_id && item.grams > 0 && item.kcal !== null;
+  const known = counted(item) && item.grams > 0 && item.kcal !== null;
   return {
     ...item,
     kcalPerGram: known ? item.kcal / item.grams : null,
-    proteinPerGram: known ? item.protein_g / item.grams : null,
+    proteinPerGram: known && item.protein_g !== null ? item.protein_g / item.grams : null,
   };
 }
 
 function numbers(item) {
   if (item.kcalPerGram === null) return 'Numbers appear after saving.';
   const kcal = Math.round(item.kcalPerGram * item.grams);
+  if (item.proteinPerGram === null) return `≈ ${kcal} kcal`;
   const protein = Math.round(item.proteinPerGram * item.grams * 10) / 10;
   return `≈ ${kcal} kcal · ${protein} g protein`;
 }
@@ -115,8 +119,9 @@ function unknownRow(item, onPick, onLeaveOut) {
 function payload(items) {
   return items.map(item => ({
     catalog_id: item.catalog_id,
-    name: item.catalog_id ? null : item.name,
-    grams: item.catalog_id ? item.grams : null,
+    barcode: item.barcode ?? null,
+    name: counted(item) ? null : item.name,
+    grams: counted(item) ? item.grams : null,
     amount_source: item.amount_source,
   }));
 }
@@ -139,7 +144,7 @@ function render(container, session, card, items, onSaved) {
       container.querySelector('.meal-card-details').open = open;
     };
     const leaveOut = () => redraw(null);
-    list.append(item.catalog_id
+    list.append(counted(item)
       ? knownRow(item, grams => redraw({ ...item, grams, amount_source: 'edited' }), leaveOut)
       : unknownRow(item, suggestion => redraw({
         ...item,
@@ -153,6 +158,8 @@ function render(container, session, card, items, onSaved) {
       }), leaveOut));
   });
   details.append(list);
+  // Open Food Facts data is under the ODbL: say where a product's numbers come from.
+  if (items.some(item => item.barcode)) details.append(node('p', 'meal-card-numbers', 'Product data: Open Food Facts (ODbL)'));
   details.open = session.editing;
   parts.push(details);
   if (!items.length) parts.push(node('p', 'meal-card-line', 'Everything is left out. Cancel to keep the meal as it was.'));
@@ -202,7 +209,7 @@ async function openRequestCard({ container, onSaved, waiting, request, texts }) 
     message(container, error.status === 503 ? texts.unavailable : (error.decode ? texts.decode : texts.failed));
     return;
   }
-  if (latest.get(container) !== session) return;
+  if (latest.get(container) !== session || body === null) return;
   if (!body.card.items.length) {
     message(container, texts.empty);
     return;
@@ -252,6 +259,33 @@ export function openPhotoCard({ file, container, onSaved }) {
   });
 }
 
+// A scanned or typed barcode: the server looks the product up and answers the same card.
+// Unknown, or known without kcal (404): the card closes and onNotFound(name or null) takes over.
+export function openBarcodeCard({ code, container, onSaved, onNotFound }) {
+  return openRequestCard({
+    container,
+    onSaved,
+    waiting: 'Looking it up…',
+    request: async () => {
+      try {
+        return await post('/meals/barcode', { code, lang: 'en' }, 10000);
+      } catch (error) {
+        if (error.status === 404) {
+          close(container);
+          onNotFound(error.detail?.name ?? null);
+          return null;
+        }
+        throw error;
+      }
+    },
+    texts: {
+      unavailable: 'Bloom can’t look that up right now, try again in a moment.',
+      failed: 'Something went wrong. Try again, or type what you ate.',
+      empty: 'Bloom doesn’t know this product yet. You can type what it was.',
+    },
+  });
+}
+
 // A meal from today's list, back in the card: Save writes over it (its time and trace stay).
 export function editMealCard({ meal, container, onSaved }) {
   const session = { saving: false, editing: true };
@@ -260,6 +294,7 @@ export function editMealCard({ meal, container, onSaved }) {
   container.hidden = false;
   const items = meal.items.map(item => withRates({
     catalog_id: item.catalog_id,
+    barcode: item.barcode,
     name: item.display_name,
     grams: item.grams,
     amount_source: item.amount_source,

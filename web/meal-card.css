@@ -37,3 +37,16 @@
 .meal-form label.meal-photo-button:has(input:disabled) { opacity: .55; cursor: default; pointer-events: none; }
 .meal-form input.meal-photo-input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; flex: none; }
 .meal-form label.meal-photo-button:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* "Add a photo" and "Scan a barcode" side by side, wrapping on a narrow phone. */
+.meal-form-extras { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.meal-form .meal-form-extras label.meal-photo-button { margin: 0; }
+
+/* The barcode scanner sheet: the camera picture with a soft frame where the barcode goes. */
+.barcode-viewer { position: relative; overflow: hidden; margin: 16px 0 8px; border-radius: 20px; background: var(--ink); aspect-ratio: 4 / 3; }
+.barcode-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.barcode-frame { position: absolute; inset: 32% 14%; border: 3px solid #fffdf7e6; border-radius: 14px; box-shadow: 0 0 0 999px #211a3140; pointer-events: none; }
+.barcode-hint { margin: 8px 0 16px; color: var(--muted); }
+.barcode-form label { display: block; margin-bottom: 6px; }
+.barcode-form input { flex: 1; min-width: 0; letter-spacing: .06em; }
+.barcode-sheet .quiet-link { margin-top: 8px; }

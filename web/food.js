@@ -1,6 +1,7 @@
 import { getRecipe } from './recipes.js';
 import { del, get, isOnline, localIso, post, probe } from './api.js';
-import { editMealCard, openMealCard, openPhotoCard } from './meal-card.js';
+import { openScanner } from './barcode.js';
+import { editMealCard, openBarcodeCard, openMealCard, openPhotoCard } from './meal-card.js';
 
 // The Food tab: seasonal recipe ideas and the shopping list (kept in this tab), and meal logging
 // through the API: "What did you eat?", "I made this", and today's meals with change, remove and undo.
@@ -280,6 +281,30 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     for (const control of mealForm.elements) control.disabled = true;
     await openPhotoCard({ file, container: mealCard, onSaved: mealSaved });
     updateMealForm();
+  });
+  // "Scan a barcode": a packaged product with its own label numbers, in the same card.
+  // Unknown products go back to the text box, with the name when Open Food Facts had one.
+  const scanButton = document.getElementById('meal-scan');
+  scanButton.addEventListener('click', () => {
+    mealNote.textContent = '';
+    openScanner({
+      openDialog,
+      opener: scanButton,
+      onCode: async code => {
+        for (const control of mealForm.elements) control.disabled = true;
+        await openBarcodeCard({
+          code,
+          container: mealCard,
+          onSaved: mealSaved,
+          onNotFound: name => {
+            if (name) mealText.value = name;
+            mealNote.textContent = 'Bloom doesn’t know this product yet. You can type what it was.';
+          },
+        });
+        updateMealForm();
+        if (mealCard.hidden) mealText.focus();
+      },
+    });
   });
   updateMealForm();
   const goOnline = () => { updateMealForm(); loadToday(); };

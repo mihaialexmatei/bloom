@@ -73,7 +73,7 @@
         <form id="meal-form" class="meal-form" novalidate>
           <label for="meal-text">What did you eat?</label>
           <div class="meal-form-row"><input id="meal-text" name="meal" type="text" maxlength="500" autocomplete="off" placeholder="Pasta and a salad" aria-describedby="meal-note"><button type="submit" class="primary">Log</button></div>
-          <label class="meal-photo-button secondary">Add a photo<input id="meal-photo" class="meal-photo-input" type="file" accept="image/*"></label>
+          <div class="meal-form-extras"><label class="meal-photo-button secondary">Add a photo<input id="meal-photo" class="meal-photo-input" type="file" accept="image/*"></label><button id="meal-scan" type="button" class="secondary">Scan a barcode</button></div>
           <p id="meal-note" class="meal-form-note" role="status"></p>
         </form>
         <div id="meal-card" class="meal-confirm meal-card" hidden></div>
@@ -177,6 +177,10 @@
   <dialog id="goal-dialog" class="sheet goal-sheet" aria-labelledby="goal-dialog-title">
     <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close new goal">×</button></div>
     <div class="sheet-body"><p class="eyebrow">A new goal</p><h2 id="goal-dialog-title">Grow it step by step.</h2><div id="goal-content" class="meal-confirm meal-card goal-sheet-card"></div></div>
+  </dialog>
+  <dialog id="barcode-dialog" class="sheet barcode-sheet" aria-labelledby="barcode-title">
+    <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close scanner">×</button></div>
+    <div id="barcode-content" class="sheet-body"></div>
   </dialog>
   <script src="boot.js"></script>
 </body>
