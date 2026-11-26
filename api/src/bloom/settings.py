@@ -39,5 +39,9 @@ class Settings(BaseSettings):
     # Meal photos: "fake" reads a fixed plate, "model" uses the vision model.
     photo_parser: Literal["fake", "model"] = "fake"
     vision_model: str = "qwen2.5vl"
+    # Barcodes: "fake" knows a few fixed products, "off" asks Open Food Facts.
+    barcode_lookup: Literal["fake", "off"] = "fake"
+    # Open Food Facts asks apps to name themselves; a contact can be added here later.
+    off_user_agent: str = "Bloom/1.0 (student project)"
     # The same choice for sport sentences.
     sport_parser: Literal["fake", "model"] = "fake"

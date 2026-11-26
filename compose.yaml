@@ -30,6 +30,7 @@ services:
       BLOOM_SPORT_PARSER: ${BLOOM_SPORT_PARSER:-fake}
       BLOOM_EXERCISE_MATCHER: ${BLOOM_EXERCISE_MATCHER:-spelling}
       BLOOM_PHOTO_PARSER: ${BLOOM_PHOTO_PARSER:-fake}
+      BLOOM_BARCODE_LOOKUP: ${BLOOM_BARCODE_LOOKUP:-fake}
       BLOOM_VISION_MODEL: ${BLOOM_VISION_MODEL:-qwen2.5vl}
       BLOOM_GOAL_PLANNER: ${BLOOM_GOAL_PLANNER:-fake}
       # Ollama runs on the host, not in a container.

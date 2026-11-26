@@ -39,6 +39,7 @@ from bloom.meal_routes import router as meal_router
 from bloom.photo_parser import FakePhotoParser, LlmPhotoParser, PhotoParser
 from bloom.photo_routes import router as photo_router
 from bloom.proactive.routes import router as proactive_router
+from bloom.product_lookup import FakeLookup, OffLookup, ProductLookup
 from bloom.profile import router as profile_router
 from bloom.settings import Settings
 from bloom.sport_catalog import load_sports
@@ -74,6 +75,7 @@ def create_app(
     photo_parser: PhotoParser | None = None,
     exercise_ranker: ExerciseRanker | None = None,
     goal_planner: GoalPlanner | None = None,
+    product_lookup: ProductLookup | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
     llm = llm or make_client(settings)
@@ -124,6 +126,9 @@ def create_app(
     )
     app.state.photo_parser = photo_parser or (
         LlmPhotoParser(llm, settings) if settings.photo_parser == "model" else FakePhotoParser()
+    )
+    app.state.product_lookup = product_lookup or (
+        OffLookup(settings.off_user_agent) if settings.barcode_lookup == "off" else FakeLookup()
     )
     app.state.sports = {sport.id: sport for sport in load_sports()}
     exercises = load_exercises()
