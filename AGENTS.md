@@ -123,6 +123,16 @@ foods added, removed and changed against the guess.
 Names in `api/src/bloom/data/food_synonyms.csv` (English and Dutch) are matched before matching by meaning,
 for typed and photo meals; ambiguous names stay off the list so the user is asked.
 
+Barcode logging: `POST /meals/barcode {code, lang}` looks a packaged product up and returns the same confirm
+card, with its own label numbers (not the closest catalog food) and a `meal-barcode-v1` trace; an unknown
+product, or one without kcal, answers 404 `{"detail": {"name"}}` and the app sends the user to the text box.
+`BLOOM_BARCODE_LOOKUP=fake|off` (`fake`, five fixed products in `data/fake_products.json`, is the default;
+`off` asks Open Food Facts from the server, never from the browser) and `BLOOM_OFF_USER_AGENT` (no personal
+details). Found products are kept in the shared `product` table for 30 days; saved meals store the
+`barcode` and `POST /meals`/`PUT /meals/{id}` work out kcal and protein from that row. Open Food Facts data
+is ODbL, credited in the card. The scanner (`web/barcode.js`) needs the camera, so `https` or `localhost`;
+it uses the browser's `BarcodeDetector` or the vendored reader in `web/vendor/` (see its README).
+
 On Windows, point tests at `BLOOM_DATABASE_URL=postgresql://bloom@127.0.0.1:5432/bloom`: `localhost` costs
 about 5 s per connection, which makes the test suite look stuck. Running uvicorn directly on Windows fails (async psycopg can't
 use Windows' default event loop), so on Windows run the API in Docker; the container reaches the key
