@@ -18,7 +18,7 @@ from pydantic import BaseModel, ValidationError
 
 from bloom import prompts
 from bloom.coach import Context, Usage, call_model, context_prompt, defuse, documents_prompt, source
-from bloom.exercise_match import match_exercise, own_key
+from bloom.exercise_match import OWN_PREFIX, match_exercise, own_key
 from bloom.food_catalog import FoodItem
 from bloom.goal_models import GoalKind, GoalSpec, GoalStep, Measure, MeasureName
 from bloom.goal_rules import FIRST_DAYS_MAX, check_ladder, first_cap, table_ladder, unit_word
@@ -80,11 +80,20 @@ def guard_step(text: str) -> tuple[LogStep, Draft | None]:
     return step, Draft("guarded", reply=found.reply, trace=[step])
 
 
+def measure_detail(measure: Measure) -> dict[str, Any]:
+    """The measure for a trace: an own exercise's key holds the student's words, so it becomes
+    "own", as in the gym log's rule trace (decision D20)."""
+    detail = measure.model_dump(exclude_none=True)
+    if str(detail.get("exercise_key", "")).startswith(OWN_PREFIX):
+        detail["exercise_key"] = "own"
+    return detail
+
+
 def read_detail(spec: GoalSpec) -> dict[str, Any]:
     # Catalog ids and numbers only, never the student's words (decision D20).
     return {
         "kind": spec.kind,
-        "measure": spec.measure.model_dump(exclude_none=True),
+        "measure": measure_detail(spec.measure),
         "target_amount": spec.target_amount,
         "target_times_per_week": spec.target_times_per_week,
     }
@@ -93,7 +102,7 @@ def read_detail(spec: GoalSpec) -> dict[str, Any]:
 def ladder_detail(steps: Sequence[GoalStep]) -> list[dict[str, Any]]:
     return [
         {
-            "measure": s.measure.model_dump(exclude_none=True),
+            "measure": measure_detail(s.measure),
             "amount": s.amount,
             "times_per_week": s.times_per_week,
             "source_label": s.source_label,
@@ -129,7 +138,11 @@ NUMBER = r"(\d+(?:[.,]\d+)?)"
 MINUTES = re.compile(rf"{NUMBER}\s*(?:min|mins|minutes?|minuten)\b")
 KM = re.compile(rf"{NUMBER}\s*(?:km|k)\b")
 KG = re.compile(rf"{NUMBER}\s*(?:kg|kilos?)\b")
-WEEKLY = re.compile(r"(\d)\s*(?:times|x|days|keer|dagen)\s*(?:a|per|in a)?\s*week")
+WEEKLY = re.compile(
+    r"\b(\d|once|twice|een|twee|drie|vier|vijf)\s*(?:times|x|days|keer|dagen)?\s*(?:a|per|in a)"
+    r"\s*week"
+)
+COUNT_WORDS = {"once": 1, "twice": 2, "een": 1, "twee": 2, "drie": 3, "vier": 4, "vijf": 5}
 DAILY = re.compile(r"\b(?:a|per|every|each) day\b|\bdaily\b|\belke dag\b|\bper dag\b")
 PULL_UP = re.compile(r"\b(?:pull[- ]?ups?|chin[- ]?ups?|optrekken)\b")
 MEALS = re.compile(r"(\d)\s*(?:meals?|maaltijden)")
@@ -151,12 +164,12 @@ GROUP_WORDS = {
 FIRST_PULL_UP = [
     (
         "3 dead hangs of 10 to 20 seconds",
-        Measure(name="gym_sets", exercise_key="own:dead hang", min_reps=1),
+        Measure(name="gym_sets", exercise_key=own_key("dead hang"), min_reps=1),
         3.0,
     ),
     (
         "3 slow negative pull-ups",
-        Measure(name="gym_sets", exercise_key="own:negative pull-up", min_reps=1),
+        Measure(name="gym_sets", exercise_key=own_key("negative pull-up"), min_reps=1),
         3.0,
     ),
     ("1 pull-up", Measure(name="gym_reps", exercise_key="pullups"), 1.0),
@@ -207,7 +220,8 @@ class FakeGoalPlanner:
 
     def times(self, lower: str, default: int) -> int:
         if found := WEEKLY.search(lower):
-            return max(1, min(7, int(found.group(1))))
+            word = found.group(1)
+            return max(1, min(7, COUNT_WORDS.get(word) or int(word)))
         return 7 if DAILY.search(lower) else default
 
     def read(self, text: str) -> tuple[GoalSpec, list[GoalStep] | None] | None:
@@ -305,9 +319,9 @@ INCREASE = {
 def queries_for(spec: GoalSpec) -> list[str]:
     """Search queries built from catalog names only, so the trace holds no words of the student."""
     m = spec.measure
-    what = (
-        (m.sport_id or m.exercise_key or m.food_group or "").removeprefix("own:").replace("_", " ")
-    )
+    what = (m.sport_id or m.exercise_key or m.food_group or "").replace("_", " ")
+    if what.startswith(OWN_PREFIX):
+        what = "bodyweight exercises"  # never the student's own exercise name
     match m.name:
         case "sport_minutes":
             first = f"how many minutes of {'physical activity' if what == 'any' else what} a week"

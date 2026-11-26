@@ -43,6 +43,8 @@ UNIT: dict[MeasureName, float] = {
 }
 SWAP_UNIT: dict[MeasureName, float] = UNIT | {"gym_kg": 2.5}
 EPSILON = 1e-6
+# A skill ladder may move through easier exercises, counted only as sets or reps.
+SKILL_MEASURES = ("gym_sets", "gym_reps")
 
 Stage = Literal["seed", "sprout", "bloom"]
 
@@ -118,6 +120,8 @@ def check_ladder(
     for number, step in enumerate(steps, start=1):
         if spec.kind != "skill" and step.measure != spec.measure:
             reasons.append(f"step {number}: counts something other than the goal")
+        if spec.kind == "skill" and step.measure.name not in SKILL_MEASURES:
+            reasons.append(f"step {number}: a skill counts sets or reps")
         if step.measure.name == "sport_minutes" and step.amount > MINUTES_DAY_MAX:
             reasons.append(f"step {number}: over {MINUTES_DAY_MAX} minutes a day")
 
@@ -128,7 +132,11 @@ def check_ladder(
             more_days = after.times_per_week - before.times_per_week
             reasons.append(f"step {number}: days +{more_days} > +{DAYS_STEP_MAX}")
         if after.measure != before.measure:
-            continue  # a skill ladder moving to the next exercise
+            # A skill ladder moving to the next exercise starts it like a first step.
+            cap = first_cap(after.measure, after.amount, None)
+            if after.amount > cap + EPSILON:
+                reasons.append(f"step {number} starts above {cap:g} for a new exercise")
+            continue
         if after.amount < before.amount - EPSILON:
             reasons.append(f"step {number}: asks less than step {number - 1}")
             continue

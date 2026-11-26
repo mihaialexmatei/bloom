@@ -99,3 +99,20 @@ def test_table_labels_start_with_a_capital() -> None:
     labels = [s.label for s in table_ladder(spec(VEG, 2, 7, kind="food"), None)]
     assert labels[0] == "Vegetables at 2 meals a day, 3 days a week"
     assert all(label[0].isupper() for label in labels)
+
+
+def test_skill_ladder_new_exercise_still_has_caps() -> None:
+    goal = spec(PULLUP, 1, 2, kind="skill")
+    squat = Measure(name="gym_kg", exercise_key="barbell_squat", min_reps=1)
+    jump = [
+        GoalStep(label="Dead hang", measure=HANG, amount=3, times_per_week=2),
+        GoalStep(label="Heavy squat", measure=squat, amount=200, times_per_week=2),
+        GoalStep(label="Pull-up", measure=PULLUP, amount=1, times_per_week=2),
+    ]
+    assert check_ladder(goal, jump, None) != []
+    big = [
+        GoalStep(label="Dead hang", measure=HANG, amount=3, times_per_week=2),
+        GoalStep(label="Negatives", measure=NEGATIVE, amount=12, times_per_week=2),
+        GoalStep(label="Pull-up", measure=PULLUP, amount=1, times_per_week=2),
+    ]
+    assert any("step 2 starts above" in r for r in check_ladder(goal, big, None))

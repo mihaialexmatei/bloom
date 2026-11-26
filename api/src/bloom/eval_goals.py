@@ -18,6 +18,7 @@ import yaml
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel
 
+from bloom import prompts
 from bloom.db import connect_kwargs
 from bloom.errors import ModelError
 from bloom.exercise_catalog import load_exercises
@@ -81,6 +82,8 @@ class Summary(BaseModel):
 class Run(BaseModel):
     test_set: str
     planner: str
+    # The goal prompts' version, so runs of different prompts can be told apart.
+    policy_version: str
     model: str
     git_commit: str
     started_at: datetime
@@ -217,6 +220,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     result = Run(
         test_set=TEST_SET.name,
         planner=args.planner,
+        policy_version=prompts.GOAL_POLICY_VERSION,
         model=model,
         git_commit=settings.git_commit,
         started_at=started_at,

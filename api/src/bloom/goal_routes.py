@@ -345,6 +345,7 @@ async def list_goals(
     tz = week_tz(start)
     today = today_in(tz)
     previous = start - timedelta(days=7)
+    is_current = start.date() <= today < start.date() + timedelta(days=7)
     out: list[GoalOut] = []
     async with state.pool.connection() as conn:
         async with conn.cursor(row_factory=dict_row) as cur:
@@ -359,8 +360,10 @@ async def list_goals(
             weeks = await judged_weeks(conn, goal["id"])
             # The last completed week, judged once as "ok" if the student didn't check in. A goal
             # made during that week isn't judged on it: a part week would look like a quiet one.
+            # Only for the real current week: a wrong device clock must not judge a week early.
             if (
-                goal["status"] == "active"
+                is_current
+                and goal["status"] == "active"
                 and goal["created_at"] < previous
                 and previous.date() not in weeks
                 and not any(day > previous.date() for day in weeks)

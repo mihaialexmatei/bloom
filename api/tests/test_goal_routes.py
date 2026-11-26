@@ -231,3 +231,14 @@ def test_archive_and_rename(database_url: str, jwks_url: str) -> None:
         response = c.put(f"/goals/{goal['id']}", json=body, headers=headers)
         assert response.status_code == 200
         assert listed(c, headers) == []
+
+
+def test_a_future_week_judges_nothing(database_url: str, jwks_url: str) -> None:
+    headers = auth()
+    with client(database_url, jwks_url) as c:
+        goal = save_goal(c, headers)
+        backdate(database_url, goal["id"], 2)
+        ahead = week(monday() + timedelta(weeks=1))
+        assert c.get(f"/goals?week_start={ahead}", headers=headers).status_code == 200
+    weeks = rows(database_url, "select rule from goal_week where goal_id = %s", (goal["id"],))
+    assert weeks == []

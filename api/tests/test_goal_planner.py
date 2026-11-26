@@ -9,7 +9,7 @@ import pytest
 from openai import AsyncOpenAI
 
 from bloom.exercise_catalog import load_exercises
-from bloom.exercise_match import load_aliases
+from bloom.exercise_match import load_aliases, own_key
 from bloom.food_catalog import load_catalog
 from bloom.goal_models import Measure
 from bloom.goal_planner import Draft, FakeGoalPlanner, LlmGoalPlanner, food_groups_of
@@ -109,13 +109,22 @@ WALK_READ = {
     "target_times_per_week": 3,
 }
 Ladder = list[tuple[float, int, str]]
+OWN_READ = WALK_READ | {
+    "kind": "skill",
+    "title": "Handstand push-up",
+    "measure": "gym_reps",
+    "sport": None,
+    "exercise": "handstand push-up against my bedroom door",
+    "target_amount": 1,
+}
 GOOD: Ladder = [(15, 3, "S1"), (22, 3, "S1"), (30, 3, "S2")]
 JUMPY: Ladder = [(15, 3, "S1"), (35, 3, "S1"), (30, 3, "S1")]
 
 
 class FakeModel:
-    def __init__(self, drafts: list[list[tuple[float, int, str]]]) -> None:
+    def __init__(self, drafts: list[list[tuple[float, int, str]]], read: dict[str, Any]) -> None:
         self.drafts = drafts
+        self.read = read
         self.calls: list[str] = []
         self.prompts: list[str] = []
 
@@ -124,7 +133,7 @@ class FakeModel:
         name = body["response_format"]["json_schema"]["name"]
         self.calls.append(name)
         self.prompts.append(body["messages"][-1]["content"])
-        content: Any = WALK_READ
+        content: Any = self.read
         if name == "LadderDraft":
             content = {
                 "steps": [
@@ -175,8 +184,10 @@ async def fixed_search(queries: list[str]) -> tuple[list[Candidate], None]:
     return [candidate("Walking for health"), candidate("Physical activity guidelines")], None
 
 
-def model_draft(drafts: list[list[tuple[float, int, str]]]) -> tuple[Draft, FakeModel]:
-    fake = FakeModel(drafts)
+def model_draft(
+    drafts: list[list[tuple[float, int, str]]], read: dict[str, Any] = WALK_READ
+) -> tuple[Draft, FakeModel]:
+    fake = FakeModel(drafts, read)
     http = httpx.AsyncClient(transport=httpx.MockTransport(fake))
     llm = AsyncOpenAI(base_url="http://llm.test/v1", api_key="x", http_client=http, max_retries=0)
     settings = Settings(chat_model="gpt-4.1-mini", llm_provider="azure")
@@ -213,3 +224,26 @@ def test_model_uncited_step_dropped() -> None:
     assert first["dropped"] == 1
     assert draft.ladder_source == "model"
     assert all(s.source_label in ("S1", "S2") for s in draft.steps)
+
+
+def test_first_pull_up_steps_match_logged_names() -> None:
+    draft = fake_draft("my first pull-up")
+    assert draft.steps[0].measure.exercise_key == own_key("dead hangs")
+    assert draft.steps[1].measure.exercise_key == own_key("negative pull-ups")
+
+
+def test_fake_reads_frequency_words() -> None:
+    fish = fake_draft("fish twice a week")
+    assert fish.spec is not None and fish.spec.target_times_per_week == 2
+    swim = fake_draft("swim 30 min twice a week")
+    assert swim.spec is not None and swim.spec.target_times_per_week == 2
+    once = fake_draft("fruit once a week")
+    assert once.spec is not None and once.spec.target_times_per_week == 1
+    dutch = fake_draft("groenten twee keer per week")
+    assert dutch.spec is not None and dutch.spec.target_times_per_week == 2
+
+
+def test_own_exercise_names_stay_out_of_the_trace() -> None:
+    draft, _ = model_draft([GOOD, GOOD], read=OWN_READ)
+    text = json.dumps([s.model_dump(mode="json") for s in draft.trace])
+    assert "bedroom" not in text

@@ -112,26 +112,45 @@ function showDraft(result, draft, { input, plan, onSaved }) {
   const title = el('input', { type: 'text', maxlength: '60', 'aria-label': 'Goal name' });
   title.value = draft.spec.title;
   const unit = UNITS[draft.spec.measure.name];
-  const rows = steps.map((step, index) => {
-    const amount = el('input', { type: 'number', min: '0.1', step: 'any', inputmode: 'decimal', 'aria-label': `Step ${index + 1} amount in ${UNITS[step.measure.name]}` });
-    amount.value = step.amount;
-    const times = el('select', { 'aria-label': `Step ${index + 1} days a week` },
-      [1, 2, 3, 4, 5, 6, 7].map((n) => { const option = el('option', { value: String(n), text: `${n}× a week` }); option.selected = n === step.times_per_week; return option; }));
-    const label = el('p', { class: 'goal-step-label', text: stepText(step) });
-    const edited = () => { step.amount = Number(amount.value); step.times_per_week = Number(times.value); step.edited = true; label.textContent = stepText(step); };
-    amount.addEventListener('change', edited);
-    times.addEventListener('change', edited);
-    return el('li', { class: `goal-step goal-step-${draft.stages[index]}` },
-      el('span', { class: 'goal-stage', text: STAGES[draft.stages[index]] }),
-      el('div', { class: 'goal-step-body' }, label,
-        el('div', { class: 'goal-step-fields' }, amount, el('span', { class: 'goal-unit', text: UNITS[step.measure.name] }), times),
-        sourceChip(step.source)));
-  });
+  const ladder = el('ol', { class: 'goal-ladder goal-ladder-edit' });
+  // Seed first, Bloom last, Sprout between: redrawn when a step is left out.
+  const stageOf = (index) => (index === 0 ? 'seed' : index === steps.length - 1 ? 'bloom' : 'sprout');
+  function drawRows() {
+    ladder.replaceChildren(...steps.map((step, index) => {
+      const amount = el('input', { type: 'number', min: '0.1', step: 'any', inputmode: 'decimal', 'aria-label': `Step ${index + 1} amount in ${UNITS[step.measure.name]}` });
+      amount.value = step.amount;
+      const times = el('select', { 'aria-label': `Step ${index + 1} days a week` },
+        [1, 2, 3, 4, 5, 6, 7].map((n) => { const option = el('option', { value: String(n), text: `${n}× a week` }); option.selected = n === step.times_per_week; return option; }));
+      const label = el('p', { class: 'goal-step-label', text: stepText(step) });
+      const edited = () => { step.amount = Number(amount.value); step.times_per_week = Number(times.value); step.edited = true; label.textContent = stepText(step); };
+      amount.addEventListener('change', edited);
+      times.addEventListener('change', edited);
+      // The last step is the goal itself; a ladder keeps at least three steps.
+      const leave = index < steps.length - 1 && steps.length > 3
+        ? button('quiet-link meal-card-leave', 'Leave out', () => { steps.splice(index, 1); drawRows(); })
+        : null;
+      leave?.setAttribute('aria-label', `Leave out step ${index + 1}`);
+      const stage = stageOf(index);
+      return el('li', { class: `goal-step goal-step-${stage}` },
+        el('span', { class: 'goal-stage', text: STAGES[stage] }),
+        el('div', { class: 'goal-step-body' }, label,
+          el('div', { class: 'goal-step-fields' }, amount, el('span', { class: 'goal-unit', text: UNITS[step.measure.name] }), times, leave),
+          sourceChip(step.source)));
+    }));
+  }
+  drawRows();
   const status = el('p', { class: 'form-status', role: 'status' });
   const save = button('primary', 'Save goal', async () => {
     save.disabled = true;
     status.textContent = '';
-    const spec = { ...draft.spec, title: title.value.trim() || draft.spec.title };
+    // The last step is the target: changing it changes the goal.
+    const last = steps[steps.length - 1];
+    const spec = {
+      ...draft.spec,
+      title: title.value.trim() || draft.spec.title,
+      target_amount: last.amount,
+      target_times_per_week: last.times_per_week,
+    };
     const clean = steps.map(({ edited, ...step }) => (edited ? { ...step, label: stepText({ ...step, edited }) } : step));
     try {
       await post('/goals', { spec, steps: clean, trace_id: draft.trace_id });
@@ -148,7 +167,7 @@ function showDraft(result, draft, { input, plan, onSaved }) {
   result.replaceChildren(
     el('label', { class: 'goal-title-field' }, el('span', { text: 'Name' }), title),
     el('p', { class: 'goal-unit-note', text: `${steps.every((s) => s.measure.name === draft.spec.measure.name) ? `Counted in ${unit}.` : 'Counted from your workouts.'} The next step comes only when this one feels easy.` }),
-    el('ol', { class: 'goal-ladder goal-ladder-edit' }, rows),
+    ladder,
     el('p', { class: 'sheet-note', text: origin }),
     el('div', { class: 'activity-form-actions' }, save),
     status);
