@@ -22,6 +22,14 @@ from bloom.exercise_catalog import load_exercises
 from bloom.exercise_match import ExerciseRanker, MeaningRanker, SpellingRanker, load_aliases
 from bloom.food_catalog import load_catalog
 from bloom.food_match import EmbeddingMatcher, FoodMatcher, SpellingMatcher, load_synonyms
+from bloom.goal_planner import (
+    FakeGoalPlanner,
+    GoalPlanner,
+    LlmGoalPlanner,
+    food_groups_of,
+    search_with,
+)
+from bloom.goal_routes import router as goal_router
 from bloom.gym_routes import router as gym_router
 from bloom.gym_routines import router as routine_router
 from bloom.llm import embed, make_client
@@ -65,6 +73,7 @@ def create_app(
     food_matcher: FoodMatcher | None = None,
     photo_parser: PhotoParser | None = None,
     exercise_ranker: ExerciseRanker | None = None,
+    goal_planner: GoalPlanner | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
     llm = llm or make_client(settings)
@@ -131,6 +140,20 @@ def create_app(
         if settings.sport_parser == "model"
         else FakeSportParser(app.state.exercise_aliases)
     )
+    groups = food_groups_of(items)
+    sports = list(app.state.sports.values())
+    app.state.goal_planner = goal_planner or (
+        LlmGoalPlanner(
+            llm,
+            settings,
+            search_with(llm, pool, settings),
+            sports,
+            app.state.exercise_aliases,
+            groups,
+        )
+        if settings.goal_planner == "model"
+        else FakeGoalPlanner(sports, app.state.exercise_aliases, groups)
+    )
     app.state.weather = weather or WeatherService()
     app.state.jwks = (
         jwt.PyJWKClient(settings.auth_jwks_url, timeout=5) if settings.auth_jwks_url else None
@@ -170,6 +193,7 @@ def create_app(
     app.include_router(sport_router)
     app.include_router(routine_router)
     app.include_router(gym_router)
+    app.include_router(goal_router)
     app.include_router(proactive_router)
     app.include_router(weather_router)
     app.include_router(profile_router)
