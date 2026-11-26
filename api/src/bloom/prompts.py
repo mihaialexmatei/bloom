@@ -90,7 +90,7 @@ RETRY = (
 )
 
 # Goals (UC5). Bump GOAL_POLICY_VERSION when either goal prompt changes.
-GOAL_POLICY_VERSION = "goal-plan-v1"
+GOAL_POLICY_VERSION = "goal-plan-v2"
 
 GOAL_READ = (
     "You read a student's goal for Bloom, a calm health coach. Turn the goal inside <goal> into "
@@ -108,7 +108,10 @@ GOAL_READ = (
     "sessions a week ('a day' or 'every day' is 7; when the student gives none, use 3 for sport "
     "and the gym and 7 for food). title is a short name for the goal in the student's language. "
     "Never make a weight, body size or calorie goal: set readable to false for those. If the "
-    "goal is too vague to count ('be healthier'), set readable to false.\n" + DATA_ONLY
+    "goal is too vague to count ('be healthier'), set readable to false.\n"
+    "A skill is a movement the student can't do yet: count it as gym_reps of that exercise, "
+    "with target_amount 1 unless they name more reps. Use 7 times a week only when the student "
+    "says every day, daily or a day.\n" + DATA_ONLY
 )
 
 GOAL_DRAFT = (
@@ -127,6 +130,7 @@ GOAL_DRAFT = (
 )
 
 GOAL_RETRY = (
-    "Your previous ladder failed these checks:\n{failures}\nWrite the ladder again so that "
-    "every check passes."
+    "Your previous ladder was:\n{ladder}\nIt failed these checks:\n{failures}\nWrite a "
+    "different ladder so that every check passes. A start closer to the target needs fewer "
+    "steps; when the days must rise, raise them by one in each step."
 )

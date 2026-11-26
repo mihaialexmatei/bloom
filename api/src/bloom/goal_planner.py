@@ -496,7 +496,13 @@ class LlmGoalPlanner:
                 if not reasons:
                     ladder_source = "model"
                     break
-                user = f"{user}\n\n{prompts.GOAL_RETRY.format(failures=chr(10).join(reasons))}"
+                # Show the model its own ladder: told only the reasons, it repeats the same one.
+                shown = "\n".join(
+                    f"{i}. {s.amount:g} {unit}, {s.times_per_week} times a week"
+                    for i, s in enumerate(steps, start=1)
+                )
+                retry = prompts.GOAL_RETRY.format(ladder=shown, failures="\n".join(reasons))
+                user = f"{user}\n\n{retry}"
             summary = f"Drafted {len(attempts)} {'ladder' if len(attempts) == 1 else 'ladders'}."
             trace.append(
                 timed("draft", summary, {"attempts": len(attempts)}, started, sum_usage(usages))

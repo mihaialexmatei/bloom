@@ -96,6 +96,19 @@ suggestions to tap; a name is never matched by meaning on its own. Score that wi
 `uv run python -m bloom.eval_gym_sentences [--parser model]` (20 cases in `api/evals/`; a paid model
 needs `--approved` after Alex approves the estimate it prints).
 
+Goals (UC5): `POST /goals/draft {text}` turns a goal into a ladder of 3 to 5 steps (and a `goal` trace);
+`POST /goals` saves what the user confirms (at most 5 active; an edited ladder is re-checked, 422 with the
+reasons). `GET /goals?week_start=<local Monday, with offset>` lists goals with this week's days counted from
+meal, sport and gym logs (`goal_count.py`); it also judges the last completed week once, as "ok", if the user
+didn't check in. `POST /goals/{id}/checkin {week_start, feeling}` (easy|ok|hard, from the week's Sunday),
+`POST /goals/{id}/swap {day}` (low-energy swap: half the step still counts), `PUT` and `DELETE /goals/{id}`.
+`BLOOM_GOAL_PLANNER=fake` (the default) reads a few common sentences with rules and builds the table ladder;
+`model` reads the goal with the chat model, searches the guidelines, drafts cited steps and falls back to the
+table when the draft breaks a cap twice. Caps live in `goal_rules.py`; the weekly rule is `goal_ladder.py`
+(ids G-UP, G-STAY, G-PART, G-DOWN; policy `goal-ladder-v1`), stored as a `rule` trace. Weight and body goals
+are refused by `guard.match_goal_rule`. Score with `uv run python -m bloom.eval_goals [--planner model]`
+(24 cases in `api/evals/goals_v1.yaml`; a paid model needs `--approved`).
+
 Photo logging: `POST /meals/photo` takes a base64 JPEG in JSON (at most 1.5 MB; the browser shrinks and
 re-encodes it, so EXIF/GPS is gone) and returns the same confirm card as a sentence, with a `meal-photo-v2`
 trace. The photo is never stored. `BLOOM_PHOTO_PARSER=fake|model` (`fake` is the default),

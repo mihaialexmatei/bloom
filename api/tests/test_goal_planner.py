@@ -117,11 +117,13 @@ class FakeModel:
     def __init__(self, drafts: list[list[tuple[float, int, str]]]) -> None:
         self.drafts = drafts
         self.calls: list[str] = []
+        self.prompts: list[str] = []
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
         name = body["response_format"]["json_schema"]["name"]
         self.calls.append(name)
+        self.prompts.append(body["messages"][-1]["content"])
         content: Any = WALK_READ
         if name == "LadderDraft":
             content = {
@@ -200,6 +202,8 @@ def test_model_bad_draft_falls_back_to_table() -> None:
     assert len(attempts) == 2
     assert all(attempt["reasons"] for attempt in attempts)
     assert all(s.source for s in draft.steps)  # the top document backs the table ladder
+    retry = fake.prompts[-1]
+    assert "Your previous ladder was:" in retry and "35 min, 3 times a week" in retry
 
 
 def test_model_uncited_step_dropped() -> None:
