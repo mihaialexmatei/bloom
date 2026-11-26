@@ -15,6 +15,7 @@ from psycopg_pool import AsyncConnectionPool, PoolTimeout
 from pydantic import BaseModel
 
 from bloom.auth import SignIn, User, current_user, sign_in
+from bloom.barcode_routes import router as barcode_router
 from bloom.coach_api import router as coach_router
 from bloom.db import connect_kwargs
 from bloom.dev_routes import router as dev_router
@@ -195,6 +196,7 @@ def create_app(
     app.include_router(coach_router)
     app.include_router(meal_router)
     app.include_router(photo_router)
+    app.include_router(barcode_router)
     app.include_router(sport_router)
     app.include_router(routine_router)
     app.include_router(gym_router)
