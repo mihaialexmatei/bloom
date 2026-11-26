@@ -1,105 +1,83 @@
-// Small, decorative line icons share Bloom's rounded strokes and quiet colour washes.
+// Small icons in a soft print style: a line drawing over a colour shape printed a little off.
 const namespace = 'http://www.w3.org/2000/svg';
+const OFFSET = 'translate(1.6 1.4)';
+const BOWL = 'M5 18h22c0 5.5-4.5 9.5-10 9.5h-2C9.5 27.5 5 23.5 5 18Z';
 const icons = {
-  pumpkin: [
-    ['path', { d: 'M16 10C8 6 3 13 5 21c1 6 6 9 11 6 5 3 10 0 11-6 2-8-3-15-11-11Z', class: 'icon-wash' }],
-    ['path', { d: 'M16 10C8 6 3 13 5 21c1 6 6 9 11 6 5 3 10 0 11-6 2-8-3-15-11-11ZM16 10c-5 3-6 12 0 17M16 10c5 3 6 12 0 17M16 10c-1-4 1-6 4-6M20 8c2-3 5-2 6 0-2 3-4 3-6 0Z' }],
-  ],
-  leek: [
-    ['path', { d: 'M14 22C9 18 6 10 5 5c6 2 10 8 11 12 0-7 4-12 11-14-1 8-5 15-9 20Z', class: 'icon-wash' }],
-    ['path', { d: 'M14 22C9 18 6 10 5 5c6 2 10 8 11 12 0-7 4-12 11-14-1 8-5 15-9 20M14 22l-1 4c1 2 4 3 6 1l1-5M10 12l6 11M22 10l-5 13M14 28l-1 2M17 28v2M19 27l2 2' }],
-  ],
-  mushroom: [
-    ['path', { d: 'M4 18C4 10 9 5 16 5s12 5 12 13Z', class: 'icon-wash' }],
-    ['path', { d: 'M4 18C4 10 9 5 16 5s12 5 12 13ZM13 18l-2 9c3 2 7 2 10 0l-2-9' }],
-    ['circle', { cx: 11, cy: 13, r: 1 }],
-    ['circle', { cx: 17, cy: 10, r: 1 }],
-    ['circle', { cx: 22, cy: 14, r: 1 }],
-  ],
-  bowl: [
-    ['path', { d: 'M5 17h22c-.8 7-4.8 10-11 10S5.8 24 5 17Z', class: 'icon-wash' }],
-    ['path', { d: 'M5 17h22c-.8 7-4.8 10-11 10S5.8 24 5 17ZM11 28h10M10 12c-3-3 3-4 0-7M16 12c-3-3 3-4 0-7M22 12c-3-3 3-4 0-7' }],
-  ],
-  salad: [
-    ['path', { d: 'M6 17h20c-1 7-4.5 10-10 10S7 24 6 17Z', class: 'icon-wash' }],
-    ['path', { d: 'M6 17h20c-1 7-4.5 10-10 10S7 24 6 17ZM12 16C5 15 5 9 7 7c6 0 8 3 7 8M17 16c-3-7 1-11 6-12 2 6 0 10-6 12M10 11l3 5M21 9l-3 6' }],
-    ['circle', { cx: 23, cy: 15, r: 3 }],
-  ],
-  pasta: [
-    ['path', { d: 'M5 19h22c-.8 6-4.5 9-11 9S5.8 25 5 19Z', class: 'icon-wash' }],
-    ['path', { d: 'M5 19h22c-.8 6-4.5 9-11 9S5.8 25 5 19ZM8 19c0-5 5-7 8-4s7 1 7-2M10 18c3-5 7 3 11-1M16 4v5c0 3 4 3 4 0V4M18 4v11' }],
-  ],
-  rice: [
-    ['path', { d: 'M5 18h22c-1 6-4.5 10-11 10S6 24 5 18Z', class: 'icon-wash' }],
-    ['path', { d: 'M5 18h22c-1 6-4.5 10-11 10S6 24 5 18ZM7 17c0-3 2-5 5-5 1-4 7-5 9-1 3 0 5 3 4 6M11 15l1-1M16 12l1 1M19 16l1-1M14 17l1-1M22 5l5-2M23 8l5-1' }],
-  ],
-  toast: [
-    ['path', { d: 'M9 27h14V12c4-3 0-8-7-8S5 9 9 12Z', class: 'icon-wash' }],
-    ['path', { d: 'M9 27h14V12c4-3 0-8-7-8S5 9 9 12ZM12 15l2-2M19 17l1-1M13 22l2-2M19 23l1-1' }],
-  ],
-  oven: [
-    ['rect', { x: 7, y: 13, width: 18, height: 11, rx: 2, class: 'icon-wash' }],
-    ['rect', { x: 4, y: 5, width: 24, height: 23, rx: 4 }],
-    ['path', { d: 'M4 11h24M10 8h1M21 8h1M11 16h10M8 24h16' }],
-    ['rect', { x: 7, y: 13, width: 18, height: 11, rx: 2 }],
-  ],
-  food: [
-    ['circle', { cx: 18, cy: 17, r: 9, class: 'icon-wash' }],
-    ['circle', { cx: 18, cy: 17, r: 9 }],
-    ['path', { d: 'M15 12a6 6 0 0 1 7 7M4 5v7c0 3 4 3 4 0V5M6 5v23' }],
-  ],
-  walk: [
-    ['path', { d: 'M4 27c6-3 15-3 24 0', class: 'icon-wash' }],
-    ['circle', { cx: 18, cy: 6, r: 2.4 }],
-    ['path', { d: 'm16 11-4 6-5 1M16 11l5 5 5 1M16 11l-2 9-5 8M14 20l6 3 2 5M4 28h2M26 28h2' }],
-  ],
-  workout: [
-    ['rect', { x: 5, y: 8, width: 5, height: 16, rx: 2, class: 'icon-wash' }],
-    ['rect', { x: 22, y: 8, width: 5, height: 16, rx: 2, class: 'icon-wash' }],
-    ['path', { d: 'M10 14h12M10 18h12M5 12H3v8h2M27 12h2v8h-2' }],
-    ['rect', { x: 5, y: 8, width: 5, height: 16, rx: 2 }],
-    ['rect', { x: 22, y: 8, width: 5, height: 16, rx: 2 }],
-  ],
-  run: [
-    ['path', { d: 'M5 28c6-3 14-3 22-1', class: 'icon-wash' }],
-    ['circle', { cx: 22, cy: 6, r: 2.4 }],
-    ['path', { d: 'm19 11-6 1-4 5M19 11l3 7 5-1M19 11l-5 9 6 2-3 6M14 20l-4 4-6-3M4 10h4M3 14h3' }],
-  ],
-  other: [
-    ['path', { d: 'M5 21c6 5 16 5 22-1', class: 'icon-wash' }],
-    ['path', { d: 'M5 21c6 5 16 5 22-1M5 21l.5 5M5 21l5-.5' }],
-    ['circle', { cx: 8, cy: 12, r: 1.5 }],
-    ['circle', { cx: 16, cy: 12, r: 1.5 }],
-    ['circle', { cx: 24, cy: 12, r: 1.5 }],
-  ],
-  clock: [
-    ['circle', { cx: 16, cy: 16, r: 11, class: 'icon-wash' }],
-    ['circle', { cx: 16, cy: 16, r: 11 }],
-    ['path', { d: 'M16 9v7l5 3' }],
-  ],
-  leaf: [
-    ['path', { d: 'M8 24C1 11 14 5 27 5c0 13-7 23-19 19Z', class: 'icon-wash' }],
-    ['path', { d: 'M8 24C1 11 14 5 27 5c0 13-7 23-19 19ZM5 28l15-15M12 21l-1-6M12 21l6 1' }],
-  ],
-  journal: [
-    ['path', { d: 'M6 6c4-1 7 0 10 2 3-2 6-3 10-2v21c-4-1-7 0-10 2-3-2-6-3-10-2Z', class: 'icon-wash' }],
-    ['path', { d: 'M6 6c4-1 7 0 10 2 3-2 6-3 10-2v21c-4-1-7 0-10 2-3-2-6-3-10-2ZM16 8v21M9 12l4 1M9 17l4 1M19 13l4-1M19 18l4-1' }],
-  ],
+  pumpkin: { tone: 'tangerine',
+    shapes: ['M16 9.5C11 7 4.5 10 4.5 17.5S10 28 16 26.5c6 1.5 11.5-1.5 11.5-9S21 7 16 9.5Z'],
+    lines: ['M16 9.5c-3.5 3-3.5 14 0 17M16 9.5c3.5 3 3.5 14 0 17M16 9.5c0-2.5 1-4 3-5'] },
+  leek: { tone: 'velvet',
+    shapes: ['M13 15C11.5 10.5 8.5 6.5 5 4.5c5 0 9 3.5 10.5 8C16.5 8 19.5 4.5 24 3c-1.5 4.5-3.5 8.5-5 12Z', 'M13 15h6v10a3 3 0 0 1-6 0Z'],
+    lines: ['M16 18v6M15 28.3l-.6 1.7M17 28.3l.6 1.7'] },
+  mushroom: { tone: 'tangerine',
+    shapes: ['M4.5 16C4.5 9.6 9.6 5 16 5s11.5 4.6 11.5 11c0 .8-.7 1.5-1.5 1.5H6c-.8 0-1.5-.7-1.5-1.5Z'],
+    lines: ['M12 17.5V24c0 1.7 1.3 3 3 3h2c1.7 0 3-1.3 3-3v-6.5'],
+    dots: [[11, 11, 1.4], [19.5, 9.5, 1.2], [21.5, 13.5, 1]] },
+  bowl: { tone: 'tangerine',
+    shapes: ['M5 15h22c0 6.1-4.9 11-11 11S5 21.1 5 15Z'],
+    lines: ['M12.5 28h7', 'M13 10.5c-1.4-1.6 1.4-2.9 0-5M19 10.5c-1.4-1.6 1.4-2.9 0-5'] },
+  salad: { tone: 'velvet',
+    shapes: [BOWL],
+    lines: ['M8.5 17.5C8.3 13.1 10.8 10.4 14.6 9.9c.5 3.6-1.6 6.6-4 7.6', 'M23.5 17.5c.2-4.4-2.3-7.1-6.1-7.6-.5 3.6 1.6 6.6 4 7.6'],
+    dots: [[16, 15, 2.2]] },
+  pasta: { tone: 'mustard',
+    shapes: [BOWL],
+    lines: ['M8.5 17.5c1-3 3.5-3 4.5-1s3.5 2 4.5-.5 3.5-2.5 5 1', 'M20 4v5c0 1.6 3 1.6 3 0V4M21.5 9.5V16'] },
+  rice: { tone: 'rose',
+    shapes: [BOWL],
+    lines: ['M7.5 17.5c0-3.5 2.5-5.5 5.5-5 1-3 6-3.5 7.5-.5 3 0 4.5 2.5 4 5.5', 'M20 8.5 28 4M21.5 11 29 7.5'] },
+  toast: { tone: 'mustard',
+    shapes: ['M10 27c-1.1 0-2-.9-2-2V14.5C5.8 13.6 5 11.7 5 10c0-3.3 4-5 11-5s11 1.7 11 5c0 1.7-.8 3.6-3 4.5V25c0 1.1-.9 2-2 2Z'],
+    lines: ['M13 15.5h6v5h-6Z'] },
+  oven: { tone: 'tangerine',
+    shapes: ['M8 15.5h16V23H8Z'],
+    lines: ['M8 5h16a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4ZM4 11.5h24'],
+    dots: [[9, 8.3, 1.1], [13, 8.3, 1.1]] },
+  food: { tone: 'mustard',
+    shapes: ['M10 17a8.5 8.5 0 1 0 17 0 8.5 8.5 0 1 0-17 0'],
+    lines: ['M14.5 13.5a5 5 0 0 1 6.5-.8', 'M4 5v7c0 2.5 4 2.5 4 0V5M6 12v15'] },
+  walk: { tone: 'mustard',
+    shapes: ['M6.3 18a4.2 5.8 0 1 0 8.4 0 4.2 5.8 0 1 0-8.4 0M8.2 26.3a3 2.6 0 1 0 6 0 3 2.6 0 1 0-6 0',
+      'M17.3 12a4.2 5.8 0 1 0 8.4 0 4.2 5.8 0 1 0-8.4 0M19.2 20.3a3 2.6 0 1 0 6 0 3 2.6 0 1 0-6 0'],
+    dots: [[7.3, 10, 1.3], [10, 8.9, 1.3], [12.8, 9.4, 1.2], [18.3, 4, 1.3], [21, 2.9, 1.3], [23.8, 3.4, 1.2]] },
+  workout: { tone: 'velvet',
+    shapes: ['M9.4 24.5a8 8 0 1 1 13.2 0L21 27.5H11Z'],
+    lines: ['M11.5 13.5V11a4.5 4.5 0 0 1 9 0v2.5', 'M12.5 21a4 4 0 0 1 3-3.6'] },
+  run: { tone: 'tangerine',
+    shapes: ['M8 21.5V13c0-1 1-1.6 1.9-1.2l3.6 1.6c1.5.7 3.2.4 4.3-.8l.9-1 4.4 4.3c.9.9 2.1 1.4 3.4 1.5 2.2.2 3.5 1.8 3.5 4v.1Z',
+      'M8 21.5h22v1c0 1.1-.9 2-2 2H10c-1.1 0-2-.9-2-2Z'],
+    lines: ['M15 15.5l1.6 1.6M17.6 14l1.6 1.6', 'M2 15h3.5M3 19h3'] },
+  other: { tone: 'rose',
+    shapes: ['M14 7c.9 7 3 9.1 10 10-7 .9-9.1 3-10 10-.9-7-3-9.1-10-10 7-.9 9.1-3 10-10Z',
+      'M25 3.5c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3Z'] },
+  clock: { tone: 'mustard',
+    shapes: ['M5 16a11 11 0 1 0 22 0 11 11 0 1 0-22 0'],
+    lines: ['M16 10v6l4 2.5'] },
+  leaf: { tone: 'velvet',
+    shapes: ['M8 24C2 12 13 5 27 5c0 13-7 23-19 19Z'],
+    lines: ['M5 28l14-14M12 21l-.5-5M12 21l5 .5'] },
+  journal: { tone: 'rose',
+    shapes: ['M5 7c4-1 7.5 0 11 2 3.5-2 7-3 11-2v19c-4-1-7.5 0-11 2-3.5-2-7-3-11-2Z'],
+    lines: ['M16 9v19', 'M9 13l4 .8M9 17.5l4 .8M19 13.8l4-.8M19 18.3l4-.8'] },
 };
+
+function draw(tag, attributes) {
+  const element = document.createElementNS(namespace, tag);
+  for (const [attribute, value] of Object.entries(attributes)) element.setAttribute(attribute, value);
+  return element;
+}
 
 export function createIcon(name, { className = '' } = {}) {
   const key = Object.hasOwn(icons, name) ? name : 'food';
-  const svg = document.createElementNS(namespace, 'svg');
-  svg.setAttribute('viewBox', '0 0 32 32');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('focusable', 'false');
+  const { tone, shapes, lines = [], dots = [] } = icons[key];
+  const svg = draw('svg', { viewBox: '0 0 32 32', 'aria-hidden': 'true', focusable: 'false' });
   svg.setAttribute('class', ['bloom-icon', className].filter(Boolean).join(' '));
   svg.dataset.icon = key;
-  for (const [tag, attributes] of icons[key]) {
-    const element = document.createElementNS(namespace, tag);
-    for (const [attribute, value] of Object.entries(attributes)) element.setAttribute(attribute, value);
-    svg.append(element);
-  }
+  svg.dataset.tone = tone;
+  const print = draw('g', { class: 'icon-print', transform: OFFSET });
+  print.append(...shapes.map((d) => draw('path', { d })));
+  svg.append(print, ...[...shapes, ...lines].map((d) => draw('path', { d })));
+  svg.append(...dots.map(([cx, cy, r]) => draw('circle', { cx, cy, r, class: 'icon-dot' })));
   return svg;
 }
 

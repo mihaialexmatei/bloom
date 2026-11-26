@@ -168,6 +168,22 @@ sources:
     tier: 2
     population: [women]
 
+  - id: nhs-periods
+    title: Periods
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/periods/
+    kind: html
+    tier: 2
+    population: [women]
+
+  - id: nhs-pms
+    title: PMS (premenstrual syndrome)
+    publisher: National Health Service (NHS, UK)
+    url: https://www.nhs.uk/conditions/pre-menstrual-syndrome/
+    kind: html
+    tier: 2
+    population: [women]
+
   - id: nhs-sprains-and-strains
     title: Sprains and strains
     publisher: National Health Service (NHS, UK)

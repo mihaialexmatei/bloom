@@ -14,8 +14,9 @@ from openai import AsyncOpenAI
 from psycopg_pool import AsyncConnectionPool, PoolTimeout
 from pydantic import BaseModel
 
-from bloom.auth import User, current_user
+from bloom.auth import SignIn, User, current_user, sign_in
 from bloom.coach_api import router as coach_router
+from bloom.db import connect_kwargs
 from bloom.dev_routes import router as dev_router
 from bloom.exercise_catalog import load_exercises
 from bloom.exercise_match import ExerciseRanker, MeaningRanker, SpellingRanker, load_aliases
@@ -30,6 +31,7 @@ from bloom.meal_routes import router as meal_router
 from bloom.photo_parser import FakePhotoParser, LlmPhotoParser, PhotoParser
 from bloom.photo_routes import router as photo_router
 from bloom.proactive.routes import router as proactive_router
+from bloom.profile import router as profile_router
 from bloom.settings import Settings
 from bloom.sport_catalog import load_sports
 from bloom.sport_parser import FakeSportParser, LlmSportParser, SportParser
@@ -71,7 +73,8 @@ def create_app(
         min_size=1,
         max_size=5,
         open=False,
-        kwargs={"connect_timeout": 5},
+        # Called for every new connection, so each one gets a fresh token.
+        kwargs=lambda: {"connect_timeout": 5, **connect_kwargs(settings)},
     )
 
     @asynccontextmanager
@@ -157,6 +160,10 @@ def create_app(
     async def me(user: Annotated[User, Depends(current_user)]) -> Me:
         return Me(id=user.id)
 
+    @app.get("/auth/config", response_model=SignIn)
+    async def auth_config() -> SignIn:
+        return sign_in(settings)
+
     app.include_router(coach_router)
     app.include_router(meal_router)
     app.include_router(photo_router)
@@ -165,6 +172,7 @@ def create_app(
     app.include_router(gym_router)
     app.include_router(proactive_router)
     app.include_router(weather_router)
+    app.include_router(profile_router)
     if settings.dev_routes:
         app.include_router(meal_dev_router)
         app.include_router(sport_dev_router)

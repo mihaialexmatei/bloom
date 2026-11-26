@@ -147,8 +147,7 @@ def fake() -> FakeModel:
     return FakeModel()
 
 
-@pytest.fixture
-def client(database_url: str, jwks_url: str, fake: FakeModel) -> Iterator[TestClient]:
+def coach_client(database_url: str, jwks_url: str, fake: FakeModel, **limits: int) -> TestClient:
     settings = Settings(
         database_url=database_url,
         auth_issuer=ISSUER,
@@ -157,10 +156,16 @@ def client(database_url: str, jwks_url: str, fake: FakeModel) -> Iterator[TestCl
         embedding_model=EMBEDDING_MODEL,
         chat_model="gpt-4.1-mini",
         git_commit="test-build",
+        **limits,  # type: ignore[arg-type]
     )
     http = httpx2.AsyncClient(transport=httpx2.MockTransport(fake))
     llm = AsyncOpenAI(base_url="http://llm.test/v1", api_key="x", http_client=http, max_retries=0)
-    with TestClient(create_app(settings, llm)) as c:
+    return TestClient(create_app(settings, llm))
+
+
+@pytest.fixture
+def client(database_url: str, jwks_url: str, fake: FakeModel) -> Iterator[TestClient]:
+    with coach_client(database_url, jwks_url, fake) as c:
         yield c
 
 
@@ -188,6 +193,7 @@ def test_an_answer_is_traced_and_its_owner_can_read_it_back(
     assert body["outcome"] == "answered"
     assert names(body) == [
         "guard",
+        "context",
         "plan",
         "route",
         "search",
@@ -203,12 +209,12 @@ def test_an_answer_is_traced_and_its_owner_can_read_it_back(
     assert (claim["title"], claim["url"], claim["tier"]) == ("Iron", "https://example.org", 2)
     assert body["answer"].startswith("Menstruating women need more iron. [1]")
     assert "Bloom is not a doctor" in body["answer"]
-    select = body["steps"][4]["detail"]["verdicts"]
+    select = body["steps"][5]["detail"]["verdicts"]
     assert {(v["title"], v["decision"], v["reason"]) for v in select} == {
         ("Iron", "use", None),
         ("Crypto", "reject", "off_topic"),
     }
-    assert body["steps"][1]["usage"] == {
+    assert body["steps"][2]["usage"] == {
         "model": "gpt-4.1-mini",
         "tokens_in": 100,
         "tokens_out": 20,
@@ -228,7 +234,7 @@ def test_an_answer_is_traced_and_its_owner_can_read_it_back(
         releases = conn.execute(
             "select count(*) from release where git_commit = 'test-build'"
         ).fetchone()
-    assert rows == [("answer", POLICY_VERSION, "test-build", 9)] * 2
+    assert rows == [("answer", POLICY_VERSION, "test-build", 10)] * 2
     assert releases == (1,)
 
 
@@ -245,6 +251,31 @@ def test_the_coach_needs_a_token(client: TestClient, fake: FakeModel) -> None:
     assert client.post("/coach/ask", json={"question": "Iron?"}).status_code == 401
     assert client.get(f"/coach/traces/{body['trace_id']}").status_code == 401
     assert fake.calls.count("Plan") == 1
+
+
+def test_a_person_over_the_daily_limit_gets_a_429_but_red_flags_still_get_a_reply(
+    database_url: str, jwks_url: str, fake: FakeModel
+) -> None:
+    headers = auth()
+    with coach_client(database_url, jwks_url, fake, daily_answers_per_user=1) as c:
+        assert c.post("/chat", json={"message": "Iron?"}, headers=headers).status_code == 200
+        limited = c.post("/chat", json={"message": "And zinc?"}, headers=headers)
+        urgent = c.post("/chat", json={"message": "I have chest pain"}, headers=headers)
+        other = c.post("/chat", json={"message": "Iron?"}, headers=auth())
+    assert limited.status_code == 429
+    assert limited.json() == {"detail": "Bloom has answered a lot today. Try again tomorrow."}
+    assert urgent.json()["outcome"] == "guarded"
+    assert other.status_code == 200
+    assert fake.calls.count("Plan") == 2
+
+
+def test_the_daily_limit_for_everyone_stops_new_answers(
+    database_url: str, jwks_url: str, fake: FakeModel
+) -> None:
+    with coach_client(database_url, jwks_url, fake, daily_answers=0) as c:
+        response = c.post("/chat", json={"message": "Iron?"}, headers=auth())
+    assert response.status_code == 429
+    assert fake.calls == []
 
 
 def test_a_red_flag_gets_a_fixed_reply_without_any_model_call(
@@ -266,8 +297,8 @@ def test_a_red_flag_the_rules_miss_is_stopped_after_the_plan_step(
     fake.concern = "urgent"
     body = ask(client, "My ribs feel crushed when I jog, what should I drink?", auth())
     assert body["outcome"] == "guarded"
-    assert names(body) == ["guard", "plan", "guard", "reply"]
-    assert body["steps"][2]["detail"] == {"rule": "red_flag_model"}
+    assert names(body) == ["guard", "context", "plan", "guard", "reply"]
+    assert body["steps"][3]["detail"] == {"rule": "red_flag_model"}
     assert "call 112" in body["answer"]
     assert fake.calls == ["Plan"]
 
@@ -285,8 +316,8 @@ def test_a_nul_character_from_the_model_does_not_break_the_trace(
     ("route", "outcome", "words"),
     [
         ("other", "declined", "health coach"),
-        ("log_meal", "handoff", "Food tab"),
-        ("log_sport", "handoff", "Activity tab"),
+        ("log_meal", "handoff", "meal to log"),
+        ("log_sport", "handoff", "training to log"),
     ],
 )
 def test_the_chat_routes_a_message_that_is_not_a_health_question(
@@ -296,7 +327,7 @@ def test_the_chat_routes_a_message_that_is_not_a_health_question(
     response = client.post("/chat", json={"message": "Make me a sudoku"}, headers=auth())
     body = response.json()
     assert (body["outcome"], body["route"]) == (outcome, route)
-    assert names(body) == ["guard", "plan", "route", "reply"]
+    assert names(body) == ["guard", "context", "plan", "route", "reply"]
     assert words in body["answer"]
     assert "not a doctor" not in body["answer"]
     assert fake.calls == ["Plan"]
@@ -315,8 +346,8 @@ def test_a_question_the_content_filter_refuses_gets_a_fixed_reply(
     fake.filtered = True
     body = ask(client, "Would anyone notice if I was gone?", auth())
     assert body["outcome"] == "guarded"
-    assert names(body) == ["guard", "guard", "reply"]
-    assert body["steps"][1]["detail"] == {"rule": "model_content_filter"}
+    assert names(body) == ["guard", "context", "guard", "reply"]
+    assert body["steps"][2]["detail"] == {"rule": "model_content_filter"}
     assert "1813" in body["answer"]
 
 
@@ -350,8 +381,17 @@ def test_without_built_in_evidence_bloom_says_so(
     fake.decision = decision
     body = ask(client, "How much iron do I need?", auth())
     assert body["outcome"] == "not_enough_evidence"
-    assert names(body) == ["guard", "plan", "route", "search", "select", "check", "reply"]
-    assert body["steps"][5]["detail"]["passed"] is False
+    assert names(body) == [
+        "guard",
+        "context",
+        "plan",
+        "route",
+        "search",
+        "select",
+        "check",
+        "reply",
+    ]
+    assert body["steps"][6]["detail"]["passed"] is False
     assert "Not enough evidence" in body["answer"]
     assert "iron needs of women" in body["answer"]
     assert "Draft" not in fake.calls
@@ -365,7 +405,7 @@ def test_a_fabricated_quote_gets_one_retry_and_is_then_dropped(
     assert body["outcome"] == "answered"
     assert fake.calls.count("Draft") == 2
     assert names(body)[-5:] == ["answer", "check", "answer", "check", "reply"]
-    first_check, second_check = body["steps"][7]["detail"], body["steps"][9]["detail"]
+    first_check, second_check = body["steps"][8]["detail"], body["steps"][10]["detail"]
     failure = "the claim quoting 'Iron cures tiredness within a single day.': "
     failure += "the quote is not in any selected document"
     assert first_check["failures"] == [failure]
@@ -389,7 +429,7 @@ def test_an_answer_that_rests_only_on_a_user_source_is_not_given(
     )
     fake.cite = "blog"
     body = ask(client, "How much iron do I need?", auth())
-    assert body["steps"][7]["detail"]["passed"] is True
+    assert body["steps"][8]["detail"]["passed"] is True
     assert body["outcome"] == "not_enough_evidence"
     assert body["claims"] == []
     assert "built-in sources" in body["answer"]
@@ -449,7 +489,7 @@ def test_search_fuses_vector_and_full_text_results(
     seed(database_url, [("Other model", 2, "Ferritin again.", QUERY)], model="other-embedder")
     fake.sub_questions = ["ferritin"]
     body = ask(client, "What does ferritin tell me?", auth())
-    found = {c["title"]: c["found_by"] for c in body["steps"][3]["detail"]["candidates"]}
+    found = {c["title"]: c["found_by"] for c in body["steps"][4]["detail"]["candidates"]}
     assert len(found) == 10
     assert found["Vector match"] == ["vector"]
     assert found["Text match"] == ["full_text"]
@@ -463,3 +503,90 @@ def test_a_model_failure_is_a_generic_503(
     response = client.post("/coach/ask", json={"question": "Iron?"}, headers=auth())
     assert response.status_code == 503
     assert response.json() == {"detail": "Bloom can't answer right now"}
+
+
+def chat(client: TestClient, body: dict[str, Any], headers: dict[str, str]) -> dict[str, Any]:
+    response = client.post("/chat", json=body, headers=headers)
+    assert response.status_code == 200, response.text
+    reply: dict[str, Any] = response.json()
+    return reply
+
+
+def test_a_profile_is_empty_until_saved_and_stays_private(client: TestClient) -> None:
+    alice, bob = auth(), auth()
+    empty = {"diet": None, "goal": None, "note": None, "weight_kg": None}
+    assert client.get("/profile", headers=alice).json() == empty
+    saved = {"diet": "vegetarian", "goal": "energy", "note": "low iron", "weight_kg": 62.5}
+    assert client.put("/profile", json=saved, headers=alice).json() == saved
+    assert client.get("/profile", headers=alice).json() == saved
+    assert client.get("/profile", headers=bob).json() == empty
+    assert client.put("/profile", json={"note": "  "}, headers=alice).json() == empty
+    assert client.get("/profile").status_code == 401
+
+
+@pytest.mark.parametrize(
+    "body", [{"diet": "keto"}, {"goal": "abs"}, {"note": "x" * 201}, {"weight_kg": 20}, {"age": 20}]
+)
+def test_a_profile_only_takes_the_listed_values(client: TestClient, body: dict[str, Any]) -> None:
+    assert client.put("/profile", json=body, headers=auth()).status_code == 422
+
+
+def test_the_plan_sees_the_profile_the_cycle_phase_and_the_last_messages(
+    client: TestClient, fake: FakeModel
+) -> None:
+    headers = auth()
+    profile = {"diet": "vegetarian", "note": "low iron", "weight_kg": 60}
+    client.put("/profile", json=profile, headers=headers)
+    first = chat(client, {"message": "What should I eat?", "cycle_phase": "luteal"}, headers)
+
+    context = first["steps"][1]
+    assert context["name"] == "context"
+    assert (
+        context["summary"]
+        == "Used your profile (vegetarian, your note) and your cycle phase (luteal)."
+    )
+    assert context["detail"] == {
+        "profile": {"diet": "vegetarian", "note": "low iron"},
+        "cycle_phase": "luteal",
+        "history": [],
+    }
+    plan = fake.requests[0]["messages"][-1]["content"]
+    assert "About the student: diet: vegetarian; note: low iron." in plan
+    assert "in the luteal phase" in plan
+    assert "weight" not in plan
+    answer = fake.requests[2]["messages"][-1]["content"]
+    assert "<context>" in answer
+    assert "Understood as: How much iron?" in answer
+
+    second = chat(client, {"message": "And for dinner?"}, headers)
+    history = [{"question": "How much iron?", "answer": first["answer"]}]
+    assert second["steps"][1]["detail"]["history"] == history
+    assert second["steps"][1]["detail"]["cycle_phase"] is None
+    assert (
+        "Student: How much iron?\nBloom: Menstruating women"
+        in fake.requests[3]["messages"][-1]["content"]
+    )
+
+
+def test_memory_keeps_the_last_three_answers_of_this_person_from_the_last_hours(
+    client: TestClient, database_url: str
+) -> None:
+    alice = auth()
+    for _ in range(4):
+        ask(client, "How much iron do I need?", alice)
+    ask(client, "My period is so heavy I soak a pad every hour, what should I eat?", alice)
+    body = chat(client, {"message": "Thanks"}, alice)
+    assert len(body["steps"][1]["detail"]["history"]) == 3
+    assert chat(client, {"message": "Hi"}, auth())["steps"][1]["detail"]["history"] == []
+
+    with psycopg.connect(database_url, autocommit=True) as conn:
+        conn.execute("update trace set created_at = now() - interval '4 hours'")
+    later = chat(client, {"message": "Hello again"}, alice)
+    assert later["steps"][1]["summary"] == (
+        "Nothing about you was used: no profile, cycle phase or earlier messages."
+    )
+
+
+def test_an_unknown_cycle_phase_is_refused(client: TestClient) -> None:
+    body = {"message": "Hi", "cycle_phase": "full moon"}
+    assert client.post("/chat", json=body, headers=auth()).status_code == 422

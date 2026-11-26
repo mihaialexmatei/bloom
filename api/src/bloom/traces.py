@@ -3,9 +3,12 @@ from uuid import UUID
 import psycopg
 from psycopg.types.json import Jsonb
 
-from bloom.coach import Step, Usage
+from bloom.coach import Exchange, Step, Usage
 from bloom.prompts import POLICY_VERSION
 from bloom.settings import Settings
+
+MEMORY_TURNS = 3
+MEMORY_HOURS = 3
 
 
 async def release_id(conn: psycopg.AsyncConnection, settings: Settings) -> UUID:
@@ -84,3 +87,18 @@ async def load_trace(
         )
         for name, output, model, tokens_in, tokens_out, cost, duration_ms in rows
     ]
+
+
+async def recent_exchanges(conn: psycopg.AsyncConnection, user_id: UUID) -> list[Exchange]:
+    # The chat's memory: the last few questions, as the plan step understood them, and replies.
+    cursor = await conn.execute(
+        "select p.output -> 'detail' ->> 'restated_question', r.output -> 'detail' ->> 'answer'"
+        " from trace t join trace_step p on p.trace_id = t.id and p.step = 'plan'"
+        " join trace_step r on r.trace_id = t.id and r.step = 'reply'"
+        " where t.user_id = %s and t.kind = 'answer'"
+        " and t.created_at > now() - make_interval(hours => %s)"
+        " order by t.created_at desc limit %s",
+        (user_id, MEMORY_HOURS, MEMORY_TURNS),
+    )
+    rows = await cursor.fetchall()
+    return [Exchange(question=question, answer=answer) for question, answer in reversed(rows)]

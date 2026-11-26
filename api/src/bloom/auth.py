@@ -1,5 +1,5 @@
 import asyncio
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 import jwt
@@ -8,13 +8,34 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel
 
+from bloom.dev_routes import DEV_ISSUER
 from bloom.settings import Settings
 
 bearer = HTTPBearer()
+MICROSOFT = "https://login.microsoftonline.com/"
 
 
 class User(BaseModel):
     id: UUID
+
+
+class SignIn(BaseModel):
+    """How the web app signs in: the local dev token, or a Microsoft account of one tenant."""
+
+    mode: Literal["dev", "microsoft", "none"]
+    authority: str | None = None
+    client_id: str | None = None
+
+
+def sign_in(settings: Settings) -> SignIn:
+    issuer = settings.auth_issuer or ""
+    if settings.dev_routes and issuer == DEV_ISSUER:
+        return SignIn(mode="dev")
+    if issuer.startswith(MICROSOFT) and settings.auth_audience:
+        # The issuer names the tenant, so only its accounts get a token the API accepts.
+        authority = issuer.removesuffix("/v2.0")
+        return SignIn(mode="microsoft", authority=authority, client_id=settings.auth_audience)
+    return SignIn(mode="none")
 
 
 def unauthorized() -> HTTPException:

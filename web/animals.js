@@ -1,6 +1,7 @@
 // Animals by season, time of day and weather. Some pass through (ducks, a swan, birds, bats);
 // some live here for a while (a heron, a cat, pigeons, a robin, a squirrel, butterflies).
 import { between, chance, onSettle, onTick, pick, place, send, shade, stroke } from './life.js';
+import { birdStyles, flock, flyingBird, squirrelLife, swallowFlight } from './birds.js';
 
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,13 +55,12 @@ function cat() {
   </g>`;
 }
 
-const pigeon = () => `<g class="strut" style="--motion-delay:${between(-6, 0).toFixed(1)}s"><g transform="scale(1.250)">
+const pigeon = () => `<g class="perched"><g class="strut" style="--motion-delay:${between(-6, 0).toFixed(1)}s"><g transform="scale(1.250)">
   ${stroke('M-1-.2v-2.200M1.400-.2v-2.200', '#c9836a', 0.8)}
   <ellipse cx="0" cy="-4.400" rx="4.800" ry="2.900" fill="#8f8b99"/><path d="M-4-4.800l-4 1 3.600 1.600Z" fill="#74707f"/>
   <path d="M-2.400-5q3-1.800 5.200.4-2.600 1.600-5.200-.4Z" fill="#74707f"/>
   <g class="peck" style="--motion-delay:${between(-5, 0).toFixed(1)}s"><circle cx="4.200" cy="-7.200" r="2.100" fill="#7c8198"/>${stroke('M6-7l2.200.5', '#d9a04a', 1)}<circle cx="4.800" cy="-7.600" r=".4" fill="${DARK}"/><path d="M3-5.400q1.400.8 2.600-.2" stroke="#8fb39f" stroke-width=".9" fill="none"/></g>
-  <path class="wings" d="M-7-7q3.600-7 7 0 3.400-7 7 0" stroke="#74707f" stroke-width="1.600" stroke-linecap="round" fill="none"/>
-</g></g>`;
+</g></g></g><g class="aloft" transform="translate(0 -6) scale(1.200)">${flyingBird({ beat: 0.15 })}</g>`;
 
 const robin = () => `<g class="hop">
   ${stroke('M-.6 0v-2M1 0v-2', '#6a5448', 0.7)}
@@ -69,15 +69,6 @@ const robin = () => `<g class="hop">
   <path class="tail-flick" d="M-3-4.400l-3.400-1.600" stroke="#6f5646" stroke-width="1.400" stroke-linecap="round"/>
 </g>`;
 
-const squirrel = () => `<g class="squirrel-run" style="--motion-delay:${between(-20, 0).toFixed(1)}s"><g transform="rotate(-90) scale(1.100)">
-  <path class="tail-flick" d="M-4-2q-8-1-8-8 0-5 5-5-2 4 1 7 3 2 4 6Z" fill="#c98a5a"/>
-  <ellipse cx="0" cy="-3.400" rx="5" ry="2.800" fill="#b5673f"/><circle cx="5" cy="-5" r="2.300" fill="#b5673f"/>
-  <path d="M5-7l.4-2 1.400 1.600Z" fill="#b5673f"/><circle cx="5.800" cy="-5.300" r=".45" fill="${DARK}"/>${stroke('M-2.600-.8v1.600M2.600-.8v1.600', '#9a5634', 1.1)}
-</g></g>`;
-
-const flyer = (wing, colour = '#57505f', width = 1.3) => `<path class="wing-flap" d="${wing}" stroke="${colour}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-const flock = () => [[0, 0], [-11, 6], [-11, -6], [-22, 12], [-22, -12]].map(([x, y], index) => `<g transform="translate(${x} ${y})" style="--motion-delay:${(-index * 0.13).toFixed(2)}s">${flyer('M-4.600 0q2.300-3.600 4.600 0 2.300-3.600 4.600 0')}</g>`).join('');
-const swallow = () => `<g class="swoop" style="--motion-delay:${between(-3, 0).toFixed(1)}s"><path d="M-5 0l-4-1.600 2.400 1.600-2.400 1.600Z" fill="#3d4660"/>${flyer('M-5 0q2.500-4.600 5 0 2.500-4.600 5 0', '#3d4660', 1.5)}</g>`;
 const bat = () => `<g class="jitter" style="--motion-delay:${between(-2, 0).toFixed(1)}s"><g class="wing-flap wing-fast"><path d="M-6-1q3-4.400 6-.6 3-3.800 6 .6-2-.2-3 1.400-1.600-1.800-3-.2-1.400-1.600-3 .2-1-1.600-3-1.400Z" fill="${DARK}"/></g></g>`;
 
 function butterfly(x, y) {
@@ -97,7 +88,7 @@ function settle() {
   if (dry && chance(night ? 0.8 : 0.6)) place('near', 394, `<g transform="translate(${pick([186, 262, 338])} 393)">${cat()}</g>`);
   if (!night) land(season === 'winter' ? 2 : 3, true);
   if (season === 'winter' && canal) place('near', 430, `<g transform="translate(112 280)">${robin()}</g>`);
-  if (season === 'autumn') place('near', 431, `<g transform="translate(89 0)">${squirrel()}</g>`);
+  if (season === 'autumn' && !night) squirrelLife(place('near', 431, ''), 86, 427);
   if ((season === 'spring' || season === 'summer') && dry && !night && time !== 'evening') {
     place('near', 436, butterfly(152, 404));
     place('near', 437, butterfly(128, 378));
@@ -122,7 +113,7 @@ function land(count, quiet) {
 // later and each its own way. They drift back one at a time.
 function startle() {
   if (!pigeons.length || reduced.matches) return;
-  const fast = [...document.querySelectorAll('.life-near .ambient-cross')].filter((node) => node.querySelector('.bike-spin, .run-bob'));
+  const fast = [...document.querySelectorAll('.life-near .ambient-cross')].filter((node) => node.querySelector('.bike-spin, .rig-run'));
   for (const mover of fast) {
     const box = mover.getBoundingClientRect();
     const middle = box.x + box.width / 2;
@@ -151,9 +142,13 @@ function tick() {
     if (!night && chance(0.22 / 60)) send('water.swan', swan(), 6.5, { lead: 10, behind: 14 });
   }
   if (!night && chance((season === 'autumn' ? 0.8 : 0.4) / 60)) send('sky.flock', flock(), between(34, 44), { behind: 26 });
-  if (season === 'summer' && dry && !night && chance(1.6 / 60)) send(`sky.${chance(0.5) ? 'swoopEast' : 'swoopWest'}`, swallow(), between(120, 160));
+  if ((season === 'summer' || season === 'spring') && dry && !night && chance(1.6 / 60)) swallowFlight(document.querySelector(`.region-${region} .life-sky`), chance(0.5));
   if (dusk && dry && season !== 'winter' && chance(1.4 / 60)) send(`sky.${chance(0.5) ? 'batEast' : 'batWest'}`, bat(), between(55, 80));
 }
+
+const style = document.createElement('style');
+style.textContent = birdStyles();
+document.head.append(style);
 
 onSettle(settle);
 onTick(tick);

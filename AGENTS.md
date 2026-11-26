@@ -139,10 +139,18 @@ uv run uvicorn bloom.main:app                # then open http://127.0.0.1:8000/a
 `bloom-dev`. Today cards need no model. Ask needs the chat and embedding models (Ollama locally,
 or Azure once the infrastructure is applied) and an ingested knowledge base.
 
+Howest sign-in: `infra/signin.sh` keeps the "Bloom sign-in" app registration in the Howest tenant
+(sign-in only, no secret) and prints the three `BLOOM_AUTH_*` settings for it. With those, the web
+app signs in with a Howest account (authorization code with PKCE, `web/signin.js`) and sends the ID
+token; `GET /auth/config` tells it which sign-in to use. The registered addresses include
+`http://localhost:8000/app/`, so open the app on `localhost`, not `127.0.0.1`. Chat answers are
+capped per 24 hours (`BLOOM_DAILY_ANSWERS`, `BLOOM_DAILY_ANSWERS_PER_USER`); red flags always
+get their fixed reply.
+
 ## Verification
 
 1. `cd api && uv run ruff check && uv run ruff format --check && uv run mypy src tests && uv run pytest`
-2. `docker compose up -d --build`, then `curl` `/health`, `/ready` and `/version` on port 8000:
+2. `docker compose up -d --build` (the image is built from the repository root), then `curl` `/health`, `/ready` and `/version` on port 8000:
    all 200. `/version` reports `dev` locally; CI and deploys bake the commit in with
    `--build-arg GIT_COMMIT=<sha>`.
 3. Stop the database (`docker compose stop db`): `/ready` must return 503 while `/health` stays 200.

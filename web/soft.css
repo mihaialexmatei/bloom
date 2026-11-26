@@ -1,0 +1,262 @@
+/* Soft groovy: a purple base with a few warm 70s accents, and surfaces like soft cushions.
+   Buttons rise on hover and squash a little when pressed; only transform and shadow animate.
+   Loaded last, so it sets the look of every screen except the room. */
+:root {
+  --bg: #fbf5ec; --surface: #fffaf3; --ink: #3b2c48; --muted: #7a6c86; --line: #eadfd4;
+  --accent: #6d4f8c; --accent-top: #8a6aab; --accent-hover: #6d4f8c; --tint: #ece2f6; --focus: #8a6aab;
+  --tangerine: #ef8b4f; --mustard: #f1c057; --rose: #ec9db0; --velvet: #5f9a6c;
+  --card: #fffaf3; --edge: transparent;
+  --puff: inset 0 1px 1px #ffffff99, inset 0 -10px 18px -12px #4a2f6422;
+  --puff-strong: inset 0 1px 1px #ffffff40, inset 0 -12px 20px -12px #2a183d4d;
+  --drop: 0 14px 26px -16px #4a2f6466, 0 2px 5px -1px #4a2f6414;
+  --lift: var(--puff), var(--drop);
+  --lift-press: inset 0 2px 6px #4a2f6426, 0 4px 10px -8px #4a2f6466;
+  --spring: cubic-bezier(.3, 1.6, .5, 1);
+  --head: 'Corben', Georgia, serif; --body: 'Rubik', system-ui, sans-serif;
+  --gutter: 20px; --rule: color-mix(in srgb, var(--ink) 9%, transparent);
+  --field: #f3ece4; --well: inset 0 2px 5px #4a2f6421, inset 0 -1px 0 #ffffffb3;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  --press: transform .45s var(--spring), box-shadow .3s ease, background-color .2s, color .2s;
+}
+[data-time="night"] {
+  --bg: #2a2233; --surface: #362d42; --ink: #f3eaf6; --muted: #c4b6cf; --line: #4a3f57;
+  --accent: #c7b0e3; --accent-top: #dccbf0; --accent-hover: #c7b0e3; --tint: #4a3d5c; --focus: #dccbf0;
+  --tangerine: #e8975f; --mustard: #e0b65a; --rose: #d996a8; --velvet: #6fa57a;
+  --card: #382e45;
+  --puff: inset 0 2px 3px -1px #ffffff17, inset 0 -7px 14px -6px #00000040;
+  --drop: 0 14px 26px -14px #000000a6, 0 2px 5px -1px #00000040;
+  --lift-press: inset 0 2px 6px #00000059, 0 4px 10px -8px #00000080;
+  --field: #2b2335; --well: inset 0 2px 5px #00000059, inset 0 -1px 0 #ffffff14;
+}
+
+body { background: var(--bg); }
+/* A faint boucle grain, so big surfaces feel like fabric rather than flat paint. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+[data-time="night"] body::before { opacity: .1; }
+h1, h2, h3 { font-family: var(--head); font-weight: 700; letter-spacing: -.01em; }
+
+/* Type: screen title, section title, card title, body, small. */
+h1, .page-heading h1, .chat-head h1 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; }
+h2, .sheet h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.015em; }
+.activity-recent > h2, .cycle-today h2, .meal-log h3, .recipe-sheet h3 { font-size: 1.25rem; line-height: 1.3; }
+.meal-title, .activity-choice-title, .meal-card-title { font: 700 1.0625rem/1.3 var(--head); letter-spacing: -.01em; }
+.eyebrow { margin-bottom: 8px; font-size: .6875rem; }
+
+/* Screens: one gutter, and room for the soft shadows inside the scrolling area. */
+.reading-view, .chat-view { margin-inline: calc(var(--gutter) * -1); }
+.reading-view { padding: max(24px, env(safe-area-inset-top)) var(--gutter) calc(104px + var(--nav-bottom, 10px)); }
+.chat-view { padding: max(24px, env(safe-area-inset-top)) 0 calc(78px + var(--nav-bottom, 10px)); }
+
+/* Screen titles */
+.page-heading, .activity-view .page-heading, .settings-view .page-heading { margin-bottom: 24px; }
+.chat-head { padding: 0 var(--gutter) 12px; }
+.page-heading > p:last-child, .chat-head p { margin-top: 6px; font-size: .875rem; line-height: 1.5; color: var(--muted); }
+.fine-print, .activity-privacy, .sheet .sheet-note { margin: 16px 0 0; font-size: .75rem; line-height: 1.5; color: var(--muted); }
+
+/* Buttons: filled, cushion and quiet pills. Only transform and shadow move. */
+.primary, .secondary, .meal-form label.meal-photo-button, .quiet-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin: 0; padding: 0 24px; border: 0; border-radius: 999px; font: 500 .875rem/1.2 var(--body); text-decoration: none; white-space: nowrap; transition: var(--press); }
+.primary, .primary:hover { color: #fffaf3; background: linear-gradient(180deg, var(--accent-top), var(--accent)); box-shadow: var(--puff-strong), 0 12px 22px -12px #3b2152, 0 2px 4px -1px #2a183d26; }
+[data-time="night"] .primary, [data-time="night"] .primary:hover { color: #2a1f36; box-shadow: inset 0 1px 1px #ffffff66, inset 0 -12px 20px -12px #2a183d40, 0 12px 22px -12px #000; }
+.secondary, .meal-form label.meal-photo-button { background: var(--surface); color: var(--ink); box-shadow: var(--lift); }
+.quiet-link { min-height: 40px; padding: 0 16px; background: transparent; color: var(--muted); font-size: .8125rem; }
+.quiet-link:hover { background: var(--tint); color: var(--ink); }
+.meal-card-leave { min-height: 32px; padding: 0 12px; }
+.recipe-confirm-actions .quiet-link, .activity-form-actions .quiet-link, .signin-actions .quiet-link { min-height: 48px; padding: 0 20px; }
+.close-button, .chat-view .send-button { width: 40px; height: 40px; flex: 0 0 40px; border: 0; border-radius: 50%; transition: var(--press), opacity .2s; }
+.close-button, .close-button:hover { background: var(--surface); color: var(--muted); box-shadow: var(--lift); }
+.chat-view .send-button, .chat-view .send-button:hover { background: linear-gradient(180deg, var(--accent-top), var(--accent)); color: #fffaf3; box-shadow: var(--puff-strong), 0 8px 14px -8px #3b2152; }
+[data-time="night"] .chat-view .send-button, [data-time="night"] .chat-view .send-button:hover { color: #2a1f36; }
+@media (hover: hover) {
+  .primary:hover { transform: translateY(-2px); box-shadow: var(--puff-strong), 0 18px 26px -12px #3b2152, 0 3px 6px -1px #2a183d26; }
+  [data-time="night"] .primary:hover { box-shadow: inset 0 1px 1px #ffffff66, inset 0 -12px 20px -12px #2a183d40, 0 18px 26px -12px #000; }
+  .secondary:hover, .meal-form label.meal-photo-button:hover, .ask-idea:hover, .activity-choice:hover, .meal-list .meal:hover, .disclosure-row:hover, .chat-view .send-button:hover { transform: translateY(-2px); }
+  .size-choice:hover, .recipe-selection:hover, .close-button:hover { transform: translateY(-1px); }
+  .cite:hover { transform: scale(1.15); }
+}
+.primary:active, [data-time="night"] .primary:active { transform: translateY(1px) scale(1.03, .94); transition-duration: .12s; box-shadow: inset 0 3px 6px #2a183d44, 0 6px 12px -10px #2a183d88; }
+.secondary:active, .meal-form label.meal-photo-button:active { transform: scale(1.03, .94); transition-duration: .12s; box-shadow: var(--lift-press); }
+.quiet-link:active { transform: scale(.96); transition-duration: .12s; }
+.close-button:active { transform: scale(.92); transition-duration: .12s; box-shadow: var(--lift-press); }
+.chat-view .send-button:active { transform: scale(1.06, .9); transition-duration: .12s; }
+.primary:disabled, [data-time="night"] .primary:disabled, .secondary:disabled, .quiet-link:disabled, .chat-view .send-button:disabled { opacity: .5; transform: none; cursor: default; }
+.primary:disabled, [data-time="night"] .primary:disabled, .secondary:disabled { box-shadow: var(--puff); }
+.quiet-link:disabled { background: transparent; color: var(--muted); }
+.recipe-actions button:disabled, .meal-form button:disabled, .meal-form input:disabled, .meal-form label.meal-photo-button:has(input:disabled) { opacity: .5; }
+.recipe-actions .primary:disabled { box-shadow: var(--puff); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.meal-form label.meal-photo-button:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Chips that toggle: portion sizes, effort, suggestions, the shopping pick. */
+.size-choice, .recipe-selection { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 36px; margin: 0; padding: 0 14px; border: 0; border-radius: 999px; background: var(--surface); color: var(--ink); font: 400 .8125rem/1.2 var(--body); box-shadow: var(--lift); transition: var(--press); }
+.size-choice:active, .recipe-selection:active { transform: scale(1.04, .93); transition-duration: .12s; }
+.size-choice[aria-pressed="true"], .recipe-selection[aria-pressed="true"] { background: var(--tint); color: var(--accent); font-weight: 500; box-shadow: var(--lift-press); }
+[data-time="night"] .size-choice[aria-pressed="true"], [data-time="night"] .recipe-selection[aria-pressed="true"] { color: var(--ink); }
+.recipe-selection { margin-top: 16px; }
+.meal-card-sizes { gap: 8px; }
+
+/* Fields: raised pills on the page, soft wells inside cards and sheets. */
+.meal-form input, .activity-field input, .activity-field select, .activity-field textarea, .soft-card select, .soft-card input[type="date"], .soft-card input[type="number"], .meal-card-grams input, .sport-card-note textarea { min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--field); color: var(--ink); font: 400 .9375rem/1.5 var(--body); box-shadow: var(--well); outline: 0; transition: box-shadow .2s; }
+.meal-form input { background: var(--surface); box-shadow: var(--lift); }
+.meal-form input:focus-visible { box-shadow: var(--lift), var(--ring); }
+.activity-field input:focus-visible, .activity-field select:focus-visible, .activity-field textarea:focus-visible, .soft-card select:focus-visible, .soft-card input:focus-visible, .meal-card-grams input:focus-visible, .sport-card-note textarea:focus-visible { box-shadow: var(--well), var(--ring); }
+.meal-form input::placeholder, .activity-field input::placeholder, .activity-field textarea::placeholder, .composer textarea::placeholder { color: var(--muted); opacity: .85; }
+.activity-field textarea, .sport-card-note textarea { resize: none; min-height: 88px; padding: 12px 18px; border-radius: 22px; }
+.soft-card select, .soft-card input[type="date"], .soft-card input[type="number"], .cycle-fields label input { width: 148px; max-width: 60%; min-height: 40px; padding: 0 14px; font-size: .875rem; text-align: left; }
+.meal-card-grams { gap: 6px; }
+.meal-card-grams input { width: 72px; min-height: 36px; padding: 0 12px; font-size: .8125rem; }
+.soft-card select, .activity-field select { appearance: none; padding-right: 36px; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%237a6c86' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center / 11px; }
+[data-time="night"] .soft-card select, [data-time="night"] .activity-field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23c4b6cf' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.meal-form { margin: 0 0 24px; }
+.meal-form-row { gap: 8px; }
+.meal-form label.meal-photo-button { margin-top: 12px; }
+
+/* Switches and checkboxes */
+.live-switch input { appearance: none; position: relative; flex: none; width: 48px; height: 28px; margin: 0; border-radius: 999px; background: color-mix(in srgb, var(--muted) 28%, var(--field)); box-shadow: var(--well); cursor: pointer; transition: background-color .25s; }
+.live-switch input::before { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); box-shadow: 0 2px 5px -1px #2a183d59, inset 0 -2px 3px #4a2f641f; transition: transform .35s var(--spring); }
+.live-switch input:checked { background: var(--accent); }
+.live-switch input:checked::before { transform: translateX(20px); }
+[data-time="night"] .live-switch input::before { background: #f3eaf6; }
+[data-time="night"] .live-switch input:checked::before { background: #2a1f36; }
+.shopping-group { margin: 16px 0 0; }
+.shopping-group legend { padding: 0; }
+.shopping-group input { appearance: none; margin: 0; width: 22px; height: 22px; border-radius: 8px; background: var(--tint) center / 14px no-repeat; box-shadow: var(--well); cursor: pointer; transition: background-color .2s; }
+.shopping-group input:checked { background-color: var(--accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m3 7.5 2.8 2.8L11 4.5' fill='none' stroke='%23fffaf3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+[data-time="night"] .shopping-group input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m3 7.5 2.8 2.8L11 4.5' fill='none' stroke='%232a1f36' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* Menu: a cushion bar with a soft lilac seat under the open screen. */
+.navigation { background: color-mix(in srgb, var(--surface) 88%, transparent); border: 0; box-shadow: var(--puff), 0 16px 34px -16px #4a2f6480, 0 3px 8px -2px #4a2f6420; }
+[data-time="night"] .navigation { box-shadow: var(--puff), 0 16px 34px -16px #000000b3; }
+.navigation::before { background: var(--tint); box-shadow: inset 0 2px 0 #ffffff80, inset 0 -4px 8px -4px #4a2f6430; }
+[data-time="night"] .navigation::before { box-shadow: inset 0 1px 0 #ffffff26, inset 0 -4px 8px -4px #00000050; }
+.navigation a { font: 500 .6875rem/1.1 var(--body); letter-spacing: 0; }
+.navigation a[aria-current="page"] { background: transparent; color: var(--accent); }
+[data-time="night"] .navigation a[aria-current="page"] { color: var(--ink); }
+.navigation a:focus-visible { box-shadow: inset 0 0 0 3px var(--focus); }
+
+/* Sheets */
+.sheet { border: 0; border-radius: 32px; background: var(--surface); box-shadow: var(--puff), 0 30px 80px -24px #2a183d80; scrollbar-width: none; }
+.sheet::-webkit-scrollbar { display: none; }
+.sheet-tools { padding: 12px 12px 0; border: 0; background: linear-gradient(var(--surface) 70%, transparent); }
+.sheet-body { padding: 0 24px 24px; }
+.sheet h2 { max-width: none; margin-bottom: 8px; }
+.sheet-body > p:not(.eyebrow) { font-size: .875rem; line-height: 1.55; color: var(--muted); }
+.sheet .sheet-body > .sheet-note, .sheet .sheet-note { font-size: .75rem; }
+.signin-actions, .recipe-actions { gap: 8px; margin-top: 24px; }
+.recipe-meta { margin: 0 0 8px; color: var(--accent); }
+.recipe-sheet h3 { margin: 24px 0 8px; }
+.recipe-section { margin-top: 0; }
+.recipe-ingredients li, .meal-card-item { border-color: var(--rule); }
+.recipe-ingredients li:last-child { border-bottom: 0; }
+.recipe-sheet ol { margin: 0; padding-left: 20px; }
+.activity-intro { margin: 0 0 20px; }
+.activity-form > .activity-field, .activity-form > .activity-fields { margin-top: 16px; }
+.activity-fields { gap: 16px 12px; }
+.activity-field { gap: 6px; font-weight: 500; color: var(--muted); }
+.activity-form-actions, .recipe-confirm-actions { flex-wrap: nowrap; gap: 8px; margin-top: 16px; }
+.activity-form-actions .primary, .recipe-confirm-actions .primary { flex: 1; }
+.activity-sheet .form-status, .meal-card-status { margin: 12px 0 0; }
+
+/* Cards */
+.soft-card, .meal-confirm, .meal-list .meal, .activity-choice, .activity-empty { border: 0; border-radius: 24px; background: var(--card); box-shadow: var(--lift); }
+.soft-card { margin: 0 0 12px; padding: 4px 16px; }
+.soft-card label { min-height: 56px; }
+.soft-card label + label, .cycle-fields label { border-color: var(--rule); }
+.soft-card select:disabled { opacity: .55; }
+.account-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; margin-top: 0; padding: 16px; }
+.account-card > * { grid-column: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.account-card > p:not(.eyebrow, .account-name, .account-email) { margin: 0; font-size: .875rem; }
+.account-card .eyebrow { margin-bottom: 4px; }
+.account-card .account-email { margin: 0; font-size: .8125rem; }
+.account-card > button { grid-column: 2; grid-row: 1 / span 3; }
+.profile-card .eyebrow { margin: 14px 0 2px; }
+.soft-card .profile-note { flex-direction: column; align-items: stretch; gap: 8px; padding: 14px 0; }
+.profile-note textarea { min-height: 64px; padding: 10px 16px; border: 0; border-radius: 18px; background: var(--field); color: var(--ink); font: 400 .9375rem/1.5 var(--body); box-shadow: var(--well); resize: none; outline: 0; }
+.profile-note textarea:focus-visible { box-shadow: var(--well), var(--ring); }
+.profile-note textarea::placeholder { color: var(--muted); opacity: .85; }
+.profile-status { margin: 0 0 12px; font-size: .75rem; color: var(--muted); }
+.profile-status:empty { display: none; }
+.meal-confirm { margin: 0 0 24px; padding: 16px; }
+.meal-confirm p { font-size: .8125rem; line-height: 1.5; }
+.meal-card-line { margin-top: 4px; }
+.meal-card-details { margin-top: 8px; }
+.meal-card-details summary { display: flex; align-items: center; justify-content: space-between; min-height: 40px; font-size: .8125rem; font-weight: 500; color: var(--accent); }
+.meal-card-details summary::after { content: '⌄'; font-size: 1.1rem; line-height: 1; color: var(--muted); transition: transform .25s; }
+.meal-card-details[open] summary::after { transform: rotate(180deg); }
+.meal-card-name-row { align-items: center; min-height: 32px; }
+.meal-card .meal-card-name { font-size: .875rem; font-weight: 500; }
+.sport-card-note { margin-top: 12px; font-weight: 500; }
+.sport-card-note textarea { margin-top: 6px; }
+#sport-card, #food-log { margin: 0 0 24px; }
+.cycle-today { gap: 16px; padding: 16px; }
+.cycle-ring { width: 104px; height: 104px; }
+
+/* Chat */
+.chat-thread { gap: 12px; padding: 12px var(--gutter) 16px; mask-image: linear-gradient(#0000, #000 12px, #000 calc(100% - 12px), #0000); }
+.msg { padding: 12px 16px; }
+.msg-you { border-radius: 22px 22px 8px 22px; background: linear-gradient(180deg, var(--accent-top), var(--accent)); color: #fffaf3; box-shadow: var(--puff-strong), 0 12px 20px -14px #3b2152; }
+[data-time="night"] .msg-you { color: #2a1f36; }
+.msg-bloom { border: 0; border-radius: 22px 22px 22px 8px; background: var(--card); box-shadow: var(--lift); }
+.msg-bloom .chat-card { margin: 12px 0 4px; padding: 14px; border-radius: 18px; background: var(--field); box-shadow: var(--well); }
+.msg-saved a { color: var(--accent); font-weight: 500; text-underline-offset: 3px; }
+.chat-ideas { gap: 8px; padding: 0 var(--gutter) 12px; }
+.ask-idea { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px 0 16px; border: 0; border-radius: 999px; background: var(--card); color: var(--ink); font: 400 .875rem/1.3 var(--body); text-align: left; box-shadow: var(--lift); transition: var(--press); }
+.ask-idea::before { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--mustard); box-shadow: inset 0 -2px 3px #0000001f, inset 0 1px 0 #ffffff80; }
+.ask-idea:nth-child(2)::before { background: var(--rose); }
+.ask-idea:nth-child(3)::before { background: var(--velvet); }
+.ask-idea:active { transform: scale(1.02, .95); transition-duration: .12s; background: var(--card); box-shadow: var(--lift-press); }
+.cite { width: 20px; height: 20px; padding: 0; background: var(--mustard); color: #3b2c48; box-shadow: inset 0 -2px 3px #0000001a, inset 0 1px 0 #ffffff90; transition: transform .35s var(--spring); }
+.msg-bloom > p:nth-of-type(3n+2) .cite { background: var(--rose); }
+.msg-bloom > p:nth-of-type(3n) .cite { background: color-mix(in srgb, var(--velvet) 70%, #fff); }
+.fold, .trace-list li { border-color: var(--rule); }
+.fold > summary { min-height: 40px; font-weight: 500; }
+.trace-list li:last-child, .trace-list .step-body li { border-bottom: 0; }
+.decision { border: 0; background: var(--field); }
+[data-view="ask"].chat-view .composer { gap: 8px; margin: 0 var(--gutter); padding: 4px 4px 4px 20px; border: 0; border-radius: 26px; background: var(--card); box-shadow: var(--lift); transition: box-shadow .2s; }
+[data-view="ask"].chat-view .composer:focus-within { box-shadow: var(--lift), var(--ring); }
+[data-view="ask"].chat-view .composer textarea { margin: 8px 0; }
+
+/* Logs: each entry a cushion with a colored seat for its kind. */
+.meal-log { border-top: 0; padding-top: 0; }
+.meal-log ul, .meal-log-list { display: grid; gap: 12px; margin: 12px 0 0; }
+.meal-log li, .activity-entry { gap: 12px; padding: 12px 8px 12px 16px; border: 0; border-radius: 22px; background: var(--card); box-shadow: var(--lift); }
+.meal-log li::before { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--mustard); box-shadow: inset 0 -2px 3px #0000001f; }
+.meal-log-edit { border-radius: 12px; transition: color .2s; }
+.meal-log-edit:hover p { text-decoration: none; color: var(--accent); }
+.meal-log li p { font-weight: 500; line-height: 1.4; }
+.meal-log time { margin-top: 2px; }
+.activity-entry { flex-wrap: nowrap; margin-top: 12px; }
+.activity-entry-main { flex: 1 1 0; gap: 12px; }
+.activity-entry-copy h3 { line-height: 1.4; }
+.activity-entry-copy p, .activity-entry-copy time { margin-top: 2px; line-height: 1.45; }
+.activity-entry-actions { flex-direction: column; gap: 0; }
+.activity-entry-actions button { min-width: 0; min-height: 32px; }
+.food-icon, .activity-icon, .activity-entry-icon { border: 0; border-radius: 16px; background: color-mix(in srgb, var(--tint) 70%, var(--surface)); box-shadow: inset 0 -4px 8px -2px #4a2f641f, inset 0 2px 0 #ffffff70; }
+[data-time="night"] :is(.food-icon, .activity-icon, .activity-entry-icon) { box-shadow: inset 0 -4px 8px -2px #00000040, inset 0 1px 0 #ffffff1f; }
+.activity-types { gap: 12px; }
+.activity-choice, .activity-choice:hover { align-content: start; padding: 16px; background: var(--card); transition: var(--press); }
+.activity-choice:active { transform: scale(1.02, .95); transition-duration: .12s; box-shadow: var(--lift-press); }
+.activity-choice:disabled { opacity: .5; transform: none; box-shadow: var(--lift); cursor: default; }
+.activity-choice-title { margin-top: 12px; }
+.activity-choice-arrow { top: 14px; right: 16px; }
+.food-icon, .activity-icon, .activity-entry-icon { color: var(--ink); }
+.activity-recent { margin-top: 32px; }
+.activity-recent > h2 { margin-bottom: 12px; }
+.activity-empty { gap: 12px; padding: 12px 16px; }
+.activity-status { margin: 0 0 12px; }
+
+/* Food: recipe ideas as cushions, the shopping list behind a cushion row. */
+.meal-list .meal { transition: var(--press); }
+.meal-list .meal:has(.meal-open:active) { transform: scale(1.01, .97); box-shadow: var(--lift-press); }
+.meal-open { gap: 12px; padding: 16px; border-radius: 24px; }
+.meal-description { margin-top: 2px; }
+.meal-meta { margin-top: 6px; }
+.treat { margin-top: 24px; }
+.disclosure-row { min-height: 56px; margin-top: 16px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--card); font-weight: 500; box-shadow: var(--lift); transition: var(--press); }
+.disclosure-row:active { transform: scale(1.01, .96); transition-duration: .12s; box-shadow: var(--lift-press); }
+#shopping-panel { padding-top: 16px; }
+.list-note { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .primary, .secondary, .quiet-link, .size-choice, .recipe-selection, .ask-idea, .activity-choice, .disclosure-row, .close-button, .cite, .meal-list .meal, .meal-form label.meal-photo-button, .chat-view .send-button, .live-switch input::before { transition: none; }
+  :is(.primary, .secondary, .quiet-link, .size-choice, .recipe-selection, .ask-idea, .activity-choice, .disclosure-row, .close-button, .cite, .meal-list .meal, .meal-form label.meal-photo-button, .chat-view .send-button):is(:hover, :active, :has(:active)) { transform: none; }
+}

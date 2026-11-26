@@ -1,8 +1,10 @@
 import hashlib
 from pathlib import Path
+from typing import Any
 
 import psycopg
 
+from bloom.db import connect_kwargs
 from bloom.errors import MigrationError
 from bloom.settings import Settings
 
@@ -10,9 +12,9 @@ MIGRATIONS = Path(__file__).parent / "migrations"
 LOCK_ID = 726_100_001
 
 
-def migrate(database_url: str) -> list[str]:
+def migrate(database_url: str, **connect: Any) -> list[str]:
     applied: list[str] = []
-    with psycopg.connect(database_url, autocommit=True, connect_timeout=10) as conn:
+    with psycopg.connect(database_url, autocommit=True, connect_timeout=10, **connect) as conn:
         # One runner at a time, even when several replicas or jobs start together.
         conn.execute("select pg_advisory_lock(%s)", (LOCK_ID,))
         try:
@@ -44,5 +46,6 @@ def migrate(database_url: str) -> list[str]:
 
 
 if __name__ == "__main__":
-    for version in migrate(Settings().database_url):
+    settings = Settings()
+    for version in migrate(settings.database_url, **connect_kwargs(settings)):
         print(f"applied {version}")
