@@ -125,8 +125,8 @@ def check_ladder(
         if after.times_per_week < before.times_per_week:
             reasons.append(f"step {number}: fewer days than step {number - 1}")
         elif not table and after.times_per_week - before.times_per_week > DAYS_STEP_MAX:
-            added = after.times_per_week - before.times_per_week
-            reasons.append(f"step {number}: days +{added} > +{DAYS_STEP_MAX}")
+            more_days = after.times_per_week - before.times_per_week
+            reasons.append(f"step {number}: days +{more_days} > +{DAYS_STEP_MAX}")
         if after.measure != before.measure:
             continue  # a skill ladder moving to the next exercise
         if after.amount < before.amount - EPSILON:
