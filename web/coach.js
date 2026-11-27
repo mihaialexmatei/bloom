@@ -124,10 +124,13 @@ export function replyMessage(trace) {
   const [first, ...rest] = trace.answer.split('\n\n');
   const sources = trace.claims.length ? fold(`Sources · ${trace.claims.length}`, sourceList(trace.claims)) : null;
   if (trace.outcome === 'answered') {
+    const list = trace.layout === 'list';
+    const body = message.appendChild(el(list ? 'ul' : 'p', { class: list ? 'msg-list' : '' }));
     trace.claims.forEach((claim, i) => {
       const chip = el('button', { type: 'button', class: 'cite', 'aria-label': `Source ${i + 1}`, text: `${i + 1}` });
       chip.addEventListener('click', () => { sources.open = true; sources.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
-      message.append(el('p', {}, claim.text, ' ', chip));
+      if (list) body.append(el('li', {}, claim.text, ' ', chip));
+      else body.append(claim.text, ' ', chip, ' ');
     });
     rest.forEach(text => message.append(el('p', { class: 'msg-note', text })));
   } else {

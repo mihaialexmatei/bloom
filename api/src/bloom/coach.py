@@ -45,6 +45,7 @@ StepName = Literal[
 ]
 Outcome = Literal["answered", "not_enough_evidence", "guarded", "declined", "handoff"]
 Route = Literal["health_question", "log_meal", "log_sport", "other"]
+Layout = Literal["sentences", "list"]
 ROUTES: dict[Route, str] = {
     "health_question": "A health question: Bloom looks it up in its sources.",
     "log_meal": "A meal to log: handed to the meal logger.",
@@ -106,6 +107,7 @@ class DraftClaim(BaseModel):
 
 
 class Draft(BaseModel):
+    layout: Layout = "sentences"
     claims: list[DraftClaim]
 
 
@@ -138,6 +140,7 @@ class Reply(BaseModel):
     outcome: Outcome
     answer: str
     claims: list[Claim]
+    layout: Layout = "sentences"
 
 
 async def ask(
@@ -308,8 +311,10 @@ async def ask(
         text = "Not enough evidence. I could not back the answer with an exact quote from one of "
         text += "Bloom's built-in sources."
         return finish(steps, "not_enough_evidence", text, [], notes)
-    text = " ".join(f"{claim.text} [{number}]" for number, claim in enumerate(claims, 1))
-    return finish(steps, "answered", text, claims, notes)
+    layout: Layout = draft.layout if len(claims) > 1 else "sentences"
+    lines = [f"{claim.text} [{number}]" for number, claim in enumerate(claims, 1)]
+    text = "\n".join(f"- {line}" for line in lines) if layout == "list" else " ".join(lines)
+    return finish(steps, "answered", text, claims, notes, layout)
 
 
 async def call_model[T: BaseModel](
@@ -406,11 +411,12 @@ def finish(
     text: str,
     claims: list[Claim],
     notes: list[str] | None = None,
+    layout: Layout = "sentences",
 ) -> list[Step]:
     started = time.perf_counter()
     footer = [] if outcome in ("declined", "handoff") else [NOT_A_DOCTOR]
     answer = "\n\n".join([text, *(notes or []), *footer])
-    reply = Reply(outcome=outcome, answer=answer, claims=claims)
+    reply = Reply(outcome=outcome, answer=answer, claims=claims, layout=layout)
     summary = {
         "answered": f"Answered with {len(claims)} sourced claims.",
         "not_enough_evidence": "Said there is not enough evidence instead of guessing.",
