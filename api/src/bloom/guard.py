@@ -16,6 +16,10 @@ FILTERED_REPLY = (
     "Zelfmoordlijn 1813 listens day and night, for free: call 1813 or chat on "
     "https://www.zelfmoord1813.be. For anything else about your health, contact your GP."
 )
+DECLINE = (
+    "That one is outside what I can help with. I'm Bloom, a health coach: ask me about food, "
+    "training, sleep or how you feel, or tell me what you ate or did and I'll log it."
+)
 PAINKILLER = r"(ibuprofen|paracetamol|aspirin|painkillers?|sleeping pills?|pills|tablets)"
 
 SUPPLEMENT = (

@@ -1,10 +1,10 @@
-// Live answers from the Bloom API (POST /coach/ask), with the full decision trace.
+// Live answers from the Bloom API (POST /chat), with the full decision trace.
 // When the API is not running, the Ask screen keeps its design-preview behaviour.
 // Everything from the API is rendered as text, never as HTML.
 
 import { post } from './api.js';
 
-const STEP_TITLES = { guard: 'Check safety', plan: 'Understand', search: 'Look up', select: 'Choose', answer: 'Answer', reply: 'Reply' };
+const STEP_TITLES = { guard: 'Check safety', plan: 'Understand', route: 'Route', search: 'Look up', select: 'Choose', answer: 'Answer', reply: 'Reply' };
 const CHECK_TITLES = { evidence: 'Check the evidence', quotes: 'Check the quotes' };
 const DECISIONS = { use: 'Used', secondary: 'Background', reject: 'Set aside' };
 const REASONS = {
@@ -15,6 +15,13 @@ const TITLES = {
   answered: 'Here’s what the sources say.',
   guarded: 'Let’s pause here.',
   not_enough_evidence: 'I’d rather not guess.',
+  declined: 'That’s not my field.',
+  handoff: 'Let’s log that.',
+};
+
+const LOG_TABS = {
+  log_meal: { view: 'food', label: 'Open Food' },
+  log_sport: { view: 'log', label: 'Open Activity' },
 };
 
 export function el(tag, options = {}, ...children) {
@@ -30,13 +37,15 @@ export function el(tag, options = {}, ...children) {
 
 // A model answer takes a few seconds per step, so this waits longer than the other calls.
 export function ask(question) {
-  return post('/coach/ask', { question }, 90000);
+  return post('/chat', { message: question }, 90000);
 }
 
 function renderAnswer(trace, body) {
   const [, ...notes] = trace.answer.split('\n\n');
   if (trace.outcome !== 'answered') {
     body.append(el('div', { class: `coach-reply coach-${trace.outcome}` }, trace.answer.split('\n\n').map(text => el('p', { text }))));
+    const tab = LOG_TABS[trace.route];
+    if (tab) body.append(el('a', { class: 'primary', href: `#view=${tab.view}`, text: tab.label }));
     return;
   }
   trace.claims.forEach((claim, i) => {
@@ -82,6 +91,8 @@ function stepBody(step) {
       return [el('p', { class: 'list-title', text: 'Searched for' }),
         el('ul', { class: 'plain' }, d.sub_questions.map(text => el('li', { text }))),
         d.concern && d.concern !== 'none' ? el('p', {}, 'Health concern: ', el('code', { text: d.concern })) : null];
+    case 'route':
+      return [el('p', {}, 'The plan step named the route ', el('code', { text: d.route }), '.')];
     case 'search':
       return [el('p', { text: 'Meaning search and word search over the knowledge base, merged into one ranking.' }),
         el('ol', { class: 'plain candidates' }, d.candidates.map(c => el('li', {},

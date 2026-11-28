@@ -105,8 +105,6 @@ export function applyToday(response, state) {
   idea.hidden = !card;
   rest.hidden = Boolean(card);
   if (card) {
-    const title = idea.querySelector('[data-copy="idea-title"]');
-    title.textContent = card.title;
     idea.querySelector('[data-copy="idea-body"]').textContent = card.body;
     idea.querySelector('[data-copy="idea-context"]').textContent = card.context_line;
     const action = idea.querySelector('.primary');

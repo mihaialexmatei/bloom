@@ -7,6 +7,7 @@ import { initActivity } from './activity.js';
 import { createIcon, foodIcon } from './icons.js';
 import { probe } from './api.js';
 import { ask, showTrace } from './coach.js';
+import { nudge } from './nudge.js';
 import { fetchToday, applyToday, rememberSnooze, forgetSnooze } from './proactive.js';
 import { initLife, setWeather } from './life.js';
 import { initWeather } from './weather.js';
@@ -145,7 +146,7 @@ function render() {
   setWeather(outside);
   fill('greeting', { morning: 'Good morning, Ada.', day: 'A little pause, Ada.', evening: 'Good evening, Ada.', night: 'Take it slow, Ada.' }[state.time]);
   const [title, description] = seasonalIdeas[state.region][state.season];
-  fill('idea-title', state.time === 'evening' ? title : title.replace('evening', state.time === 'night' ? 'night' : 'day'));
+  fill('idea-title', nudge(state.time, outside));
   fill('idea-body', description);
   fill('idea-context', `${season} ingredients · vegetarian`);
   fill('food-season', `From the ${state.season} kitchen`);
@@ -262,7 +263,7 @@ document.getElementById('preferences-form').addEventListener('change', event => 
     state[name] = value; persist(); writeLocation(); render();
   }
 });
-document.getElementById('preferences-form').addEventListener('submit', event => { event.preventDefault(); navigate('today'); });
+document.getElementById('preferences-form').addEventListener('submit', event => event.preventDefault());
 document.querySelectorAll('.ask-idea').forEach(button => button.addEventListener('click', () => {
   const box = document.getElementById('question');
   box.value = button.textContent;
@@ -357,6 +358,8 @@ document.getElementById('question-form').addEventListener('submit', async event 
     const trace = await ask(asked);
     status.textContent = '';
     showTrace(trace, asked);
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
     document.getElementById('example-answer').hidden = true;
     document.getElementById('live-answer').hidden = false;
     document.getElementById('example-button').hidden = true;

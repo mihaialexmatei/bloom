@@ -30,6 +30,7 @@ class FakeModel:
         self.requests: list[dict[str, Any]] = []
         self.sub_questions = ["iron needs of women"]
         self.concern = "none"
+        self.route = "health_question"
         self.decision = "use"
         self.cite = ""
         self.fabricate = False
@@ -64,6 +65,7 @@ class FakeModel:
                 "restated_question": "How much iron?",
                 "sub_questions": self.sub_questions,
                 "concern": self.concern,
+                "route": self.route,
             }
         elif schema == "Selection":
             content = {"verdicts": [self.verdict(id, text) for id, text in documents.items()]}
@@ -184,14 +186,24 @@ def test_an_answer_is_traced_and_its_owner_can_read_it_back(
     body = ask(client, "How much iron do I need?", alice)
 
     assert body["outcome"] == "answered"
-    assert names(body) == ["guard", "plan", "search", "select", "check", "answer", "check", "reply"]
+    assert names(body) == [
+        "guard",
+        "plan",
+        "route",
+        "search",
+        "select",
+        "check",
+        "answer",
+        "check",
+        "reply",
+    ]
     assert fake.calls == ["Plan", "embeddings", "Selection", "Draft"]
     [claim] = body["claims"]
     assert claim["quote"] == IRON
     assert (claim["title"], claim["url"], claim["tier"]) == ("Iron", "https://example.org", 2)
     assert body["answer"].startswith("Menstruating women need more iron. [1]")
     assert "Bloom is not a doctor" in body["answer"]
-    select = body["steps"][3]["detail"]["verdicts"]
+    select = body["steps"][4]["detail"]["verdicts"]
     assert {(v["title"], v["decision"], v["reason"]) for v in select} == {
         ("Iron", "use", None),
         ("Crypto", "reject", "off_topic"),
@@ -216,7 +228,7 @@ def test_an_answer_is_traced_and_its_owner_can_read_it_back(
         releases = conn.execute(
             "select count(*) from release where git_commit = 'test-build'"
         ).fetchone()
-    assert rows == [("answer", POLICY_VERSION, "test-build", 8)] * 2
+    assert rows == [("answer", POLICY_VERSION, "test-build", 9)] * 2
     assert releases == (1,)
 
 
@@ -269,6 +281,34 @@ def test_a_nul_character_from_the_model_does_not_break_the_trace(
     assert body["claims"][0]["text"] == "Menstruating women need more iron."
 
 
+@pytest.mark.parametrize(
+    ("route", "outcome", "words"),
+    [
+        ("other", "declined", "health coach"),
+        ("log_meal", "handoff", "Food tab"),
+        ("log_sport", "handoff", "Activity tab"),
+    ],
+)
+def test_the_chat_routes_a_message_that_is_not_a_health_question(
+    client: TestClient, fake: FakeModel, route: str, outcome: str, words: str
+) -> None:
+    fake.route = route
+    response = client.post("/chat", json={"message": "Make me a sudoku"}, headers=auth())
+    body = response.json()
+    assert (body["outcome"], body["route"]) == (outcome, route)
+    assert names(body) == ["guard", "plan", "route", "reply"]
+    assert words in body["answer"]
+    assert "not a doctor" not in body["answer"]
+    assert fake.calls == ["Plan"]
+
+
+def test_the_chat_answers_a_health_question_like_ask(client: TestClient) -> None:
+    response = client.post("/chat", json={"message": "How much iron do I need?"}, headers=auth())
+    body = response.json()
+    assert (body["outcome"], body["route"]) == ("answered", "health_question")
+    assert client.post("/chat", json={"message": "Iron?"}).status_code == 401
+
+
 def test_a_question_the_content_filter_refuses_gets_a_fixed_reply(
     client: TestClient, fake: FakeModel
 ) -> None:
@@ -310,8 +350,8 @@ def test_without_built_in_evidence_bloom_says_so(
     fake.decision = decision
     body = ask(client, "How much iron do I need?", auth())
     assert body["outcome"] == "not_enough_evidence"
-    assert names(body) == ["guard", "plan", "search", "select", "check", "reply"]
-    assert body["steps"][4]["detail"]["passed"] is False
+    assert names(body) == ["guard", "plan", "route", "search", "select", "check", "reply"]
+    assert body["steps"][5]["detail"]["passed"] is False
     assert "Not enough evidence" in body["answer"]
     assert "iron needs of women" in body["answer"]
     assert "Draft" not in fake.calls
@@ -325,7 +365,7 @@ def test_a_fabricated_quote_gets_one_retry_and_is_then_dropped(
     assert body["outcome"] == "answered"
     assert fake.calls.count("Draft") == 2
     assert names(body)[-5:] == ["answer", "check", "answer", "check", "reply"]
-    first_check, second_check = body["steps"][6]["detail"], body["steps"][8]["detail"]
+    first_check, second_check = body["steps"][7]["detail"], body["steps"][9]["detail"]
     failure = "the claim quoting 'Iron cures tiredness within a single day.': "
     failure += "the quote is not in any selected document"
     assert first_check["failures"] == [failure]
@@ -349,7 +389,7 @@ def test_an_answer_that_rests_only_on_a_user_source_is_not_given(
     )
     fake.cite = "blog"
     body = ask(client, "How much iron do I need?", auth())
-    assert body["steps"][6]["detail"]["passed"] is True
+    assert body["steps"][7]["detail"]["passed"] is True
     assert body["outcome"] == "not_enough_evidence"
     assert body["claims"] == []
     assert "built-in sources" in body["answer"]
@@ -409,7 +449,7 @@ def test_search_fuses_vector_and_full_text_results(
     seed(database_url, [("Other model", 2, "Ferritin again.", QUERY)], model="other-embedder")
     fake.sub_questions = ["ferritin"]
     body = ask(client, "What does ferritin tell me?", auth())
-    found = {c["title"]: c["found_by"] for c in body["steps"][2]["detail"]["candidates"]}
+    found = {c["title"]: c["found_by"] for c in body["steps"][3]["detail"]["candidates"]}
     assert len(found) == 10
     assert found["Vector match"] == ["vector"]
     assert found["Text match"] == ["full_text"]
