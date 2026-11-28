@@ -14,7 +14,7 @@ from openai import AsyncOpenAI
 from psycopg_pool import AsyncConnectionPool, PoolTimeout
 from pydantic import BaseModel
 
-from bloom.auth import User, current_user
+from bloom.auth import SignIn, User, current_user, sign_in
 from bloom.coach_api import router as coach_router
 from bloom.dev_routes import router as dev_router
 from bloom.exercise_catalog import load_exercises
@@ -156,6 +156,10 @@ def create_app(
     @app.get("/me", response_model=Me)
     async def me(user: Annotated[User, Depends(current_user)]) -> Me:
         return Me(id=user.id)
+
+    @app.get("/auth/config", response_model=SignIn)
+    async def auth_config() -> SignIn:
+        return sign_in(settings)
 
     app.include_router(coach_router)
     app.include_router(meal_router)

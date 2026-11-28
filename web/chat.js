@@ -1,10 +1,13 @@
 // Bloom chat: one thread where you ask questions or tell Bloom what you ate or did.
+import { needsSignIn } from './api.js';
 import { ask, el, replyMessage } from './coach.js';
 import { openMealCard } from './meal-card.js';
 import { openSportCard } from './sport-card.js';
 
 const WAITING = ['Checking it is safe to answer', 'Understanding what you need', 'Working on a reply'];
 const OFFLINE = 'I can\u2019t reach Bloom right now. Try again in a moment.';
+const LIMITED = 'Bloom has answered a lot today. Try again tomorrow.';
+const SIGN_IN = 'Sign in with your Howest account to chat with Bloom.';
 const CARDS = {
   log_meal: { open: openMealCard, view: 'food', label: 'See today\u2019s meals' },
   log_sport: { open: openSportCard, view: 'log', label: 'See your log' },
@@ -43,6 +46,14 @@ export function initChat({ online, onLogged }) {
     input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
   }
 
+  function trouble(error) {
+    if (needsSignIn()) {
+      return el('article', { class: 'msg msg-bloom' }, el('p', { text: SIGN_IN }),
+        el('button', { type: 'button', class: 'primary msg-sign-in', 'data-sign-in': '', text: 'Sign in with Howest' }));
+    }
+    return el('p', { class: 'msg msg-bloom msg-error', text: error.status === 429 ? LIMITED : OFFLINE });
+  }
+
   // A logging message gets Ada's confirm card inside Bloom's reply; nothing is saved until Save.
   async function logCard(reply, route, text) {
     const { open, view, label } = CARDS[route];
@@ -76,8 +87,8 @@ export function initChat({ online, onLogged }) {
       wait.node.replaceWith(reply);
       reply.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       if (CARDS[trace.route]) await logCard(reply, trace.route, text);
-    } catch {
-      wait.node.replaceWith(el('p', { class: 'msg msg-bloom msg-error', text: OFFLINE }));
+    } catch (error) {
+      wait.node.replaceWith(trouble(error));
       input.value = text;
       fit();
     } finally {

@@ -7,6 +7,8 @@ if (wide) {
   phone.className = 'phone';
   phone.title = 'Bloom';
   phone.src = window.location.href;
+  // The app inside the frame finishes a sign-in; the address bar keeps only the view.
+  history.replaceState(null, '', window.location.pathname + window.location.hash);
   document.body.className = 'desk';
   document.body.replaceChildren(phone);
 } else {

@@ -147,8 +147,7 @@ def fake() -> FakeModel:
     return FakeModel()
 
 
-@pytest.fixture
-def client(database_url: str, jwks_url: str, fake: FakeModel) -> Iterator[TestClient]:
+def coach_client(database_url: str, jwks_url: str, fake: FakeModel, **limits: int) -> TestClient:
     settings = Settings(
         database_url=database_url,
         auth_issuer=ISSUER,
@@ -157,10 +156,16 @@ def client(database_url: str, jwks_url: str, fake: FakeModel) -> Iterator[TestCl
         embedding_model=EMBEDDING_MODEL,
         chat_model="gpt-4.1-mini",
         git_commit="test-build",
+        **limits,  # type: ignore[arg-type]
     )
     http = httpx2.AsyncClient(transport=httpx2.MockTransport(fake))
     llm = AsyncOpenAI(base_url="http://llm.test/v1", api_key="x", http_client=http, max_retries=0)
-    with TestClient(create_app(settings, llm)) as c:
+    return TestClient(create_app(settings, llm))
+
+
+@pytest.fixture
+def client(database_url: str, jwks_url: str, fake: FakeModel) -> Iterator[TestClient]:
+    with coach_client(database_url, jwks_url, fake) as c:
         yield c
 
 
@@ -245,6 +250,31 @@ def test_the_coach_needs_a_token(client: TestClient, fake: FakeModel) -> None:
     assert client.post("/coach/ask", json={"question": "Iron?"}).status_code == 401
     assert client.get(f"/coach/traces/{body['trace_id']}").status_code == 401
     assert fake.calls.count("Plan") == 1
+
+
+def test_a_person_over_the_daily_limit_gets_a_429_but_red_flags_still_get_a_reply(
+    database_url: str, jwks_url: str, fake: FakeModel
+) -> None:
+    headers = auth()
+    with coach_client(database_url, jwks_url, fake, daily_answers_per_user=1) as c:
+        assert c.post("/chat", json={"message": "Iron?"}, headers=headers).status_code == 200
+        limited = c.post("/chat", json={"message": "And zinc?"}, headers=headers)
+        urgent = c.post("/chat", json={"message": "I have chest pain"}, headers=headers)
+        other = c.post("/chat", json={"message": "Iron?"}, headers=auth())
+    assert limited.status_code == 429
+    assert limited.json() == {"detail": "Bloom has answered a lot today. Try again tomorrow."}
+    assert urgent.json()["outcome"] == "guarded"
+    assert other.status_code == 200
+    assert fake.calls.count("Plan") == 2
+
+
+def test_the_daily_limit_for_everyone_stops_new_answers(
+    database_url: str, jwks_url: str, fake: FakeModel
+) -> None:
+    with coach_client(database_url, jwks_url, fake, daily_answers=0) as c:
+        response = c.post("/chat", json={"message": "Iron?"}, headers=auth())
+    assert response.status_code == 429
+    assert fake.calls == []
 
 
 def test_a_red_flag_gets_a_fixed_reply_without_any_model_call(
