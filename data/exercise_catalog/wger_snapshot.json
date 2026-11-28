@@ -1,0 +1,8117 @@
+[
+{
+"id": 9,
+"names": {
+"en": [
+"2 Handed Kettlebell Swing"
+]
+}
+},
+{
+"id": 12,
+"names": {
+"en": [
+"Seated Hip Adduction"
+]
+}
+},
+{
+"id": 20,
+"names": {
+"en": [
+"Arnold Shoulder Press",
+"Schwarzenegger Press",
+"Palm-to-Palm Overhead Press",
+"Rotational Dumbbell Press",
+"Dumbbell Corkscrew Press"
+]
+}
+},
+{
+"id": 31,
+"names": {
+"en": [
+"Axe Hold"
+]
+}
+},
+{
+"id": 41,
+"names": {
+"en": [
+"Barbell Ab Rollout"
+]
+}
+},
+{
+"id": 43,
+"names": {
+"en": [
+"Barbell Hack Squats"
+]
+}
+},
+{
+"id": 46,
+"names": {
+"en": [
+"Barbell Lunges Standing"
+]
+}
+},
+{
+"id": 48,
+"names": {
+"en": [
+"Barbell Reverse Wrist Curl"
+]
+}
+},
+{
+"id": 50,
+"names": {
+"en": [
+"Barbell Triceps Extension"
+]
+}
+},
+{
+"id": 51,
+"names": {
+"en": [
+"Barbell Wrist Curl",
+"Forearm Curls"
+]
+}
+},
+{
+"id": 56,
+"names": {
+"en": [
+"Abdominal Stabilization"
+]
+}
+},
+{
+"id": 57,
+"names": {
+"en": [
+"Bear Walk 2"
+]
+}
+},
+{
+"id": 71,
+"names": {
+"en": [
+"Single Leg Extension"
+]
+}
+},
+{
+"id": 73,
+"names": {
+"en": [
+"Bench Press"
+]
+}
+},
+{
+"id": 75,
+"names": {
+"en": [
+"Benchpress Dumbbells"
+]
+}
+},
+{
+"id": 76,
+"names": {
+"en": [
+"Bench Press Narrow Grip",
+"Close-Grip Bench Press"
+]
+}
+},
+{
+"id": 79,
+"names": {
+"en": [
+"Bent High Pulls"
+]
+}
+},
+{
+"id": 81,
+"names": {
+"en": [
+"Bent Over Dumbbell Rows (Single Arm)",
+"One Arm DB Rows",
+"One-Arm Dumbbell Row",
+"Dumbbell Single-Arm Row"
+]
+}
+},
+{
+"id": 82,
+"names": {
+"en": [
+"Bent-over Lateral Raises"
+]
+}
+},
+{
+"id": 83,
+"names": {
+"en": [
+"Bent Over Rowing"
+]
+}
+},
+{
+"id": 84,
+"names": {
+"en": [
+"Bent Over Rowing Reverse"
+]
+}
+},
+{
+"id": 91,
+"names": {
+"en": [
+"Biceps Curls With Barbell"
+]
+}
+},
+{
+"id": 92,
+"names": {
+"en": [
+"Biceps Curls With Dumbbell"
+]
+}
+},
+{
+"id": 94,
+"names": {
+"en": [
+"Biceps Curls With SZ-bar"
+]
+}
+},
+{
+"id": 95,
+"names": {
+"en": [
+"Biceps Curl With Cable"
+]
+}
+},
+{
+"id": 112,
+"names": {
+"en": [
+"Body-Ups",
+"Body up"
+]
+}
+},
+{
+"id": 124,
+"names": {
+"en": [
+"Braced Squat"
+]
+}
+},
+{
+"id": 129,
+"names": {
+"en": [
+"Chest Press",
+"Machine Chest Press"
+]
+}
+},
+{
+"id": 132,
+"names": {
+"en": [
+"Burpees"
+],
+"nl": [
+"Opdruk burpees"
+]
+}
+},
+{
+"id": 135,
+"names": {
+"en": [
+"Butterfly"
+]
+}
+},
+{
+"id": 137,
+"names": {
+"en": [
+"Butterfly Narrow Grip"
+]
+}
+},
+{
+"id": 139,
+"names": {
+"en": [
+"Butterfly Reverse"
+]
+}
+},
+{
+"id": 142,
+"names": {
+"en": [
+"Cable External Rotation"
+]
+}
+},
+{
+"id": 145,
+"names": {
+"en": [
+"Cable Woodchoppers"
+]
+}
+},
+{
+"id": 146,
+"names": {
+"en": [
+"Calf Press Using Leg Press Machine"
+]
+}
+},
+{
+"id": 148,
+"names": {
+"en": [
+"Calf Raises on Hackenschmitt Machine"
+]
+}
+},
+{
+"id": 152,
+"names": {
+"en": [
+"Chin Up"
+]
+}
+},
+{
+"id": 158,
+"names": {
+"en": [
+"Close-grip Lat Pull Down"
+]
+}
+},
+{
+"id": 161,
+"names": {
+"en": [
+"Cross-Bench Dumbbell Pullovers"
+]
+}
+},
+{
+"id": 165,
+"names": {
+"en": [
+"Ball crunches"
+]
+}
+},
+{
+"id": 167,
+"names": {
+"nl": [
+"Crunch"
+],
+"en": [
+"Crunches"
+]
+}
+},
+{
+"id": 171,
+"names": {
+"en": [
+"Incline Crunches"
+]
+}
+},
+{
+"id": 172,
+"names": {
+"en": [
+"Crunches on Machine"
+]
+}
+},
+{
+"id": 173,
+"names": {
+"en": [
+"Crunches With Cable"
+]
+}
+},
+{
+"id": 174,
+"names": {
+"en": [
+"Crunches With Legs Up"
+]
+}
+},
+{
+"id": 177,
+"names": {
+"en": [
+"Cycling"
+]
+}
+},
+{
+"id": 178,
+"names": {
+"en": [
+"Deadbug"
+]
+}
+},
+{
+"id": 182,
+"names": {
+"en": [
+"Deadhang"
+]
+}
+},
+{
+"id": 184,
+"names": {
+"en": [
+"Deadlifts"
+]
+}
+},
+{
+"id": 185,
+"names": {
+"en": [
+"Decline Bench Press Barbell"
+]
+}
+},
+{
+"id": 186,
+"names": {
+"en": [
+"Decline Bench Press Dumbbell"
+]
+}
+},
+{
+"id": 189,
+"names": {
+"en": [
+"Deficit Deadlift"
+]
+}
+},
+{
+"id": 193,
+"names": {
+"en": [
+"Diagonal Shoulder Press"
+]
+}
+},
+{
+"id": 194,
+"names": {
+"en": [
+"Dips",
+"Weighted Dips"
+]
+}
+},
+{
+"id": 197,
+"names": {
+"en": [
+"Dips Between Two Benches"
+]
+}
+},
+{
+"id": 202,
+"names": {
+"en": [
+"Dumbbell Concentration Curl"
+]
+}
+},
+{
+"id": 203,
+"names": {
+"en": [
+"Dumbbell Goblet Squat"
+]
+}
+},
+{
+"id": 204,
+"names": {
+"en": [
+"Dumbbell Incline Curl"
+]
+}
+},
+{
+"id": 205,
+"names": {
+"en": [
+"Dumbbell Lunges Standing"
+]
+}
+},
+{
+"id": 206,
+"names": {
+"en": [
+"Dumbbell Lunges Walking",
+"Walking Lunges"
+]
+}
+},
+{
+"id": 208,
+"names": {
+"en": [
+"Dumbbells on Scott Machine"
+]
+}
+},
+{
+"id": 211,
+"names": {
+"en": [
+"Dumbbell Triceps Extension"
+]
+}
+},
+{
+"id": 222,
+"names": {
+"en": [
+"Facepull",
+"Face pull"
+]
+}
+},
+{
+"id": 235,
+"names": {
+"en": [
+"Flutter Kicks"
+]
+}
+},
+{
+"id": 237,
+"names": {
+"en": [
+"Fly With Cable"
+]
+}
+},
+{
+"id": 238,
+"names": {
+"en": [
+"Fly With Dumbbells"
+]
+}
+},
+{
+"id": 239,
+"names": {
+"en": [
+"Fly With Dumbbells, Decline Bench"
+]
+}
+},
+{
+"id": 245,
+"names": {
+"en": [
+"Skullcrusher Dumbbells",
+"French Press Dumbbells"
+]
+}
+},
+{
+"id": 246,
+"names": {
+"en": [
+"Skullcrusher SZ-bar",
+"French Press SZ-bar"
+]
+}
+},
+{
+"id": 254,
+"names": {
+"en": [
+"Front Raises with Plates"
+]
+}
+},
+{
+"id": 256,
+"names": {
+"en": [
+"Front Raises",
+"dumbbell front raises",
+"DB Front Raises"
+]
+}
+},
+{
+"id": 257,
+"names": {
+"en": [
+"Front Squats"
+]
+}
+},
+{
+"id": 258,
+"names": {
+"en": [
+"Front pull wide"
+]
+}
+},
+{
+"id": 259,
+"names": {
+"en": [
+"Front Pull narrow"
+]
+}
+},
+{
+"id": 260,
+"names": {
+"en": [
+"Full Sit Outs"
+]
+}
+},
+{
+"id": 265,
+"names": {
+"en": [
+"Glute Bridge"
+]
+}
+},
+{
+"id": 272,
+"names": {
+"en": [
+"Hammer Curls"
+]
+}
+},
+{
+"id": 275,
+"names": {
+"en": [
+"Hammercurls on Cable"
+]
+}
+},
+{
+"id": 279,
+"names": {
+"en": [
+"Hand Grip"
+]
+}
+},
+{
+"id": 282,
+"names": {
+"en": [
+"Handstand Pushup"
+]
+}
+},
+{
+"id": 283,
+"names": {
+"en": [
+"Hanging Leg Raises"
+]
+}
+},
+{
+"id": 284,
+"names": {
+"en": [
+"Hercules Pillars"
+]
+}
+},
+{
+"id": 285,
+"names": {
+"en": [
+"High Knee Jumps"
+]
+}
+},
+{
+"id": 289,
+"names": {
+"en": [
+"High Pull"
+]
+}
+},
+{
+"id": 291,
+"names": {
+"en": [
+"Hindu Squats"
+]
+}
+},
+{
+"id": 292,
+"names": {
+"en": [
+"Hip Raise, Lying"
+]
+}
+},
+{
+"id": 294,
+"names": {
+"en": [
+"Hip Thrust"
+]
+}
+},
+{
+"id": 297,
+"names": {
+"en": [
+"Hollow Hold"
+]
+}
+},
+{
+"id": 301,
+"names": {
+"en": [
+"Hyperextensions"
+]
+}
+},
+{
+"id": 308,
+"names": {
+"en": [
+"Incline Dumbbell Fly"
+]
+}
+},
+{
+"id": 310,
+"names": {
+"en": [
+"Incline Dumbbell Row"
+]
+}
+},
+{
+"id": 312,
+"names": {
+"en": [
+"Incline Plank With Alternate Floor Touch"
+]
+}
+},
+{
+"id": 314,
+"names": {
+"en": [
+"Isometric Wipers"
+]
+}
+},
+{
+"id": 319,
+"names": {
+"en": [
+"Jogging"
+]
+}
+},
+{
+"id": 320,
+"names": {
+"en": [
+"Jumping Jacks"
+],
+"nl": [
+"Klapsprongen"
+]
+}
+},
+{
+"id": 323,
+"names": {
+"en": [
+"Cable Cross-over"
+]
+}
+},
+{
+"id": 331,
+"names": {
+"en": [
+"Kettlebell Swings"
+]
+}
+},
+{
+"id": 341,
+"names": {
+"en": [
+"Squats on Multipress"
+]
+}
+},
+{
+"id": 346,
+"names": {
+"en": [
+"Landmine press"
+]
+}
+},
+{
+"id": 348,
+"names": {
+"en": [
+"Lateral Raises",
+"Shoulder fly",
+"Side raises",
+"Dumbbell Lateral Raise"
+]
+}
+},
+{
+"id": 349,
+"names": {
+"en": [
+"Lateral Rows on Cable, One Armed",
+"Side raises on Cable"
+]
+}
+},
+{
+"id": 351,
+"names": {
+"en": [
+"Lateral-to-Front Raises"
+]
+}
+},
+{
+"id": 354,
+"names": {
+"en": [
+"Lat Pull Down (Leaning Back)"
+]
+}
+},
+{
+"id": 355,
+"names": {
+"en": [
+"Lat Pull Down (Straight Back)"
+]
+}
+},
+{
+"id": 364,
+"names": {
+"en": [
+"Leg Curl"
+]
+}
+},
+{
+"id": 365,
+"names": {
+"en": [
+"Leg Curls (laying)"
+]
+}
+},
+{
+"id": 366,
+"names": {
+"en": [
+"Leg Curls (sitting)",
+"Machine Seated Leg Curl"
+]
+}
+},
+{
+"id": 367,
+"names": {
+"en": [
+"Leg Curls (standing)"
+]
+}
+},
+{
+"id": 369,
+"names": {
+"en": [
+"Leg Extension"
+]
+}
+},
+{
+"id": 371,
+"names": {
+"en": [
+"Leg Press"
+]
+}
+},
+{
+"id": 373,
+"names": {
+"en": [
+"Leg Presses (narrow)"
+]
+}
+},
+{
+"id": 374,
+"names": {
+"en": [
+"Leg Presses (wide)"
+]
+}
+},
+{
+"id": 375,
+"names": {
+"en": [
+"Leg Press on Hackenschmidt Machine"
+]
+}
+},
+{
+"id": 376,
+"names": {
+"nl": [
+"Been strekken"
+],
+"en": [
+"Leg Raise"
+]
+}
+},
+{
+"id": 377,
+"names": {
+"en": [
+"Leg Raises, Lying"
+]
+}
+},
+{
+"id": 378,
+"names": {
+"en": [
+"Leg Raises, Standing"
+]
+}
+},
+{
+"id": 379,
+"names": {
+"en": [
+"Leverage Machine Chest Press"
+]
+}
+},
+{
+"id": 380,
+"names": {
+"en": [
+"Leverage Machine Iso Row"
+]
+}
+},
+{
+"id": 382,
+"names": {
+"en": [
+"L Hold"
+]
+}
+},
+{
+"id": 386,
+"names": {
+"en": [
+"Diamond push ups"
+]
+}
+},
+{
+"id": 394,
+"names": {
+"en": [
+"Long-Pulley (low Row)"
+]
+}
+},
+{
+"id": 395,
+"names": {
+"en": [
+"Long-Pulley, Narrow"
+]
+}
+},
+{
+"id": 397,
+"names": {
+"en": [
+"Low Box Squat - Wide Stance"
+]
+}
+},
+{
+"id": 406,
+"names": {
+"en": [
+"Lying Rotator Cuff Exercise"
+]
+}
+},
+{
+"id": 418,
+"names": {
+"en": [
+"Military Press mit SZ-Bar"
+]
+}
+},
+{
+"id": 423,
+"names": {
+"en": [
+"Muscle up"
+]
+}
+},
+{
+"id": 427,
+"names": {
+"en": [
+"Negative Crunches"
+]
+}
+},
+{
+"id": 439,
+"names": {
+"en": [
+"Overhand Cable Curl"
+]
+}
+},
+{
+"id": 441,
+"names": {
+"en": [
+"Overhead Squat"
+]
+}
+},
+{
+"id": 445,
+"names": {
+"en": [
+"Pause Bench"
+]
+}
+},
+{
+"id": 448,
+"names": {
+"en": [
+"Pendelay Rows"
+]
+}
+},
+{
+"id": 454,
+"names": {
+"en": [
+"Pike Push Ups"
+],
+"nl": [
+"Snoekpush-ups"
+]
+}
+},
+{
+"id": 456,
+"names": {
+"en": [
+"Pistol Squat"
+],
+"nl": [
+"Pistoolzit (links)"
+]
+}
+},
+{
+"id": 458,
+"names": {
+"nl": [
+"Onderarmplanken"
+],
+"en": [
+"Plank"
+]
+}
+},
+{
+"id": 465,
+"names": {
+"en": [
+"Preacher Curls"
+]
+}
+},
+{
+"id": 468,
+"names": {
+"en": [
+"Prone Scapular Retraction - Arms at Side"
+]
+}
+},
+{
+"id": 475,
+"names": {
+"nl": [
+"Optrekken"
+],
+"en": [
+"Pull-ups"
+]
+}
+},
+{
+"id": 477,
+"names": {
+"en": [
+"Pull Ups on Machine"
+]
+}
+},
+{
+"id": 478,
+"names": {
+"en": [
+"Push Press"
+]
+}
+},
+{
+"id": 484,
+"names": {
+"en": [
+"Rack Deadlift"
+]
+}
+},
+{
+"id": 487,
+"names": {
+"en": [
+"Rear Delt Raises",
+"Dumbbell Bent-Over Reverse Fly"
+]
+}
+},
+{
+"id": 490,
+"names": {
+"en": [
+"Renegade Row"
+]
+}
+},
+{
+"id": 493,
+"names": {
+"en": [
+"Reverse Bar Curl"
+]
+}
+},
+{
+"id": 495,
+"names": {
+"en": [
+"Reverse Curl"
+]
+}
+},
+{
+"id": 498,
+"names": {
+"en": [
+"Reverse Grip Bench Press"
+]
+}
+},
+{
+"id": 500,
+"names": {
+"en": [
+"Reverse Plank"
+]
+}
+},
+{
+"id": 501,
+"names": {
+"en": [
+"Ring Dips"
+]
+}
+},
+{
+"id": 505,
+"names": {
+"en": [
+"Roman Chair Crunch"
+]
+}
+},
+{
+"id": 507,
+"names": {
+"en": [
+"Romanian Deadlift",
+"RDL"
+]
+}
+},
+{
+"id": 508,
+"names": {
+"en": [
+"Row"
+]
+}
+},
+{
+"id": 510,
+"names": {
+"en": [
+"Rowing, Lying on Bench"
+]
+}
+},
+{
+"id": 512,
+"names": {
+"en": [
+"Rowing seated, narrow grip"
+]
+}
+},
+{
+"id": 513,
+"names": {
+"en": [
+"Rowing, T-bar"
+]
+}
+},
+{
+"id": 516,
+"names": {
+"en": [
+"Front Wood Chop"
+]
+}
+},
+{
+"id": 527,
+"names": {
+"nl": [
+"Hardlopen"
+],
+"en": [
+"Run"
+]
+}
+},
+{
+"id": 529,
+"names": {
+"en": [
+"Run - Interval Training"
+]
+}
+},
+{
+"id": 530,
+"names": {
+"en": [
+"Run - Treadmill"
+]
+}
+},
+{
+"id": 537,
+"names": {
+"en": [
+"Incline Bench Press - Dumbbell",
+"Incline Dumbbell Press"
+]
+}
+},
+{
+"id": 538,
+"names": {
+"en": [
+"Incline Bench Press - Barbell"
+]
+}
+},
+{
+"id": 539,
+"names": {
+"en": [
+"Incline Bench Press - MP"
+]
+}
+},
+{
+"id": 543,
+"names": {
+"en": [
+"Shoulder Press, on Machine"
+]
+}
+},
+{
+"id": 545,
+"names": {
+"en": [
+"Scissors"
+]
+}
+},
+{
+"id": 549,
+"names": {
+"en": [
+"Seated Triceps Press"
+]
+}
+},
+{
+"id": 556,
+"names": {
+"en": [
+"Side Bends on Machine"
+]
+}
+},
+{
+"id": 562,
+"names": {
+"en": [
+"Shotgun Row"
+]
+}
+},
+{
+"id": 566,
+"names": {
+"en": [
+"Shoulder Press, Barbell",
+"OHP Barbell",
+"Overhead press Barbell",
+"Military Press with Barbell"
+]
+}
+},
+{
+"id": 567,
+"names": {
+"en": [
+"Shoulder Press, Dumbbells",
+"OHP Dumbbells",
+"Overhead press Dumbbells",
+"Military Press with Dumbbells"
+]
+}
+},
+{
+"id": 569,
+"names": {
+"en": [
+"Shoulder Press, on Multi Press"
+]
+}
+},
+{
+"id": 570,
+"names": {
+"nl": [
+"Schouders ophalen"
+],
+"en": [
+"Shoulder Shrug"
+]
+}
+},
+{
+"id": 571,
+"names": {
+"en": [
+"Shrugs, Barbells"
+]
+}
+},
+{
+"id": 572,
+"names": {
+"en": [
+"Shrugs, Dumbbells"
+]
+}
+},
+{
+"id": 575,
+"names": {
+"en": [
+"Shrugs on Multipress"
+]
+}
+},
+{
+"id": 576,
+"names": {
+"en": [
+"Side Crunch"
+]
+}
+},
+{
+"id": 577,
+"names": {
+"en": [
+"Side Dumbbell Trunk Flexion",
+"Side bends"
+]
+}
+},
+{
+"id": 578,
+"names": {
+"en": [
+"Side-lying External Rotation"
+]
+}
+},
+{
+"id": 580,
+"names": {
+"nl": [
+"Links planken"
+],
+"en": [
+"Side Plank"
+]
+}
+},
+{
+"id": 583,
+"names": {
+"en": [
+"Side to Side Push Ups"
+]
+}
+},
+{
+"id": 584,
+"names": {
+"en": [
+"Single-arm Preacher Curl"
+]
+}
+},
+{
+"id": 590,
+"names": {
+"en": [
+"Sitting Calf Raises",
+"Machine Seated Calf Raise"
+]
+}
+},
+{
+"id": 591,
+"names": {
+"en": [
+"Sit-ups"
+]
+}
+},
+{
+"id": 595,
+"names": {
+"en": [
+"Skipping - Standard"
+]
+}
+},
+{
+"id": 598,
+"names": {
+"en": [
+"Smith Machine Close-grip Bench Press"
+]
+}
+},
+{
+"id": 599,
+"names": {
+"en": [
+"Snatch"
+]
+}
+},
+{
+"id": 604,
+"names": {
+"en": [
+"Speed Deadlift"
+]
+}
+},
+{
+"id": 607,
+"names": {
+"en": [
+"Splinter Sit-ups"
+]
+}
+},
+{
+"id": 614,
+"names": {
+"en": [
+"Squat Jumps"
+]
+}
+},
+{
+"id": 615,
+"names": {
+"nl": [
+"Hurkzitten"
+],
+"en": [
+"Squats"
+]
+}
+},
+{
+"id": 616,
+"names": {
+"nl": [
+"Hurkstoten"
+],
+"en": [
+"Squat Thrust"
+]
+}
+},
+{
+"id": 621,
+"names": {
+"en": [
+"Standing Bicep Curl"
+]
+}
+},
+{
+"id": 622,
+"names": {
+"en": [
+"Standing Calf Raises"
+]
+}
+},
+{
+"id": 623,
+"names": {
+"en": [
+"Standing Rope Forearm"
+]
+}
+},
+{
+"id": 624,
+"names": {
+"en": [
+"Stationary Bike"
+]
+}
+},
+{
+"id": 627,
+"names": {
+"en": [
+"Stiff-legged Deadlifts"
+]
+}
+},
+{
+"id": 628,
+"names": {
+"en": [
+"Straight-arm Pull Down (bar Attachment)"
+]
+}
+},
+{
+"id": 629,
+"names": {
+"en": [
+"Straight-arm Pull Down (rope Attachment)"
+]
+}
+},
+{
+"id": 630,
+"names": {
+"en": [
+"Sumo Deadlift"
+]
+}
+},
+{
+"id": 632,
+"names": {
+"en": [
+"Sumo Squats"
+],
+"nl": [
+"Sumo hurken"
+]
+}
+},
+{
+"id": 636,
+"names": {
+"en": [
+"Superman"
+]
+}
+},
+{
+"id": 650,
+"names": {
+"en": [
+"Thruster"
+]
+}
+},
+{
+"id": 655,
+"names": {
+"en": [
+"Tricep Dumbbell Kickback",
+"Bent-Over Dumbbell Triceps Extension"
+]
+}
+},
+{
+"id": 659,
+"names": {
+"en": [
+"Triceps Extensions on Cable"
+]
+}
+},
+{
+"id": 660,
+"names": {
+"en": [
+"Triceps Extensions on Cable With Bar"
+]
+}
+},
+{
+"id": 661,
+"names": {
+"en": [
+"Triceps on Machine"
+]
+}
+},
+{
+"id": 672,
+"names": {
+"en": [
+"Trunk Rotation With Cable"
+]
+}
+},
+{
+"id": 674,
+"names": {
+"en": [
+"Rowing with TRX band"
+]
+}
+},
+{
+"id": 675,
+"names": {
+"en": [
+"Turkish Get-Up"
+]
+}
+},
+{
+"id": 683,
+"names": {
+"en": [
+"Power Clean"
+]
+}
+},
+{
+"id": 684,
+"names": {
+"en": [
+"Underhand Lat Pull Down"
+]
+}
+},
+{
+"id": 687,
+"names": {
+"en": [
+"Overhead Press"
+]
+}
+},
+{
+"id": 688,
+"names": {
+"en": [
+"Upper External Oblique"
+]
+}
+},
+{
+"id": 691,
+"names": {
+"en": [
+"Upright Row, on Multi Press"
+]
+}
+},
+{
+"id": 693,
+"names": {
+"en": [
+"Upright Row, SZ-bar"
+]
+}
+},
+{
+"id": 694,
+"names": {
+"en": [
+"Upright Row w/ Dumbbells"
+]
+}
+},
+{
+"id": 695,
+"names": {
+"en": [
+"V-Bar Pulldown"
+]
+}
+},
+{
+"id": 702,
+"names": {
+"en": [
+"Calf raises, one legged"
+],
+"nl": [
+"Kuitoptrekken (links)"
+]
+}
+},
+{
+"id": 711,
+"names": {
+"en": [
+"Wall Handstand"
+]
+}
+},
+{
+"id": 713,
+"names": {
+"en": [
+"Wall Pushup"
+]
+}
+},
+{
+"id": 716,
+"names": {
+"en": [
+"Wall Slides"
+]
+}
+},
+{
+"id": 718,
+"names": {
+"nl": [
+"Muurzitten"
+],
+"en": [
+"Wall Squat"
+]
+}
+},
+{
+"id": 722,
+"names": {
+"en": [
+"Weighted Step-ups"
+]
+}
+},
+{
+"id": 723,
+"names": {
+"en": [
+"Wide-grip Pulldown",
+"Lat Pulldown (Wide Grip)",
+"Lat Pulldown (Wide Grip)",
+"Machine Lat Pulldown"
+]
+}
+},
+{
+"id": 801,
+"names": {
+"en": [
+"Dumbbell Push-Up"
+]
+}
+},
+{
+"id": 802,
+"names": {
+"en": [
+"Barbell Lunges Walking"
+]
+}
+},
+{
+"id": 803,
+"names": {
+"en": [
+"One Arm Triceps Extensions on Cable"
+]
+}
+},
+{
+"id": 804,
+"names": {
+"en": [
+"Sloper hanging"
+]
+}
+},
+{
+"id": 805,
+"names": {
+"en": [
+"Tricep Pushdown on Cable"
+]
+}
+},
+{
+"id": 820,
+"names": {
+"en": [
+"Fingerboard 20 mm edge"
+]
+}
+},
+{
+"id": 821,
+"names": {
+"en": [
+"Pullup on fingerboard"
+]
+}
+},
+{
+"id": 822,
+"names": {
+"en": [
+"Cable Rear Delt Fly"
+]
+}
+},
+{
+"id": 828,
+"names": {
+"en": [
+"Incline Bench Reverse Fly"
+]
+}
+},
+{
+"id": 908,
+"names": {
+"en": [
+"Zone 2 Running"
+]
+}
+},
+{
+"id": 909,
+"names": {
+"en": [
+"Reverse Nordic Curl"
+]
+}
+},
+{
+"id": 910,
+"names": {
+"en": [
+"Nordic Curl"
+]
+}
+},
+{
+"id": 911,
+"names": {
+"en": [
+"Incline Skull Crush"
+]
+}
+},
+{
+"id": 912,
+"names": {
+"en": [
+"Straight Bar Cable Curls"
+]
+}
+},
+{
+"id": 913,
+"names": {
+"en": [
+"Reverse Preacher Curl (Close Grip)"
+]
+}
+},
+{
+"id": 914,
+"names": {
+"en": [
+"Reverse EZ Bar Cable Curls"
+]
+}
+},
+{
+"id": 915,
+"names": {
+"en": [
+"Bus Drivers"
+]
+}
+},
+{
+"id": 916,
+"names": {
+"en": [
+"Smith Press"
+]
+}
+},
+{
+"id": 917,
+"names": {
+"en": [
+"Straight Bar Cable Front Raise"
+]
+}
+},
+{
+"id": 918,
+"names": {
+"en": [
+"Seated Dumbbell Side Lateral"
+]
+}
+},
+{
+"id": 919,
+"names": {
+"en": [
+"T-Bar row"
+]
+}
+},
+{
+"id": 922,
+"names": {
+"en": [
+"Seated Cable Mid Trap Shrug"
+]
+}
+},
+{
+"id": 923,
+"names": {
+"en": [
+"Lying Dumbbell Row SS Seated Shrug"
+]
+}
+},
+{
+"id": 925,
+"names": {
+"en": [
+"Smith Machine Slight Incline Press"
+]
+}
+},
+{
+"id": 926,
+"names": {
+"en": [
+"Machine chest fly"
+]
+}
+},
+{
+"id": 927,
+"names": {
+"en": [
+"Suspended crossess",
+"croci",
+"sospensione",
+"trx"
+]
+}
+},
+{
+"id": 957,
+"names": {
+"en": [
+"Quadriped Arm and Leg Raise"
+]
+}
+},
+{
+"id": 958,
+"names": {
+"en": [
+"Biceps with TRX"
+]
+}
+},
+{
+"id": 959,
+"names": {
+"en": [
+"TRX Rows"
+]
+}
+},
+{
+"id": 960,
+"names": {
+"en": [
+"Kettlebell Swing"
+]
+}
+},
+{
+"id": 961,
+"names": {
+"en": [
+"Swimming 50m sprints"
+]
+}
+},
+{
+"id": 962,
+"names": {
+"en": [
+"Elliptical"
+]
+}
+},
+{
+"id": 974,
+"names": {
+"en": [
+"Curl with kettlebell two hands"
+]
+}
+},
+{
+"id": 975,
+"names": {
+"en": [
+"one-handed kettlebell curls"
+]
+}
+},
+{
+"id": 976,
+"names": {
+"en": [
+"Medicine ball booklet crunch"
+]
+}
+},
+{
+"id": 977,
+"names": {
+"en": [
+"Box squat"
+]
+}
+},
+{
+"id": 978,
+"names": {
+"en": [
+"Knee Raises"
+]
+}
+},
+{
+"id": 979,
+"names": {
+"en": [
+"Leg raises pull up bar"
+]
+}
+},
+{
+"id": 980,
+"names": {
+"en": [
+"commando pull-ups"
+]
+}
+},
+{
+"id": 981,
+"names": {
+"nl": [
+"Opstappen"
+],
+"en": [
+"Step-ups",
+"Chair steps"
+]
+}
+},
+{
+"id": 983,
+"names": {
+"en": [
+"High knees",
+"Running in place"
+],
+"nl": [
+"Stilstaand joggen"
+]
+}
+},
+{
+"id": 984,
+"names": {
+"en": [
+"Lunges"
+],
+"nl": [
+"Uitvalspassen"
+]
+}
+},
+{
+"id": 985,
+"names": {
+"nl": [
+"Draaiend opdrukken"
+],
+"en": [
+"Push-up rotations",
+"Push up rotations",
+"Pushup rotations"
+]
+}
+},
+{
+"id": 986,
+"names": {
+"nl": [
+"Gespleten zijhurkzit (links)"
+],
+"en": [
+"Side split squats left"
+]
+}
+},
+{
+"id": 987,
+"names": {
+"nl": [
+"Gespleten zijhurkzit (rechts)"
+],
+"en": [
+"Side split squats right"
+]
+}
+},
+{
+"id": 988,
+"names": {
+"nl": [
+"Bulgaarse gespleten hurkzit (links)"
+],
+"en": [
+"Bulgarian split squats left"
+]
+}
+},
+{
+"id": 989,
+"names": {
+"nl": [
+"Bulgaarse gespleten hurkzit (rechts)"
+],
+"en": [
+"Bulgarian split squats right"
+]
+}
+},
+{
+"id": 990,
+"names": {
+"nl": [
+"Geknielde terugtrap"
+],
+"en": [
+"Kneeling kickbacks"
+]
+}
+},
+{
+"id": 991,
+"names": {
+"nl": [
+"Gespleten hurkzit (links)"
+],
+"en": [
+"Split squats left"
+]
+}
+},
+{
+"id": 992,
+"names": {
+"nl": [
+"Gespleten hurkzit (rechts)"
+],
+"en": [
+"Split squats right"
+]
+}
+},
+{
+"id": 993,
+"names": {
+"en": [
+"Jump rope: basic jumps"
+],
+"nl": [
+"Touwtjespringen: basissprongen"
+]
+}
+},
+{
+"id": 994,
+"names": {
+"en": [
+"Forward arm circles"
+],
+"nl": [
+"Voorwaartse arm cirkels"
+]
+}
+},
+{
+"id": 995,
+"names": {
+"nl": [
+"Achterwaartse arm cirkels"
+],
+"en": [
+"Backward arm circles"
+]
+}
+},
+{
+"id": 996,
+"names": {
+"nl": [
+"Bergbeklimmer"
+],
+"en": [
+"Mountain climbers"
+]
+}
+},
+{
+"id": 997,
+"names": {
+"en": [
+"4-count burpees"
+],
+"nl": [
+"4-tel burpees"
+]
+}
+},
+{
+"id": 998,
+"names": {
+"nl": [
+"Geen push-up burpees"
+],
+"en": [
+"No push-up burpees",
+"No push up burpees",
+"No pushup burpees"
+]
+}
+},
+{
+"id": 999,
+"names": {
+"nl": [
+"Omgekeerde lunges"
+],
+"en": [
+"Reverse lunges"
+]
+}
+},
+{
+"id": 1000,
+"names": {
+"en": [
+"Floor dips"
+],
+"nl": [
+"Vloer dips"
+]
+}
+},
+{
+"id": 1001,
+"names": {
+"en": [
+"High plank"
+],
+"nl": [
+"Hoge plank"
+]
+}
+},
+{
+"id": 1002,
+"names": {
+"en": [
+"Child's pose",
+"Prayer pose",
+"Prayer pose",
+"Extended Arm Child's Pose"
+],
+"nl": [
+"Kindhouding"
+]
+}
+},
+{
+"id": 1003,
+"names": {
+"nl": [
+"Kettlebell Deadliften"
+],
+"en": [
+"Kettlebell deadlifts"
+]
+}
+},
+{
+"id": 1004,
+"names": {
+"en": [
+"Forward shoulder rotation"
+],
+"nl": [
+"Voortwaartse schouder draaiing"
+]
+}
+},
+{
+"id": 1005,
+"names": {
+"nl": [
+"Achterwaartse schouder draaiing"
+],
+"en": [
+"Backward shoulder rotation"
+]
+}
+},
+{
+"id": 1006,
+"names": {
+"en": [
+"Chin tuck"
+],
+"nl": [
+"Kin instoppen"
+]
+}
+},
+{
+"id": 1007,
+"names": {
+"en": [
+"Head turns"
+],
+"nl": [
+"Hoofd draaiingen"
+]
+}
+},
+{
+"id": 1008,
+"names": {
+"en": [
+"Left neck stretch"
+],
+"nl": [
+"Linker nekrekking"
+]
+}
+},
+{
+"id": 1009,
+"names": {
+"nl": [
+"Rechter nekrekking"
+],
+"en": [
+"Right neck stretch"
+]
+}
+},
+{
+"id": 1010,
+"names": {
+"nl": [
+"Achternek rekken"
+],
+"en": [
+"Back neck stretch"
+]
+}
+},
+{
+"id": 1011,
+"names": {
+"en": [
+"Front neck stretch"
+],
+"nl": [
+"Voor nekrekking"
+]
+}
+},
+{
+"id": 1012,
+"names": {
+"en": [
+"Alternating bicep curls",
+"Alternating Dumbbell Curl"
+]
+}
+},
+{
+"id": 1013,
+"names": {
+"en": [
+"Left levator scapulae stretch"
+]
+}
+},
+{
+"id": 1014,
+"names": {
+"en": [
+"Right levator scapulae stretch"
+]
+}
+},
+{
+"id": 1015,
+"names": {
+"en": [
+"Clockwise neck circles"
+]
+}
+},
+{
+"id": 1016,
+"names": {
+"en": [
+"Counterclockwise neck circles"
+]
+}
+},
+{
+"id": 1017,
+"names": {
+"en": [
+"Neck half circles"
+]
+}
+},
+{
+"id": 1018,
+"names": {
+"en": [
+"Head tilts"
+]
+}
+},
+{
+"id": 1019,
+"names": {
+"nl": [
+"Rechts planken"
+],
+"en": [
+"Side plank right"
+]
+}
+},
+{
+"id": 1020,
+"names": {
+"en": [
+"Pistol squats right"
+],
+"nl": [
+"Pistoolzit (rechts)"
+]
+}
+},
+{
+"id": 1021,
+"names": {
+"en": [
+"Calf raises, right leg"
+],
+"nl": [
+"Kuitoptrekken (rechts)"
+]
+}
+},
+{
+"id": 1022,
+"names": {
+"en": [
+"Single Arm Plank to Row"
+]
+}
+},
+{
+"id": 1027,
+"names": {
+"en": [
+"Elevated prayer stretch"
+]
+}
+},
+{
+"id": 1028,
+"names": {
+"en": [
+"Quadruped thoracic rotation left"
+]
+}
+},
+{
+"id": 1029,
+"names": {
+"en": [
+"Quadruped thoracic rotation right"
+]
+}
+},
+{
+"id": 1080,
+"names": {
+"en": [
+"Hindu Pushups"
+]
+}
+},
+{
+"id": 1081,
+"names": {
+"en": [
+"Shoulder dislocates"
+]
+}
+},
+{
+"id": 1082,
+"names": {
+"en": [
+"Bent over row to external rotation"
+]
+}
+},
+{
+"id": 1083,
+"names": {
+"en": [
+"YWTs"
+]
+}
+},
+{
+"id": 1084,
+"names": {
+"en": [
+"Dumbbell Floor Press"
+]
+}
+},
+{
+"id": 1086,
+"names": {
+"en": [
+"Close-grip Press-ups"
+]
+}
+},
+{
+"id": 1087,
+"names": {
+"en": [
+"Dumbbell Hang Power Cleans"
+]
+}
+},
+{
+"id": 1088,
+"names": {
+"en": [
+"Dumbbell sumo deadlift"
+]
+}
+},
+{
+"id": 1089,
+"names": {
+"en": [
+"Medicine ball twist"
+]
+}
+},
+{
+"id": 1090,
+"names": {
+"en": [
+"Vpushup"
+]
+}
+},
+{
+"id": 1091,
+"names": {
+"en": [
+"Plank Shoulder Taps"
+]
+}
+},
+{
+"id": 1092,
+"names": {
+"en": [
+"Bag training"
+]
+}
+},
+{
+"id": 1093,
+"names": {
+"en": [
+"Rowing Machine"
+]
+}
+},
+{
+"id": 1094,
+"names": {
+"en": [
+"Seated Bench Press"
+]
+}
+},
+{
+"id": 1096,
+"names": {
+"en": [
+"Abduction while standing"
+]
+}
+},
+{
+"id": 1098,
+"names": {
+"en": [
+"Seated rear delt rise"
+]
+}
+},
+{
+"id": 1099,
+"names": {
+"en": [
+"Dynamic side hold"
+]
+}
+},
+{
+"id": 1100,
+"names": {
+"en": [
+"Wall balls"
+]
+}
+},
+{
+"id": 1101,
+"names": {
+"en": [
+"Horizontal traction isometry"
+]
+}
+},
+{
+"id": 1102,
+"names": {
+"en": [
+"Alternate back lunges"
+]
+}
+},
+{
+"id": 1103,
+"names": {
+"en": [
+"walking bridge"
+]
+}
+},
+{
+"id": 1104,
+"names": {
+"en": [
+"Walking"
+]
+}
+},
+{
+"id": 1105,
+"names": {
+"en": [
+"Seated Knee Tuck"
+]
+}
+},
+{
+"id": 1109,
+"names": {
+"en": [
+"Cable Concentration Curl"
+]
+}
+},
+{
+"id": 1111,
+"names": {
+"en": [
+"Push-Ups | Incline"
+]
+}
+},
+{
+"id": 1112,
+"names": {
+"en": [
+"Push-Ups | Decline"
+]
+}
+},
+{
+"id": 1113,
+"names": {
+"en": [
+"Push-Ups | Parallettes"
+]
+}
+},
+{
+"id": 1114,
+"names": {
+"en": [
+"Rest (for timed workouts)"
+]
+}
+},
+{
+"id": 1115,
+"names": {
+"en": [
+"3D lunge warmup"
+]
+}
+},
+{
+"id": 1116,
+"names": {
+"en": [
+"Dumbbell farmer's carry"
+]
+}
+},
+{
+"id": 1117,
+"names": {
+"en": [
+"Seated Cable Row"
+]
+}
+},
+{
+"id": 1119,
+"names": {
+"en": [
+"Remo maquina agarre estrecho"
+]
+}
+},
+{
+"id": 1120,
+"names": {
+"en": [
+"Remo maquina agarre estrecho supino"
+]
+}
+},
+{
+"id": 1125,
+"names": {
+"en": [
+"Wide-grip supinated lat pulldown"
+]
+}
+},
+{
+"id": 1127,
+"names": {
+"en": [
+"Close-grip supinated lat pulldown"
+]
+}
+},
+{
+"id": 1131,
+"names": {
+"en": [
+"Cable glute extension"
+]
+}
+},
+{
+"id": 1132,
+"names": {
+"en": [
+"Machine glute extension"
+]
+}
+},
+{
+"id": 1136,
+"names": {
+"en": [
+"Neutral-grip chest pulldown"
+]
+}
+},
+{
+"id": 1137,
+"names": {
+"en": [
+"High-pulley pullover"
+]
+}
+},
+{
+"id": 1138,
+"names": {
+"en": [
+"Incline bench pulldown"
+]
+}
+},
+{
+"id": 1141,
+"names": {
+"en": [
+"Arabesque"
+]
+}
+},
+{
+"id": 1143,
+"names": {
+"en": [
+"Seated Back Extension Machine"
+]
+}
+},
+{
+"id": 1185,
+"names": {
+"en": [
+"Triceps Pushdown"
+]
+}
+},
+{
+"id": 1186,
+"names": {
+"en": [
+"One Arm Bent Row"
+]
+}
+},
+{
+"id": 1188,
+"names": {
+"en": [
+"Side bend"
+]
+}
+},
+{
+"id": 1192,
+"names": {
+"en": [
+"Alternating Biceps Curls With Dumbbell"
+]
+}
+},
+{
+"id": 1193,
+"names": {
+"en": [
+"Russian Twist"
+]
+}
+},
+{
+"id": 1194,
+"names": {
+"en": [
+"Pallof Press"
+]
+}
+},
+{
+"id": 1195,
+"names": {
+"en": [
+"Side Slides + Squats"
+]
+}
+},
+{
+"id": 1196,
+"names": {
+"en": [
+"Wall Drills"
+]
+}
+},
+{
+"id": 1198,
+"names": {
+"en": [
+"Inverted Rows",
+"horizontal pull-ups"
+]
+}
+},
+{
+"id": 1200,
+"names": {
+"en": [
+"Tibialis raises"
+]
+}
+},
+{
+"id": 1201,
+"names": {
+"en": [
+"Dragon squat"
+]
+}
+},
+{
+"id": 1202,
+"names": {
+"en": [
+"Side Lying Hip Abduction"
+]
+}
+},
+{
+"id": 1203,
+"names": {
+"en": [
+"Calf raises, left leg"
+]
+}
+},
+{
+"id": 1204,
+"names": {
+"en": [
+"Cycling cardio session"
+]
+}
+},
+{
+"id": 1205,
+"names": {
+"en": [
+"Wrist curl, dumbbells"
+]
+}
+},
+{
+"id": 1207,
+"names": {
+"en": [
+"Scorpion Kick"
+]
+}
+},
+{
+"id": 1208,
+"names": {
+"en": [
+"Prisoner Squat"
+]
+}
+},
+{
+"id": 1209,
+"names": {
+"en": [
+"Shoulder width three-point push-up"
+]
+}
+},
+{
+"id": 1210,
+"names": {
+"en": [
+"Skydiver with arms in T-position"
+]
+}
+},
+{
+"id": 1214,
+"names": {
+"en": [
+"Front lever tuck"
+]
+}
+},
+{
+"id": 1215,
+"names": {
+"en": [
+"Reverse Snow Angel"
+]
+}
+},
+{
+"id": 1216,
+"names": {
+"en": [
+"Recruitment Pulls"
+]
+}
+},
+{
+"id": 1217,
+"names": {
+"en": [
+"Finger Pushup",
+"Flexão de dedo"
+]
+}
+},
+{
+"id": 1218,
+"names": {
+"en": [
+"knee push-ups"
+]
+}
+},
+{
+"id": 1219,
+"names": {
+"en": [
+"Australian pull-ups"
+]
+}
+},
+{
+"id": 1223,
+"names": {
+"en": [
+"Claps over the head"
+]
+}
+},
+{
+"id": 1224,
+"names": {
+"en": [
+"Dumbbell drag curls"
+]
+}
+},
+{
+"id": 1225,
+"names": {
+"en": [
+"Dumbbell wide bicep curls"
+]
+}
+},
+{
+"id": 1226,
+"names": {
+"en": [
+"Dumbbell bicep curl to press"
+]
+}
+},
+{
+"id": 1227,
+"names": {
+"en": [
+"Dumbbell rear delt row"
+]
+}
+},
+{
+"id": 1228,
+"names": {
+"en": [
+"Dumbbell close grip bench press"
+]
+}
+},
+{
+"id": 1230,
+"names": {
+"en": [
+"Triceps stretch left"
+]
+}
+},
+{
+"id": 1231,
+"names": {
+"en": [
+"Triceps stretch right"
+]
+}
+},
+{
+"id": 1232,
+"names": {
+"en": [
+"Standing biceps stretch left"
+]
+}
+},
+{
+"id": 1233,
+"names": {
+"en": [
+"Standing biceps stretch right"
+]
+}
+},
+{
+"id": 1234,
+"names": {
+"en": [
+"Dumbbell Single-leg Hip Thrust"
+]
+}
+},
+{
+"id": 1238,
+"names": {
+"en": [
+"Frog stand"
+]
+}
+},
+{
+"id": 1239,
+"names": {
+"en": [
+"Standing Calf Stretch",
+"Wall Calf Stretch"
+]
+}
+},
+{
+"id": 1240,
+"names": {
+"en": [
+"Standing Soleus Stretch",
+"Achilles Stretch"
+]
+}
+},
+{
+"id": 1241,
+"names": {
+"en": [
+"Exercise Band Dorsiflexion"
+]
+}
+},
+{
+"id": 1242,
+"names": {
+"en": [
+"Exercise Band Plantarflexion"
+]
+}
+},
+{
+"id": 1243,
+"names": {
+"en": [
+"Double Leg Calf Raise"
+]
+}
+},
+{
+"id": 1244,
+"names": {
+"en": [
+"Yoga exercise: Cow-cat"
+]
+}
+},
+{
+"id": 1245,
+"names": {
+"en": [
+"Front Lever"
+]
+}
+},
+{
+"id": 1246,
+"names": {
+"en": [
+"TRX roll out"
+]
+}
+},
+{
+"id": 1248,
+"names": {
+"en": [
+"Ice cream maker"
+]
+}
+},
+{
+"id": 1252,
+"names": {
+"en": [
+"Front lever pull-up"
+]
+}
+},
+{
+"id": 1259,
+"names": {
+"en": [
+"TRX Obliques"
+]
+}
+},
+{
+"id": 1260,
+"names": {
+"en": [
+"TRX hammer curl"
+]
+}
+},
+{
+"id": 1261,
+"names": {
+"en": [
+"TRX gorilla biceps curl"
+]
+}
+},
+{
+"id": 1262,
+"names": {
+"en": [
+"Trx Single Arm Bicep Curl"
+]
+}
+},
+{
+"id": 1263,
+"names": {
+"en": [
+"Back bridge"
+]
+}
+},
+{
+"id": 1266,
+"names": {
+"en": [
+"TRX Tricep Extension"
+]
+}
+},
+{
+"id": 1269,
+"names": {
+"en": [
+"TRX dips"
+]
+}
+},
+{
+"id": 1270,
+"names": {
+"en": [
+"Low Pulley Cable Fly"
+]
+}
+},
+{
+"id": 1273,
+"names": {
+"en": [
+"Pullover"
+]
+}
+},
+{
+"id": 1274,
+"names": {
+"en": [
+"Sitting Calf Stretch (Dorsiflexion)"
+]
+}
+},
+{
+"id": 1275,
+"names": {
+"en": [
+"Plantarflexion Stretch with Band"
+]
+}
+},
+{
+"id": 1280,
+"names": {
+"en": [
+"Biceps Close Grip Pull Down"
+]
+}
+},
+{
+"id": 1282,
+"names": {
+"en": [
+"Chin-up Isometric Hold"
+]
+}
+},
+{
+"id": 1283,
+"names": {
+"en": [
+"Incline Chest-Supported Dumbbell Row"
+]
+}
+},
+{
+"id": 1284,
+"names": {
+"en": [
+"Pseudo Planche Push-up"
+]
+}
+},
+{
+"id": 1285,
+"names": {
+"en": [
+"Talons fesses",
+"Bum kicks"
+]
+}
+},
+{
+"id": 1286,
+"names": {
+"en": [
+"Dynamic Planche"
+]
+}
+},
+{
+"id": 1287,
+"names": {
+"en": [
+"Reach ups"
+]
+}
+},
+{
+"id": 1288,
+"names": {
+"en": [
+"Dynamic side plank"
+]
+}
+},
+{
+"id": 1289,
+"names": {
+"en": [
+"Seated Dumbbell Curls"
+]
+}
+},
+{
+"id": 1290,
+"names": {
+"en": [
+"Reverse Grip Barbell Curls"
+]
+}
+},
+{
+"id": 1292,
+"names": {
+"en": [
+"Reverse-grip pull-ups"
+]
+}
+},
+{
+"id": 1293,
+"names": {
+"en": [
+"One armed push-ups"
+]
+}
+},
+{
+"id": 1294,
+"names": {
+"en": [
+"Single-leg hamstring curl"
+]
+}
+},
+{
+"id": 1296,
+"names": {
+"en": [
+"Low-Cable Cross-Over - NB"
+]
+}
+},
+{
+"id": 1298,
+"names": {
+"en": [
+"High-Cable Cross Tricep Extention - NB"
+]
+}
+},
+{
+"id": 1302,
+"names": {
+"en": [
+"JM Press"
+]
+}
+},
+{
+"id": 1303,
+"names": {
+"en": [
+"Helms Row"
+]
+}
+},
+{
+"id": 1304,
+"names": {
+"en": [
+"Meadows Row"
+]
+}
+},
+{
+"id": 1307,
+"names": {
+"en": [
+"Front Plank"
+]
+}
+},
+{
+"id": 1312,
+"names": {
+"en": [
+"Bodyweight Squat HD"
+]
+}
+},
+{
+"id": 1314,
+"names": {
+"en": [
+"Jumping Jack HD"
+]
+}
+},
+{
+"id": 1318,
+"names": {
+"en": [
+"High Knee Skips HD"
+]
+}
+},
+{
+"id": 1320,
+"names": {
+"en": [
+"Bench Dips On Floor HD"
+]
+}
+},
+{
+"id": 1324,
+"names": {
+"en": [
+"Bodyweight lunge HD"
+]
+}
+},
+{
+"id": 1325,
+"names": {
+"en": [
+"Lateral Push Off"
+]
+}
+},
+{
+"id": 1333,
+"names": {
+"en": [
+"Forearm Curls (underhand grip)"
+]
+}
+},
+{
+"id": 1336,
+"names": {
+"en": [
+"Triceps Overhead (Dumbbell)"
+]
+}
+},
+{
+"id": 1338,
+"names": {
+"en": [
+"Shoulder Raise (Dumbbell)"
+]
+}
+},
+{
+"id": 1348,
+"names": {
+"en": [
+"Lower Back Extensions"
+]
+}
+},
+{
+"id": 1353,
+"names": {
+"en": [
+"Dumbbell Hex Press"
+]
+}
+},
+{
+"id": 1360,
+"names": {
+"en": [
+"Double Kettlebell Clean and Press"
+]
+}
+},
+{
+"id": 1361,
+"names": {
+"en": [
+"Double Kettlebell Front Squat"
+]
+}
+},
+{
+"id": 1363,
+"names": {
+"en": [
+"Blackroll"
+]
+}
+},
+{
+"id": 1366,
+"names": {
+"en": [
+"Dumbbell Split Squat"
+]
+}
+},
+{
+"id": 1370,
+"names": {
+"en": [
+"Dumbbell Deadlift"
+]
+}
+},
+{
+"id": 1372,
+"names": {
+"en": [
+"Triceps Dips (Assisted)",
+"Machine Dip"
+]
+}
+},
+{
+"id": 1373,
+"names": {
+"en": [
+"box jumps"
+]
+}
+},
+{
+"id": 1374,
+"names": {
+"en": [
+"Rotary Torso Machine"
+]
+}
+},
+{
+"id": 1376,
+"names": {
+"en": [
+"Recumbent Bike"
+]
+}
+},
+{
+"id": 1377,
+"names": {
+"en": [
+"Torso Twist"
+]
+}
+},
+{
+"id": 1378,
+"names": {
+"en": [
+"Cable Lateral Raises (Single Arm)",
+"Unilateral Cable Lateral Raise"
+]
+}
+},
+{
+"id": 1380,
+"names": {
+"en": [
+"Band pull-aparts"
+]
+}
+},
+{
+"id": 1381,
+"names": {
+"en": [
+"Upper Back"
+]
+}
+},
+{
+"id": 1384,
+"names": {
+"en": [
+"Pullover Machine"
+]
+}
+},
+{
+"id": 1387,
+"names": {
+"en": [
+"Hamstring Kicks"
+]
+}
+},
+{
+"id": 1388,
+"names": {
+"en": [
+"Single Leg RDL",
+"Single Leg Romanian Deadlift"
+]
+}
+},
+{
+"id": 1390,
+"names": {
+"en": [
+"Toe Touch",
+"Standing Forward Bend"
+]
+}
+},
+{
+"id": 1391,
+"names": {
+"en": [
+"Elephant Walks",
+"Walking Hamstring Stretch"
+]
+}
+},
+{
+"id": 1392,
+"names": {
+"en": [
+"Good Morning",
+"Hip Hinge"
+]
+}
+},
+{
+"id": 1393,
+"names": {
+"en": [
+"Single Leg Hamstring Stretch",
+"Seated Single Leg Stretch"
+]
+}
+},
+{
+"id": 1394,
+"names": {
+"en": [
+"Sit & Reach",
+"Seated Forward Bend",
+"Seated Toe Touches"
+]
+}
+},
+{
+"id": 1395,
+"names": {
+"en": [
+"Crossbody Leg Swings",
+"Lateral Leg Swings"
+]
+}
+},
+{
+"id": 1396,
+"names": {
+"en": [
+"Standing Pancake"
+]
+}
+},
+{
+"id": 1397,
+"names": {
+"en": [
+"Standing Pancake Good Morning",
+"Wide-Stance Good Morning"
+]
+}
+},
+{
+"id": 1398,
+"names": {
+"en": [
+"Hamstring Chokes",
+"Dynamic Hamstring Stretch"
+]
+}
+},
+{
+"id": 1399,
+"names": {
+"en": [
+"Roll Down"
+]
+}
+},
+{
+"id": 1400,
+"names": {
+"en": [
+"Crossbody Hamstring Stretch",
+"Standing Cross-Leg Hamstring Stretch"
+]
+}
+},
+{
+"id": 1406,
+"names": {
+"en": [
+"Plank-to-Elbow Extension"
+]
+}
+},
+{
+"id": 1407,
+"names": {
+"en": [
+"Cossack squat"
+]
+}
+},
+{
+"id": 1408,
+"names": {
+"en": [
+"Wall-sit"
+]
+}
+},
+{
+"id": 1409,
+"names": {
+"en": [
+"Dragon-flag"
+]
+}
+},
+{
+"id": 1410,
+"names": {
+"en": [
+"Plank with Alternating Leg Lift"
+]
+}
+},
+{
+"id": 1411,
+"names": {
+"en": [
+"Heel Touches"
+]
+}
+},
+{
+"id": 1412,
+"names": {
+"en": [
+"bicycle crunches"
+]
+}
+},
+{
+"id": 1414,
+"names": {
+"en": [
+"Hack Squats",
+"Machine Squat"
+]
+}
+},
+{
+"id": 1415,
+"names": {
+"en": [
+"Dumbbell Crunches"
+]
+}
+},
+{
+"id": 1424,
+"names": {
+"en": [
+"Biceps Curl Machine"
+]
+}
+},
+{
+"id": 1425,
+"names": {
+"en": [
+"Toe Taps"
+]
+}
+},
+{
+"id": 1426,
+"names": {
+"en": [
+"Standing Side Crunches"
+]
+}
+},
+{
+"id": 1429,
+"names": {
+"en": [
+"Dumbbell Shoulder Rotations"
+]
+}
+},
+{
+"id": 1430,
+"names": {
+"en": [
+"Plate Pinch Hold"
+]
+}
+},
+{
+"id": 1433,
+"names": {
+"en": [
+"Reverse Wood Chops"
+]
+}
+},
+{
+"id": 1434,
+"names": {
+"en": [
+"Lat Pull DB"
+]
+}
+},
+{
+"id": 1435,
+"names": {
+"en": [
+"Scapula Pulls"
+]
+}
+},
+{
+"id": 1436,
+"names": {
+"en": [
+"Pin Bench Press BB"
+]
+}
+},
+{
+"id": 1437,
+"names": {
+"en": [
+"Pin Squat"
+]
+}
+},
+{
+"id": 1438,
+"names": {
+"en": [
+"Clean"
+]
+}
+},
+{
+"id": 1439,
+"names": {
+"en": [
+"Pin OHP"
+]
+}
+},
+{
+"id": 1440,
+"names": {
+"en": [
+"Push OHP"
+]
+}
+},
+{
+"id": 1441,
+"names": {
+"en": [
+"Incline OHP DB"
+]
+}
+},
+{
+"id": 1442,
+"names": {
+"en": [
+"Kreis Press DB"
+]
+}
+},
+{
+"id": 1443,
+"names": {
+"en": [
+"Shoulder Raise Side and Front DB"
+]
+}
+},
+{
+"id": 1445,
+"names": {
+"en": [
+"Jerk OL"
+]
+}
+},
+{
+"id": 1446,
+"names": {
+"en": [
+"Clean and Jerk OL"
+]
+}
+},
+{
+"id": 1447,
+"names": {
+"en": [
+"Snatch OL"
+]
+}
+},
+{
+"id": 1448,
+"names": {
+"en": [
+"Seated W Curl"
+]
+}
+},
+{
+"id": 1449,
+"names": {
+"en": [
+"ClimbMill"
+]
+}
+},
+{
+"id": 1450,
+"names": {
+"en": [
+"Cobra Stretch",
+"Cobra Pose"
+]
+}
+},
+{
+"id": 1451,
+"names": {
+"en": [
+"Torso rotation stretch"
+]
+}
+},
+{
+"id": 1452,
+"names": {
+"en": [
+"Knee to Chest Stretch"
+]
+}
+},
+{
+"id": 1455,
+"names": {
+"en": [
+"Towel Superman"
+]
+}
+},
+{
+"id": 1457,
+"names": {
+"en": [
+"Cable Press Around"
+]
+}
+},
+{
+"id": 1458,
+"names": {
+"en": [
+"Cross-Body Cable Y-Raise"
+]
+}
+},
+{
+"id": 1461,
+"names": {
+"en": [
+"No Leg Drive Dumbbell Chest Press"
+]
+}
+},
+{
+"id": 1462,
+"names": {
+"en": [
+"punches"
+]
+}
+},
+{
+"id": 1463,
+"names": {
+"en": [
+"Dumbbell Underhand Dead Row"
+]
+}
+},
+{
+"id": 1464,
+"names": {
+"en": [
+"Pause Hack Squats"
+]
+}
+},
+{
+"id": 1465,
+"names": {
+"en": [
+"Spider Curl"
+]
+}
+},
+{
+"id": 1466,
+"names": {
+"en": [
+"Calf Raise using Hack Squat Machine"
+]
+}
+},
+{
+"id": 1467,
+"names": {
+"en": [
+"Incline Close Grip Barbell Bench Press"
+]
+}
+},
+{
+"id": 1468,
+"names": {
+"en": [
+"Floor Skull Crusher"
+]
+}
+},
+{
+"id": 1469,
+"names": {
+"en": [
+"Bent over Cable Flye"
+]
+}
+},
+{
+"id": 1470,
+"names": {
+"en": [
+"1-Arm Half-Kneeling Lat Pulldown",
+"Half-Kneeling Unilateral Lat Pulldown"
+]
+}
+},
+{
+"id": 1471,
+"names": {
+"en": [
+"Kroc Row"
+]
+}
+},
+{
+"id": 1472,
+"names": {
+"en": [
+"Cable Shrug-In"
+]
+}
+},
+{
+"id": 1473,
+"names": {
+"en": [
+"Reverse Cable Flye"
+]
+}
+},
+{
+"id": 1474,
+"names": {
+"en": [
+"W-Raise"
+]
+}
+},
+{
+"id": 1475,
+"names": {
+"en": [
+"Black Widow Knee Slides"
+]
+}
+},
+{
+"id": 1476,
+"names": {
+"en": [
+"Butterfly Sit Up"
+]
+}
+},
+{
+"id": 1477,
+"names": {
+"en": [
+"Seated Corkscrew"
+]
+}
+},
+{
+"id": 1478,
+"names": {
+"en": [
+"Levitation Crunch"
+]
+}
+},
+{
+"id": 1479,
+"names": {
+"en": [
+"Sit Up Elbow Thrust"
+]
+}
+},
+{
+"id": 1480,
+"names": {
+"en": [
+"Lying Triceps Extensions"
+]
+}
+},
+{
+"id": 1481,
+"names": {
+"en": [
+"Drag Pushdown"
+]
+}
+},
+{
+"id": 1482,
+"names": {
+"en": [
+"Dumbbell Cheat Curl"
+]
+}
+},
+{
+"id": 1483,
+"names": {
+"en": [
+"Bizeps Curls Trifecta"
+]
+}
+},
+{
+"id": 1484,
+"names": {
+"en": [
+"Omni Cable Cross-over"
+]
+}
+},
+{
+"id": 1485,
+"names": {
+"en": [
+"Rocking Triceps Pushdown"
+]
+}
+},
+{
+"id": 1486,
+"names": {
+"en": [
+"Alternating High Cable Row"
+]
+}
+},
+{
+"id": 1487,
+"names": {
+"en": [
+"Hyper Y W Combo"
+]
+}
+},
+{
+"id": 1489,
+"names": {
+"en": [
+"Plank Jacks"
+]
+}
+},
+{
+"id": 1490,
+"names": {
+"en": [
+"Lying Triceps Kickback"
+]
+}
+},
+{
+"id": 1492,
+"names": {
+"en": [
+"High Row"
+]
+}
+},
+{
+"id": 1493,
+"names": {
+"en": [
+"Bayesian Curl"
+]
+}
+},
+{
+"id": 1496,
+"names": {
+"en": [
+"DB Upper Chest Variation"
+]
+}
+},
+{
+"id": 1497,
+"names": {
+"en": [
+"DB Underhand bench press"
+]
+}
+},
+{
+"id": 1498,
+"names": {
+"en": [
+"Elbows Tucked DB Bench Press"
+]
+}
+},
+{
+"id": 1501,
+"names": {
+"en": [
+"Alternative DB Gorilla rows"
+]
+}
+},
+{
+"id": 1502,
+"names": {
+"en": [
+"DB Cross Body Hammer Curls"
+]
+}
+},
+{
+"id": 1503,
+"names": {
+"en": [
+"Dumbbell Frog Press"
+]
+}
+},
+{
+"id": 1504,
+"names": {
+"en": [
+"Dumbbell Bradford press"
+]
+}
+},
+{
+"id": 1508,
+"names": {
+"en": [
+"High-Incline Smith Machine Press"
+]
+}
+},
+{
+"id": 1509,
+"names": {
+"en": [
+"Cable Tricep Kickback"
+]
+}
+},
+{
+"id": 1510,
+"names": {
+"en": [
+"Neutral Grip Lat Pulldown"
+]
+}
+},
+{
+"id": 1511,
+"names": {
+"en": [
+"Kong Curl"
+]
+}
+},
+{
+"id": 1512,
+"names": {
+"en": [
+"Drop Curl"
+]
+}
+},
+{
+"id": 1513,
+"names": {
+"en": [
+"Overhead Cable Tricep Extension"
+]
+}
+},
+{
+"id": 1514,
+"names": {
+"en": [
+"Lateral Walk"
+]
+}
+},
+{
+"id": 1515,
+"names": {
+"en": [
+"Leg Press Toe Press"
+]
+}
+},
+{
+"id": 1516,
+"names": {
+"en": [
+"Handstand"
+]
+}
+},
+{
+"id": 1519,
+"names": {
+"en": [
+"Overhead Triceps Extension"
+]
+}
+},
+{
+"id": 1521,
+"names": {
+"en": [
+"Pendular hack"
+]
+}
+},
+{
+"id": 1523,
+"names": {
+"en": [
+"Sled Push"
+]
+}
+},
+{
+"id": 1524,
+"names": {
+"en": [
+"Battle Ropes"
+]
+}
+},
+{
+"id": 1525,
+"names": {
+"en": [
+"Ball Slams"
+]
+}
+},
+{
+"id": 1526,
+"names": {
+"en": [
+"Ski Machine"
+]
+}
+},
+{
+"id": 1527,
+"names": {
+"en": [
+"Pendulum Squat"
+]
+}
+},
+{
+"id": 1528,
+"names": {
+"en": [
+"Glute Drive"
+]
+}
+},
+{
+"id": 1529,
+"names": {
+"en": [
+"Toes to bar"
+]
+}
+},
+{
+"id": 1530,
+"names": {
+"en": [
+"Lying Dumbbell Curls"
+]
+}
+},
+{
+"id": 1531,
+"names": {
+"en": [
+"Cable Curls"
+]
+}
+},
+{
+"id": 1536,
+"names": {
+"en": [
+"Delt Stretch"
+]
+}
+},
+{
+"id": 1537,
+"names": {
+"en": [
+"Pull-up Isometric Hold"
+]
+}
+},
+{
+"id": 1545,
+"names": {
+"en": [
+"Archer Pull Up"
+]
+}
+},
+{
+"id": 1546,
+"names": {
+"en": [
+"Larsen Press"
+]
+}
+},
+{
+"id": 1548,
+"names": {
+"en": [
+"Stair Master"
+]
+}
+},
+{
+"id": 1551,
+"names": {
+"en": [
+"Push-Up"
+]
+}
+},
+{
+"id": 1554,
+"names": {
+"en": [
+"Clap Push-UP"
+]
+}
+},
+{
+"id": 1556,
+"names": {
+"en": [
+"Devil’s Press"
+]
+}
+},
+{
+"id": 1567,
+"names": {
+"en": [
+"Alternating dumbbell hammer curl"
+]
+}
+},
+{
+"id": 1572,
+"names": {
+"en": [
+"Bird Dog"
+]
+}
+},
+{
+"id": 1573,
+"names": {
+"en": [
+"Ab wheel"
+]
+}
+},
+{
+"id": 1574,
+"names": {
+"en": [
+"Schwimmen"
+]
+}
+},
+{
+"id": 1575,
+"names": {
+"en": [
+"Standing Dowel Shoulder press"
+]
+}
+},
+{
+"id": 1576,
+"names": {
+"en": [
+"Snap Down"
+]
+}
+},
+{
+"id": 1577,
+"names": {
+"en": [
+"Bretzel stretch"
+]
+}
+},
+{
+"id": 1578,
+"names": {
+"en": [
+"Hip hinge"
+]
+}
+},
+{
+"id": 1579,
+"names": {
+"en": [
+"Bronco"
+]
+}
+},
+{
+"id": 1580,
+"names": {
+"en": [
+"Perpendicular Unilateral Landmine Row"
+]
+}
+},
+{
+"id": 1581,
+"names": {
+"en": [
+"Trap press"
+]
+}
+},
+{
+"id": 1582,
+"names": {
+"en": [
+"Side-laying interior rotation"
+]
+}
+},
+{
+"id": 1583,
+"names": {
+"en": [
+"Supine press"
+]
+}
+},
+{
+"id": 1584,
+"names": {
+"en": [
+"March or jog in place"
+]
+}
+},
+{
+"id": 1589,
+"names": {
+"en": [
+"Leg and hip stretch"
+]
+}
+},
+{
+"id": 1590,
+"names": {
+"en": [
+"Arm and neck stretch"
+]
+}
+},
+{
+"id": 1591,
+"names": {
+"en": [
+"Deep breathing (standing or seated)"
+]
+}
+},
+{
+"id": 1592,
+"names": {
+"en": [
+"Guided or free meditation"
+]
+}
+},
+{
+"id": 1593,
+"names": {
+"en": [
+"Smith Machine Split Squat"
+]
+}
+},
+{
+"id": 1602,
+"names": {
+"en": [
+"Dumbbell Scaption"
+]
+}
+},
+{
+"id": 1603,
+"names": {
+"en": [
+"Leg curl with elastic"
+]
+}
+},
+{
+"id": 1604,
+"names": {
+"en": [
+"Sliding Lateral Lunge"
+]
+}
+},
+{
+"id": 1605,
+"names": {
+"en": [
+"Copenhagen Adduction Exercise",
+"Copenhagen Plank",
+"Adductor Side Plank"
+]
+}
+},
+{
+"id": 1606,
+"names": {
+"en": [
+"Arm Raises (T/Y/I)"
+]
+}
+},
+{
+"id": 1607,
+"names": {
+"en": [
+"Typewriter Pull-ups"
+]
+}
+},
+{
+"id": 1608,
+"names": {
+"en": [
+"Bodyweight Biceps Curl"
+]
+}
+},
+{
+"id": 1612,
+"names": {
+"en": [
+"kettlebell sumo deadlift"
+]
+}
+},
+{
+"id": 1613,
+"names": {
+"en": [
+"rubber band glute kickback"
+]
+}
+},
+{
+"id": 1615,
+"names": {
+"en": [
+"Treadmill Cardio"
+]
+}
+},
+{
+"id": 1616,
+"names": {
+"en": [
+"Dumbbell donkey kick"
+]
+}
+},
+{
+"id": 1618,
+"names": {
+"en": [
+"Stationary bike cardio"
+]
+}
+},
+{
+"id": 1620,
+"names": {
+"en": [
+"Seated Dumbbell Calf Raise"
+]
+}
+},
+{
+"id": 1621,
+"names": {
+"en": [
+"Unilateral Cable row",
+"Single-arm cable row"
+]
+}
+},
+{
+"id": 1630,
+"names": {
+"en": [
+"Blaze"
+]
+}
+},
+{
+"id": 1634,
+"names": {
+"en": [
+"Rope Pullover/row"
+]
+}
+},
+{
+"id": 1635,
+"names": {
+"en": [
+"Modified pulldown"
+]
+}
+},
+{
+"id": 1637,
+"names": {
+"en": [
+"Single arm row"
+]
+}
+},
+{
+"id": 1638,
+"names": {
+"en": [
+"Barbell Clean and press"
+]
+}
+},
+{
+"id": 1639,
+"names": {
+"en": [
+"Dumbbell Bent Over Face Pull"
+]
+}
+},
+{
+"id": 1640,
+"names": {
+"en": [
+"Dumbbell Front Squat"
+]
+}
+},
+{
+"id": 1641,
+"names": {
+"en": [
+"Kettlebell One Legged Deadlift"
+]
+}
+},
+{
+"id": 1642,
+"names": {
+"en": [
+"Dumbbell Hip Thrust"
+]
+}
+},
+{
+"id": 1648,
+"names": {
+"en": [
+"Weighted Crunch"
+]
+}
+},
+{
+"id": 1650,
+"names": {
+"en": [
+"Dumbbell Side Bend"
+]
+}
+},
+{
+"id": 1651,
+"names": {
+"en": [
+"Dumbbell Rear Lunge"
+]
+}
+},
+{
+"id": 1652,
+"names": {
+"en": [
+"Dumbbell Romanian Deadlift"
+]
+}
+},
+{
+"id": 1653,
+"names": {
+"en": [
+"Dumbbell Side Squat"
+]
+}
+},
+{
+"id": 1654,
+"names": {
+"en": [
+"Machine Lateral Raise"
+]
+}
+},
+{
+"id": 1656,
+"names": {
+"en": [
+"Cable Chest Press - Decline"
+]
+}
+},
+{
+"id": 1657,
+"names": {
+"en": [
+"Preacher Curl - Internally Rotated"
+]
+}
+},
+{
+"id": 1658,
+"names": {
+"en": [
+"Preacher Curl - Externally Rotated"
+]
+}
+},
+{
+"id": 1659,
+"names": {
+"en": [
+"Lat Pulldown - Cross Body Single Arm"
+]
+}
+},
+{
+"id": 1660,
+"names": {
+"en": [
+"Cable Chest Press - Incline"
+]
+}
+},
+{
+"id": 1661,
+"names": {
+"en": [
+"Cable Triceps Press"
+]
+}
+},
+{
+"id": 1662,
+"names": {
+"en": [
+"Cable Tri Extension - Internal Rotation"
+]
+}
+},
+{
+"id": 1666,
+"names": {
+"en": [
+"Curl  - With Shoulder Elevated"
+]
+}
+},
+{
+"id": 1668,
+"names": {
+"en": [
+"One Arm Overhead Cable Tricep Extension"
+]
+}
+},
+{
+"id": 1670,
+"names": {
+"en": [
+"Leg Swings (Front–Back)"
+]
+}
+},
+{
+"id": 1672,
+"names": {
+"en": [
+"Seated Hip Abduction"
+]
+}
+},
+{
+"id": 1679,
+"names": {
+"en": [
+"Wall Angels"
+]
+}
+},
+{
+"id": 1680,
+"names": {
+"en": [
+"seated figure four"
+]
+}
+},
+{
+"id": 1683,
+"names": {
+"en": [
+"Zottman curl"
+]
+}
+},
+{
+"id": 1684,
+"names": {
+"en": [
+"Dumbbell Thruster"
+]
+}
+},
+{
+"id": 1686,
+"names": {
+"en": [
+"Glute Bridge Single-Arm Press"
+]
+}
+},
+{
+"id": 1687,
+"names": {
+"en": [
+"Bear crawl pull through"
+]
+}
+},
+{
+"id": 1688,
+"names": {
+"en": [
+"Kickstand RDL"
+]
+}
+},
+{
+"id": 1689,
+"names": {
+"en": [
+"Cable Fly Middle Chest"
+]
+}
+},
+{
+"id": 1690,
+"names": {
+"en": [
+"Cable Fly Upper Chest"
+]
+}
+},
+{
+"id": 1691,
+"names": {
+"en": [
+"Cable Fly Lower Chest"
+]
+}
+},
+{
+"id": 1693,
+"names": {
+"en": [
+"Incline Static Hold"
+]
+}
+},
+{
+"id": 1694,
+"names": {
+"en": [
+"Flat Machine Press"
+]
+}
+},
+{
+"id": 1695,
+"names": {
+"en": [
+"Pull-Ups (Wide Grip)"
+]
+}
+},
+{
+"id": 1696,
+"names": {
+"en": [
+"Pull-Ups (Neutral Grip)"
+]
+}
+},
+{
+"id": 1698,
+"names": {
+"en": [
+"Barbell Row (Overhand)"
+]
+}
+},
+{
+"id": 1699,
+"names": {
+"en": [
+"Barbell Row (Underhand)"
+]
+}
+},
+{
+"id": 1700,
+"names": {
+"en": [
+"Barbell Romanian Deadlift (RDL)"
+]
+}
+},
+{
+"id": 1701,
+"names": {
+"en": [
+"One-Arm Heavy Row"
+]
+}
+},
+{
+"id": 1702,
+"names": {
+"en": [
+"Jalón al pecho con agarre ancho"
+]
+}
+},
+{
+"id": 1703,
+"names": {
+"en": [
+"Patadas traseras"
+]
+}
+},
+{
+"id": 1704,
+"names": {
+"en": [
+"Tuck L-sit"
+]
+}
+},
+{
+"id": 1706,
+"names": {
+"en": [
+"Bulgarian Squat with Dumbbells"
+]
+}
+},
+{
+"id": 1709,
+"names": {
+"en": [
+"Reverse Fly Standing"
+]
+}
+},
+{
+"id": 1710,
+"names": {
+"en": [
+"Butchers Block Stretch"
+]
+}
+},
+{
+"id": 1711,
+"names": {
+"en": [
+"Sleeper Stretch"
+]
+}
+},
+{
+"id": 1712,
+"names": {
+"en": [
+"Horizontal Shoulder Flexion Stretch"
+]
+}
+},
+{
+"id": 1713,
+"names": {
+"en": [
+"Doorway Pectoral Stretch"
+]
+}
+},
+{
+"id": 1714,
+"names": {
+"en": [
+"Shoulder Dumbbell Pendular Exercise"
+]
+}
+},
+{
+"id": 1715,
+"names": {
+"en": [
+"Shoulder External Rotation with Dumbbell"
+]
+}
+},
+{
+"id": 1716,
+"names": {
+"en": [
+"Incline Shoulder Press Up"
+]
+}
+},
+{
+"id": 1717,
+"names": {
+"en": [
+"Neck extension"
+]
+}
+},
+{
+"id": 1718,
+"names": {
+"en": [
+"Remo alto polea alta"
+]
+}
+},
+{
+"id": 1723,
+"names": {
+"en": [
+"Glute Kickback (Machine)"
+]
+}
+},
+{
+"id": 1724,
+"names": {
+"en": [
+"Standing Adduction (Cable)"
+]
+}
+},
+{
+"id": 1725,
+"names": {
+"en": [
+"Seated Row (Machine)"
+]
+}
+},
+{
+"id": 1726,
+"names": {
+"en": [
+"Straight-Arm Pulldown (Cable)"
+]
+}
+},
+{
+"id": 1727,
+"names": {
+"en": [
+"Side Straight-Arm Pulldown (Cable)"
+]
+}
+},
+{
+"id": 1728,
+"names": {
+"en": [
+"Shoulder Internal Rotation (Cable)"
+]
+}
+},
+{
+"id": 1729,
+"names": {
+"en": [
+"Shoulder External Rotation (Cable)"
+]
+}
+},
+{
+"id": 1730,
+"names": {
+"en": [
+"Side Lateral Raise (Cable)"
+]
+}
+},
+{
+"id": 1731,
+"names": {
+"en": [
+"Front Raise (Cable)"
+]
+}
+},
+{
+"id": 1732,
+"names": {
+"en": [
+"Face pulls with yellow/green band"
+]
+}
+},
+{
+"id": 1733,
+"names": {
+"en": [
+"Isometric Squat to Failure"
+]
+}
+},
+{
+"id": 1734,
+"names": {
+"en": [
+"Single-Leg Lunge with Kettlebell:"
+]
+}
+},
+{
+"id": 1735,
+"names": {
+"en": [
+"Single-leg side glute press"
+]
+}
+},
+{
+"id": 1736,
+"names": {
+"en": [
+"Single-Leg Deadlift with Dumbbell"
+]
+}
+},
+{
+"id": 1737,
+"names": {
+"en": [
+"Assisted chin-ups"
+]
+}
+},
+{
+"id": 1738,
+"names": {
+"en": [
+"Neutral-grip pull-ups or TRX rows"
+]
+}
+},
+{
+"id": 1739,
+"names": {
+"en": [
+"Shrimp Squat"
+]
+}
+},
+{
+"id": 1740,
+"names": {
+"en": [
+"Single Leg Glute Bridge"
+]
+}
+},
+{
+"id": 1741,
+"names": {
+"en": [
+"L-Sit Pull-ups"
+]
+}
+},
+{
+"id": 1742,
+"names": {
+"en": [
+"Back Lever"
+]
+}
+},
+{
+"id": 1743,
+"names": {
+"en": [
+"Windshield Wipers"
+]
+}
+},
+{
+"id": 1744,
+"names": {
+"en": [
+"Machine Side Lateral Raises"
+]
+}
+},
+{
+"id": 1745,
+"names": {
+"en": [
+"Cable Front Raise with a small bar"
+]
+}
+},
+{
+"id": 1747,
+"names": {
+"en": [
+"Smith machine squat"
+]
+}
+},
+{
+"id": 1748,
+"names": {
+"en": [
+"Machine Hip Abduction"
+]
+}
+},
+{
+"id": 1751,
+"names": {
+"en": [
+"Cable pull through"
+]
+}
+},
+{
+"id": 1752,
+"names": {
+"en": [
+"Side lateral raise - Front (Cable)"
+]
+}
+},
+{
+"id": 1753,
+"names": {
+"en": [
+"Side lateral raise - Back (Cable)"
+]
+}
+},
+{
+"id": 1754,
+"names": {
+"en": [
+"45° lateral raises"
+]
+}
+},
+{
+"id": 1755,
+"names": {
+"en": [
+"Shoulder Y-pull cable"
+]
+}
+},
+{
+"id": 1766,
+"names": {
+"en": [
+"Plank Reach"
+]
+}
+},
+{
+"id": 1771,
+"names": {
+"en": [
+"Wrist curl, cable"
+]
+}
+},
+{
+"id": 1772,
+"names": {
+"en": [
+"Reverse crunch"
+]
+}
+},
+{
+"id": 1773,
+"names": {
+"en": [
+"Legend Incline Bench Press",
+"LeverEdge Machine Incline Press",
+"Machine Incline Chest Press"
+]
+}
+},
+{
+"id": 1774,
+"names": {
+"en": [
+"Chair dips"
+]
+}
+},
+{
+"id": 1775,
+"names": {
+"en": [
+"Pec deck rear delt fly"
+]
+}
+},
+{
+"id": 1776,
+"names": {
+"en": [
+"Suitcase Carry"
+]
+}
+},
+{
+"id": 1777,
+"names": {
+"en": [
+"Deficit Push ups"
+]
+}
+},
+{
+"id": 1778,
+"names": {
+"en": [
+"Supino inclinado"
+]
+}
+},
+{
+"id": 1779,
+"names": {
+"en": [
+"Landmine Rotation"
+]
+}
+},
+{
+"id": 1795,
+"names": {
+"en": [
+"unilateral cross body cable pull down"
+]
+}
+},
+{
+"id": 1801,
+"names": {
+"en": [
+"Barbell Full Squat"
+]
+}
+},
+{
+"id": 1803,
+"names": {
+"en": [
+"Trap Bar Squat"
+]
+}
+},
+{
+"id": 1804,
+"names": {
+"en": [
+"ankle dorsiflexion rocks"
+]
+}
+},
+{
+"id": 1807,
+"names": {
+"en": [
+"Behind the Back Cable Lateral Raise"
+]
+}
+},
+{
+"id": 1808,
+"names": {
+"en": [
+"Parallel Bar Hold"
+]
+}
+},
+{
+"id": 1809,
+"names": {
+"en": [
+"Reverse Hyperextension"
+]
+}
+},
+{
+"id": 1810,
+"names": {
+"en": [
+"Sphinx"
+]
+}
+},
+{
+"id": 1822,
+"names": {
+"en": [
+"Open Book"
+]
+}
+},
+{
+"id": 1823,
+"names": {
+"en": [
+"Clamshell"
+]
+}
+},
+{
+"id": 1824,
+"names": {
+"en": [
+"Dumbell Tate Press"
+]
+}
+},
+{
+"id": 1825,
+"names": {
+"en": [
+"Chest-Supported Rear Delt Raise"
+]
+}
+},
+{
+"id": 1826,
+"names": {
+"en": [
+"Band pull-apart with external rotation"
+]
+}
+},
+{
+"id": 1827,
+"names": {
+"en": [
+"Double-Leg Abdominal Press"
+]
+}
+},
+{
+"id": 1828,
+"names": {
+"en": [
+"Abdominal Draw-In"
+]
+}
+},
+{
+"id": 1829,
+"names": {
+"en": [
+"Landmine Squat to Press"
+]
+}
+},
+{
+"id": 1830,
+"names": {
+"en": [
+"Barbell Step Back Lunge",
+"Barbell Reverse Lunge"
+]
+}
+},
+{
+"id": 1831,
+"names": {
+"en": [
+"Hammerstrength Decline Chest Press",
+"Hammerstrength Decline Press"
+]
+}
+},
+{
+"id": 1832,
+"names": {
+"en": [
+"Ring Support Hold"
+]
+}
+},
+{
+"id": 1833,
+"names": {
+"en": [
+"Floor Glider Hamstring Curls"
+]
+}
+},
+{
+"id": 1834,
+"names": {
+"en": [
+"Trap-3 Raise"
+]
+}
+},
+{
+"id": 1835,
+"names": {
+"en": [
+"External Rotation Stretch"
+]
+}
+},
+{
+"id": 1838,
+"names": {
+"en": [
+"Banded Shoulder Drills"
+]
+}
+},
+{
+"id": 1839,
+"names": {
+"en": [
+"Solo Hip Flexor Stretch"
+]
+}
+},
+{
+"id": 1840,
+"names": {
+"en": [
+"Bent-Leg Hamstring Stretch"
+]
+}
+},
+{
+"id": 1841,
+"names": {
+"en": [
+"Seated Shoulder Extension Stretch"
+]
+}
+},
+{
+"id": 1842,
+"names": {
+"en": [
+"Banded Clamshell"
+]
+}
+},
+{
+"id": 1843,
+"names": {
+"en": [
+"Butterfly Stretch"
+]
+}
+},
+{
+"id": 1844,
+"names": {
+"en": [
+"Frog Stretch"
+]
+}
+},
+{
+"id": 1845,
+"names": {
+"en": [
+"Seated Pancake Good Morning"
+]
+}
+},
+{
+"id": 1846,
+"names": {
+"en": [
+"Horse Stance (Side Splits)"
+]
+}
+},
+{
+"id": 1847,
+"names": {
+"en": [
+"Straddle L-Sit"
+]
+}
+},
+{
+"id": 1852,
+"names": {
+"en": [
+"L-sit"
+]
+}
+},
+{
+"id": 1853,
+"names": {
+"en": [
+"L-Sit (Foot Supported)"
+]
+}
+},
+{
+"id": 1854,
+"names": {
+"en": [
+"Calves foam roller"
+]
+}
+},
+{
+"id": 1855,
+"names": {
+"en": [
+"Hamstring Foam roller"
+]
+}
+},
+{
+"id": 1856,
+"names": {
+"en": [
+"Foam Roller Anterior tibialis"
+]
+}
+},
+{
+"id": 1857,
+"names": {
+"en": [
+"Foam Roller Iliotibial band"
+]
+}
+},
+{
+"id": 1858,
+"names": {
+"en": [
+"Foam Roller quadriceps"
+]
+}
+},
+{
+"id": 1859,
+"names": {
+"en": [
+"Foam Roller Gluteus"
+]
+}
+},
+{
+"id": 1860,
+"names": {
+"en": [
+"Foam Roller Adductors"
+]
+}
+},
+{
+"id": 1861,
+"names": {
+"en": [
+"Side stretch"
+]
+}
+},
+{
+"id": 1862,
+"names": {
+"en": [
+"Hip Circles"
+]
+}
+},
+{
+"id": 1863,
+"names": {
+"en": [
+"Hip Crossover"
+]
+}
+},
+{
+"id": 1864,
+"names": {
+"en": [
+"Ankle Roll"
+]
+}
+},
+{
+"id": 1865,
+"names": {
+"en": [
+"Banded Ankle Mobility"
+]
+}
+},
+{
+"id": 1867,
+"names": {
+"en": [
+"Hip Flexor Stretch"
+]
+}
+},
+{
+"id": 1868,
+"names": {
+"en": [
+"Lunge with Twist Stretch"
+]
+}
+},
+{
+"id": 1869,
+"names": {
+"en": [
+"Lying Figure Four Stretch",
+"Glute Stretch"
+]
+}
+},
+{
+"id": 1870,
+"names": {
+"en": [
+"Lying Hamstring Stretch with Band"
+]
+}
+},
+{
+"id": 1872,
+"names": {
+"en": [
+"Pigeon Stretch"
+]
+}
+},
+{
+"id": 1874,
+"names": {
+"en": [
+"Runners Lunge Stretch"
+]
+}
+},
+{
+"id": 1875,
+"names": {
+"en": [
+"Standing IT Band Stretch"
+]
+}
+},
+{
+"id": 1876,
+"names": {
+"en": [
+"Supported Calf Stretch"
+]
+}
+},
+{
+"id": 1877,
+"names": {
+"en": [
+"Banded Scapular Retraction"
+]
+}
+},
+{
+"id": 1879,
+"names": {
+"en": [
+"Incline DB Y-Raise"
+]
+}
+},
+{
+"id": 1881,
+"names": {
+"en": [
+"DB Wrist Extension"
+]
+}
+},
+{
+"id": 1882,
+"names": {
+"en": [
+"High-Cable Lateral Raise"
+]
+}
+},
+{
+"id": 1884,
+"names": {
+"en": [
+"Shinbox IR Stretch"
+]
+}
+},
+{
+"id": 1885,
+"names": {
+"en": [
+"YTWL Exercise"
+]
+}
+},
+{
+"id": 1886,
+"names": {
+"en": [
+"Supine Hip Abduction"
+]
+}
+},
+{
+"id": 1889,
+"names": {
+"en": [
+"Decline Bench Leg Raise"
+]
+}
+},
+{
+"id": 1893,
+"names": {
+"en": [
+"Overhead Barbell Press",
+"Military Press"
+]
+}
+},
+{
+"id": 1900,
+"names": {
+"en": [
+"Tricep Rope Pushdowns"
+]
+}
+},
+{
+"id": 1901,
+"names": {
+"en": [
+"Clean and Press",
+"Clean & Press",
+"Barbell Clean and Press",
+"Olympic Clean and Press"
+]
+}
+},
+{
+"id": 1902,
+"names": {
+"en": [
+"Weighted push-ups"
+]
+}
+},
+{
+"id": 1904,
+"names": {
+"en": [
+"Pec Deck"
+]
+}
+},
+{
+"id": 1905,
+"names": {
+"en": [
+"Pullback"
+]
+}
+},
+{
+"id": 1906,
+"names": {
+"en": [
+"Hip Bridge"
+]
+}
+},
+{
+"id": 1907,
+"names": {
+"en": [
+"Unilateral Lunges"
+]
+}
+},
+{
+"id": 1908,
+"names": {
+"en": [
+"Butterfly Superman"
+]
+}
+},
+{
+"id": 1909,
+"names": {
+"en": [
+"Leg Wheel"
+]
+}
+},
+{
+"id": 1910,
+"names": {
+"en": [
+"Kneeling Superman"
+]
+}
+},
+{
+"id": 1911,
+"names": {
+"en": [
+"Cat Plank"
+]
+}
+},
+{
+"id": 1912,
+"names": {
+"en": [
+"Core Rotation"
+]
+}
+},
+{
+"id": 1913,
+"names": {
+"en": [
+"Unilateral Hip Thrust"
+]
+}
+},
+{
+"id": 1914,
+"names": {
+"en": [
+"Isometria alle parallele"
+]
+}
+},
+{
+"id": 1915,
+"names": {
+"en": [
+"Quadruped Hip Abduction"
+]
+}
+},
+{
+"id": 1916,
+"names": {
+"en": [
+"Tuck planche"
+]
+}
+},
+{
+"id": 1918,
+"names": {
+"en": [
+"Legend Chest Press"
+]
+}
+},
+{
+"id": 1919,
+"names": {
+"en": [
+"Extreme Pec Stretch"
+]
+}
+},
+{
+"id": 1920,
+"names": {
+"en": [
+"Extreme Shoulder Stretch"
+]
+}
+},
+{
+"id": 1921,
+"names": {
+"en": [
+"Extreme Lat Stretch"
+]
+}
+},
+{
+"id": 1922,
+"names": {
+"en": [
+"Seated Cable chest fly"
+]
+}
+},
+{
+"id": 1924,
+"names": {
+"en": [
+"3008 Abdominal Crunch",
+"3008 Klappsitz"
+]
+}
+},
+{
+"id": 1925,
+"names": {
+"en": [
+"Barbell Silverback Shrug"
+]
+}
+},
+{
+"id": 1927,
+"names": {
+"en": [
+"Inverted Lat Pull Down"
+]
+}
+},
+{
+"id": 1928,
+"names": {
+"en": [
+"Seated V-Grip Row"
+]
+}
+},
+{
+"id": 1929,
+"names": {
+"en": [
+"Assisted Pull-Up"
+]
+}
+},
+{
+"id": 1931,
+"names": {
+"en": [
+"Dumbbell Curl"
+]
+}
+},
+{
+"id": 1933,
+"names": {
+"en": [
+"Abdominal Crunch"
+]
+}
+},
+{
+"id": 1935,
+"names": {
+"en": [
+"Belt Squat"
+]
+}
+},
+{
+"id": 1936,
+"names": {
+"en": [
+"Cable Rear-Delt Fly (single arm)"
+]
+}
+},
+{
+"id": 1938,
+"names": {
+"en": [
+"Cat-Cow"
+]
+}
+},
+{
+"id": 1939,
+"names": {
+"en": [
+"Neck CARs"
+]
+}
+},
+{
+"id": 1940,
+"names": {
+"en": [
+"Diaphragmatic Breathing"
+]
+}
+},
+{
+"id": 1947,
+"names": {
+"en": [
+"dumbbell snatch"
+]
+}
+},
+{
+"id": 1948,
+"names": {
+"en": [
+"1 Leg Box Squat"
+]
+}
+},
+{
+"id": 1949,
+"names": {
+"en": [
+"Limber 11"
+]
+}
+},
+{
+"id": 1950,
+"names": {
+"en": [
+"Foam Roll IT Band"
+]
+}
+},
+{
+"id": 1952,
+"names": {
+"en": [
+"SMR Glutes (lax ball)"
+]
+}
+},
+{
+"id": 1953,
+"names": {
+"en": [
+"Bent-knee Iron Cross"
+]
+}
+},
+{
+"id": 1954,
+"names": {
+"en": [
+"Roll-overs into V-sits"
+]
+}
+},
+{
+"id": 1956,
+"names": {
+"en": [
+"Fire Hydrant Circles"
+]
+}
+},
+{
+"id": 1959,
+"names": {
+"en": [
+"Seated Piriformis Stretch"
+]
+}
+},
+{
+"id": 1960,
+"names": {
+"en": [
+"Rear-foot-elevated Hip Flexor Stretch"
+]
+}
+},
+{
+"id": 1962,
+"names": {
+"en": [
+"Step Jack",
+"Side Step Jack",
+"Low Impact Jumping Jack"
+]
+}
+},
+{
+"id": 1963,
+"names": {
+"en": [
+"Slow Squat",
+"Tempo Squat",
+"​3-1-1 Squat"
+]
+}
+},
+{
+"id": 1964,
+"names": {
+"en": [
+"Wide Push-Up",
+"Wide Grip Push-Up"
+]
+}
+},
+{
+"id": 1965,
+"names": {
+"en": [
+"Marching High Knees",
+"High Knee March",
+"​Standing Knee Drives"
+]
+}
+},
+{
+"id": 1966,
+"names": {
+"en": [
+"1/2 Kneeling Thoracic Rotation",
+"Gentle Thoracic Rotation"
+]
+}
+},
+{
+"id": 1967,
+"names": {
+"en": [
+"lento avanti seduto"
+]
+}
+},
+{
+"id": 1968,
+"names": {
+"en": [
+"Single-arm dumbbell shoulder press"
+]
+}
+},
+{
+"id": 1969,
+"names": {
+"en": [
+"Single-arm cable pushdown"
+]
+}
+},
+{
+"id": 1970,
+"names": {
+"en": [
+"Kettlebell sumo high pull"
+]
+}
+},
+{
+"id": 1971,
+"names": {
+"en": [
+"Mentzer Pulldown"
+]
+}
+},
+{
+"id": 1972,
+"names": {
+"en": [
+"Single-Arm Lat Pulldown"
+]
+}
+},
+{
+"id": 2447,
+"names": {
+"en": [
+"Hip Airplane"
+]
+}
+},
+{
+"id": 2448,
+"names": {
+"en": [
+"Reverse Clamshell"
+]
+}
+},
+{
+"id": 2449,
+"names": {
+"en": [
+"Clamshell to Reverse Clamshell"
+]
+}
+},
+{
+"id": 2452,
+"names": {
+"en": [
+"Curl De Muñeca Con Barra"
+]
+}
+},
+{
+"id": 2454,
+"names": {
+"en": [
+"YTW Raises"
+]
+}
+},
+{
+"id": 2478,
+"names": {
+"en": [
+"Glute-Ham Raise"
+]
+}
+},
+{
+"id": 2480,
+"names": {
+"en": [
+"Easy Continuous Swim (Freestyle)"
+]
+}
+},
+{
+"id": 2481,
+"names": {
+"en": [
+"Kick with Board"
+]
+}
+},
+{
+"id": 2482,
+"names": {
+"en": [
+"Bobbing Exhale Drill"
+]
+}
+},
+{
+"id": 2483,
+"names": {
+"en": [
+"Wall-Hold Rotation"
+]
+}
+},
+{
+"id": 2484,
+"names": {
+"en": [
+"Side-Kick Breathing (Kickboard)"
+]
+}
+},
+{
+"id": 2485,
+"names": {
+"en": [
+"Stroke-and-Roll Drill"
+]
+}
+},
+{
+"id": 2486,
+"names": {
+"en": [
+"Recovery Bobbing"
+]
+}
+},
+{
+"id": 2487,
+"names": {
+"en": [
+"Cool-Down Swim"
+]
+}
+},
+{
+"id": 2488,
+"names": {
+"en": [
+"Posterior Pelvic Tilt",
+"Pelvic Tilt Drill / Supine Pelvic Tilt",
+"Pelvic Tilts"
+]
+}
+},
+{
+"id": 2494,
+"names": {
+"en": [
+"Band Terminal Knee extension"
+]
+}
+},
+{
+"id": 2523,
+"names": {
+"en": [
+"Serratus Wall Slide Stretch"
+]
+}
+},
+{
+"id": 2525,
+"names": {
+"en": [
+"Couch Stretch"
+]
+}
+},
+{
+"id": 2526,
+"names": {
+"en": [
+"Long Lunge Pulse Stretch"
+]
+}
+},
+{
+"id": 2527,
+"names": {
+"en": [
+"Front Split Stretch"
+]
+}
+},
+{
+"id": 2528,
+"names": {
+"en": [
+"Squat Sky Reach Stretch"
+]
+}
+},
+{
+"id": 2529,
+"names": {
+"en": [
+"Explosive Push-Ups"
+]
+}
+},
+{
+"id": 2530,
+"names": {
+"en": [
+"Russian Push Ups"
+]
+}
+},
+{
+"id": 2531,
+"names": {
+"en": [
+"elbow lever"
+]
+}
+},
+{
+"id": 2532,
+"names": {
+"en": [
+"Planche Lean Hold"
+]
+}
+},
+{
+"id": 2533,
+"names": {
+"en": [
+"Arch Hang"
+]
+}
+},
+{
+"id": 2535,
+"names": {
+"en": [
+"Leg Extension Isometric"
+]
+}
+},
+{
+"id": 2536,
+"names": {
+"en": [
+"Bench Press Isometric"
+]
+}
+},
+{
+"id": 2537,
+"names": {
+"en": [
+"Overhead Press Isometric"
+]
+}
+},
+{
+"id": 2538,
+"names": {
+"en": [
+"Lateral Raise Isometric"
+]
+}
+},
+{
+"id": 2539,
+"names": {
+"en": [
+"Preacher Curl Isometric"
+]
+}
+},
+{
+"id": 2540,
+"names": {
+"en": [
+"Lat Pulldown Isometric"
+]
+}
+},
+{
+"id": 2541,
+"names": {
+"en": [
+"Triceps Pushdown Isometric"
+]
+}
+},
+{
+"id": 2542,
+"names": {
+"en": [
+"Boxing",
+"Nah workout"
+]
+}
+},
+{
+"id": 2543,
+"names": {
+"en": [
+"Wrist circles"
+]
+}
+},
+{
+"id": 2549,
+"names": {
+"en": [
+"Retro Treadmill Walking"
+]
+}
+},
+{
+"id": 2555,
+"names": {
+"en": [
+"Kegel Exercise",
+"Pelvic Floor Exercise",
+"Kegels",
+"Pelvic Floor Contraction",
+"Controlled Kegels",
+"Quick Kegels",
+"Pelvic Endurance Hold"
+]
+}
+},
+{
+"id": 2557,
+"names": {
+"en": [
+"Supported Split Squat"
+]
+}
+},
+{
+"id": 2564,
+"names": {
+"en": [
+"90/90 Breathing"
+]
+}
+},
+{
+"id": 2613,
+"names": {
+"en": [
+"90/90 Hip Switches",
+"90/90 Hip Rotations"
+]
+}
+},
+{
+"id": 2614,
+"names": {
+"en": [
+"Adductor Rock Backs",
+"Adductor Rockbacks"
+]
+}
+},
+{
+"id": 2615,
+"names": {
+"en": [
+"Elevated Hamstring Stretch",
+"Barre Hamstring Stretch",
+"90/90 Hamstring Stretch"
+]
+}
+},
+{
+"id": 2616,
+"names": {
+"en": [
+"Single-leg BOSU balance"
+]
+}
+},
+{
+"id": 2617,
+"names": {
+"en": [
+"Quad Sets"
+]
+}
+},
+{
+"id": 2618,
+"names": {
+"en": [
+"Hip-Out and Hip-In Lateral Steps"
+]
+}
+},
+{
+"id": 2619,
+"names": {
+"en": [
+"Single-Leg Soft-Landing Holds"
+]
+}
+},
+{
+"id": 2620,
+"names": {
+"en": [
+"Reverse V-Squat"
+]
+}
+},
+{
+"id": 2621,
+"names": {
+"en": [
+"Box Handstand Push-up"
+]
+}
+},
+{
+"id": 2622,
+"names": {
+"en": [
+"Banded Front Raise",
+"Resistance Band Front Raise"
+]
+}
+},
+{
+"id": 2623,
+"names": {
+"en": [
+"Plate-Loaded Lat Pulldown",
+"Plate Loaded Lat Pulldown",
+"Lever Lat Pulldown"
+]
+}
+},
+{
+"id": 2624,
+"names": {
+"en": [
+"Lean-Away Cable Lateral Raise",
+"Lean-To Cable Lateral Raise",
+"Leaning Cable Lateral Raise"
+]
+}
+},
+{
+"id": 2633,
+"names": {
+"en": [
+"Preacher Curl Machine"
+]
+}
+},
+{
+"id": 2635,
+"names": {
+"en": [
+"Seated Band Row",
+"Seated Resistance Band Row",
+"Floor Band Row"
+]
+}
+},
+{
+"id": 2636,
+"names": {
+"en": [
+"FlexBar Wrist Extension",
+"Theraband FlexBar Wrist Extension",
+"Resistance Bar Wrist Extension"
+]
+}
+},
+{
+"id": 2637,
+"names": {
+"en": [
+"FlexBar Wrist Flexion",
+"Theraband FlexBar Wrist Flexion",
+"Resistance Bar Wrist Flexion"
+]
+}
+},
+{
+"id": 2638,
+"names": {
+"en": [
+"FlexBar Tyler Twist",
+"Tyler Twist",
+"Theraband FlexBar Tyler Twist"
+]
+}
+},
+{
+"id": 2645,
+"names": {
+"en": [
+"Squat -> Stand Coordination"
+]
+}
+},
+{
+"id": 2655,
+"names": {
+"en": [
+"Gentle Reverse Kegels"
+]
+}
+},
+{
+"id": 2656,
+"names": {
+"en": [
+"Happy Baby"
+]
+}
+},
+{
+"id": 2661,
+"names": {
+"en": [
+"Dumbbell Calf Raise"
+]
+}
+},
+{
+"id": 2662,
+"names": {
+"en": [
+"Paused Squats"
+]
+}
+},
+{
+"id": 2663,
+"names": {
+"en": [
+"Single-Arm Cable Row with Rotation (Floor)"
+]
+}
+},
+{
+"id": 2664,
+"names": {
+"en": [
+"Seated Knee Extension with Overpressure",
+"Seated Knee Extension Stretch",
+"Heel Prop Knee Extension"
+]
+}
+},
+{
+"id": 2665,
+"names": {
+"en": [
+"Banded Monster Walk",
+"Monster Walk",
+"Thigh Resisted Monster Walk"
+]
+}
+},
+{
+"id": 2666,
+"names": {
+"en": [
+"Step Calf Stretch",
+"Heel Drop Calf Stretch",
+"Calf Stretch off a Step"
+]
+}
+},
+{
+"id": 2667,
+"names": {
+"en": [
+"Single-Leg Balance with Eyes Closed",
+"Eyes Closed Single Leg Stand",
+"Blind Single-Leg Balance"
+]
+}
+},
+{
+"id": 2668,
+"names": {
+"en": [
+"Single-Leg Balance with Kettlebell Circles",
+"Single Leg Balance Kettlebell Circle",
+"Kettlebell Body Circle on One Leg"
+]
+}
+},
+{
+"id": 2669,
+"names": {
+"en": [
+"Bent Over Dumbbell Rows (Two Arms)"
+]
+}
+},
+{
+"id": 2670,
+"names": {
+"en": [
+"Alternate Walking"
+]
+}
+},
+{
+"id": 2671,
+"names": {
+"en": [
+"Radio Taiso",
+"Japanese Warmup"
+]
+}
+},
+{
+"id": 2672,
+"names": {
+"en": [
+"Kelso Shrugs"
+]
+}
+},
+{
+"id": 2673,
+"names": {
+"en": [
+"Stomach Vacuum"
+]
+}
+},
+{
+"id": 2674,
+"names": {
+"en": [
+"Captain's Chair Knee Raise"
+]
+}
+},
+{
+"id": 2675,
+"names": {
+"en": [
+"Captain's Chair Oblique Knee Raise"
+]
+}
+},
+{
+"id": 2676,
+"names": {
+"en": [
+"Weighted neck flexion"
+]
+}
+},
+{
+"id": 2677,
+"names": {
+"en": [
+"Single leg press"
+]
+}
+},
+{
+"id": 2678,
+"names": {
+"en": [
+"Incline Row - Rings"
+]
+}
+},
+{
+"id": 2679,
+"names": {
+"en": [
+"Tyson push-ups"
+]
+}
+},
+{
+"id": 2680,
+"names": {
+"en": [
+"Wrist rocks"
+]
+}
+},
+{
+"id": 2681,
+"names": {
+"en": [
+"Scapular Pushups"
+]
+}
+},
+{
+"id": 2682,
+"names": {
+"en": [
+"Dumbbell cyclist squat"
+]
+}
+},
+{
+"id": 2684,
+"names": {
+"en": [
+"Triceps push up"
+]
+}
+},
+{
+"id": 2685,
+"names": {
+"en": [
+"Cross-Body Stretch"
+]
+}
+},
+{
+"id": 2686,
+"names": {
+"en": [
+"Wrist Stretch"
+]
+}
+},
+{
+"id": 2687,
+"names": {
+"en": [
+"Quadriceps Stretch",
+"Quad Stretch"
+]
+}
+},
+{
+"id": 2689,
+"names": {
+"en": [
+"V-Up"
+]
+}
+},
+{
+"id": 2690,
+"names": {
+"en": [
+"Active Hang",
+"Active Bar Hang",
+"Active Shoulder Hang"
+]
+}
+},
+{
+"id": 2691,
+"names": {
+"en": [
+"Pike Hold (Floor)",
+"Floor Pike Hold",
+"Pike Hold"
+]
+}
+},
+{
+"id": 2692,
+"names": {
+"en": [
+"Exhale and Body-position Swim Drill"
+]
+}
+},
+{
+"id": 2693,
+"names": {
+"en": [
+"Shoulder Flexion Wall Stretch"
+]
+}
+},
+{
+"id": 2694,
+"names": {
+"en": [
+"Feet-assisted Straight-bar Support"
+]
+}
+},
+{
+"id": 2695,
+"names": {
+"en": [
+"Controlled Brisk Swim"
+]
+}
+},
+{
+"id": 2696,
+"names": {
+"en": [
+"Supported Deep Squat Hold"
+]
+}
+},
+{
+"id": 2699,
+"names": {
+"en": [
+"Seated Hip Adduction (Custom)"
+]
+}
+},
+{
+"id": 2700,
+"names": {
+"en": [
+"Bench Press (Custom)"
+]
+}
+},
+{
+"id": 2701,
+"names": {
+"en": [
+"Biceps Curls With Dumbbell (Custom)"
+]
+}
+},
+{
+"id": 2702,
+"names": {
+"en": [
+"Butterfly (Custom)"
+]
+}
+},
+{
+"id": 2703,
+"names": {
+"en": [
+"Butterfly Reverse (Custom)"
+]
+}
+},
+{
+"id": 2704,
+"names": {
+"en": [
+"Crunches (Custom)"
+]
+}
+},
+{
+"id": 2705,
+"names": {
+"en": [
+"Crunches With Cable (Custom)"
+]
+}
+},
+{
+"id": 2706,
+"names": {
+"en": [
+"Dips (Custom)"
+]
+}
+},
+{
+"id": 2707,
+"names": {
+"en": [
+"Hanging Leg Raises (Custom)"
+]
+}
+},
+{
+"id": 2708,
+"names": {
+"en": [
+"Leg Curls (sitting) (Custom)"
+]
+}
+},
+{
+"id": 2709,
+"names": {
+"en": [
+"Leg Extension (Custom)"
+]
+}
+},
+{
+"id": 2710,
+"names": {
+"en": [
+"Romanian Deadlift (Custom)"
+]
+}
+},
+{
+"id": 2711,
+"names": {
+"en": [
+"Shoulder Press, on Machine (Custom)"
+]
+}
+},
+{
+"id": 2712,
+"names": {
+"en": [
+"Straight-arm Pull Down (bar Attachment) (Custom)"
+]
+}
+},
+{
+"id": 2713,
+"names": {
+"en": [
+"Wide-grip Pulldown (Custom)"
+]
+}
+},
+{
+"id": 2714,
+"names": {
+"en": [
+"Seated Dumbbell Side Lateral (Custom)"
+]
+}
+},
+{
+"id": 2715,
+"names": {
+"en": [
+"Pull-ups (Custom)"
+]
+}
+},
+{
+"id": 2716,
+"names": {
+"en": [
+"Triceps Pushdown (Custom)"
+]
+}
+},
+{
+"id": 2717,
+"names": {
+"en": [
+"Hack Squats (Custom)"
+]
+}
+},
+{
+"id": 2718,
+"names": {
+"en": [
+"Seated Hip Abduction (Custom)"
+]
+}
+},
+{
+"id": 2719,
+"names": {
+"en": [
+"Barbell Row (Underhand) (Custom)"
+]
+}
+},
+{
+"id": 2720,
+"names": {
+"en": [
+"Seated Row (Machine) (Custom)"
+]
+}
+},
+{
+"id": 2721,
+"names": {
+"en": [
+"Incline DB Y-Raise (Custom)"
+]
+}
+},
+{
+"id": 2722,
+"names": {
+"en": [
+"Single-Arm Lat Pulldown (Custom)"
+]
+}
+},
+{
+"id": 2723,
+"names": {
+"en": [
+"Machine Incline Chest Press (Custom)"
+]
+}
+},
+{
+"id": 2724,
+"names": {
+"en": [
+"Dumbbell Lateral Raise (Custom)"
+]
+}
+},
+{
+"id": 2725,
+"names": {
+"en": [
+"Dumbbell Wrist Rising"
+]
+}
+},
+{
+"id": 2726,
+"names": {
+"en": [
+"Isometric Wrist Rising Hold"
+]
+}
+},
+{
+"id": 2727,
+"names": {
+"en": [
+"Kettlebell Wrist Turnover"
+]
+}
+},
+{
+"id": 2728,
+"names": {
+"en": [
+"Isometric Dumbbell Pronation Hold"
+]
+}
+},
+{
+"id": 2729,
+"names": {
+"en": [
+"Isometric Wrist Curl Hold"
+]
+}
+},
+{
+"id": 2730,
+"names": {
+"en": [
+"Slow Eccentric Pull-Up Negative"
+]
+}
+},
+{
+"id": 2731,
+"names": {
+"en": [
+"Pull-Up Top Position Hold"
+]
+}
+},
+{
+"id": 2732,
+"names": {
+"en": [
+"Towel Grip Dead Hang"
+]
+}
+},
+{
+"id": 2733,
+"names": {
+"en": [
+"Cable Cupping"
+]
+}
+},
+{
+"id": 2734,
+"names": {
+"en": [
+"Cable Back Pressure"
+]
+}
+},
+{
+"id": 2735,
+"names": {
+"en": [
+"Cable Side Pressure"
+]
+}
+},
+{
+"id": 2736,
+"names": {
+"en": [
+"Cable Wrist Pronation"
+]
+}
+},
+{
+"id": 2737,
+"names": {
+"en": [
+"Cable Wrist Supination"
+]
+}
+},
+{
+"id": 2738,
+"names": {
+"en": [
+"Hammer Levering"
+]
+}
+},
+{
+"id": 2739,
+"names": {
+"en": [
+"Dumbbell Ulnar Deviation"
+]
+}
+},
+{
+"id": 2740,
+"names": {
+"en": [
+"Wrist Roller"
+]
+}
+},
+{
+"id": 2741,
+"names": {
+"en": [
+"Hand Gripper Squeeze"
+]
+}
+},
+{
+"id": 2742,
+"names": {
+"en": [
+"Band Finger Extensions"
+]
+}
+},
+{
+"id": 2743,
+"names": {
+"en": [
+"Hub Lift"
+]
+}
+},
+{
+"id": 2744,
+"names": {
+"en": [
+"Fat Grip Dumbbell Hold"
+]
+}
+},
+{
+"id": 2745,
+"names": {
+"en": [
+"Rice Bucket Training"
+]
+}
+},
+{
+"id": 2746,
+"names": {
+"en": [
+"Towel Pull-Up"
+]
+}
+},
+{
+"id": 2747,
+"names": {
+"en": [
+"Rope Climb"
+]
+}
+},
+{
+"id": 2748,
+"names": {
+"en": [
+"Jumping Pull-Up"
+]
+}
+},
+{
+"id": 2749,
+"names": {
+"en": [
+"Leg Press (Custom)"
+]
+}
+},
+{
+"id": 2750,
+"names": {
+"en": [
+"Bulgarian Split Squat (Custom)"
+]
+}
+},
+{
+"id": 2751,
+"names": {
+"en": [
+"Hip Thrust (Custom)"
+]
+}
+},
+{
+"id": 2752,
+"names": {
+"en": [
+"Dead Bug (Custom)"
+]
+}
+},
+{
+"id": 2753,
+"names": {
+"en": [
+"Bird Dog (Custom)"
+]
+}
+},
+{
+"id": 2754,
+"names": {
+"en": [
+"Side Plank (Custom)"
+]
+}
+},
+{
+"id": 2755,
+"names": {
+"en": [
+"Seated Dumbbell Biceps Curl (Custom)"
+]
+}
+},
+{
+"id": 2756,
+"names": {
+"en": [
+"Hanging Leg Raise with Hip Lift on Rings (Custom)"
+]
+}
+},
+{
+"id": 2757,
+"names": {
+"en": [
+"Quadratus Lumborum Stretch (Custom)"
+]
+}
+},
+{
+"id": 2758,
+"names": {
+"en": [
+"Standing Leg Lift with External Rotation (Custom)"
+]
+}
+},
+{
+"id": 2759,
+"names": {
+"en": [
+"Prone Leg Kickback (Custom)"
+]
+}
+},
+{
+"id": 2760,
+"names": {
+"en": [
+"Dead Bug Breathing (Custom)"
+]
+}
+},
+{
+"id": 2761,
+"names": {
+"en": [
+"Straight Leg Hamstring Stretch",
+"Supine Hamstring Stretch"
+]
+}
+},
+{
+"id": 2762,
+"names": {
+"en": [
+"Bent Over Row"
+]
+}
+},
+{
+"id": 2763,
+"names": {
+"en": [
+"TRX/Rings Chest Fly"
+]
+}
+},
+{
+"id": 2764,
+"names": {
+"en": [
+"TRX/Rings Push-Up"
+]
+}
+},
+{
+"id": 2765,
+"names": {
+"en": [
+"TRX/Rings Y Raise"
+]
+}
+},
+{
+"id": 2766,
+"names": {
+"en": [
+"TRX/Rings Face Pull"
+]
+}
+},
+{
+"id": 2767,
+"names": {
+"en": [
+"TRX/Rings Dip"
+]
+}
+},
+{
+"id": 2768,
+"names": {
+"en": [
+"Pogo jumps"
+]
+}
+},
+{
+"id": 2769,
+"names": {
+"en": [
+"Countermovement Jump (CMJ)"
+]
+}
+},
+{
+"id": 2770,
+"names": {
+"en": [
+"Approach Jump"
+]
+}
+},
+{
+"id": 2771,
+"names": {
+"en": [
+"Standing Broad Jump"
+]
+}
+},
+{
+"id": 2772,
+"names": {
+"en": [
+"Lateral Bound to Stick"
+]
+}
+},
+{
+"id": 2773,
+"names": {
+"en": [
+"Single-Arm Backpack Row"
+]
+}
+}
+]

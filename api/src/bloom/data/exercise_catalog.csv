@@ -1,0 +1,877 @@
+id,name,category,force,mechanic,equipment,level,primary_muscles,secondary_muscles,region
+3_4_sit_up,3/4 Sit-Up,strength,pull,compound,body only,beginner,abdominals,,core
+90_90_hamstring,90/90 Hamstring,stretching,push,,body only,beginner,hamstrings,calves,lower
+ab_crunch_machine,Ab Crunch Machine,strength,pull,isolation,machine,intermediate,abdominals,,core
+ab_roller,Ab Roller,strength,pull,compound,other,intermediate,abdominals,shoulders,core
+adductor,Adductor,stretching,static,isolation,foam roll,intermediate,adductors,,lower
+adductor_groin,Adductor/Groin,stretching,static,,,intermediate,adductors,,lower
+advanced_kettlebell_windmill,Advanced Kettlebell Windmill,strength,push,isolation,kettlebells,intermediate,abdominals,glutes;hamstrings;shoulders,core
+air_bike,Air Bike,strength,pull,compound,body only,beginner,abdominals,,core
+all_fours_quad_stretch,All Fours Quad Stretch,stretching,static,,body only,intermediate,quadriceps,quadriceps,lower
+alternate_hammer_curl,Alternate Hammer Curl,strength,pull,isolation,dumbbell,beginner,biceps,forearms,upper
+alternate_heel_touchers,Alternate Heel Touchers,strength,pull,isolation,body only,beginner,abdominals,,core
+alternate_incline_dumbbell_curl,Alternate Incline Dumbbell Curl,strength,pull,isolation,dumbbell,beginner,biceps,forearms,upper
+alternate_leg_diagonal_bound,Alternate Leg Diagonal Bound,plyometrics,push,compound,,beginner,quadriceps,abductors;adductors;calves;glutes;hamstrings,lower
+alternating_cable_shoulder_press,Alternating Cable Shoulder Press,strength,push,compound,cable,beginner,shoulders,triceps,upper
+alternating_deltoid_raise,Alternating Deltoid Raise,strength,push,isolation,dumbbell,beginner,shoulders,,upper
+alternating_floor_press,Alternating Floor Press,strength,push,compound,kettlebells,beginner,chest,abdominals;shoulders;triceps,upper
+alternating_hang_clean,Alternating Hang Clean,strength,pull,compound,kettlebells,intermediate,hamstrings,biceps;calves;forearms;glutes;lower back;traps,lower
+alternating_kettlebell_press,Alternating Kettlebell Press,strength,push,compound,kettlebells,intermediate,shoulders,triceps,upper
+alternating_kettlebell_row,Alternating Kettlebell Row,strength,pull,isolation,kettlebells,intermediate,middle back,biceps;lats,upper
+alternating_renegade_row,Alternating Renegade Row,strength,pull,compound,kettlebells,expert,middle back,abdominals;biceps;chest;lats;triceps,upper
+ankle_circles,Ankle Circles,stretching,pull,isolation,,beginner,calves,,lower
+ankle_on_the_knee,Ankle On The Knee,stretching,static,,,beginner,glutes,,lower
+anterior_tibialis_smr,Anterior Tibialis-SMR,stretching,static,,other,intermediate,calves,,lower
+anti_gravity_press,Anti-Gravity Press,strength,push,compound,barbell,beginner,shoulders,middle back;traps;triceps,upper
+arm_circles,Arm Circles,stretching,push,isolation,,beginner,shoulders,traps,upper
+arnold_dumbbell_press,Arnold Dumbbell Press,strength,push,compound,dumbbell,intermediate,shoulders,triceps,upper
+around_the_worlds,Around The Worlds,strength,push,compound,dumbbell,intermediate,chest,shoulders,upper
+atlas_stone_trainer,Atlas Stone Trainer,strongman,pull,compound,other,intermediate,lower back,biceps;forearms;glutes;hamstrings;quadriceps,core
+atlas_stones,Atlas Stones,strongman,pull,compound,other,expert,lower back,abdominals;adductors;biceps;calves;forearms;glutes;hamstrings;middle back;quadriceps;traps,core
+axle_deadlift,Axle Deadlift,strongman,pull,compound,other,intermediate,lower back,forearms;glutes;hamstrings;middle back;quadriceps;traps,core
+back_flyes_with_bands,Back Flyes - With Bands,strength,pull,compound,bands,beginner,shoulders,middle back;triceps,upper
+backward_drag,Backward Drag,strongman,pull,compound,other,beginner,quadriceps,calves;forearms;glutes;hamstrings;lower back,lower
+backward_medicine_ball_throw,Backward Medicine Ball Throw,plyometrics,push,compound,medicine ball,beginner,shoulders,,upper
+balance_board,Balance Board,strength,,compound,other,beginner,calves,hamstrings;quadriceps,lower
+ball_leg_curl,Ball Leg Curl,strength,pull,isolation,exercise ball,beginner,hamstrings,calves;glutes,lower
+band_assisted_pull_up,Band Assisted Pull-Up,strength,,compound,other,beginner,lats,abdominals;forearms;middle back,upper
+band_good_morning,Band Good Morning,powerlifting,pull,compound,bands,beginner,hamstrings,glutes;lower back,lower
+band_good_morning_pull_through,Band Good Morning (Pull Through),powerlifting,pull,compound,bands,beginner,hamstrings,glutes;lower back,lower
+band_hip_adductions,Band Hip Adductions,strength,pull,isolation,bands,beginner,adductors,,lower
+band_pull_apart,Band Pull Apart,strength,pull,isolation,bands,beginner,shoulders,middle back;traps,upper
+band_skull_crusher,Band Skull Crusher,strength,push,isolation,bands,beginner,triceps,,upper
+barbell_ab_rollout,Barbell Ab Rollout,strength,pull,compound,barbell,intermediate,abdominals,lower back;shoulders,core
+barbell_ab_rollout_on_knees,Barbell Ab Rollout - On Knees,strength,pull,compound,barbell,expert,abdominals,lower back;shoulders,core
+barbell_bench_press_medium_grip,Barbell Bench Press - Medium Grip,strength,push,compound,barbell,beginner,chest,shoulders;triceps,upper
+barbell_curl,Barbell Curl,strength,pull,isolation,barbell,beginner,biceps,forearms,upper
+barbell_curls_lying_against_an_incline,Barbell Curls Lying Against An Incline,strength,pull,isolation,barbell,beginner,biceps,,upper
+barbell_deadlift,Barbell Deadlift,strength,pull,compound,barbell,intermediate,lower back,calves;forearms;glutes;hamstrings;lats;middle back;quadriceps;traps,core
+barbell_full_squat,Barbell Full Squat,strength,push,compound,barbell,intermediate,quadriceps,calves;glutes;hamstrings;lower back,lower
+barbell_glute_bridge,Barbell Glute Bridge,powerlifting,push,compound,barbell,intermediate,glutes,calves;hamstrings,lower
+barbell_guillotine_bench_press,Barbell Guillotine Bench Press,strength,push,compound,barbell,intermediate,chest,shoulders;triceps,upper
+barbell_hack_squat,Barbell Hack Squat,strength,push,compound,barbell,intermediate,quadriceps,calves;forearms;hamstrings,lower
+barbell_hip_thrust,Barbell Hip Thrust,powerlifting,push,compound,barbell,intermediate,glutes,calves;hamstrings,lower
+barbell_incline_bench_press_medium_grip,Barbell Incline Bench Press - Medium Grip,strength,push,compound,barbell,beginner,chest,shoulders;triceps,upper
+barbell_incline_shoulder_raise,Barbell Incline Shoulder Raise,strength,push,compound,barbell,beginner,shoulders,chest,upper
+barbell_lunge,Barbell Lunge,strength,push,compound,barbell,intermediate,quadriceps,calves;glutes;hamstrings,lower
+barbell_rear_delt_row,Barbell Rear Delt Row,strength,pull,compound,barbell,beginner,shoulders,biceps;lats;middle back,upper
+barbell_rollout_from_bench,Barbell Rollout from Bench,strength,pull,compound,barbell,intermediate,abdominals,glutes;hamstrings;lats;shoulders,core
+barbell_seated_calf_raise,Barbell Seated Calf Raise,strength,push,isolation,barbell,beginner,calves,,lower
+barbell_shoulder_press,Barbell Shoulder Press,strength,push,compound,barbell,intermediate,shoulders,chest;triceps,upper
+barbell_shrug,Barbell Shrug,strength,pull,isolation,barbell,beginner,traps,,upper
+barbell_shrug_behind_the_back,Barbell Shrug Behind The Back,strength,pull,isolation,barbell,beginner,traps,forearms;middle back,upper
+barbell_side_bend,Barbell Side Bend,strength,pull,isolation,barbell,beginner,abdominals,lower back,core
+barbell_side_split_squat,Barbell Side Split Squat,strength,push,compound,barbell,beginner,quadriceps,calves;hamstrings;lower back,lower
+barbell_squat,Barbell Squat,strength,push,compound,barbell,beginner,quadriceps,calves;glutes;hamstrings;lower back,lower
+barbell_squat_to_a_bench,Barbell Squat To A Bench,strength,push,compound,barbell,expert,quadriceps,calves;glutes;hamstrings;lower back,lower
+barbell_step_ups,Barbell Step Ups,strength,push,compound,barbell,intermediate,quadriceps,calves;glutes;hamstrings;quadriceps,lower
+barbell_walking_lunge,Barbell Walking Lunge,strength,push,compound,barbell,beginner,quadriceps,calves;glutes;hamstrings,lower
+battling_ropes,Battling Ropes,strength,push,compound,other,beginner,shoulders,chest;forearms,upper
+bear_crawl_sled_drags,Bear Crawl Sled Drags,strongman,push,compound,other,beginner,quadriceps,calves;glutes;hamstrings,lower
+behind_head_chest_stretch,Behind Head Chest Stretch,stretching,static,isolation,other,expert,chest,shoulders,upper
+bench_dips,Bench Dips,strength,push,compound,body only,beginner,triceps,chest;shoulders,upper
+bench_jump,Bench Jump,plyometrics,push,compound,body only,intermediate,quadriceps,calves;glutes;hamstrings,lower
+bench_press_powerlifting,Bench Press - Powerlifting,powerlifting,push,compound,barbell,intermediate,triceps,chest;forearms;lats;shoulders,upper
+bench_press_with_bands,Bench Press - With Bands,strength,push,compound,bands,beginner,chest,shoulders;triceps,upper
+bench_press_with_chains,Bench Press with Chains,powerlifting,push,compound,barbell,expert,triceps,chest;lats;shoulders,upper
+bench_sprint,Bench Sprint,plyometrics,push,compound,other,beginner,quadriceps,calves;glutes;hamstrings,lower
+bent_arm_barbell_pullover,Bent-Arm Barbell Pullover,strength,pull,compound,barbell,intermediate,lats,chest;lats;shoulders;triceps,upper
+bent_arm_dumbbell_pullover,Bent-Arm Dumbbell Pullover,strength,push,compound,dumbbell,intermediate,chest,lats;shoulders;triceps,upper
+bent_knee_hip_raise,Bent-Knee Hip Raise,strength,pull,compound,body only,beginner,abdominals,,core
+bent_over_barbell_row,Bent Over Barbell Row,strength,pull,compound,barbell,beginner,middle back,biceps;lats;shoulders,upper
+bent_over_dumbbell_rear_delt_raise_with_head_on_bench,Bent Over Dumbbell Rear Delt Raise With Head On Bench,strength,pull,isolation,dumbbell,beginner,shoulders,,upper
+bent_over_low_pulley_side_lateral,Bent Over Low-Pulley Side Lateral,strength,pull,isolation,cable,beginner,shoulders,lower back;middle back;traps,upper
+bent_over_one_arm_long_bar_row,Bent Over One-Arm Long Bar Row,strength,pull,compound,barbell,beginner,middle back,biceps;lats;lower back;traps,upper
+bent_over_two_arm_long_bar_row,Bent Over Two-Arm Long Bar Row,strength,pull,compound,barbell,intermediate,middle back,biceps;lats,upper
+bent_over_two_dumbbell_row,Bent Over Two-Dumbbell Row,strength,pull,compound,dumbbell,beginner,middle back,biceps;lats;shoulders,upper
+bent_over_two_dumbbell_row_with_palms_in,Bent Over Two-Dumbbell Row With Palms In,strength,pull,compound,dumbbell,beginner,middle back,biceps;lats,upper
+bent_press,Bent Press,strength,pull,compound,kettlebells,expert,abdominals,glutes;hamstrings;lower back;quadriceps;shoulders;triceps,core
+bicycling,Bicycling,cardio,,,other,beginner,quadriceps,calves;glutes;hamstrings,lower
+bicycling_stationary,"Bicycling, Stationary",cardio,,,machine,beginner,quadriceps,calves;glutes;hamstrings,lower
+board_press,Board Press,powerlifting,push,compound,barbell,intermediate,triceps,chest;forearms;lats;shoulders,upper
+body_tricep_press,Body Tricep Press,strength,push,isolation,body only,beginner,triceps,,upper
+body_up,Body-Up,strength,push,isolation,body only,intermediate,triceps,abdominals;forearms,upper
+bodyweight_flyes,Bodyweight Flyes,strength,push,isolation,e-z curl bar,intermediate,chest,abdominals;shoulders;triceps,upper
+bodyweight_mid_row,Bodyweight Mid Row,strength,pull,compound,other,intermediate,middle back,biceps;lats,upper
+bodyweight_squat,Bodyweight Squat,strength,push,compound,body only,beginner,quadriceps,glutes;hamstrings,lower
+bodyweight_walking_lunge,Bodyweight Walking Lunge,strength,push,compound,,beginner,quadriceps,calves;glutes;hamstrings,lower
+bosu_ball_cable_crunch_with_side_bends,Bosu Ball Cable Crunch With Side Bends,strength,pull,isolation,cable,beginner,abdominals,,core
+bottoms_up,Bottoms Up,strength,pull,compound,body only,beginner,abdominals,,core
+bottoms_up_clean_from_the_hang_position,Bottoms-Up Clean From The Hang Position,strength,pull,compound,kettlebells,intermediate,forearms,biceps;shoulders,upper
+box_jump_multiple_response,Box Jump (Multiple Response),plyometrics,push,compound,other,beginner,hamstrings,abductors;adductors;calves;glutes;quadriceps,lower
+box_skip,Box Skip,plyometrics,push,compound,other,beginner,hamstrings,abductors;adductors;calves;glutes;quadriceps,lower
+box_squat,Box Squat,powerlifting,push,compound,barbell,intermediate,quadriceps,adductors;calves;glutes;hamstrings;lower back,lower
+box_squat_with_bands,Box Squat with Bands,powerlifting,push,compound,barbell,expert,quadriceps,abductors;adductors;calves;glutes;hamstrings;lower back,lower
+box_squat_with_chains,Box Squat with Chains,strength,push,compound,barbell,expert,quadriceps,abductors;adductors;calves;glutes;hamstrings;lower back,lower
+brachialis_smr,Brachialis-SMR,stretching,static,,foam roll,intermediate,biceps,,upper
+bradford_rocky_presses,Bradford/Rocky Presses,strength,push,compound,barbell,beginner,shoulders,triceps,upper
+butt_lift_bridge,Butt Lift (Bridge),strength,push,isolation,body only,beginner,glutes,hamstrings,lower
+butt_ups,Butt-Ups,strength,pull,compound,body only,beginner,abdominals,,core
+butterfly,Butterfly,strength,pull,isolation,machine,beginner,chest,,upper
+cable_chest_press,Cable Chest Press,strength,push,compound,cable,beginner,chest,shoulders;triceps,upper
+cable_crossover,Cable Crossover,strength,push,isolation,cable,beginner,chest,shoulders,upper
+cable_crunch,Cable Crunch,strength,pull,isolation,cable,beginner,abdominals,,core
+cable_deadlifts,Cable Deadlifts,strength,pull,compound,cable,beginner,quadriceps,forearms;glutes;hamstrings;lower back,lower
+cable_hammer_curls_rope_attachment,Cable Hammer Curls - Rope Attachment,strength,pull,isolation,cable,beginner,biceps,,upper
+cable_hip_adduction,Cable Hip Adduction,strength,pull,isolation,cable,beginner,quadriceps,,lower
+cable_incline_pushdown,Cable Incline Pushdown,strength,pull,isolation,cable,beginner,lats,,upper
+cable_incline_triceps_extension,Cable Incline Triceps Extension,strength,push,isolation,cable,beginner,triceps,,upper
+cable_internal_rotation,Cable Internal Rotation,strength,pull,compound,cable,beginner,shoulders,,upper
+cable_iron_cross,Cable Iron Cross,strength,push,isolation,cable,beginner,chest,,upper
+cable_judo_flip,Cable Judo Flip,strength,pull,compound,cable,beginner,abdominals,,core
+cable_lying_triceps_extension,Cable Lying Triceps Extension,strength,push,isolation,cable,beginner,triceps,,upper
+cable_one_arm_tricep_extension,Cable One Arm Tricep Extension,strength,push,isolation,cable,beginner,triceps,,upper
+cable_preacher_curl,Cable Preacher Curl,strength,pull,isolation,cable,beginner,biceps,forearms,upper
+cable_rear_delt_fly,Cable Rear Delt Fly,strength,pull,isolation,cable,beginner,shoulders,,upper
+cable_reverse_crunch,Cable Reverse Crunch,strength,pull,isolation,cable,beginner,abdominals,,core
+cable_rope_overhead_triceps_extension,Cable Rope Overhead Triceps Extension,strength,push,isolation,cable,beginner,triceps,,upper
+cable_rope_rear_delt_rows,Cable Rope Rear-Delt Rows,strength,pull,compound,cable,beginner,shoulders,biceps;middle back,upper
+cable_russian_twists,Cable Russian Twists,strength,pull,compound,cable,beginner,abdominals,,core
+cable_seated_crunch,Cable Seated Crunch,strength,pull,isolation,cable,beginner,abdominals,,core
+cable_seated_lateral_raise,Cable Seated Lateral Raise,strength,pull,isolation,cable,beginner,shoulders,middle back;traps,upper
+cable_shoulder_press,Cable Shoulder Press,strength,push,compound,cable,beginner,shoulders,triceps,upper
+cable_shrugs,Cable Shrugs,strength,pull,isolation,cable,beginner,traps,,upper
+cable_wrist_curl,Cable Wrist Curl,strength,pull,isolation,cable,beginner,forearms,,upper
+calf_machine_shoulder_shrug,Calf-Machine Shoulder Shrug,strength,pull,isolation,machine,beginner,traps,,upper
+calf_press,Calf Press,strength,push,isolation,machine,beginner,calves,,lower
+calf_press_on_the_leg_press_machine,Calf Press On The Leg Press Machine,strength,push,isolation,machine,beginner,calves,,lower
+calf_raise_on_a_dumbbell,Calf Raise On A Dumbbell,strength,push,isolation,dumbbell,intermediate,calves,,lower
+calf_raises_with_bands,Calf Raises - With Bands,strength,push,isolation,bands,beginner,calves,,lower
+calf_stretch_elbows_against_wall,Calf Stretch Elbows Against Wall,stretching,static,isolation,,beginner,calves,,lower
+calf_stretch_hands_against_wall,Calf Stretch Hands Against Wall,stretching,static,isolation,,beginner,calves,,lower
+calves_smr,Calves-SMR,stretching,static,,foam roll,intermediate,calves,,lower
+car_deadlift,Car Deadlift,strongman,pull,compound,other,intermediate,quadriceps,forearms;glutes;hamstrings;lower back;traps,lower
+car_drivers,Car Drivers,strength,push,isolation,barbell,beginner,shoulders,forearms,upper
+carioca_quick_step,Carioca Quick Step,plyometrics,,,,beginner,adductors,abdominals;abductors;calves;glutes;hamstrings;quadriceps,lower
+cat_stretch,Cat Stretch,stretching,static,,,beginner,lower back,middle back;traps,core
+catch_and_overhead_throw,Catch and Overhead Throw,plyometrics,push,compound,medicine ball,beginner,lats,abdominals;chest;shoulders,upper
+chain_handle_extension,Chain Handle Extension,powerlifting,push,isolation,other,intermediate,triceps,,upper
+chain_press,Chain Press,powerlifting,push,compound,other,intermediate,chest,shoulders;triceps,upper
+chair_leg_extended_stretch,Chair Leg Extended Stretch,stretching,static,isolation,other,beginner,hamstrings,adductors,lower
+chair_lower_back_stretch,Chair Lower Back Stretch,stretching,static,isolation,,beginner,lats,lower back,upper
+chair_squat,Chair Squat,strength,push,compound,machine,beginner,quadriceps,calves;glutes;hamstrings,lower
+chair_upper_body_stretch,Chair Upper Body Stretch,stretching,static,,other,beginner,shoulders,biceps;chest,upper
+chest_and_front_of_shoulder_stretch,Chest And Front Of Shoulder Stretch,stretching,static,isolation,other,beginner,chest,shoulders,upper
+chest_push_from_3_point_stance,Chest Push from 3 point stance,plyometrics,push,compound,medicine ball,beginner,chest,abdominals;shoulders;triceps,upper
+chest_push_multiple_response,Chest Push (multiple response),plyometrics,push,compound,medicine ball,beginner,chest,abdominals;shoulders;triceps,upper
+chest_push_single_response,Chest Push (single response),plyometrics,push,compound,medicine ball,beginner,chest,abdominals;shoulders;triceps,upper
+chest_push_with_run_release,Chest Push with Run Release,plyometrics,push,compound,medicine ball,beginner,chest,abdominals;shoulders;triceps,upper
+chest_stretch_on_stability_ball,Chest Stretch on Stability Ball,stretching,static,isolation,exercise ball,beginner,chest,,upper
+childs_pose,Child's Pose,stretching,static,,,beginner,lower back,glutes;middle back,core
+chin_to_chest_stretch,Chin To Chest Stretch,stretching,static,,,beginner,neck,traps,upper
+chin_up,Chin-Up,strength,pull,compound,body only,beginner,lats,biceps;forearms;middle back,upper
+circus_bell,Circus Bell,strongman,push,compound,other,expert,shoulders,forearms;glutes;hamstrings;lower back;traps;triceps,upper
+clean,Clean,olympic weightlifting,pull,compound,barbell,intermediate,hamstrings,calves;forearms;glutes;lower back;quadriceps;shoulders;traps,lower
+clean_and_jerk,Clean and Jerk,olympic weightlifting,push,compound,barbell,expert,shoulders,abdominals;glutes;hamstrings;lower back;quadriceps;traps;triceps,upper
+clean_and_press,Clean and Press,strength,push,compound,barbell,intermediate,shoulders,abdominals;calves;glutes;hamstrings;lower back;middle back;quadriceps;shoulders;traps;triceps,upper
+clean_deadlift,Clean Deadlift,olympic weightlifting,pull,compound,barbell,beginner,hamstrings,forearms;glutes;lower back;middle back;quadriceps;traps,lower
+clean_from_blocks,Clean from Blocks,olympic weightlifting,pull,compound,barbell,intermediate,quadriceps,calves;glutes;hamstrings;shoulders;traps,lower
+clean_pull,Clean Pull,olympic weightlifting,pull,compound,barbell,intermediate,quadriceps,forearms;glutes;hamstrings;lower back;traps,lower
+clean_shrug,Clean Shrug,olympic weightlifting,pull,compound,barbell,beginner,traps,forearms;shoulders,upper
+clock_push_up,Clock Push-Up,strength,push,compound,body only,intermediate,chest,shoulders;triceps,upper
+close_grip_barbell_bench_press,Close-Grip Barbell Bench Press,strength,push,compound,barbell,beginner,triceps,chest;shoulders,upper
+close_grip_dumbbell_press,Close-Grip Dumbbell Press,strength,push,compound,dumbbell,beginner,triceps,chest;shoulders,upper
+close_grip_ez_bar_curl,Close-Grip EZ Bar Curl,strength,pull,isolation,barbell,beginner,biceps,forearms,upper
+close_grip_ez_bar_curl_with_band,Close-Grip EZ-Bar Curl with Band,strength,pull,isolation,e-z curl bar,beginner,biceps,forearms,upper
+close_grip_ez_bar_press,Close-Grip EZ-Bar Press,strength,push,compound,e-z curl bar,beginner,triceps,chest;shoulders,upper
+close_grip_front_lat_pulldown,Close-Grip Front Lat Pulldown,strength,pull,compound,cable,beginner,lats,biceps;middle back;shoulders,upper
+close_grip_push_up_off_of_a_dumbbell,Close-Grip Push-Up off of a Dumbbell,strength,push,compound,body only,intermediate,triceps,abdominals;chest;shoulders,upper
+close_grip_standing_barbell_curl,Close-Grip Standing Barbell Curl,strength,pull,isolation,barbell,beginner,biceps,forearms,upper
+cocoons,Cocoons,strength,pull,compound,body only,beginner,abdominals,,core
+conans_wheel,Conan's Wheel,strongman,,compound,other,intermediate,quadriceps,abdominals;biceps;calves;forearms;lower back;shoulders;traps,lower
+concentration_curls,Concentration Curls,strength,pull,isolation,dumbbell,beginner,biceps,forearms,upper
+cross_body_crunch,Cross-Body Crunch,strength,pull,compound,body only,beginner,abdominals,,core
+cross_body_hammer_curl,Cross Body Hammer Curl,strength,pull,isolation,dumbbell,beginner,biceps,forearms,upper
+cross_over_with_bands,Cross Over - With Bands,strength,push,compound,bands,beginner,chest,biceps;shoulders,upper
+crossover_reverse_lunge,Crossover Reverse Lunge,stretching,pull,,,intermediate,lower back,abdominals;abductors;glutes;hamstrings;quadriceps,core
+crucifix,Crucifix,strongman,static,isolation,other,beginner,shoulders,forearms,upper
+crunch_hands_overhead,Crunch - Hands Overhead,strength,pull,isolation,body only,beginner,abdominals,,core
+crunch_legs_on_exercise_ball,Crunch - Legs On Exercise Ball,strength,pull,isolation,body only,beginner,abdominals,,core
+crunches,Crunches,strength,pull,isolation,body only,beginner,abdominals,,core
+cuban_press,Cuban Press,strength,push,compound,dumbbell,intermediate,shoulders,traps,upper
+dancers_stretch,Dancer's Stretch,stretching,static,,,beginner,lower back,abductors;glutes,core
+dead_bug,Dead Bug,strength,pull,compound,body only,beginner,abdominals,,core
+deadlift_with_bands,Deadlift with Bands,powerlifting,pull,compound,barbell,expert,lower back,forearms;glutes;hamstrings;middle back;quadriceps;traps,core
+deadlift_with_chains,Deadlift with Chains,powerlifting,pull,compound,barbell,expert,lower back,forearms;glutes;hamstrings;middle back;quadriceps;traps,core
+decline_barbell_bench_press,Decline Barbell Bench Press,strength,push,compound,barbell,beginner,chest,shoulders;triceps,upper
+decline_close_grip_bench_to_skull_crusher,Decline Close-Grip Bench To Skull Crusher,strength,push,compound,barbell,intermediate,triceps,chest;shoulders,upper
+decline_crunch,Decline Crunch,strength,pull,isolation,body only,intermediate,abdominals,,core
+decline_dumbbell_bench_press,Decline Dumbbell Bench Press,strength,push,compound,dumbbell,beginner,chest,shoulders;triceps,upper
+decline_dumbbell_flyes,Decline Dumbbell Flyes,strength,push,compound,dumbbell,beginner,chest,,upper
+decline_dumbbell_triceps_extension,Decline Dumbbell Triceps Extension,strength,push,isolation,dumbbell,beginner,triceps,,upper
+decline_ez_bar_triceps_extension,Decline EZ Bar Triceps Extension,strength,push,isolation,barbell,beginner,triceps,,upper
+decline_oblique_crunch,Decline Oblique Crunch,strength,pull,compound,body only,beginner,abdominals,,core
+decline_push_up,Decline Push-Up,strength,push,compound,,beginner,chest,shoulders;triceps,upper
+decline_reverse_crunch,Decline Reverse Crunch,strength,pull,compound,body only,beginner,abdominals,,core
+decline_smith_press,Decline Smith Press,strength,push,compound,machine,beginner,chest,shoulders;triceps,upper
+deficit_deadlift,Deficit Deadlift,powerlifting,pull,compound,barbell,intermediate,lower back,forearms;glutes;hamstrings;middle back;quadriceps;traps,core
+depth_jump_leap,Depth Jump Leap,plyometrics,push,compound,other,beginner,quadriceps,abductors;adductors;calves;glutes;hamstrings,lower
+dip_machine,Dip Machine,strength,push,compound,machine,beginner,triceps,chest;shoulders,upper
+dips_chest_version,Dips - Chest Version,strength,push,compound,other,intermediate,chest,shoulders;triceps,upper
+dips_triceps_version,Dips - Triceps Version,strength,push,compound,body only,beginner,triceps,chest;shoulders,upper
+donkey_calf_raises,Donkey Calf Raises,strength,push,isolation,other,intermediate,calves,,lower
+double_kettlebell_alternating_hang_clean,Double Kettlebell Alternating Hang Clean,strength,pull,compound,kettlebells,intermediate,hamstrings,biceps;calves;forearms;glutes;lower back;quadriceps;traps,lower
+double_kettlebell_jerk,Double Kettlebell Jerk,strength,push,compound,kettlebells,intermediate,shoulders,calves;quadriceps;triceps,upper
+double_kettlebell_push_press,Double Kettlebell Push Press,strength,push,compound,kettlebells,intermediate,shoulders,calves;quadriceps;triceps,upper
+double_kettlebell_snatch,Double Kettlebell Snatch,strength,pull,compound,kettlebells,expert,shoulders,glutes;hamstrings;quadriceps,upper
+double_kettlebell_windmill,Double Kettlebell Windmill,strength,pull,,kettlebells,intermediate,abdominals,glutes;hamstrings;shoulders;triceps,core
+double_leg_butt_kick,Double Leg Butt Kick,plyometrics,push,compound,body only,beginner,quadriceps,abductors;adductors;calves;glutes;hamstrings,lower
+downward_facing_balance,Downward Facing Balance,strength,static,isolation,exercise ball,intermediate,glutes,abdominals;hamstrings,lower
+drag_curl,Drag Curl,strength,pull,compound,barbell,intermediate,biceps,forearms,upper
+drop_push,Drop Push,plyometrics,push,compound,other,intermediate,chest,shoulders;triceps,upper
+dumbbell_alternate_bicep_curl,Dumbbell Alternate Bicep Curl,strength,pull,isolation,dumbbell,beginner,biceps,forearms,upper
+dumbbell_bench_press,Dumbbell Bench Press,strength,push,compound,dumbbell,beginner,chest,shoulders;triceps,upper
+dumbbell_bench_press_with_neutral_grip,Dumbbell Bench Press with Neutral Grip,strength,push,compound,dumbbell,beginner,chest,shoulders;triceps,upper
+dumbbell_bicep_curl,Dumbbell Bicep Curl,strength,pull,isolation,dumbbell,beginner,biceps,forearms,upper
+dumbbell_clean,Dumbbell Clean,strength,pull,compound,dumbbell,intermediate,hamstrings,calves;forearms;glutes;lower back;quadriceps;shoulders;traps,lower
+dumbbell_floor_press,Dumbbell Floor Press,powerlifting,push,compound,dumbbell,intermediate,triceps,chest;shoulders,upper
+dumbbell_flyes,Dumbbell Flyes,strength,push,isolation,dumbbell,beginner,chest,,upper
+dumbbell_incline_row,Dumbbell Incline Row,strength,pull,compound,dumbbell,beginner,middle back,biceps;forearms;lats;shoulders,upper
+dumbbell_incline_shoulder_raise,Dumbbell Incline Shoulder Raise,strength,push,isolation,dumbbell,beginner,shoulders,triceps,upper
+dumbbell_lunges,Dumbbell Lunges,strength,push,compound,dumbbell,beginner,quadriceps,calves;glutes;hamstrings,lower
+dumbbell_lying_one_arm_rear_lateral_raise,Dumbbell Lying One-Arm Rear Lateral Raise,strength,pull,isolation,dumbbell,intermediate,shoulders,middle back,upper
+dumbbell_lying_pronation,Dumbbell Lying Pronation,strength,pull,isolation,dumbbell,intermediate,forearms,,upper
+dumbbell_lying_rear_lateral_raise,Dumbbell Lying Rear Lateral Raise,strength,pull,isolation,dumbbell,intermediate,shoulders,,upper
+dumbbell_lying_supination,Dumbbell Lying Supination,strength,pull,isolation,dumbbell,intermediate,forearms,,upper
+dumbbell_one_arm_shoulder_press,Dumbbell One-Arm Shoulder Press,strength,push,compound,dumbbell,intermediate,shoulders,triceps,upper
+dumbbell_one_arm_triceps_extension,Dumbbell One-Arm Triceps Extension,strength,push,isolation,dumbbell,intermediate,triceps,,upper
+dumbbell_one_arm_upright_row,Dumbbell One-Arm Upright Row,strength,pull,compound,dumbbell,intermediate,shoulders,biceps;traps,upper
+dumbbell_prone_incline_curl,Dumbbell Prone Incline Curl,strength,pull,isolation,dumbbell,intermediate,biceps,,upper
+dumbbell_raise,Dumbbell Raise,strength,pull,compound,dumbbell,beginner,shoulders,biceps,upper
+dumbbell_rear_lunge,Dumbbell Rear Lunge,strength,push,compound,dumbbell,intermediate,quadriceps,calves;glutes;hamstrings,lower
+dumbbell_scaption,Dumbbell Scaption,strength,push,isolation,dumbbell,beginner,shoulders,traps,upper
+dumbbell_seated_box_jump,Dumbbell Seated Box Jump,plyometrics,push,compound,dumbbell,intermediate,quadriceps,calves;glutes;hamstrings,lower
+dumbbell_seated_one_leg_calf_raise,Dumbbell Seated One-Leg Calf Raise,strength,push,isolation,dumbbell,beginner,calves,,lower
+dumbbell_shoulder_press,Dumbbell Shoulder Press,strength,push,compound,dumbbell,intermediate,shoulders,triceps,upper
+dumbbell_shrug,Dumbbell Shrug,strength,pull,isolation,dumbbell,beginner,traps,,upper
+dumbbell_side_bend,Dumbbell Side Bend,strength,pull,isolation,dumbbell,beginner,abdominals,,core
+dumbbell_squat,Dumbbell Squat,strength,push,compound,dumbbell,beginner,quadriceps,calves;glutes;hamstrings;lower back,lower
+dumbbell_squat_to_a_bench,Dumbbell Squat To A Bench,strength,push,compound,dumbbell,intermediate,quadriceps,calves;glutes;hamstrings;lower back,lower
+dumbbell_step_ups,Dumbbell Step Ups,strength,push,compound,dumbbell,intermediate,quadriceps,calves;glutes;hamstrings,lower
+dumbbell_tricep_extension_pronated_grip,Dumbbell Tricep Extension -Pronated Grip,strength,push,isolation,dumbbell,beginner,triceps,,upper
+dynamic_back_stretch,Dynamic Back Stretch,stretching,pull,,,beginner,lats,,upper
+dynamic_chest_stretch,Dynamic Chest Stretch,stretching,pull,,,beginner,chest,middle back,upper
+elbow_circles,Elbow Circles,stretching,pull,isolation,,beginner,shoulders,traps,upper
+elbow_to_knee,Elbow to Knee,strength,pull,compound,body only,beginner,abdominals,,core
+elbows_back,Elbows Back,stretching,static,isolation,,beginner,chest,shoulders,upper
+elevated_back_lunge,Elevated Back Lunge,strength,push,compound,barbell,intermediate,quadriceps,glutes;hamstrings,lower
+elevated_cable_rows,Elevated Cable Rows,strength,pull,compound,cable,intermediate,lats,middle back;traps,upper
+elliptical_trainer,Elliptical Trainer,cardio,,,machine,intermediate,quadriceps,calves;glutes;hamstrings,lower
+exercise_ball_crunch,Exercise Ball Crunch,strength,pull,isolation,exercise ball,beginner,abdominals,,core
+exercise_ball_pull_in,Exercise Ball Pull-In,strength,pull,compound,exercise ball,beginner,abdominals,,core
+extended_range_one_arm_kettlebell_floor_press,Extended Range One-Arm Kettlebell Floor Press,strength,push,compound,kettlebells,beginner,chest,shoulders;triceps,upper
+external_rotation,External Rotation,strength,pull,isolation,dumbbell,beginner,shoulders,,upper
+external_rotation_with_band,External Rotation with Band,strength,pull,compound,bands,beginner,shoulders,,upper
+external_rotation_with_cable,External Rotation with Cable,strength,pull,isolation,cable,beginner,shoulders,,upper
+ez_bar_curl,EZ-Bar Curl,strength,pull,isolation,e-z curl bar,beginner,biceps,,upper
+ez_bar_skullcrusher,EZ-Bar Skullcrusher,strength,push,isolation,e-z curl bar,beginner,triceps,forearms,upper
+face_pull,Face Pull,strength,pull,compound,cable,intermediate,shoulders,middle back,upper
+farmers_walk,Farmer's Walk,strongman,,compound,other,intermediate,forearms,abdominals;glutes;hamstrings;lower back;quadriceps;traps,upper
+fast_skipping,Fast Skipping,plyometrics,push,compound,body only,beginner,quadriceps,abductors;adductors;calves;glutes;hamstrings,lower
+finger_curls,Finger Curls,strength,pull,isolation,barbell,beginner,forearms,,upper
+flat_bench_cable_flyes,Flat Bench Cable Flyes,strength,push,isolation,cable,intermediate,chest,,upper
+flat_bench_leg_pull_in,Flat Bench Leg Pull-In,strength,pull,compound,body only,beginner,abdominals,,core
+flat_bench_lying_leg_raise,Flat Bench Lying Leg Raise,strength,pull,isolation,body only,beginner,abdominals,,core
+flexor_incline_dumbbell_curls,Flexor Incline Dumbbell Curls,strength,pull,isolation,dumbbell,beginner,biceps,,upper
+floor_glute_ham_raise,Floor Glute-Ham Raise,strength,pull,isolation,,intermediate,hamstrings,calves;glutes,lower
+floor_press,Floor Press,powerlifting,push,compound,barbell,intermediate,triceps,chest;shoulders,upper
+floor_press_with_chains,Floor Press with Chains,powerlifting,push,compound,barbell,intermediate,triceps,chest;shoulders,upper
+flutter_kicks,Flutter Kicks,strength,pull,compound,body only,beginner,glutes,hamstrings,lower
+foot_smr,Foot-SMR,stretching,static,,other,intermediate,calves,,lower
+forward_drag_with_press,Forward Drag with Press,strongman,push,compound,other,intermediate,chest,calves;glutes;hamstrings;quadriceps;shoulders;triceps,upper
+frankenstein_squat,Frankenstein Squat,olympic weightlifting,push,compound,barbell,intermediate,quadriceps,abdominals;calves;glutes;hamstrings,lower
+freehand_jump_squat,Freehand Jump Squat,strength,push,compound,body only,intermediate,quadriceps,calves;glutes;hamstrings,lower
+frog_hops,Frog Hops,stretching,push,compound,,intermediate,quadriceps,calves;glutes;hamstrings,lower
+frog_sit_ups,Frog Sit-Ups,strength,pull,isolation,body only,intermediate,abdominals,,core
+front_barbell_squat,Front Barbell Squat,strength,push,compound,barbell,expert,quadriceps,calves;glutes;hamstrings,lower
+front_barbell_squat_to_a_bench,Front Barbell Squat To A Bench,strength,push,compound,barbell,expert,quadriceps,calves;glutes;hamstrings,lower
+front_box_jump,Front Box Jump,plyometrics,push,compound,other,beginner,hamstrings,abductors;adductors;calves;glutes;quadriceps,lower
+front_cable_raise,Front Cable Raise,strength,push,isolation,cable,beginner,shoulders,,upper
+front_cone_hops_or_hurdle_hops,Front Cone Hops (or hurdle hops),plyometrics,push,compound,other,beginner,quadriceps,abductors;adductors;calves;glutes;hamstrings,lower
+front_dumbbell_raise,Front Dumbbell Raise,strength,push,isolation,dumbbell,beginner,shoulders,,upper
+front_incline_dumbbell_raise,Front Incline Dumbbell Raise,strength,push,isolation,dumbbell,beginner,shoulders,,upper
+front_leg_raises,Front Leg Raises,stretching,pull,,body only,beginner,hamstrings,,lower
+front_plate_raise,Front Plate Raise,strength,push,isolation,other,intermediate,shoulders,,upper
+front_raise_and_pullover,Front Raise And Pullover,strength,pull,compound,barbell,beginner,chest,lats;shoulders;triceps,upper
+front_squat_clean_grip,Front Squat (Clean Grip),strength,push,compound,barbell,intermediate,quadriceps,abdominals;glutes;hamstrings,lower
+front_squats_with_two_kettlebells,Front Squats With Two Kettlebells,strength,push,compound,kettlebells,intermediate,quadriceps,calves;glutes,lower
+front_two_dumbbell_raise,Front Two-Dumbbell Raise,strength,push,isolation,dumbbell,beginner,shoulders,,upper
+full_range_of_motion_lat_pulldown,Full Range-Of-Motion Lat Pulldown,strength,pull,compound,cable,intermediate,lats,biceps;middle back;shoulders,upper
+gironda_sternum_chins,Gironda Sternum Chins,strength,pull,compound,other,intermediate,lats,biceps;middle back,upper
+glute_ham_raise,Glute Ham Raise,powerlifting,pull,compound,machine,intermediate,hamstrings,calves;glutes,lower
+glute_kickback,Glute Kickback,strength,push,compound,body only,beginner,glutes,hamstrings,lower
+goblet_squat,Goblet Squat,strength,push,compound,kettlebells,beginner,quadriceps,calves;glutes;hamstrings;shoulders,lower
+good_morning,Good Morning,powerlifting,push,compound,barbell,intermediate,hamstrings,abdominals;glutes;lower back,lower
+good_morning_off_pins,Good Morning off Pins,powerlifting,push,compound,barbell,intermediate,hamstrings,abdominals;glutes;lower back,lower
+gorilla_chin_crunch,Gorilla Chin/Crunch,strength,pull,compound,body only,intermediate,abdominals,biceps;lats,core
+groin_and_back_stretch,Groin and Back Stretch,stretching,static,compound,,intermediate,adductors,,lower
+groiners,Groiners,stretching,pull,compound,body only,intermediate,adductors,,lower
+hack_squat,Hack Squat,strength,push,compound,machine,beginner,quadriceps,calves;glutes;hamstrings,lower
+hammer_curls,Hammer Curls,strength,pull,isolation,dumbbell,beginner,biceps,,upper
+hammer_grip_incline_db_bench_press,Hammer Grip Incline DB Bench Press,strength,push,compound,dumbbell,beginner,chest,shoulders;triceps,upper
+hamstring_smr,Hamstring-SMR,stretching,static,isolation,foam roll,beginner,hamstrings,,lower
+hamstring_stretch,Hamstring Stretch,stretching,static,isolation,,beginner,hamstrings,,lower
+handstand_push_ups,Handstand Push-Ups,strength,push,compound,body only,expert,shoulders,triceps,upper
+hang_clean,Hang Clean,olympic weightlifting,pull,compound,barbell,intermediate,quadriceps,calves;forearms;glutes;hamstrings;lower back;shoulders;traps,lower
+hang_clean_below_the_knees,Hang Clean - Below the Knees,olympic weightlifting,pull,compound,barbell,intermediate,quadriceps,calves;forearms;glutes;hamstrings;lower back;shoulders;traps,lower
+hang_snatch,Hang Snatch,olympic weightlifting,pull,compound,barbell,expert,hamstrings,abdominals;calves;forearms;glutes;lower back;quadriceps;shoulders;traps,lower
+hang_snatch_below_knees,Hang Snatch - Below Knees,olympic weightlifting,pull,compound,barbell,expert,hamstrings,abdominals;calves;forearms;glutes;lower back;quadriceps;shoulders;traps,lower
+hanging_bar_good_morning,Hanging Bar Good Morning,powerlifting,push,compound,barbell,intermediate,hamstrings,abdominals;glutes;lower back,lower
+hanging_leg_raise,Hanging Leg Raise,strength,pull,isolation,body only,expert,abdominals,,core
+hanging_pike,Hanging Pike,strength,pull,compound,body only,expert,abdominals,,core
+heaving_snatch_balance,Heaving Snatch Balance,olympic weightlifting,push,compound,barbell,intermediate,quadriceps,abdominals;forearms;glutes;hamstrings;shoulders;triceps,lower
+heavy_bag_thrust,Heavy Bag Thrust,plyometrics,push,compound,other,beginner,chest,abdominals;shoulders;triceps,upper
+high_cable_curls,High Cable Curls,strength,pull,compound,cable,intermediate,biceps,,upper
+hip_circles_prone,Hip Circles (prone),stretching,pull,isolation,body only,beginner,abductors,adductors,lower
+hip_extension_with_bands,Hip Extension with Bands,strength,push,compound,bands,beginner,glutes,hamstrings,lower
+hip_flexion_with_band,Hip Flexion with Band,strength,pull,compound,bands,beginner,quadriceps,,lower
+hip_lift_with_band,Hip Lift with Band,powerlifting,push,compound,bands,beginner,glutes,calves;hamstrings,lower
+hug_a_ball,Hug A Ball,stretching,static,isolation,exercise ball,beginner,lower back,calves;glutes,core
+hug_knees_to_chest,Hug Knees To Chest,stretching,static,,,beginner,lower back,glutes,core
+hurdle_hops,Hurdle Hops,plyometrics,push,compound,other,beginner,hamstrings,abductors;adductors;calves;glutes;hamstrings,lower
+hyperextensions_back_extensions,Hyperextensions (Back Extensions),strength,pull,isolation,other,beginner,lower back,glutes;hamstrings,core
+hyperextensions_with_no_hyperextension_bench,Hyperextensions With No Hyperextension Bench,strength,pull,compound,body only,intermediate,lower back,glutes;hamstrings,core
+iliotibial_tract_smr,Iliotibial Tract-SMR,stretching,static,isolation,foam roll,intermediate,abductors,,lower
+inchworm,Inchworm,stretching,,compound,body only,beginner,hamstrings,,lower
+incline_barbell_triceps_extension,Incline Barbell Triceps Extension,strength,push,isolation,barbell,intermediate,triceps,forearms,upper
+incline_bench_pull,Incline Bench Pull,strength,pull,isolation,barbell,beginner,middle back,lats;shoulders,upper
+incline_cable_chest_press,Incline Cable Chest Press,strength,push,compound,cable,beginner,chest,shoulders;triceps,upper
+incline_cable_flye,Incline Cable Flye,strength,push,isolation,cable,intermediate,chest,shoulders,upper
+incline_dumbbell_bench_with_palms_facing_in,Incline Dumbbell Bench With Palms Facing In,strength,push,compound,dumbbell,beginner,chest,shoulders;triceps,upper
+incline_dumbbell_curl,Incline Dumbbell Curl,strength,pull,isolation,dumbbell,beginner,biceps,,upper
+incline_dumbbell_flyes,Incline Dumbbell Flyes,strength,push,compound,dumbbell,beginner,chest,shoulders,upper
+incline_dumbbell_flyes_with_a_twist,Incline Dumbbell Flyes - With A Twist,strength,push,compound,dumbbell,beginner,chest,shoulders,upper
+incline_dumbbell_press,Incline Dumbbell Press,strength,push,compound,dumbbell,beginner,chest,shoulders;triceps,upper
+incline_hammer_curls,Incline Hammer Curls,strength,pull,isolation,dumbbell,beginner,biceps,,upper
+incline_inner_biceps_curl,Incline Inner Biceps Curl,strength,,isolation,dumbbell,beginner,biceps,,upper
+incline_push_up,Incline Push-Up,strength,push,compound,body only,beginner,chest,shoulders;triceps,upper
+incline_push_up_close_grip,Incline Push-Up Close-Grip,strength,push,compound,body only,beginner,triceps,chest;shoulders,upper
+incline_push_up_depth_jump,Incline Push-Up Depth Jump,plyometrics,push,compound,other,beginner,chest,shoulders;triceps,upper
+incline_push_up_medium,Incline Push-Up Medium,strength,push,compound,body only,beginner,chest,abdominals;shoulders;triceps,upper
+incline_push_up_reverse_grip,Incline Push-Up Reverse Grip,strength,push,compound,body only,beginner,chest,abdominals;shoulders;triceps,upper
+incline_push_up_wide,Incline Push-Up Wide,strength,push,compound,body only,beginner,chest,abdominals;shoulders;triceps,upper
+intermediate_groin_stretch,Intermediate Groin Stretch,stretching,static,isolation,other,intermediate,hamstrings,,lower
+intermediate_hip_flexor_and_quad_stretch,Intermediate Hip Flexor and Quad Stretch,stretching,static,compound,other,intermediate,quadriceps,,lower
+internal_rotation_with_band,Internal Rotation with Band,strength,,isolation,bands,beginner,shoulders,,upper
+inverted_row,Inverted Row,strength,pull,compound,,beginner,middle back,lats,upper
+inverted_row_with_straps,Inverted Row with Straps,strength,pull,compound,other,beginner,middle back,biceps;lats,upper
+iron_cross,Iron Cross,strength,push,compound,dumbbell,intermediate,shoulders,chest;glutes;hamstrings;lower back;quadriceps;traps,upper
+iron_crosses_stretch,Iron Crosses (stretch),stretching,pull,compound,,intermediate,quadriceps,,lower
+isometric_chest_squeezes,Isometric Chest Squeezes,plyometrics,static,compound,body only,beginner,chest,shoulders;triceps,upper
+isometric_neck_exercise_front_and_back,Isometric Neck Exercise - Front And Back,strength,static,isolation,body only,beginner,neck,,upper
+isometric_neck_exercise_sides,Isometric Neck Exercise - Sides,strength,static,isolation,body only,beginner,neck,,upper
+isometric_wipers,Isometric Wipers,strength,push,compound,body only,beginner,chest,abdominals;shoulders;triceps,upper
+it_band_and_glute_stretch,IT Band and Glute Stretch,stretching,static,,other,intermediate,abductors,,lower
+jackknife_sit_up,Jackknife Sit-Up,strength,pull,compound,body only,beginner,abdominals,,core
+janda_sit_up,Janda Sit-Up,strength,pull,isolation,body only,beginner,abdominals,,core
+jefferson_squats,Jefferson Squats,strength,push,compound,barbell,intermediate,quadriceps,calves;glutes;hamstrings;lower back;traps,lower
+jerk_balance,Jerk Balance,olympic weightlifting,push,compound,barbell,intermediate,shoulders,glutes;hamstrings;quadriceps;triceps,upper
+jerk_dip_squat,Jerk Dip Squat,olympic weightlifting,push,compound,barbell,intermediate,quadriceps,abdominals;calves,lower
+jm_press,JM Press,strength,push,compound,barbell,beginner,triceps,chest;shoulders,upper
+jogging_treadmill,"Jogging, Treadmill",cardio,,,machine,beginner,quadriceps,glutes;hamstrings,lower
+keg_load,Keg Load,strongman,pull,compound,other,intermediate,lower back,abdominals;biceps;calves;forearms;glutes;hamstrings;middle back;quadriceps;shoulders;traps,core
+kettlebell_arnold_press,Kettlebell Arnold Press,strength,push,compound,kettlebells,intermediate,shoulders,triceps,upper
+kettlebell_dead_clean,Kettlebell Dead Clean,strength,pull,compound,kettlebells,intermediate,hamstrings,calves;glutes;lower back;quadriceps;traps,lower
+kettlebell_figure_8,Kettlebell Figure 8,strength,pull,,kettlebells,intermediate,abdominals,hamstrings;shoulders,core
+kettlebell_halo,Kettlebell Halo,strength,,compound,kettlebells,beginner,shoulders,traps;middle back;abdominals;triceps,upper
+kettlebell_halo_with_overhead_extension,Kettlebell Halo with Overhead Extension,strength,push,compound,kettlebells,intermediate,shoulders;triceps,traps;middle back;abdominals,upper
+kettlebell_hang_clean,Kettlebell Hang Clean,strength,pull,compound,kettlebells,intermediate,hamstrings,calves;glutes;lower back;shoulders;traps,lower
+kettlebell_one_legged_deadlift,Kettlebell One-Legged Deadlift,strength,pull,compound,kettlebells,intermediate,hamstrings,glutes;lower back,lower
+kettlebell_overhead_triceps_extension,Kettlebell Overhead Triceps Extension,strength,push,isolation,kettlebells,beginner,triceps,shoulders;abdominals,upper
+kettlebell_pass_between_the_legs,Kettlebell Pass Between The Legs,strength,pull,compound,kettlebells,intermediate,abdominals,glutes;hamstrings;shoulders,core
+kettlebell_pirate_ships,Kettlebell Pirate Ships,strength,push,compound,kettlebells,beginner,shoulders,abdominals,upper
+kettlebell_pistol_squat,Kettlebell Pistol Squat,strength,push,compound,kettlebells,expert,quadriceps,calves;glutes;hamstrings;shoulders,lower
+kettlebell_seated_press,Kettlebell Seated Press,strength,push,compound,kettlebells,intermediate,shoulders,triceps,upper
+kettlebell_seesaw_press,Kettlebell Seesaw Press,strength,push,compound,kettlebells,intermediate,shoulders,triceps,upper
+kettlebell_sumo_high_pull,Kettlebell Sumo High Pull,strength,pull,compound,kettlebells,intermediate,traps,adductors;glutes;hamstrings;quadriceps;shoulders,upper
+kettlebell_thruster,Kettlebell Thruster,strength,push,compound,kettlebells,intermediate,shoulders,quadriceps;triceps,upper
+kettlebell_turkish_get_up_lunge_style,Kettlebell Turkish Get-Up (Lunge style),strength,push,compound,kettlebells,intermediate,shoulders,abdominals;hamstrings;quadriceps;triceps,upper
+kettlebell_turkish_get_up_squat_style,Kettlebell Turkish Get-Up (Squat style),strength,push,compound,kettlebells,intermediate,shoulders,abdominals;calves;hamstrings;quadriceps;triceps,upper
+kettlebell_windmill,Kettlebell Windmill,strength,pull,compound,kettlebells,intermediate,abdominals,glutes;hamstrings;shoulders;triceps,core
+kipping_muscle_up,Kipping Muscle Up,strength,pull,compound,other,intermediate,lats,abdominals;biceps;forearms;middle back;shoulders;traps;triceps,upper
+knee_across_the_body,Knee Across The Body,stretching,static,,,beginner,glutes,abductors;lower back,lower
+knee_circles,Knee Circles,stretching,pull,compound,body only,beginner,calves,hamstrings;quadriceps,lower
+knee_hip_raise_on_parallel_bars,Knee/Hip Raise On Parallel Bars,strength,pull,isolation,other,beginner,abdominals,,core
+knee_tuck_jump,Knee Tuck Jump,plyometrics,push,compound,body only,beginner,hamstrings,abductors;adductors;calves;glutes;quadriceps,lower
+kneeling_arm_drill,Kneeling Arm Drill,plyometrics,pull,,,beginner,shoulders,abdominals,upper
+kneeling_cable_crunch_with_alternating_oblique_twists,Kneeling Cable Crunch With Alternating Oblique Twists,strength,pull,isolation,cable,beginner,abdominals,,core
+kneeling_cable_triceps_extension,Kneeling Cable Triceps Extension,strength,push,isolation,cable,intermediate,triceps,,upper
+kneeling_forearm_stretch,Kneeling Forearm Stretch,stretching,static,isolation,,beginner,forearms,,upper
+kneeling_high_pulley_row,Kneeling High Pulley Row,strength,pull,compound,cable,beginner,lats,biceps;middle back,upper
+kneeling_hip_flexor,Kneeling Hip Flexor,stretching,static,isolation,,beginner,quadriceps,quadriceps,lower
+kneeling_jump_squat,Kneeling Jump Squat,olympic weightlifting,push,compound,barbell,expert,glutes,calves;hamstrings;quadriceps,lower
+kneeling_single_arm_high_pulley_row,Kneeling Single-Arm High Pulley Row,strength,pull,compound,cable,beginner,lats,biceps;middle back,upper
+kneeling_squat,Kneeling Squat,powerlifting,push,compound,barbell,intermediate,glutes,abdominals;hamstrings;lower back,lower
+landmine_180s,Landmine 180's,strength,pull,compound,barbell,beginner,abdominals,glutes;lower back;shoulders,core
+landmine_linear_jammer,Landmine Linear Jammer,strength,push,compound,barbell,intermediate,shoulders,abdominals;calves;chest;hamstrings;quadriceps;triceps,upper
+lateral_bound,Lateral Bound,plyometrics,push,compound,body only,beginner,adductors,abductors;calves;glutes;hamstrings;quadriceps,lower
+lateral_box_jump,Lateral Box Jump,plyometrics,push,compound,other,beginner,adductors,abductors;calves;glutes;hamstrings;quadriceps,lower
+lateral_cone_hops,Lateral Cone Hops,plyometrics,push,compound,other,beginner,adductors,abductors;calves;glutes;hamstrings;quadriceps,lower
+lateral_raise_with_bands,Lateral Raise - With Bands,strength,push,isolation,bands,beginner,shoulders,,upper
+latissimus_dorsi_smr,Latissimus Dorsi-SMR,stretching,static,isolation,foam roll,beginner,lats,,upper
+leg_extensions,Leg Extensions,strength,push,isolation,machine,beginner,quadriceps,,lower
+leg_lift,Leg Lift,strength,push,isolation,body only,beginner,glutes,hamstrings,lower
+leg_over_floor_press,Leg-Over Floor Press,strength,push,compound,kettlebells,intermediate,chest,shoulders;triceps,upper
+leg_press,Leg Press,strength,push,compound,machine,beginner,quadriceps,calves;glutes;hamstrings,lower
+leg_pull_in,Leg Pull-In,strength,pull,compound,body only,beginner,abdominals,,core
+leg_up_hamstring_stretch,Leg-Up Hamstring Stretch,stretching,push,isolation,,beginner,hamstrings,,lower
+leverage_chest_press,Leverage Chest Press,strength,push,compound,machine,beginner,chest,shoulders;triceps,upper
+leverage_deadlift,Leverage Deadlift,strength,pull,compound,machine,beginner,quadriceps,glutes;hamstrings,lower
+leverage_decline_chest_press,Leverage Decline Chest Press,strength,push,compound,machine,beginner,chest,shoulders;triceps,upper
+leverage_high_row,Leverage High Row,strength,pull,compound,machine,beginner,middle back,lats,upper
+leverage_incline_chest_press,Leverage Incline Chest Press,strength,push,compound,machine,beginner,chest,shoulders;triceps,upper
+leverage_iso_row,Leverage Iso Row,strength,pull,compound,machine,beginner,lats,biceps;middle back,upper
+leverage_shoulder_press,Leverage Shoulder Press,strength,push,compound,machine,beginner,shoulders,triceps,upper
+leverage_shrug,Leverage Shrug,strength,pull,isolation,machine,beginner,traps,forearms,upper
+linear_3_part_start_technique,Linear 3-Part Start Technique,plyometrics,push,compound,,beginner,hamstrings,calves;quadriceps,lower
+linear_acceleration_wall_drill,Linear Acceleration Wall Drill,plyometrics,,compound,,beginner,hamstrings,calves;glutes;quadriceps,lower
+linear_depth_jump,Linear Depth Jump,plyometrics,push,compound,other,intermediate,quadriceps,calves;glutes;hamstrings,lower
+log_lift,Log Lift,strongman,push,compound,other,intermediate,shoulders,abdominals;chest;glutes;hamstrings;lower back;middle back;quadriceps;traps;triceps,upper
+london_bridges,London Bridges,strength,pull,compound,other,intermediate,lats,biceps;forearms;middle back,upper
+looking_at_ceiling,Looking At Ceiling,stretching,static,isolation,,beginner,quadriceps,,lower
+low_cable_crossover,Low Cable Crossover,strength,push,isolation,cable,beginner,chest,shoulders,upper
+low_cable_triceps_extension,Low Cable Triceps Extension,strength,push,isolation,cable,beginner,triceps,,upper
+low_pulley_row_to_neck,Low Pulley Row To Neck,strength,pull,compound,cable,beginner,shoulders,biceps;middle back;traps,upper
+lower_back_curl,Lower Back Curl,stretching,static,,body only,beginner,abdominals,,core
+lower_back_smr,Lower Back-SMR,stretching,static,,foam roll,beginner,lower back,,core
+lunge_pass_through,Lunge Pass Through,strength,push,compound,kettlebells,intermediate,hamstrings,calves;glutes;quadriceps,lower
+lunge_sprint,Lunge Sprint,strength,push,compound,machine,intermediate,quadriceps,calves;glutes;hamstrings,lower
+lying_bent_leg_groin,Lying Bent Leg Groin,stretching,static,,other,expert,adductors,,lower
+lying_cable_curl,Lying Cable Curl,strength,pull,isolation,cable,intermediate,biceps,,upper
+lying_cambered_barbell_row,Lying Cambered Barbell Row,strength,pull,isolation,barbell,beginner,middle back,biceps;lats;traps,upper
+lying_close_grip_bar_curl_on_high_pulley,Lying Close-Grip Bar Curl On High Pulley,strength,pull,isolation,cable,beginner,biceps,,upper
+lying_close_grip_barbell_triceps_extension_behind_the_head,Lying Close-Grip Barbell Triceps Extension Behind The Head,strength,push,isolation,barbell,intermediate,triceps,,upper
+lying_close_grip_barbell_triceps_press_to_chin,Lying Close-Grip Barbell Triceps Press To Chin,strength,push,isolation,e-z curl bar,intermediate,triceps,,upper
+lying_crossover,Lying Crossover,stretching,static,,body only,expert,abductors,,lower
+lying_dumbbell_tricep_extension,Lying Dumbbell Tricep Extension,strength,push,isolation,dumbbell,intermediate,triceps,chest;shoulders,upper
+lying_face_down_plate_neck_resistance,Lying Face Down Plate Neck Resistance,strength,pull,isolation,other,intermediate,neck,,upper
+lying_face_up_plate_neck_resistance,Lying Face Up Plate Neck Resistance,strength,pull,isolation,other,intermediate,neck,,upper
+lying_glute,Lying Glute,stretching,static,,body only,expert,glutes,abductors,lower
+lying_hamstring,Lying Hamstring,stretching,static,,other,expert,hamstrings,calves,lower
+lying_high_bench_barbell_curl,Lying High Bench Barbell Curl,strength,pull,isolation,barbell,intermediate,biceps,,upper
+lying_leg_curls,Lying Leg Curls,strength,pull,isolation,machine,beginner,hamstrings,,lower
+lying_machine_squat,Lying Machine Squat,strength,push,compound,machine,intermediate,quadriceps,calves;glutes;hamstrings,lower
+lying_one_arm_lateral_raise,Lying One-Arm Lateral Raise,strength,pull,isolation,dumbbell,intermediate,shoulders,,upper
+lying_prone_quadriceps,Lying Prone Quadriceps,stretching,,,body only,expert,quadriceps,,lower
+lying_rear_delt_raise,Lying Rear Delt Raise,strength,pull,isolation,dumbbell,intermediate,shoulders,,upper
+lying_supine_dumbbell_curl,Lying Supine Dumbbell Curl,strength,pull,isolation,dumbbell,beginner,biceps,,upper
+lying_t_bar_row,Lying T-Bar Row,strength,pull,compound,machine,intermediate,middle back,biceps;lats,upper
+lying_triceps_press,Lying Triceps Press,strength,push,isolation,e-z curl bar,intermediate,triceps,,upper
+machine_bench_press,Machine Bench Press,strength,push,compound,machine,beginner,chest,shoulders;triceps,upper
+machine_bicep_curl,Machine Bicep Curl,strength,pull,isolation,machine,beginner,biceps,,upper
+machine_preacher_curls,Machine Preacher Curls,strength,pull,isolation,machine,beginner,biceps,,upper
+machine_shoulder_military_press,Machine Shoulder (Military) Press,strength,push,compound,machine,beginner,shoulders,triceps,upper
+machine_triceps_extension,Machine Triceps Extension,strength,push,isolation,machine,beginner,triceps,,upper
+medicine_ball_chest_pass,Medicine Ball Chest Pass,plyometrics,push,compound,medicine ball,beginner,chest,shoulders;triceps,upper
+medicine_ball_full_twist,Medicine Ball Full Twist,plyometrics,pull,compound,medicine ball,beginner,abdominals,shoulders,core
+medicine_ball_scoop_throw,Medicine Ball Scoop Throw,plyometrics,push,compound,medicine ball,beginner,shoulders,abdominals;hamstrings;quadriceps,upper
+middle_back_shrug,Middle Back Shrug,strength,pull,isolation,dumbbell,intermediate,middle back,,upper
+middle_back_stretch,Middle Back Stretch,stretching,static,isolation,,beginner,middle back,abdominals;lats;lower back,upper
+mixed_grip_chin,Mixed Grip Chin,strength,pull,compound,other,expert,middle back,biceps;lats,upper
+monster_walk,Monster Walk,strength,pull,compound,bands,beginner,abductors,,lower
+mountain_climbers,Mountain Climbers,plyometrics,pull,compound,,beginner,quadriceps,chest;hamstrings;shoulders,lower
+moving_claw_series,Moving Claw Series,plyometrics,,compound,,beginner,hamstrings,calves;quadriceps,lower
+muscle_snatch,Muscle Snatch,olympic weightlifting,pull,compound,barbell,intermediate,hamstrings,glutes;lower back;quadriceps;shoulders;triceps,lower
+muscle_up,Muscle Up,strength,pull,compound,other,intermediate,lats,abdominals;biceps;forearms;middle back;shoulders;traps;triceps,upper
+narrow_stance_hack_squats,Narrow Stance Hack Squats,strength,push,compound,machine,intermediate,quadriceps,calves;glutes;hamstrings,lower
+narrow_stance_leg_press,Narrow Stance Leg Press,strength,push,compound,machine,intermediate,quadriceps,calves;glutes;hamstrings,lower
+narrow_stance_squats,Narrow Stance Squats,strength,push,compound,barbell,intermediate,quadriceps,calves;glutes;hamstrings;lower back,lower
+natural_glute_ham_raise,Natural Glute Ham Raise,strength,pull,compound,body only,intermediate,hamstrings,calves;glutes;lower back,lower
+neck_press,Neck Press,strength,push,compound,barbell,intermediate,chest,shoulders;triceps,upper
+neck_smr,Neck-SMR,stretching,static,,other,intermediate,neck,,upper
+oblique_crunches,Oblique Crunches,strength,pull,isolation,body only,beginner,abdominals,,core
+oblique_crunches_on_the_floor,Oblique Crunches - On The Floor,strength,pull,isolation,body only,beginner,abdominals,,core
+olympic_squat,Olympic Squat,olympic weightlifting,push,compound,barbell,intermediate,quadriceps,calves;glutes;hamstrings,lower
+on_your_back_quad_stretch,On-Your-Back Quad Stretch,stretching,static,isolation,other,beginner,quadriceps,,lower
+on_your_side_quad_stretch,On Your Side Quad Stretch,stretching,static,isolation,,beginner,quadriceps,,lower
+one_arm_against_wall,One Arm Against Wall,stretching,static,isolation,,beginner,lats,,upper
+one_arm_chin_up,One Arm Chin-Up,strength,pull,compound,other,expert,middle back,biceps;forearms;lats,upper
+one_arm_dumbbell_bench_press,One Arm Dumbbell Bench Press,strength,push,compound,dumbbell,beginner,chest,shoulders;triceps,upper
+one_arm_dumbbell_preacher_curl,One Arm Dumbbell Preacher Curl,strength,pull,isolation,dumbbell,beginner,biceps,,upper
+one_arm_dumbbell_row,One-Arm Dumbbell Row,strength,pull,compound,dumbbell,beginner,middle back,biceps;lats;shoulders,upper
+one_arm_flat_bench_dumbbell_flye,One-Arm Flat Bench Dumbbell Flye,strength,push,isolation,dumbbell,beginner,chest,,upper
+one_arm_floor_press,One Arm Floor Press,strength,push,compound,barbell,intermediate,triceps,chest;shoulders,upper
+one_arm_high_pulley_cable_side_bends,One-Arm High-Pulley Cable Side Bends,strength,pull,isolation,cable,beginner,abdominals,,core
+one_arm_incline_lateral_raise,One-Arm Incline Lateral Raise,strength,push,isolation,dumbbell,beginner,shoulders,,upper
+one_arm_kettlebell_clean,One-Arm Kettlebell Clean,strength,pull,compound,kettlebells,intermediate,hamstrings,glutes;lower back;shoulders;traps,lower
+one_arm_kettlebell_clean_and_jerk,One-Arm Kettlebell Clean and Jerk,strength,push,compound,kettlebells,intermediate,shoulders,,upper
+one_arm_kettlebell_floor_press,One-Arm Kettlebell Floor Press,strength,push,compound,kettlebells,intermediate,chest,triceps,upper
+one_arm_kettlebell_jerk,One-Arm Kettlebell Jerk,strength,push,compound,kettlebells,intermediate,shoulders,calves;quadriceps;triceps,upper
+one_arm_kettlebell_military_press_to_the_side,One-Arm Kettlebell Military Press To The Side,strength,push,compound,kettlebells,intermediate,shoulders,triceps,upper
+one_arm_kettlebell_para_press,One-Arm Kettlebell Para Press,strength,push,compound,kettlebells,intermediate,shoulders,triceps,upper
+one_arm_kettlebell_push_press,One-Arm Kettlebell Push Press,strength,push,compound,kettlebells,intermediate,shoulders,calves;quadriceps;triceps,upper
+one_arm_kettlebell_row,One-Arm Kettlebell Row,strength,pull,compound,kettlebells,intermediate,middle back,biceps;lats,upper
+one_arm_kettlebell_snatch,One-Arm Kettlebell Snatch,strength,pull,compound,kettlebells,expert,shoulders,calves;glutes;hamstrings;lower back;traps;triceps,upper
+one_arm_kettlebell_split_jerk,One-Arm Kettlebell Split Jerk,strength,push,compound,kettlebells,intermediate,shoulders,glutes;hamstrings;quadriceps;triceps,upper
+one_arm_kettlebell_split_snatch,One-Arm Kettlebell Split Snatch,strength,pull,compound,kettlebells,expert,shoulders,hamstrings;quadriceps,upper
+one_arm_kettlebell_swings,One-Arm Kettlebell Swings,strength,pull,compound,kettlebells,intermediate,hamstrings,calves;glutes;lower back;shoulders,lower
+one_arm_lat_pulldown,One Arm Lat Pulldown,strength,pull,compound,cable,beginner,lats,biceps;middle back,upper
+one_arm_long_bar_row,One-Arm Long Bar Row,strength,pull,compound,barbell,beginner,middle back,biceps;lats,upper
+one_arm_medicine_ball_slam,One-Arm Medicine Ball Slam,strength,pull,compound,medicine ball,beginner,abdominals,lats;shoulders,core
+one_arm_open_palm_kettlebell_clean,One-Arm Open Palm Kettlebell Clean,strength,pull,compound,kettlebells,intermediate,hamstrings,forearms;glutes;lower back;quadriceps;shoulders,lower
+one_arm_overhead_kettlebell_squats,One-Arm Overhead Kettlebell Squats,strength,push,compound,kettlebells,expert,quadriceps,calves;glutes;hamstrings;shoulders,lower
+one_arm_pronated_dumbbell_triceps_extension,One Arm Pronated Dumbbell Triceps Extension,strength,push,isolation,dumbbell,beginner,triceps,,upper
+one_arm_side_deadlift,One-Arm Side Deadlift,strength,pull,compound,barbell,expert,quadriceps,abdominals;calves;glutes;hamstrings;lower back;traps,lower
+one_arm_side_laterals,One-Arm Side Laterals,strength,push,isolation,dumbbell,beginner,shoulders,,upper
+one_arm_supinated_dumbbell_triceps_extension,One Arm Supinated Dumbbell Triceps Extension,strength,push,isolation,dumbbell,beginner,triceps,,upper
+one_half_locust,One Half Locust,stretching,static,,,beginner,quadriceps,abdominals;biceps;chest,lower
+one_handed_hang,One Handed Hang,stretching,static,,other,beginner,lats,biceps,upper
+one_knee_to_chest,One Knee To Chest,stretching,static,compound,,beginner,glutes,hamstrings;lower back,lower
+one_leg_barbell_squat,One Leg Barbell Squat,strength,push,compound,barbell,expert,quadriceps,calves;glutes;hamstrings,lower
+one_legged_cable_kickback,One-Legged Cable Kickback,strength,push,isolation,cable,intermediate,glutes,hamstrings,lower
+open_palm_kettlebell_clean,Open Palm Kettlebell Clean,strength,pull,compound,kettlebells,expert,hamstrings,glutes;lower back;quadriceps;shoulders,lower
+otis_up,Otis-Up,strength,pull,compound,other,beginner,abdominals,chest;shoulders;triceps,core
+overhead_cable_curl,Overhead Cable Curl,strength,pull,isolation,cable,intermediate,biceps,,upper
+overhead_lat,Overhead Lat,stretching,static,,other,expert,lats,triceps,upper
+overhead_slam,Overhead Slam,plyometrics,pull,compound,medicine ball,beginner,lats,,upper
+overhead_squat,Overhead Squat,olympic weightlifting,push,compound,barbell,expert,quadriceps,abdominals;calves;glutes;hamstrings;lower back;shoulders;triceps,lower
+overhead_stretch,Overhead Stretch,stretching,static,compound,,beginner,abdominals,chest;forearms;lats;triceps,core
+overhead_triceps,Overhead Triceps,stretching,static,,body only,expert,triceps,lats,upper
+pallof_press,Pallof Press,strength,pull,isolation,cable,beginner,abdominals,chest;shoulders;triceps,core
+pallof_press_with_rotation,Pallof Press With Rotation,strength,pull,compound,cable,beginner,abdominals,chest;shoulders;triceps,core
+palms_down_dumbbell_wrist_curl_over_a_bench,Palms-Down Dumbbell Wrist Curl Over A Bench,strength,pull,isolation,dumbbell,beginner,forearms,,upper
+palms_down_wrist_curl_over_a_bench,Palms-Down Wrist Curl Over A Bench,strength,pull,isolation,barbell,beginner,forearms,,upper
+palms_up_barbell_wrist_curl_over_a_bench,Palms-Up Barbell Wrist Curl Over A Bench,strength,pull,isolation,barbell,beginner,forearms,,upper
+palms_up_dumbbell_wrist_curl_over_a_bench,Palms-Up Dumbbell Wrist Curl Over A Bench,strength,pull,isolation,dumbbell,beginner,forearms,,upper
+parallel_bar_dip,Parallel Bar Dip,strength,push,compound,other,beginner,triceps,chest;shoulders,upper
+pelvic_tilt_into_bridge,Pelvic Tilt Into Bridge,stretching,static,compound,,intermediate,lower back,,core
+peroneals_smr,Peroneals-SMR,stretching,static,,foam roll,intermediate,calves,,lower
+peroneals_stretch,Peroneals Stretch,stretching,static,,other,intermediate,calves,,lower
+physioball_hip_bridge,Physioball Hip Bridge,strength,push,compound,exercise ball,beginner,glutes,hamstrings,lower
+pin_presses,Pin Presses,powerlifting,push,compound,barbell,intermediate,triceps,chest;forearms;lats;middle back;shoulders,upper
+piriformis_smr,Piriformis-SMR,stretching,static,isolation,foam roll,intermediate,glutes,,lower
+plank,Plank,strength,static,isolation,body only,beginner,abdominals,,core
+plate_pinch,Plate Pinch,strength,static,isolation,other,intermediate,forearms,,upper
+plate_twist,Plate Twist,strength,pull,compound,other,intermediate,abdominals,,core
+platform_hamstring_slides,Platform Hamstring Slides,strength,pull,isolation,other,beginner,hamstrings,glutes,lower
+plie_dumbbell_squat,Plie Dumbbell Squat,strength,push,compound,dumbbell,beginner,quadriceps,abdominals;calves;glutes;hamstrings,lower
+plyo_kettlebell_pushups,Plyo Kettlebell Pushups,strength,push,compound,kettlebells,expert,chest,shoulders;triceps,upper
+plyo_push_up,Plyo Push-up,plyometrics,push,compound,body only,beginner,chest,shoulders;triceps,upper
+posterior_tibialis_stretch,Posterior Tibialis Stretch,stretching,static,,other,intermediate,calves,,lower
+power_clean,Power Clean,strength,pull,compound,barbell,intermediate,hamstrings,calves;forearms;glutes;lower back;middle back;quadriceps;shoulders;traps;triceps,lower
+power_clean_from_blocks,Power Clean from Blocks,olympic weightlifting,pull,compound,barbell,intermediate,hamstrings,quadriceps,lower
+power_jerk,Power Jerk,olympic weightlifting,push,compound,barbell,expert,quadriceps,abdominals;calves;glutes;hamstrings;shoulders;triceps,lower
+power_partials,Power Partials,strength,push,isolation,dumbbell,beginner,shoulders,,upper
+power_snatch,Power Snatch,olympic weightlifting,pull,compound,barbell,expert,hamstrings,calves;glutes;lower back;quadriceps;shoulders;traps;triceps,lower
+power_snatch_from_blocks,Power Snatch from Blocks,olympic weightlifting,pull,compound,barbell,intermediate,quadriceps,calves;forearms;glutes;hamstrings;lower back;shoulders;traps;triceps,lower
+power_stairs,Power Stairs,strongman,pull,compound,other,intermediate,hamstrings,adductors;calves;glutes;lower back;quadriceps;shoulders;traps,lower
+preacher_curl,Preacher Curl,strength,pull,isolation,barbell,beginner,biceps,,upper
+preacher_hammer_dumbbell_curl,Preacher Hammer Dumbbell Curl,strength,pull,isolation,dumbbell,beginner,biceps,forearms,upper
+press_sit_up,Press Sit-Up,strength,push,compound,barbell,expert,abdominals,chest;shoulders;triceps,core
+prone_manual_hamstring,Prone Manual Hamstring,strength,static,isolation,,beginner,hamstrings,,lower
+prowler_sprint,Prowler Sprint,cardio,push,compound,other,beginner,hamstrings,calves;chest;glutes;quadriceps;shoulders,lower
+pull_through,Pull Through,strength,pull,compound,cable,beginner,glutes,hamstrings;lower back,lower
+pullups,Pullups,strength,pull,compound,body only,beginner,lats,biceps;middle back,upper
+push_press,Push Press,olympic weightlifting,push,compound,barbell,expert,shoulders,quadriceps;triceps,upper
+push_press_behind_the_neck,Push Press - Behind the Neck,olympic weightlifting,push,compound,barbell,intermediate,shoulders,calves;quadriceps;triceps,upper
+push_up_to_side_plank,Push Up to Side Plank,strength,push,compound,body only,beginner,chest,abdominals;shoulders;triceps,upper
+push_up_wide,Push-Up Wide,strength,,compound,body only,beginner,chest,abdominals;shoulders;triceps,upper
+push_ups_close_triceps_position,Push-Ups - Close Triceps Position,strength,push,compound,body only,intermediate,triceps,chest;shoulders,upper
+push_ups_with_feet_elevated,Push-Ups With Feet Elevated,strength,push,compound,body only,beginner,chest,shoulders;triceps,upper
+push_ups_with_feet_on_an_exercise_ball,Push-Ups With Feet On An Exercise Ball,strength,push,compound,exercise ball,intermediate,chest,shoulders;triceps,upper
+pushups,Pushups,strength,push,compound,body only,beginner,chest,shoulders;triceps,upper
+pushups_close_and_wide_hand_positions,Pushups (Close and Wide Hand Positions),strength,push,compound,body only,beginner,chest,shoulders;triceps,upper
+pyramid,Pyramid,stretching,static,,exercise ball,beginner,lower back,shoulders,core
+quad_stretch,Quad Stretch,stretching,static,,other,intermediate,quadriceps,,lower
+quadriceps_smr,Quadriceps-SMR,stretching,static,isolation,foam roll,intermediate,quadriceps,,lower
+quick_leap,Quick Leap,plyometrics,push,compound,other,beginner,quadriceps,calves;hamstrings,lower
+rack_delivery,Rack Delivery,olympic weightlifting,pull,compound,barbell,intermediate,shoulders,forearms;traps,upper
+rack_pull_with_bands,Rack Pull with Bands,powerlifting,pull,compound,barbell,intermediate,lower back,forearms;glutes;hamstrings;quadriceps;traps,core
+rack_pulls,Rack Pulls,powerlifting,pull,compound,barbell,intermediate,lower back,forearms;glutes;hamstrings;traps,core
+rear_leg_raises,Rear Leg Raises,stretching,push,,body only,beginner,quadriceps,,lower
+recumbent_bike,Recumbent Bike,cardio,,,machine,beginner,quadriceps,calves;glutes;hamstrings,lower
+return_push_from_stance,Return Push from Stance,plyometrics,push,compound,medicine ball,beginner,shoulders,chest;triceps,upper
+reverse_band_bench_press,Reverse Band Bench Press,powerlifting,push,compound,barbell,intermediate,triceps,chest;forearms;lats;middle back;shoulders,upper
+reverse_band_box_squat,Reverse Band Box Squat,powerlifting,push,compound,barbell,intermediate,quadriceps,abductors;adductors;calves;forearms;glutes;hamstrings;lower back,lower
+reverse_band_deadlift,Reverse Band Deadlift,powerlifting,pull,compound,barbell,expert,lower back,abductors;adductors;calves;glutes;hamstrings;quadriceps,core
+reverse_band_power_squat,Reverse Band Power Squat,powerlifting,push,compound,barbell,expert,quadriceps,adductors;calves;glutes;hamstrings;lower back,lower
+reverse_band_sumo_deadlift,Reverse Band Sumo Deadlift,powerlifting,pull,compound,barbell,expert,hamstrings,abductors;adductors;calves;forearms;glutes;lower back;quadriceps;traps,lower
+reverse_barbell_curl,Reverse Barbell Curl,strength,pull,isolation,barbell,beginner,biceps,forearms,upper
+reverse_barbell_preacher_curls,Reverse Barbell Preacher Curls,strength,pull,isolation,e-z curl bar,intermediate,biceps,forearms,upper
+reverse_cable_curl,Reverse Cable Curl,strength,pull,isolation,cable,beginner,biceps,forearms,upper
+reverse_crunch,Reverse Crunch,strength,pull,isolation,body only,beginner,abdominals,,core
+reverse_flyes,Reverse Flyes,strength,pull,isolation,dumbbell,beginner,shoulders,,upper
+reverse_flyes_with_external_rotation,Reverse Flyes With External Rotation,strength,pull,isolation,dumbbell,intermediate,shoulders,,upper
+reverse_grip_bent_over_rows,Reverse Grip Bent-Over Rows,strength,pull,compound,barbell,intermediate,middle back,biceps;lats;shoulders,upper
+reverse_grip_triceps_pushdown,Reverse Grip Triceps Pushdown,strength,push,isolation,cable,beginner,triceps,,upper
+reverse_hyperextension,Reverse Hyperextension,strength,pull,,machine,intermediate,hamstrings,calves;glutes,lower
+reverse_machine_flyes,Reverse Machine Flyes,strength,pull,isolation,machine,beginner,shoulders,,upper
+reverse_plate_curls,Reverse Plate Curls,strength,pull,isolation,other,beginner,biceps,forearms,upper
+reverse_triceps_bench_press,Reverse Triceps Bench Press,strength,push,compound,barbell,intermediate,triceps,chest;shoulders,upper
+rhomboids_smr,Rhomboids-SMR,stretching,static,,foam roll,intermediate,middle back,traps,upper
+rickshaw_carry,Rickshaw Carry,strongman,,compound,other,intermediate,forearms,abdominals;calves;glutes;hamstrings;lower back;quadriceps;traps,upper
+rickshaw_deadlift,Rickshaw Deadlift,strongman,pull,compound,other,intermediate,quadriceps,forearms;glutes;hamstrings;lower back;traps,lower
+ring_dips,Ring Dips,strength,push,compound,other,intermediate,triceps,chest;shoulders,upper
+rocket_jump,Rocket Jump,plyometrics,push,compound,body only,beginner,quadriceps,calves;hamstrings,lower
+rocking_standing_calf_raise,Rocking Standing Calf Raise,strength,push,isolation,barbell,beginner,calves,,lower
+rocky_pull_ups_pulldowns,Rocky Pull-Ups/Pulldowns,strength,pull,compound,other,intermediate,lats,biceps;middle back;shoulders,upper
+romanian_deadlift,Romanian Deadlift,strength,pull,compound,barbell,intermediate,hamstrings,calves;glutes;lower back,lower
+romanian_deadlift_from_deficit,Romanian Deadlift from Deficit,olympic weightlifting,pull,compound,barbell,intermediate,hamstrings,forearms;glutes;lower back;traps,lower
+rope_climb,Rope Climb,strength,pull,compound,other,intermediate,lats,biceps;forearms;middle back;shoulders,upper
+rope_crunch,Rope Crunch,strength,pull,isolation,cable,beginner,abdominals,,core
+rope_jumping,Rope Jumping,cardio,,,other,intermediate,quadriceps,calves;hamstrings,lower
+rope_straight_arm_pulldown,Rope Straight-Arm Pulldown,strength,pull,isolation,cable,beginner,lats,,upper
+round_the_world_shoulder_stretch,Round The World Shoulder Stretch,stretching,static,,other,beginner,shoulders,biceps;chest,upper
+rowing_stationary,"Rowing, Stationary",cardio,,,machine,intermediate,quadriceps,biceps;calves;glutes;hamstrings;lower back;middle back,lower
+runners_stretch,Runner's Stretch,stretching,static,,,beginner,hamstrings,calves,lower
+running_treadmill,"Running, Treadmill",cardio,,,machine,beginner,quadriceps,calves;glutes;hamstrings,lower
+russian_twist,Russian Twist,strength,pull,compound,body only,intermediate,abdominals,lower back,core
+sandbag_load,Sandbag Load,strongman,pull,compound,other,beginner,quadriceps,abdominals;biceps;calves;forearms;glutes;hamstrings;lower back;middle back;shoulders;traps,lower
+scapular_pull_up,Scapular Pull-Up,strength,pull,isolation,,beginner,traps,lats;middle back,upper
+scissor_kick,Scissor Kick,stretching,pull,isolation,body only,beginner,abdominals,,core
+scissors_jump,Scissors Jump,plyometrics,push,compound,body only,beginner,quadriceps,glutes;hamstrings,lower
+seated_band_hamstring_curl,Seated Band Hamstring Curl,strength,pull,isolation,other,beginner,hamstrings,,lower
+seated_barbell_military_press,Seated Barbell Military Press,strength,push,compound,barbell,intermediate,shoulders,triceps,upper
+seated_barbell_twist,Seated Barbell Twist,strength,pull,isolation,barbell,beginner,abdominals,,core
+seated_bent_over_one_arm_dumbbell_triceps_extension,Seated Bent-Over One-Arm Dumbbell Triceps Extension,strength,push,isolation,dumbbell,beginner,triceps,,upper
+seated_bent_over_rear_delt_raise,Seated Bent-Over Rear Delt Raise,strength,pull,isolation,dumbbell,intermediate,shoulders,,upper
+seated_bent_over_two_arm_dumbbell_triceps_extension,Seated Bent-Over Two-Arm Dumbbell Triceps Extension,strength,push,isolation,dumbbell,intermediate,triceps,,upper
+seated_biceps,Seated Biceps,stretching,static,isolation,body only,expert,biceps,chest;shoulders,upper
+seated_cable_rows,Seated Cable Rows,strength,pull,compound,cable,beginner,middle back,biceps;lats;shoulders,upper
+seated_cable_shoulder_press,Seated Cable Shoulder Press,strength,push,compound,cable,beginner,shoulders,triceps,upper
+seated_calf_raise,Seated Calf Raise,strength,push,isolation,machine,beginner,calves,,lower
+seated_calf_stretch,Seated Calf Stretch,stretching,static,,,beginner,calves,hamstrings;lower back,lower
+seated_close_grip_concentration_barbell_curl,Seated Close-Grip Concentration Barbell Curl,strength,pull,isolation,barbell,intermediate,biceps,,upper
+seated_dumbbell_curl,Seated Dumbbell Curl,strength,pull,isolation,dumbbell,beginner,biceps,,upper
+seated_dumbbell_inner_biceps_curl,Seated Dumbbell Inner Biceps Curl,strength,pull,isolation,dumbbell,beginner,biceps,,upper
+seated_dumbbell_palms_down_wrist_curl,Seated Dumbbell Palms-Down Wrist Curl,strength,pull,isolation,dumbbell,beginner,forearms,,upper
+seated_dumbbell_palms_up_wrist_curl,Seated Dumbbell Palms-Up Wrist Curl,strength,pull,isolation,dumbbell,beginner,forearms,,upper
+seated_dumbbell_press,Seated Dumbbell Press,strength,push,compound,dumbbell,beginner,shoulders,triceps,upper
+seated_flat_bench_leg_pull_in,Seated Flat Bench Leg Pull-In,strength,pull,compound,body only,beginner,abdominals,,core
+seated_floor_hamstring_stretch,Seated Floor Hamstring Stretch,stretching,static,,,beginner,hamstrings,calves,lower
+seated_front_deltoid,Seated Front Deltoid,stretching,static,,body only,expert,shoulders,chest,upper
+seated_glute,Seated Glute,stretching,static,,body only,expert,glutes,adductors,lower
+seated_good_mornings,Seated Good Mornings,powerlifting,pull,compound,barbell,intermediate,lower back,glutes,core
+seated_hamstring,Seated Hamstring,stretching,static,,,expert,hamstrings,calves,lower
+seated_hamstring_and_calf_stretch,Seated Hamstring and Calf Stretch,stretching,static,,other,intermediate,hamstrings,calves,lower
+seated_head_harness_neck_resistance,Seated Head Harness Neck Resistance,strength,pull,isolation,other,intermediate,neck,,upper
+seated_leg_curl,Seated Leg Curl,strength,pull,isolation,machine,beginner,hamstrings,,lower
+seated_leg_tucks,Seated Leg Tucks,strength,pull,isolation,body only,beginner,abdominals,,core
+seated_one_arm_cable_pulley_rows,Seated One-arm Cable Pulley Rows,strength,pull,compound,cable,intermediate,middle back,biceps;lats;traps,upper
+seated_one_arm_dumbbell_palms_down_wrist_curl,Seated One-Arm Dumbbell Palms-Down Wrist Curl,strength,pull,isolation,dumbbell,intermediate,forearms,,upper
+seated_one_arm_dumbbell_palms_up_wrist_curl,Seated One-Arm Dumbbell Palms-Up Wrist Curl,strength,pull,isolation,dumbbell,beginner,forearms,,upper
+seated_overhead_stretch,Seated Overhead Stretch,stretching,static,isolation,,beginner,abdominals,,core
+seated_palm_up_barbell_wrist_curl,Seated Palm-Up Barbell Wrist Curl,strength,pull,isolation,barbell,beginner,forearms,,upper
+seated_palms_down_barbell_wrist_curl,Seated Palms-Down Barbell Wrist Curl,strength,pull,isolation,barbell,beginner,forearms,,upper
+seated_side_lateral_raise,Seated Side Lateral Raise,strength,push,isolation,dumbbell,beginner,shoulders,,upper
+seated_triceps_press,Seated Triceps Press,strength,push,isolation,dumbbell,beginner,triceps,,upper
+seated_two_arm_palms_up_low_pulley_wrist_curl,Seated Two-Arm Palms-Up Low-Pulley Wrist Curl,strength,pull,isolation,cable,beginner,forearms,,upper
+see_saw_press_alternating_side_press,See-Saw Press (Alternating Side Press),strength,push,compound,dumbbell,intermediate,shoulders,abdominals;triceps,upper
+shotgun_row,Shotgun Row,strength,pull,compound,cable,beginner,lats,biceps;middle back,upper
+shoulder_circles,Shoulder Circles,stretching,pull,,,beginner,shoulders,traps,upper
+shoulder_press_with_bands,Shoulder Press - With Bands,strength,push,compound,bands,beginner,shoulders,triceps,upper
+shoulder_raise,Shoulder Raise,stretching,pull,,,beginner,shoulders,lats,upper
+shoulder_stretch,Shoulder Stretch,stretching,pull,,,beginner,shoulders,,upper
+side_bridge,Side Bridge,strength,static,,body only,beginner,abdominals,shoulders,core
+side_hop_sprint,Side Hop-Sprint,plyometrics,push,compound,other,beginner,quadriceps,abductors;adductors;calves;hamstrings,lower
+side_jackknife,Side Jackknife,strength,pull,compound,body only,beginner,abdominals,,core
+side_lateral_raise,Side Lateral Raise,strength,push,isolation,dumbbell,beginner,shoulders,,upper
+side_laterals_to_front_raise,Side Laterals to Front Raise,strength,push,isolation,dumbbell,beginner,shoulders,traps,upper
+side_leg_raises,Side Leg Raises,stretching,pull,,body only,beginner,adductors,,lower
+side_lying_floor_stretch,Side-Lying Floor Stretch,stretching,static,,,beginner,lats,,upper
+side_lying_groin_stretch,Side Lying Groin Stretch,stretching,static,isolation,,beginner,adductors,hamstrings,lower
+side_neck_stretch,Side Neck Stretch,stretching,static,isolation,,beginner,neck,,upper
+side_standing_long_jump,Side Standing Long Jump,plyometrics,push,compound,,beginner,quadriceps,calves;glutes;hamstrings,lower
+side_to_side_box_shuffle,Side to Side Box Shuffle,plyometrics,push,compound,other,beginner,quadriceps,abductors;adductors;calves;hamstrings,lower
+side_to_side_chins,Side To Side Chins,strength,pull,compound,other,intermediate,lats,biceps;forearms;middle back;shoulders,upper
+side_wrist_pull,Side Wrist Pull,stretching,static,isolation,,beginner,shoulders,forearms;lats,upper
+single_arm_cable_crossover,Single-Arm Cable Crossover,strength,push,isolation,cable,beginner,chest,,upper
+single_arm_linear_jammer,Single-Arm Linear Jammer,strength,push,compound,barbell,intermediate,shoulders,chest;triceps,upper
+single_arm_push_up,Single-Arm Push-Up,strength,push,compound,body only,intermediate,chest,shoulders;triceps,upper
+single_cone_sprint_drill,Single-Cone Sprint Drill,plyometrics,push,,other,beginner,quadriceps,calves;glutes;hamstrings,lower
+single_dumbbell_raise,Single Dumbbell Raise,strength,,isolation,dumbbell,beginner,shoulders,forearms;traps,upper
+single_leg_butt_kick,Single Leg Butt Kick,plyometrics,push,compound,body only,beginner,quadriceps,calves;hamstrings,lower
+single_leg_glute_bridge,Single Leg Glute Bridge,strength,push,isolation,body only,beginner,glutes,hamstrings,lower
+single_leg_high_box_squat,Single-Leg High Box Squat,strength,push,compound,other,beginner,quadriceps,glutes;hamstrings,lower
+single_leg_hop_progression,Single-Leg Hop Progression,plyometrics,push,compound,other,beginner,quadriceps,abductors;adductors;calves;hamstrings,lower
+single_leg_lateral_hop,Single-Leg Lateral Hop,plyometrics,push,compound,other,beginner,quadriceps,abductors;adductors;calves;hamstrings,lower
+single_leg_leg_extension,Single-Leg Leg Extension,strength,push,isolation,machine,beginner,quadriceps,,lower
+single_leg_push_off,Single Leg Push-off,plyometrics,push,compound,other,beginner,quadriceps,calves;hamstrings,lower
+single_leg_stride_jump,Single-Leg Stride Jump,plyometrics,push,compound,other,beginner,quadriceps,abductors;adductors;calves;hamstrings,lower
+sit_squats,Sit Squats,stretching,push,,,beginner,quadriceps,abductors;glutes;hamstrings,lower
+sit_up,Sit-Up,strength,pull,isolation,body only,beginner,abdominals,,core
+skating,Skating,cardio,,,other,intermediate,quadriceps,abductors;adductors;calves;glutes;hamstrings,lower
+sled_drag_harness,Sled Drag - Harness,strongman,push,compound,other,beginner,quadriceps,calves;glutes;hamstrings,lower
+sled_overhead_backward_walk,Sled Overhead Backward Walk,strength,pull,compound,other,beginner,shoulders,calves;middle back;quadriceps,upper
+sled_overhead_triceps_extension,Sled Overhead Triceps Extension,strength,push,isolation,other,beginner,triceps,,upper
+sled_push,Sled Push,strongman,push,compound,other,beginner,quadriceps,calves;chest;glutes;hamstrings;triceps,lower
+sled_reverse_flye,Sled Reverse Flye,strength,pull,isolation,other,beginner,shoulders,,upper
+sled_row,Sled Row,strength,pull,compound,other,beginner,middle back,biceps;lats,upper
+sledgehammer_swings,Sledgehammer Swings,plyometrics,pull,compound,other,beginner,abdominals,calves;forearms;lats;middle back;shoulders,core
+smith_incline_shoulder_raise,Smith Incline Shoulder Raise,strength,push,isolation,barbell,beginner,shoulders,chest,upper
+smith_machine_behind_the_back_shrug,Smith Machine Behind the Back Shrug,strength,pull,isolation,machine,beginner,traps,shoulders,upper
+smith_machine_bench_press,Smith Machine Bench Press,strength,push,compound,machine,beginner,chest,shoulders;triceps,upper
+smith_machine_bent_over_row,Smith Machine Bent Over Row,strength,pull,compound,machine,beginner,middle back,biceps;lats;shoulders,upper
+smith_machine_calf_raise,Smith Machine Calf Raise,strength,push,isolation,machine,beginner,calves,,lower
+smith_machine_close_grip_bench_press,Smith Machine Close-Grip Bench Press,strength,push,compound,machine,beginner,triceps,chest;shoulders,upper
+smith_machine_decline_press,Smith Machine Decline Press,strength,,compound,machine,beginner,chest,shoulders;triceps,upper
+smith_machine_hang_power_clean,Smith Machine Hang Power Clean,strength,pull,compound,machine,intermediate,hamstrings,glutes;lower back;quadriceps;shoulders;traps,lower
+smith_machine_hip_raise,Smith Machine Hip Raise,strength,pull,isolation,machine,beginner,abdominals,,core
+smith_machine_incline_bench_press,Smith Machine Incline Bench Press,strength,push,compound,machine,beginner,chest,shoulders;triceps,upper
+smith_machine_leg_press,Smith Machine Leg Press,strength,push,compound,machine,intermediate,quadriceps,calves;glutes;hamstrings,lower
+smith_machine_one_arm_upright_row,Smith Machine One-Arm Upright Row,strength,pull,compound,machine,beginner,shoulders,biceps;traps,upper
+smith_machine_overhead_shoulder_press,Smith Machine Overhead Shoulder Press,strength,push,compound,machine,beginner,shoulders,triceps,upper
+smith_machine_pistol_squat,Smith Machine Pistol Squat,strength,push,compound,machine,intermediate,quadriceps,calves;glutes;hamstrings,lower
+smith_machine_reverse_calf_raises,Smith Machine Reverse Calf Raises,strength,push,isolation,machine,beginner,calves,,lower
+smith_machine_squat,Smith Machine Squat,strength,push,compound,machine,beginner,quadriceps,calves;glutes;hamstrings;lower back,lower
+smith_machine_stiff_legged_deadlift,Smith Machine Stiff-Legged Deadlift,strength,pull,compound,machine,beginner,hamstrings,glutes;lower back,lower
+smith_machine_upright_row,Smith Machine Upright Row,strength,pull,compound,machine,beginner,traps,biceps;middle back;shoulders,upper
+smith_single_leg_split_squat,Smith Single-Leg Split Squat,strength,push,compound,machine,beginner,quadriceps,calves;glutes;hamstrings,lower
+snatch,Snatch,olympic weightlifting,pull,compound,barbell,intermediate,quadriceps,biceps;glutes;hamstrings;lower back;shoulders;traps;triceps,lower
+snatch_balance,Snatch Balance,olympic weightlifting,push,compound,barbell,intermediate,quadriceps,calves;glutes;hamstrings;shoulders;triceps,lower
+snatch_deadlift,Snatch Deadlift,olympic weightlifting,pull,compound,barbell,intermediate,hamstrings,forearms;glutes;hamstrings;lower back;quadriceps;traps,lower
+snatch_from_blocks,Snatch from Blocks,olympic weightlifting,pull,compound,barbell,expert,quadriceps,calves;forearms;glutes;hamstrings;lower back;shoulders;traps;triceps,lower
+snatch_pull,Snatch Pull,strength,pull,compound,barbell,intermediate,hamstrings,calves;glutes;lower back;quadriceps;traps,lower
+snatch_shrug,Snatch Shrug,olympic weightlifting,pull,compound,barbell,intermediate,traps,forearms;shoulders,upper
+speed_band_overhead_triceps,Speed Band Overhead Triceps,strength,push,isolation,bands,beginner,triceps,,upper
+speed_box_squat,Speed Box Squat,powerlifting,push,compound,barbell,intermediate,quadriceps,calves;glutes;hamstrings,lower
+speed_squats,Speed Squats,strength,push,compound,barbell,expert,quadriceps,calves;glutes;hamstrings;lower back,lower
+spell_caster,Spell Caster,strength,pull,compound,dumbbell,beginner,abdominals,glutes;shoulders,core
+spider_crawl,Spider Crawl,strength,pull,compound,body only,beginner,abdominals,chest;shoulders;triceps,core
+spider_curl,Spider Curl,strength,pull,isolation,e-z curl bar,beginner,biceps,,upper
+spinal_stretch,Spinal Stretch,stretching,static,isolation,,beginner,middle back,lats;lower back;neck;traps,upper
+split_clean,Split Clean,olympic weightlifting,pull,compound,barbell,intermediate,quadriceps,calves;forearms;glutes;hamstrings;lower back;shoulders;traps,lower
+split_jerk,Split Jerk,olympic weightlifting,push,compound,barbell,intermediate,quadriceps,glutes;hamstrings;shoulders;triceps,lower
+split_jump,Split Jump,plyometrics,push,compound,body only,beginner,quadriceps,calves;glutes;hamstrings,lower
+split_snatch,Split Snatch,olympic weightlifting,pull,compound,barbell,expert,hamstrings,calves;forearms;glutes;hamstrings;lower back;quadriceps;shoulders;traps;triceps,lower
+split_squat_with_dumbbells,Split Squat with Dumbbells,strength,push,compound,dumbbell,beginner,quadriceps,glutes;hamstrings,lower
+split_squats,Split Squats,stretching,push,,,intermediate,hamstrings,calves;glutes;quadriceps,lower
+squat_jerk,Squat Jerk,strength,push,compound,barbell,expert,quadriceps,calves;glutes;hamstrings;shoulders;triceps,lower
+squat_with_bands,Squat with Bands,powerlifting,push,compound,barbell,intermediate,quadriceps,adductors;calves;glutes;hamstrings;lower back,lower
+squat_with_chains,Squat with Chains,powerlifting,push,compound,barbell,intermediate,quadriceps,adductors;calves;glutes;hamstrings;lower back,lower
+squat_with_plate_movers,Squat with Plate Movers,strength,push,compound,barbell,intermediate,quadriceps,abductors;adductors;calves;glutes;hamstrings,lower
+squats_with_bands,Squats - With Bands,strength,push,compound,bands,beginner,quadriceps,calves;glutes;hamstrings;lower back,lower
+stairmaster,Stairmaster,cardio,,,machine,intermediate,quadriceps,calves;glutes;hamstrings,lower
+standing_alternating_dumbbell_press,Standing Alternating Dumbbell Press,strength,push,compound,dumbbell,beginner,shoulders,triceps,upper
+standing_barbell_calf_raise,Standing Barbell Calf Raise,strength,push,isolation,barbell,beginner,calves,,lower
+standing_barbell_press_behind_neck,Standing Barbell Press Behind Neck,strength,push,compound,barbell,intermediate,shoulders,triceps,upper
+standing_bent_over_one_arm_dumbbell_triceps_extension,Standing Bent-Over One-Arm Dumbbell Triceps Extension,strength,push,isolation,dumbbell,beginner,triceps,shoulders,upper
+standing_bent_over_two_arm_dumbbell_triceps_extension,Standing Bent-Over Two-Arm Dumbbell Triceps Extension,strength,push,isolation,dumbbell,beginner,triceps,,upper
+standing_biceps_cable_curl,Standing Biceps Cable Curl,strength,pull,isolation,cable,beginner,biceps,,upper
+standing_biceps_stretch,Standing Biceps Stretch,stretching,static,isolation,other,beginner,biceps,chest;shoulders,upper
+standing_bradford_press,Standing Bradford Press,strength,push,compound,barbell,beginner,shoulders,triceps,upper
+standing_cable_chest_press,Standing Cable Chest Press,strength,push,compound,cable,beginner,chest,shoulders;triceps,upper
+standing_cable_lift,Standing Cable Lift,strength,pull,compound,cable,beginner,abdominals,shoulders,core
+standing_cable_wood_chop,Standing Cable Wood Chop,strength,pull,compound,cable,beginner,abdominals,shoulders,core
+standing_calf_raises,Standing Calf Raises,strength,push,isolation,machine,beginner,calves,,lower
+standing_concentration_curl,Standing Concentration Curl,strength,pull,isolation,dumbbell,beginner,biceps,forearms,upper
+standing_dumbbell_calf_raise,Standing Dumbbell Calf Raise,strength,push,isolation,dumbbell,intermediate,calves,,lower
+standing_dumbbell_press,Standing Dumbbell Press,strength,push,compound,dumbbell,beginner,shoulders,triceps,upper
+standing_dumbbell_reverse_curl,Standing Dumbbell Reverse Curl,strength,pull,isolation,dumbbell,intermediate,biceps,forearms,upper
+standing_dumbbell_straight_arm_front_delt_raise_above_head,Standing Dumbbell Straight-Arm Front Delt Raise Above Head,strength,push,isolation,dumbbell,intermediate,shoulders,,upper
+standing_dumbbell_triceps_extension,Standing Dumbbell Triceps Extension,strength,push,isolation,dumbbell,beginner,triceps,,upper
+standing_dumbbell_upright_row,Standing Dumbbell Upright Row,strength,pull,compound,dumbbell,beginner,traps,biceps;shoulders,upper
+standing_elevated_quad_stretch,Standing Elevated Quad Stretch,stretching,static,,other,beginner,quadriceps,,lower
+standing_front_barbell_raise_over_head,Standing Front Barbell Raise Over Head,strength,push,isolation,barbell,intermediate,shoulders,,upper
+standing_gastrocnemius_calf_stretch,Standing Gastrocnemius Calf Stretch,stretching,static,,,beginner,calves,hamstrings,lower
+standing_hamstring_and_calf_stretch,Standing Hamstring and Calf Stretch,stretching,static,,other,beginner,hamstrings,,lower
+standing_hip_circles,Standing Hip Circles,stretching,pull,isolation,body only,beginner,abductors,adductors,lower
+standing_hip_flexors,Standing Hip Flexors,stretching,static,isolation,,beginner,quadriceps,,lower
+standing_inner_biceps_curl,Standing Inner-Biceps Curl,strength,pull,isolation,dumbbell,intermediate,biceps,,upper
+standing_lateral_stretch,Standing Lateral Stretch,stretching,static,,,beginner,abdominals,,core
+standing_leg_curl,Standing Leg Curl,strength,pull,isolation,machine,beginner,hamstrings,,lower
+standing_long_jump,Standing Long Jump,plyometrics,push,compound,body only,beginner,quadriceps,calves;glutes;hamstrings,lower
+standing_low_pulley_deltoid_raise,Standing Low-Pulley Deltoid Raise,strength,push,isolation,cable,beginner,shoulders,forearms,upper
+standing_low_pulley_one_arm_triceps_extension,Standing Low-Pulley One-Arm Triceps Extension,strength,push,isolation,cable,intermediate,triceps,chest;shoulders,upper
+standing_military_press,Standing Military Press,strength,push,compound,barbell,beginner,shoulders,triceps,upper
+standing_olympic_plate_hand_squeeze,Standing Olympic Plate Hand Squeeze,strength,static,isolation,other,beginner,forearms,biceps,upper
+standing_one_arm_cable_curl,Standing One-Arm Cable Curl,strength,pull,isolation,cable,intermediate,biceps,,upper
+standing_one_arm_dumbbell_curl_over_incline_bench,Standing One-Arm Dumbbell Curl Over Incline Bench,strength,pull,isolation,dumbbell,beginner,biceps,,upper
+standing_one_arm_dumbbell_triceps_extension,Standing One-Arm Dumbbell Triceps Extension,strength,push,isolation,dumbbell,beginner,triceps,chest;shoulders,upper
+standing_overhead_barbell_triceps_extension,Standing Overhead Barbell Triceps Extension,strength,push,isolation,barbell,beginner,triceps,shoulders,upper
+standing_palm_in_one_arm_dumbbell_press,Standing Palm-In One-Arm Dumbbell Press,strength,push,compound,dumbbell,beginner,shoulders,triceps,upper
+standing_palms_in_dumbbell_press,Standing Palms-In Dumbbell Press,strength,push,compound,dumbbell,intermediate,shoulders,triceps,upper
+standing_palms_up_barbell_behind_the_back_wrist_curl,Standing Palms-Up Barbell Behind The Back Wrist Curl,strength,pull,isolation,barbell,beginner,forearms,,upper
+standing_pelvic_tilt,Standing Pelvic Tilt,stretching,static,isolation,,beginner,lower back,glutes,core
+standing_rope_crunch,Standing Rope Crunch,strength,pull,isolation,cable,beginner,abdominals,,core
+standing_soleus_and_achilles_stretch,Standing Soleus And Achilles Stretch,stretching,static,isolation,,beginner,calves,,lower
+standing_toe_touches,Standing Toe Touches,stretching,static,,,beginner,hamstrings,calves,lower
+standing_towel_triceps_extension,Standing Towel Triceps Extension,strength,push,isolation,body only,beginner,triceps,,upper
+standing_two_arm_overhead_throw,Standing Two-Arm Overhead Throw,plyometrics,pull,compound,medicine ball,beginner,shoulders,chest;lats,upper
+star_jump,Star Jump,plyometrics,push,compound,body only,beginner,quadriceps,calves;glutes;hamstrings;shoulders,lower
+step_mill,Step Mill,cardio,,,machine,intermediate,quadriceps,calves;glutes;hamstrings,lower
+step_up_with_knee_raise,Step-up with Knee Raise,strength,push,compound,body only,beginner,glutes,hamstrings;quadriceps,lower
+stiff_leg_barbell_good_morning,Stiff Leg Barbell Good Morning,strength,push,compound,barbell,beginner,lower back,glutes;hamstrings,core
+stiff_legged_barbell_deadlift,Stiff-Legged Barbell Deadlift,strength,pull,compound,barbell,intermediate,hamstrings,glutes;lower back,lower
+stiff_legged_dumbbell_deadlift,Stiff-Legged Dumbbell Deadlift,strength,pull,compound,dumbbell,beginner,hamstrings,glutes;lower back,lower
+stomach_vacuum,Stomach Vacuum,stretching,static,isolation,body only,beginner,abdominals,,core
+straight_arm_dumbbell_pullover,Straight-Arm Dumbbell Pullover,strength,pull,compound,dumbbell,intermediate,chest,lats;shoulders;triceps,upper
+straight_arm_pulldown,Straight-Arm Pulldown,strength,pull,isolation,cable,beginner,lats,,upper
+straight_bar_bench_mid_rows,Straight Bar Bench Mid Rows,strength,pull,compound,barbell,beginner,middle back,biceps;lats,upper
+straight_raises_on_incline_bench,Straight Raises on Incline Bench,strength,push,isolation,barbell,beginner,shoulders,traps,upper
+stride_jump_crossover,Stride Jump Crossover,plyometrics,push,compound,other,beginner,quadriceps,abductors;adductors;calves;hamstrings,lower
+sumo_deadlift,Sumo Deadlift,powerlifting,pull,compound,barbell,intermediate,hamstrings,adductors;forearms;glutes;lower back;middle back;quadriceps;traps,lower
+sumo_deadlift_with_bands,Sumo Deadlift with Bands,powerlifting,pull,compound,barbell,intermediate,hamstrings,adductors;forearms;glutes;lower back;middle back;quadriceps;traps,lower
+sumo_deadlift_with_chains,Sumo Deadlift with Chains,powerlifting,pull,compound,barbell,intermediate,hamstrings,abductors;adductors;forearms;glutes;lower back;middle back;quadriceps;traps,lower
+superman,Superman,stretching,static,compound,body only,beginner,lower back,glutes;hamstrings,core
+supine_chest_throw,Supine Chest Throw,plyometrics,push,compound,medicine ball,beginner,triceps,chest;shoulders,upper
+supine_one_arm_overhead_throw,Supine One-Arm Overhead Throw,plyometrics,pull,compound,medicine ball,beginner,abdominals,chest;lats;shoulders,core
+supine_two_arm_overhead_throw,Supine Two-Arm Overhead Throw,plyometrics,pull,compound,medicine ball,beginner,abdominals,chest;lats;shoulders,core
+suspended_fallout,Suspended Fallout,strength,pull,isolation,other,intermediate,abdominals,chest;lower back;shoulders,core
+suspended_push_up,Suspended Push-Up,strength,push,compound,other,beginner,chest,shoulders;triceps,upper
+suspended_reverse_crunch,Suspended Reverse Crunch,strength,pull,isolation,other,beginner,abdominals,,core
+suspended_row,Suspended Row,strength,pull,compound,other,beginner,middle back,biceps;lats,upper
+suspended_split_squat,Suspended Split Squat,strength,push,compound,other,intermediate,quadriceps,abductors;adductors;calves;glutes;hamstrings,lower
+svend_press,Svend Press,strength,push,compound,other,beginner,chest,forearms;shoulders;triceps,upper
+t_bar_row_with_handle,T-Bar Row with Handle,strength,pull,compound,barbell,beginner,middle back,biceps;lats,upper
+tate_press,Tate Press,strength,push,isolation,dumbbell,intermediate,triceps,chest;shoulders,upper
+the_straddle,The Straddle,stretching,static,,,beginner,hamstrings,adductors;calves,lower
+thigh_abductor,Thigh Abductor,strength,push,isolation,machine,beginner,abductors,glutes,lower
+thigh_adductor,Thigh Adductor,strength,pull,isolation,machine,beginner,adductors,glutes;hamstrings,lower
+tire_flip,Tire Flip,strongman,pull,compound,other,intermediate,quadriceps,calves;chest;forearms;glutes;hamstrings;lower back;shoulders;traps;triceps,lower
+toe_touchers,Toe Touchers,stretching,pull,isolation,body only,beginner,abdominals,,core
+torso_rotation,Torso Rotation,stretching,pull,,exercise ball,beginner,abdominals,,core
+trail_running_walking,Trail Running/Walking,cardio,,,,beginner,quadriceps,calves;glutes;hamstrings,lower
+trap_bar_deadlift,Trap Bar Deadlift,strength,pull,compound,other,beginner,quadriceps,glutes;hamstrings,lower
+tricep_dumbbell_kickback,Tricep Dumbbell Kickback,strength,push,isolation,dumbbell,beginner,triceps,,upper
+tricep_side_stretch,Tricep Side Stretch,stretching,static,,,beginner,triceps,shoulders,upper
+triceps_overhead_extension_with_rope,Triceps Overhead Extension with Rope,strength,push,isolation,cable,beginner,triceps,,upper
+triceps_pushdown,Triceps Pushdown,strength,push,isolation,cable,beginner,triceps,,upper
+triceps_pushdown_rope_attachment,Triceps Pushdown - Rope Attachment,strength,push,isolation,cable,beginner,triceps,,upper
+triceps_pushdown_v_bar_attachment,Triceps Pushdown - V-Bar Attachment,strength,push,isolation,cable,beginner,triceps,,upper
+triceps_stretch,Triceps Stretch,stretching,static,isolation,,beginner,triceps,lats,upper
+tuck_crunch,Tuck Crunch,strength,pull,isolation,body only,beginner,abdominals,,core
+two_arm_dumbbell_preacher_curl,Two-Arm Dumbbell Preacher Curl,strength,pull,isolation,dumbbell,beginner,biceps,,upper
+two_arm_kettlebell_clean,Two-Arm Kettlebell Clean,strength,pull,compound,kettlebells,intermediate,shoulders,calves;glutes;hamstrings;lower back;traps,upper
+two_arm_kettlebell_jerk,Two-Arm Kettlebell Jerk,strength,push,compound,kettlebells,intermediate,shoulders,calves;quadriceps;triceps,upper
+two_arm_kettlebell_military_press,Two-Arm Kettlebell Military Press,strength,push,compound,kettlebells,intermediate,shoulders,triceps,upper
+two_arm_kettlebell_row,Two-Arm Kettlebell Row,strength,pull,compound,kettlebells,intermediate,middle back,biceps;lats,upper
+underhand_cable_pulldowns,Underhand Cable Pulldowns,strength,pull,compound,cable,beginner,lats,biceps;middle back;shoulders,upper
+upper_back_leg_grab,Upper Back-Leg Grab,stretching,static,,,beginner,hamstrings,lower back;middle back,lower
+upper_back_stretch,Upper Back Stretch,stretching,static,,,beginner,middle back,middle back,upper
+upright_barbell_row,Upright Barbell Row,strength,pull,compound,barbell,beginner,shoulders,traps,upper
+upright_cable_row,Upright Cable Row,strength,pull,compound,cable,intermediate,traps,shoulders,upper
+upright_row_with_bands,Upright Row - With Bands,strength,pull,compound,bands,beginner,traps,shoulders,upper
+upward_stretch,Upward Stretch,stretching,static,,,beginner,shoulders,chest;lats,upper
+v_bar_pulldown,V-Bar Pulldown,strength,pull,compound,cable,intermediate,lats,biceps;middle back;shoulders,upper
+v_bar_pullup,V-Bar Pullup,strength,pull,compound,body only,beginner,lats,biceps;middle back;shoulders,upper
+vertical_swing,Vertical Swing,plyometrics,pull,compound,dumbbell,beginner,hamstrings,glutes;quadriceps;shoulders,lower
+walking_treadmill,"Walking, Treadmill",cardio,,,machine,beginner,quadriceps,calves;glutes;hamstrings,lower
+weighted_ball_hyperextension,Weighted Ball Hyperextension,strength,pull,compound,exercise ball,intermediate,lower back,glutes;hamstrings;middle back,core
+weighted_ball_side_bend,Weighted Ball Side Bend,strength,pull,isolation,exercise ball,intermediate,abdominals,,core
+weighted_bench_dip,Weighted Bench Dip,strength,push,compound,other,intermediate,triceps,chest;shoulders,upper
+weighted_crunches,Weighted Crunches,strength,pull,isolation,medicine ball,beginner,abdominals,,core
+weighted_jump_squat,Weighted Jump Squat,strength,push,compound,barbell,intermediate,quadriceps,calves;glutes;hamstrings;lower back,lower
+weighted_pull_ups,Weighted Pull Ups,strength,pull,compound,other,intermediate,lats,biceps;middle back,upper
+weighted_sissy_squat,Weighted Sissy Squat,strength,push,compound,barbell,expert,quadriceps,calves;glutes;hamstrings,lower
+weighted_sit_ups_with_bands,Weighted Sit-Ups - With Bands,strength,pull,isolation,other,intermediate,abdominals,,core
+weighted_squat,Weighted Squat,strength,push,compound,other,intermediate,quadriceps,calves;glutes;hamstrings,lower
+wide_grip_barbell_bench_press,Wide-Grip Barbell Bench Press,strength,push,compound,barbell,intermediate,chest,shoulders;triceps,upper
+wide_grip_decline_barbell_bench_press,Wide-Grip Decline Barbell Bench Press,strength,push,compound,barbell,intermediate,chest,shoulders;triceps,upper
+wide_grip_decline_barbell_pullover,Wide-Grip Decline Barbell Pullover,strength,pull,compound,barbell,intermediate,chest,shoulders;triceps,upper
+wide_grip_lat_pulldown,Wide-Grip Lat Pulldown,strength,pull,compound,cable,beginner,lats,biceps;middle back;shoulders,upper
+wide_grip_pulldown_behind_the_neck,Wide-Grip Pulldown Behind The Neck,strength,pull,compound,cable,intermediate,lats,biceps;middle back;shoulders,upper
+wide_grip_rear_pull_up,Wide-Grip Rear Pull-Up,strength,pull,compound,body only,intermediate,lats,biceps;middle back;shoulders,upper
+wide_grip_standing_barbell_curl,Wide-Grip Standing Barbell Curl,strength,pull,isolation,barbell,beginner,biceps,,upper
+wide_stance_barbell_squat,Wide Stance Barbell Squat,strength,push,compound,barbell,intermediate,quadriceps,calves;glutes;hamstrings;lower back,lower
+wide_stance_stiff_legs,Wide Stance Stiff Legs,olympic weightlifting,pull,compound,barbell,intermediate,hamstrings,adductors;glutes;lower back,lower
+wind_sprints,Wind Sprints,strength,pull,compound,body only,beginner,abdominals,,core
+windmills,Windmills,stretching,pull,,,intermediate,abductors,glutes;hamstrings;lower back,lower
+worlds_greatest_stretch,World's Greatest Stretch,stretching,static,,,intermediate,hamstrings,calves;glutes;quadriceps,lower
+wrist_circles,Wrist Circles,stretching,pull,isolation,body only,beginner,forearms,,upper
+wrist_roller,Wrist Roller,strength,pull,isolation,other,beginner,forearms,shoulders,upper
+wrist_rotations_with_straight_bar,Wrist Rotations with Straight Bar,strength,pull,isolation,barbell,beginner,forearms,,upper
+yoke_walk,Yoke Walk,strongman,,compound,other,intermediate,quadriceps,abdominals;abductors;adductors;calves;glutes;hamstrings;lower back,lower
+zercher_squats,Zercher Squats,strength,push,compound,barbell,expert,quadriceps,calves;glutes;hamstrings,lower
+zottman_curl,Zottman Curl,strength,pull,isolation,dumbbell,intermediate,biceps,forearms,upper
+zottman_preacher_curl,Zottman Preacher Curl,strength,pull,isolation,dumbbell,intermediate,biceps,forearms,upper

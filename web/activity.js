@@ -1,12 +1,15 @@
 import { createIcon } from './icons.js';
 import { del, get, isOnline, localIso, post, probe } from './api.js';
 import { EFFORTS, editSportCard, openSportCard } from './sport-card.js';
+import { openWorkout, setsText, workoutBody } from './workout.js';
+import { initGymProgress } from './gym-progress.js';
 
-// The Activity tab (UC3), logged on the server. Two ways in, one store:
+// The Activity tab (UC2 and UC3), logged on the server:
 // - "What did you do?": a sentence goes to /sport/parse and opens the sport card.
-// - Walk, Run, Workout: a quick form, no model, saved straight to /sport.
+// - Walk, Run: a quick form, no model, saved straight to /sport.
+// - Workout: the live workout (workout.js), saved to /gym; "Just log minutes" keeps the quick form.
 // "Something else" points at the sentence box, which finds the sport and its MET value.
-// Gym sets with reps and kg come with UC2 (the gym log), not here.
+// The recent list shows sport sessions and gym workouts together.
 const quick = {
   walk: { name: 'Walk', sport: 'walking', prompt: 'A little time outside.', distance: true },
   workout: { name: 'Workout', sport: 'strength_training', prompt: 'A session at your own pace.', distance: false },
@@ -72,7 +75,8 @@ function smoothScroll(element, block = 'start') {
   element.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block });
 }
 function names(entry) {
-  return entry.activities.map(activity => activity.display_name).join(', ');
+  const parts = entry.kind === 'gym' ? entry.exercises : entry.activities;
+  return parts.map(part => part.display_name).join(', ');
 }
 // What /sport accepts again, for Undo: the stored activity without its looked-up numbers.
 function confirmable(activity) {
@@ -98,6 +102,9 @@ export function initActivity({ openDialog }) {
   const sportText = document.getElementById('sport-text');
   const sportNote = document.getElementById('sport-note');
   const sportCard = document.getElementById('sport-card');
+  const progressRoot = document.getElementById('gym-progress');
+  const progress = initGymProgress(progressRoot);
+  progressRoot.append(progressRoot.querySelector('.gym-credit'));
   let entries = [];
   let removed = null;
   let removedTimer = null;
@@ -121,12 +128,15 @@ export function initActivity({ openDialog }) {
       item.dataset.entryId = entry.id;
       const main = node('div', 'activity-entry-main');
       const illustration = node('span', 'activity-entry-icon');
-      const first = entry.activities[0];
-      illustration.append(createIcon(icons[first.sport_id] || 'other'));
+      const gym = entry.kind === 'gym';
+      illustration.append(createIcon(gym ? 'workout' : icons[entry.activities[0].sport_id] || 'other'));
       const copy = node('div', 'activity-entry-copy');
       const title = names(entry);
       copy.append(node('h3', '', title));
-      for (const activity of entry.activities) {
+      if (gym) {
+        for (const exercise of entry.exercises) copy.append(node('p', '', `${exercise.display_name}: ${setsText(exercise.sets)}`));
+      }
+      for (const activity of gym ? [] : entry.activities) {
         const facts = [`${activity.duration_min} min`, EFFORTS[activity.intensity]];
         if (activity.distance_km !== null) facts.push(`${activity.distance_km} km`);
         copy.append(node('p', '', entry.activities.length > 1 ? `${activity.display_name}: ${facts.join(' · ')}` : facts.join(' · ')));
@@ -141,6 +151,7 @@ export function initActivity({ openDialog }) {
       edit.setAttribute('aria-label', `Edit ${title}, ${dateLabel(entry.occurred_at)}`);
       edit.addEventListener('click', () => {
         sportNote.textContent = '';
+        if (gym) { openWorkoutSheet(edit, entry); return; }
         editSportCard({ entry, container: sportCard, onSaved: () => saved('Changes saved.') });
         smoothScroll(sportCard);
       });
@@ -155,12 +166,15 @@ export function initActivity({ openDialog }) {
 
   async function load() {
     if (!isOnline()) { entries = []; render(); return; }
-    try {
-      entries = (await get(`/sport?${weekWindow()}`)).sessions;
-    } catch {
-      announce('Bloom couldn’t load your recent movement.');
-    }
+    const range = weekWindow();
+    const [sport, gym] = await Promise.allSettled([get(`/sport?${range}`), get(`/gym?${range}`)]);
+    if (sport.status === 'rejected' || gym.status === 'rejected') announce('Bloom couldn’t load all of your recent movement.');
+    entries = [
+      ...(sport.status === 'fulfilled' ? sport.value.sessions.map(session => ({ ...session, kind: 'sport' })) : []),
+      ...(gym.status === 'fulfilled' ? gym.value.workouts.map(workout => ({ ...workout, kind: 'gym' })) : []),
+    ].sort((a, b) => new Date(a.occurred_at) - new Date(b.occurred_at));
     render();
+    progress.refresh();
   }
 
   async function removeEntry(entry) {
@@ -168,7 +182,7 @@ export function initActivity({ openDialog }) {
     const before = entries;
     entries = entries.filter(other => other.id !== entry.id);
     render();
-    try { await del(`/sport/${entry.id}`); }
+    try { await del(`/${entry.kind === 'gym' ? 'gym' : 'sport'}/${entry.id}`); }
     catch { entries = before; render(); announce('Couldn’t remove that, try again.'); return; }
     clearTimeout(removedTimer);
     removed = entry;
@@ -183,7 +197,12 @@ export function initActivity({ openDialog }) {
     clearTimeout(removedTimer);
     removed = null;
     try {
-      await post('/sport', { activities: entry.activities.map(confirmable), note: entry.note, occurred_at: entry.occurred_at });
+      if (entry.kind === 'gym') {
+        const exercises = entry.exercises.map(exercise => ({ ...exercise, name: exercise.display_name }));
+        await post('/gym', { ...workoutBody(exercises, entry.note ?? ''), duration_min: entry.duration_min, routine_id: entry.routine_id, occurred_at: entry.occurred_at });
+      } else {
+        await post('/sport', { activities: entry.activities.map(confirmable), note: entry.note, occurred_at: entry.occurred_at });
+      }
       announce(`${names(entry)} is back.`);
     } catch { removed = entry; announce('Couldn’t put that back, try again.', true); }
     await load();
@@ -281,6 +300,18 @@ export function initActivity({ openDialog }) {
     focus(title);
   }
 
+  // Workout: the live workout sheet. From the list, Edit opens a saved one in it.
+  function openWorkoutSheet(opener, entry = null) {
+    openWorkout(content, {
+      entry,
+      onSaved: () => saved(entry ? 'Changes saved.' : 'Workout saved.'),
+      onClose: () => dialog.close(),
+      onJustMinutes: () => openQuick('workout', opener),
+    });
+    openDialog('activity-dialog', opener);
+    dialog.scrollTop = 0;
+  }
+
   function updateOnline() {
     const online = isOnline();
     for (const control of [...sportForm.elements, ...types.querySelectorAll('button')]) control.disabled = !online;
@@ -296,7 +327,8 @@ export function initActivity({ openDialog }) {
       smoothScroll(sportForm, 'center');
       sportText.focus({ preventScroll: true });
       sportNote.textContent = 'Write what you did, like “swimming, 40 minutes”.';
-    } else if (Object.hasOwn(quick, type)) openQuick(type, opener);
+    } else if (type === 'workout') openWorkoutSheet(opener);
+    else if (Object.hasOwn(quick, type)) openQuick(type, opener);
   });
 
   sportForm.addEventListener('submit', async event => {

@@ -76,6 +76,26 @@ codes per intensity, validated by `sport_catalog.py`); kcal needs the optional `
 `GET /sport?from=&to=` (at most 7 days), `PUT /sport/{id}` (may move `occurred_at`; trace stays) and
 `DELETE /sport/{id}` mirror the meal routes. Activities may carry `distance_km`, a session a `note`.
 
+Gym logging (UC2): `POST /gym` saves a workout (exercises with sets of reps, kg or null for bodyweight,
+done; a rating easy|good|hard|too_much; `pain`) and answers each exercise's next-time suggestion and new
+records. `GET /gym?from=&to=` (at most 7 days), `PUT /gym/{id}` and `DELETE /gym/{id}` mirror sport.
+`GET /gym/exercises?q=` (autocomplete), `/gym/start?routine_id=|repeat=last`, `/gym/history?exercise=`,
+`/gym/records`, `/gym/summary?from=&to=` (sets per muscle, split of the last 4 weeks) and
+`/gym/routines` (CRUD, or `POST ?from_workout=<id>`). The 876 exercises come from
+`api/src/bloom/data/exercise_catalog.csv` (free-exercise-db) with `exercise_aliases.csv` (our names plus
+wger's, CC BY-SA); `data/exercise_catalog/README.md` says how to rebuild both. Names match by name or
+alias only (`exercise_match.py`); anything else stays the user's own exercise (`own:<name>`). The rule
+is `progression.py` (ids P, R, N, E1, G1, H1, H2, T1; policy `progression-v1`), stored per save as a
+`rule` trace. The cycle rule R reads `cycle.expected_dip`, which returns None until cycle tracking
+exists. `/sport/parse` also reads gym exercises from the sentence (`sport-parse-v2`); without a model it
+knows "name NxM [at kg]", effort words (moderate, ok, light, rustig…) and a known exercise name on its
+own. For a name the catalog doesn't know, the card offers the three closest exercises:
+`BLOOM_EXERCISE_MATCHER=meaning` ranks them with the embedding model (the catalog is embedded in the
+background at startup, about 17 s locally), `spelling` (the default) without one. They are only
+suggestions to tap; a name is never matched by meaning on its own. Score that with
+`uv run python -m bloom.eval_gym_sentences [--parser model]` (20 cases in `api/evals/`; a paid model
+needs `--approved` after Alex approves the estimate it prints).
+
 Photo logging: `POST /meals/photo` takes a base64 JPEG in JSON (at most 1.5 MB; the browser shrinks and
 re-encodes it, so EXIF/GPS is gone) and returns the same confirm card as a sentence, with a `meal-photo-v2`
 trace. The photo is never stored. `BLOOM_PHOTO_PARSER=fake|model` (`fake` is the default),

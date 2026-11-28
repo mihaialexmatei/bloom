@@ -14,8 +14,9 @@ from bloom.traces import release_id
 POLICY_VERSION = "meal-parse-v2"
 PHOTO_POLICY_VERSION = "meal-photo-v2"
 
-# Meals use parse, match, amounts and line; sport uses parse, match, defaults and met.
-LogStepName = Literal["parse", "match", "amounts", "line", "defaults", "met"]
+# Meals use parse, match, amounts and line; sport uses parse, match, defaults and met;
+# the gym log's rule trace has one rule step per exercise.
+LogStepName = Literal["parse", "match", "amounts", "line", "defaults", "met", "rule"]
 
 
 class LogStep(BaseModel):
@@ -33,13 +34,14 @@ async def save_log_trace(
     settings: Settings,
     steps: list[LogStep],
     policy_version: str = POLICY_VERSION,
+    kind: Literal["log", "rule"] = "log",
 ) -> UUID:
     async with conn.transaction():
         release = await release_id(conn, settings)
         cursor = await conn.execute(
             "insert into trace (user_id, release_id, kind, policy_version)"
-            " values (%s, %s, 'log', %s) returning id",
-            (user_id, release, policy_version),
+            " values (%s, %s, %s, %s) returning id",
+            (user_id, release, kind, policy_version),
         )
         row = await cursor.fetchone()
         if row is None:

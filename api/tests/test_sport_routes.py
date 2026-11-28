@@ -8,6 +8,7 @@ from conftest import AUDIENCE, ISSUER, claims, sign
 from fastapi.testclient import TestClient
 
 from bloom.errors import ModelError
+from bloom.exercise_match import SuggestionKind
 from bloom.main import create_app
 from bloom.settings import Settings
 from bloom.sport_catalog import Sport
@@ -76,7 +77,7 @@ def test_parse_returns_a_card_and_a_trace(database_url: str, jwks_url: str) -> N
     assert one(database_url, "select kind from trace where id = %s", (trace_id,)) == "log"
     assert (
         one(database_url, "select policy_version from trace where id = %s", (trace_id,))
-        == "sport-parse-v1"
+        == "sport-parse-v2"
     )
     with psycopg.connect(database_url) as conn:
         rows = conn.execute(
@@ -313,3 +314,88 @@ def test_delete_removes_the_session_but_not_its_trace(database_url: str, jwks_ur
         assert c.delete(f"/sport/{log_id}", headers=headers).status_code == 204
     assert one(database_url, "select count(*) from log_entry where id = %s", (log_id,)) == 0
     assert one(database_url, "select count(*) from trace where id = %s", (parsed["trace_id"],)) == 1
+
+
+def test_parse_reads_gym_exercises_and_keeps_words_out(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        text = "run 30 min, then bench 3x8 at 40, easy and secretmove 2x5"
+        response = c.post("/sport/parse", json={"text": text}, headers=auth())
+    assert response.status_code == 200, response.text
+    card = response.json()["card"]
+    assert [a["sport_id"] for a in card["activities"]] == ["running"]
+    exercises = card["exercises"]
+    assert [e["exercise_id"] for e in exercises] == ["barbell_bench_press_medium_grip", None]
+    assert exercises[0]["rating"] == "easy"
+    trace_id = response.json()["trace_id"]
+    with psycopg.connect(database_url) as conn:
+        rows = conn.execute(
+            "select step, output from trace_step where trace_id = %s order by seq", (trace_id,)
+        ).fetchall()
+    match: dict[str, Any] = {step: output for step, output in rows}["match"]
+    assert match["detail"]["exercises"] == ["barbell_bench_press_medium_grip", "own"]
+    assert "secretmove" not in " ".join(str(output) for _, output in rows)
+
+
+class FixedRanker:
+    kind: SuggestionKind = "meaning"
+
+    def __init__(self, broken: bool = False) -> None:
+        self.broken = broken
+        self.names: list[str] = []
+
+    async def rank(self, names: Sequence[str], n: int = 3) -> list[list[str]]:
+        if self.broken:
+            raise ModelError("embedding failed: APIConnectionError")
+        self.names += names
+        return [["wide_grip_lat_pulldown", "straight_arm_pulldown", "v_bar_pulldown"]] * len(names)
+
+
+def ranked_client(database_url: str, jwks_url: str, ranker: FixedRanker) -> TestClient:
+    app = create_app(
+        Settings(
+            database_url=database_url,
+            auth_issuer=ISSUER,
+            auth_audience=AUDIENCE,
+            auth_jwks_url=jwks_url,
+        ),
+        sport_parser=FakeSportParser(),
+        exercise_ranker=ranker,
+    )
+    return TestClient(app)
+
+
+def match_detail(database_url: str, trace_id: str) -> dict[str, Any]:
+    with psycopg.connect(database_url) as conn:
+        rows = conn.execute(
+            "select step, output from trace_step where trace_id = %s", (trace_id,)
+        ).fetchall()
+    detail: dict[str, Any] = {step: output for step, output in rows}["match"]["detail"]
+    return detail
+
+
+def test_unknown_exercise_gets_suggestions_by_meaning(database_url: str, jwks_url: str) -> None:
+    ranker = FixedRanker()
+    with ranked_client(database_url, jwks_url, ranker) as c:
+        text = "pully thing for back 3x12, bench 3x8"
+        response = c.post("/sport/parse", json={"text": text}, headers=auth())
+    assert response.status_code == 200, response.text
+    own, bench = response.json()["card"]["exercises"]
+    assert own["exercise_id"] is None
+    assert [s["exercise_id"] for s in own["suggestions"]] == [
+        "wide_grip_lat_pulldown",
+        "straight_arm_pulldown",
+        "v_bar_pulldown",
+    ]
+    assert bench["suggestions"] == []
+    # Only the unknown name is ranked; a known one is never matched by meaning.
+    assert ranker.names == ["pully thing for back"]
+    assert match_detail(database_url, response.json()["trace_id"])["suggestions_by"] == "meaning"
+
+
+def test_suggestions_fall_back_to_spelling(database_url: str, jwks_url: str) -> None:
+    with ranked_client(database_url, jwks_url, FixedRanker(broken=True)) as c:
+        response = c.post("/sport/parse", json={"text": "benchpres 3x8"}, headers=auth())
+    assert response.status_code == 200
+    [own] = response.json()["card"]["exercises"]
+    assert len(own["suggestions"]) == 3
+    assert match_detail(database_url, response.json()["trace_id"])["suggestions_by"] == "spelling"

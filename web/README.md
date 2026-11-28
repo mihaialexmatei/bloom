@@ -13,6 +13,10 @@ uses `POST /coach/ask` and Today uses `POST /proactive/today`; see "Run the web 
   the Food tab box and "I made this".
 - `sport-card.js`: the sport confirm card (`POST /sport/parse`, then `POST /sport` on Save), used by
   the Activity tab box and to correct a saved session (`PUT /sport/{id}`).
+- `workout.js`: the live workout (start from a routine, the last workout or blank; tick sets; rate
+  each exercise), saved with `POST /gym`; the answer shows next time's numbers and "Why?".
+- `gym-progress.js`: this week's sets per muscle, the split, records, one exercise's line (plain
+  SVG with text labels) and routines.
 - `proactive.js`: fills the Today card and "Why this idea?" from the engine.
 - `scenery.js`: draws the window scene; `life.js`: the people outside, on a daily rhythm.
 
@@ -38,8 +42,13 @@ uses `POST /coach/ask` and Today uses `POST /proactive/today`; see "Run the web 
   distance where it fits, a note; values Bloom guessed are marked). Walk, Workout and Run open a
   quick form that saves without a model; Something else points at the sentence box. The last 7
   days come from `GET /sport`, newest first, with Edit (the card, `PUT /sport/{id}`) and Remove
-  with Undo. Logging needs the API; without it the box and buttons are off. Gym sets with reps
-  and kg come back with UC2.
+  with Undo. Logging needs the API; without it the box and buttons are off.
+- **Gym (UC2):** Workout opens the live workout: last time's numbers filled in, a tick per set,
+  Easy / Good / Hard / Too much and "It hurt" per exercise. Finish shows next time's target with
+  "Why?" (the rule that chose it) and new records, and offers to save it as a routine. "Just log
+  minutes" keeps the quick form. A sentence like "bench 3x8 at 40, easy" also works in the box.
+  Your strength shows sets per muscle this week, the split, records, a line per exercise and
+  routines.
 - **A little more character:** food illustrations replace the numbered meal badges. Movement
   choices have matching icons; all use native SVG with restrained colour and tap/hover feedback.
 - **Preferences in one sheet:** the avatar opens the coaching frequency settings. Light, season
@@ -60,7 +69,7 @@ illustrated with authored sample content; no live search or automated verificati
 The existing API exposes health/readiness/version only. Authentication, live coaching, database
 logs, workout progression, cycle tracking and weekly reviews remain backend/product integration
 work. Activity logging follows UC3: a sentence or a quick form, a confirm card, a saved entry on
-the server. Gym sets and progression are UC2.
+the server. The gym log follows UC2 and the progression rule flow.
 
 The seasonal scene supports morning, day, evening and night, all four seasons, and Kortrijk or
 Valencia. A state can be opened directly, for example
