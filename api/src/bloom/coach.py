@@ -571,7 +571,7 @@ def check_claims(
             failures.append(f"{name}: the quote is shorter than {MIN_QUOTE_CHARS} characters")
         elif quote not in comparable(candidate.text):
             failures.append(f"{name}: the quote is not in any selected document")
-        elif not numbers(claim.text) <= numbers(claim.quote):
+        elif not numbers(claim.text) <= numbers(REFERENCE.sub("", claim.quote)):
             failures.append(f"{name}: a number in the claim is not in its quote")
         else:
             supported.append((claim, candidate))
@@ -587,7 +587,7 @@ def comparable(text: str) -> str:
 
 def numbers(text: str) -> set[float]:
     # A comma before three digits separates thousands (1,000); any other comma is a decimal.
-    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", REFERENCE.sub("", text)).replace(",", ".")
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text).replace(",", ".")
     return {float(number) for number in re.findall(r"\d+(?:\.\d+)?", text)}
 
 

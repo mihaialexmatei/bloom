@@ -64,3 +64,12 @@ def test_a_changed_number_still_fails() -> None:
 def test_a_quote_joined_with_dots_still_fails() -> None:
     quote = "Macnaughton and colleagues [85] reported ... is enough for most people"
     assert len(failures("Most people get enough.", quote)) == 1
+
+
+def test_a_number_written_like_a_reference_mark_in_the_claim_is_still_checked() -> None:
+    quote = (
+        "Macnaughton and colleagues reported that 40 g of protein raised synthesis more than 20 g"
+    )
+    found = failures("Eat [85] g of protein.", quote)
+    assert len(found) == 1
+    assert found[0].endswith("a number in the claim is not in its quote")
