@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from datetime import datetime
 from typing import Any
 from uuid import uuid4
 
@@ -177,3 +178,206 @@ def test_dev_page_is_served(database_url: str, jwks_url: str) -> None:
         assert c.get("/dev/meal").status_code == 404
         # The routes themselves are always there; only the page is dev-only.
         assert c.post("/meals/parse", json={"text": MEAL}, headers=auth()).status_code == 200
+
+
+DAY = {"from": "2026-11-24T00:00:00+01:00", "to": "2026-11-25T00:00:00+01:00"}
+PASTA = {"catalog_id": "pasta", "grams": 80, "amount_source": "assumed"}
+
+
+def save(
+    c: TestClient, headers: dict[str, str], items: list[dict[str, Any]], occurred_at: str
+) -> str:
+    body = {"items": items, "occurred_at": occurred_at}
+    response = c.post("/meals", json=body, headers=headers)
+    assert response.status_code == 201
+    return str(response.json()["id"])
+
+
+def listed(c: TestClient, headers: dict[str, str], window: dict[str, str]) -> list[Any]:
+    response = c.get("/meals", params=window, headers=headers)
+    assert response.status_code == 200
+    return list(response.json()["meals"])
+
+
+def add_sport(database_url: str, subject: str) -> str:
+    """A sport row for the user, written directly: listing and deleting meals must skip it."""
+    with psycopg.connect(database_url) as conn:
+        row = conn.execute(
+            "insert into log_entry (user_id, kind, occurred_at, payload)"
+            " select id, 'sport', '2026-11-24T10:00:00+01:00', '{}'::jsonb"
+            " from app_user where entra_subject = %s returning id",
+            (subject,),
+        ).fetchone()
+    assert row
+    return str(row[0])
+
+
+def test_list_needs_a_token(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        assert c.get("/meals", params=DAY).status_code == 401
+
+
+def test_list_returns_own_meals_in_the_window(database_url: str, jwks_url: str) -> None:
+    alice, bob = auth(), auth()
+    with client(database_url, jwks_url) as c:
+        first = save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
+        save(c, alice, [PASTA], "2026-11-25T08:00:00+01:00")
+        save(c, bob, [PASTA], "2026-11-24T09:00:00+01:00")
+        meals = listed(c, alice, DAY)
+    assert [meal["id"] for meal in meals] == [first]
+    item = meals[0]["items"][0]
+    assert item["display_name"] == "Pasta (white)"
+    assert item["catalog_id"] == "pasta"
+    assert item["grams"] == 80
+
+
+def test_list_is_oldest_first(database_url: str, jwks_url: str) -> None:
+    alice = auth()
+    with client(database_url, jwks_url) as c:
+        late = save(c, alice, [PASTA], "2026-11-24T19:00:00+01:00")
+        early = save(c, alice, [PASTA], "2026-11-24T07:00:00+01:00")
+        meals = listed(c, alice, DAY)
+    assert [meal["id"] for meal in meals] == [early, late]
+
+
+def test_list_window_uses_the_given_offset(database_url: str, jwks_url: str) -> None:
+    alice = auth()
+    next_day = {"from": "2026-11-25T00:00:00+01:00", "to": "2026-11-26T00:00:00+01:00"}
+    with client(database_url, jwks_url) as c:
+        meal = save(c, alice, [PASTA], "2026-11-24T23:30:00+01:00")
+        assert [m["id"] for m in listed(c, alice, DAY)] == [meal]
+        assert listed(c, alice, next_day) == []
+
+
+def test_list_shows_unknown_foods_by_name(database_url: str, jwks_url: str) -> None:
+    alice = auth()
+    with client(database_url, jwks_url) as c:
+        unknown = {"name": "kapsalon", "amount_source": "assumed"}
+        save(c, alice, [unknown], "2026-11-24T12:00:00+01:00")
+        item = listed(c, alice, DAY)[0]["items"][0]
+    assert item["display_name"] == "kapsalon"
+    assert item["grams"] is None
+    assert item["kcal"] is None
+
+
+def test_list_rejects_bad_windows(database_url: str, jwks_url: str) -> None:
+    alice = auth()
+    backwards = {"from": DAY["to"], "to": DAY["from"]}
+    too_long = {"from": "2026-11-24T00:00:00+01:00", "to": "2026-12-02T00:00:00+01:00"}
+    naive = {"from": "2026-11-24T00:00:00", "to": "2026-11-25T00:00:00"}
+    with client(database_url, jwks_url) as c:
+        for window in (backwards, too_long, naive):
+            assert c.get("/meals", params=window, headers=alice).status_code == 422
+
+
+def test_list_ignores_other_kinds(database_url: str, jwks_url: str) -> None:
+    subject = str(uuid4())
+    alice = auth(subject)
+    with client(database_url, jwks_url) as c:
+        meal = save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
+        add_sport(database_url, subject)
+        assert [m["id"] for m in listed(c, alice, DAY)] == [meal]
+
+
+def test_delete_needs_a_token(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        assert c.delete(f"/meals/{uuid4()}").status_code == 401
+
+
+def test_delete_removes_own_meal_and_keeps_its_trace(database_url: str, jwks_url: str) -> None:
+    alice = auth()
+    with client(database_url, jwks_url) as c:
+        trace_id = c.post("/meals/parse", json={"text": MEAL}, headers=alice).json()["trace_id"]
+        body = {"items": [PASTA], "occurred_at": "2026-11-24T08:00:00+01:00", "trace_id": trace_id}
+        meal = c.post("/meals", json=body, headers=alice).json()["id"]
+        response = c.delete(f"/meals/{meal}", headers=alice)
+        assert response.status_code == 204
+        assert listed(c, alice, DAY) == []
+    assert one(database_url, "select count(*) from trace where id = %s", (trace_id,)) == 1
+
+
+def test_delete_hides_other_users_meals(database_url: str, jwks_url: str) -> None:
+    alice, bob = auth(), auth()
+    with client(database_url, jwks_url) as c:
+        meal = save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
+        assert c.delete(f"/meals/{meal}", headers=bob).status_code == 404
+        assert [m["id"] for m in listed(c, alice, DAY)] == [meal]
+
+
+def test_delete_unknown_id_is_404(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        assert c.delete(f"/meals/{uuid4()}", headers=auth()).status_code == 404
+
+
+def test_delete_leaves_other_kinds(database_url: str, jwks_url: str) -> None:
+    subject = str(uuid4())
+    alice = auth(subject)
+    with client(database_url, jwks_url) as c:
+        save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
+        sport = add_sport(database_url, subject)
+        assert c.delete(f"/meals/{sport}", headers=alice).status_code == 404
+    assert one(database_url, "select count(*) from log_entry where id = %s", (sport,)) == 1
+
+
+def test_list_gives_the_normal_portion(database_url: str, jwks_url: str) -> None:
+    # The edit card offers small, normal and big from it.
+    alice = auth()
+    with client(database_url, jwks_url) as c:
+        save(c, alice, [PASTA, {"name": "kapsalon", "amount_source": "assumed"}], DAY["from"])
+        items = listed(c, alice, DAY)[0]["items"]
+    assert [item["portion_g"] for item in items] == [80, None]
+
+
+def test_update_needs_a_token(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        assert c.put(f"/meals/{uuid4()}", json={"items": [PASTA]}).status_code == 401
+
+
+def test_update_replaces_items_and_keeps_time_and_trace(database_url: str, jwks_url: str) -> None:
+    alice = auth()
+    with client(database_url, jwks_url) as c:
+        trace_id = c.post("/meals/parse", json={"text": MEAL}, headers=alice).json()["trace_id"]
+        body = {"items": [PASTA], "occurred_at": "2026-11-24T08:00:00+01:00", "trace_id": trace_id}
+        meal = c.post("/meals", json=body, headers=alice).json()["id"]
+        edited = {"catalog_id": "pasta", "grams": 200, "amount_source": "edited"}
+        response = c.put(f"/meals/{meal}", json={"items": [edited]}, headers=alice)
+        assert response.status_code == 200
+        assert response.json()["items"][0]["kcal"] == 712  # recomputed: 356 kcal per 100 g
+        meals = listed(c, alice, DAY)
+    assert [m["id"] for m in meals] == [meal]
+    assert meals[0]["items"][0]["grams"] == 200
+    # Compare moments, not text: the database may answer in another time zone.
+    assert datetime.fromisoformat(meals[0]["occurred_at"]) == datetime.fromisoformat(
+        "2026-11-24T07:00:00+00:00"
+    )
+    assert (
+        str(one(database_url, "select trace_id from log_entry where id = %s", (meal,))) == trace_id
+    )
+
+
+def test_update_hides_other_users_meals(database_url: str, jwks_url: str) -> None:
+    alice, bob = auth(), auth()
+    with client(database_url, jwks_url) as c:
+        meal = save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
+        edited = {"catalog_id": "pasta", "grams": 200, "amount_source": "edited"}
+        assert c.put(f"/meals/{meal}", json={"items": [edited]}, headers=bob).status_code == 404
+        assert listed(c, alice, DAY)[0]["items"][0]["grams"] == 80
+
+
+def test_update_checks_items_like_a_new_meal(database_url: str, jwks_url: str) -> None:
+    alice = auth()
+    with client(database_url, jwks_url) as c:
+        meal = save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
+        unknown = {"catalog_id": "not_a_food", "grams": 10, "amount_source": "edited"}
+        assert c.put(f"/meals/{meal}", json={"items": [unknown]}, headers=alice).status_code == 422
+        assert c.put(f"/meals/{meal}", json={"items": []}, headers=alice).status_code == 422
+
+
+def test_update_leaves_other_kinds(database_url: str, jwks_url: str) -> None:
+    subject = str(uuid4())
+    alice = auth(subject)
+    with client(database_url, jwks_url) as c:
+        save(c, alice, [PASTA], "2026-11-24T08:00:00+01:00")
+        sport = add_sport(database_url, subject)
+        assert c.put(f"/meals/{sport}", json={"items": [PASTA]}, headers=alice).status_code == 404
+    assert one(database_url, "select payload from log_entry where id = %s", (sport,)) == {}

@@ -2,20 +2,28 @@
 
 import logging
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.responses import HTMLResponse, Response
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
 from bloom.auth import User, current_user
 from bloom.errors import ModelError
 from bloom.food_catalog import FoodItem
-from bloom.meal_card import AmountSource, Lang, MealCard, build_card, nutrition
+from bloom.meal_card import (
+    MAX_GRAMS,
+    MAX_ITEMS,
+    AmountSource,
+    Lang,
+    MealCard,
+    build_card,
+    nutrition,
+)
 from bloom.meal_parser import MealParser, ParseResult
 from bloom.meal_trace import LogStep, save_log_trace
 
@@ -25,6 +33,8 @@ router = APIRouter()
 dev_router = APIRouter()
 
 NAME_MAX = 60
+# The longest window GET /meals reads at once.
+MAX_WINDOW = timedelta(days=7)
 DEV_PAGE = Path(__file__).parent / "static" / "dev_meal.html"
 
 
@@ -41,14 +51,14 @@ class ParseResponse(BaseModel):
 class ConfirmItem(BaseModel):
     catalog_id: str | None = None
     name: str | None = None
-    grams: float | None = Field(default=None, gt=0, le=5000)
+    grams: float | None = Field(default=None, gt=0, le=MAX_GRAMS)
     amount_source: AmountSource
 
 
 class ConfirmRequest(BaseModel):
     occurred_at: datetime | None = None
     trace_id: UUID | None = None
-    items: list[ConfirmItem] = Field(min_length=1, max_length=30)
+    items: list[ConfirmItem] = Field(min_length=1, max_length=MAX_ITEMS)
 
 
 class StoredItem(BaseModel):
@@ -66,9 +76,33 @@ class MealPayload(BaseModel):
     items: list[StoredItem]
 
 
+class UpdateRequest(BaseModel):
+    """A saved meal's new foods. Its time and its parse trace stay as they were."""
+
+    items: list[ConfirmItem] = Field(min_length=1, max_length=MAX_ITEMS)
+
+
 class ConfirmResponse(BaseModel):
     id: UUID
     items: list[StoredItem]
+
+
+class ListedItem(StoredItem):
+    """A stored food plus the name to show: the catalog name, or the name the user kept."""
+
+    display_name: str
+    # The catalog's normal portion, so an edit card can offer small, normal and big.
+    portion_g: int | None = None
+
+
+class ListedMeal(BaseModel):
+    id: UUID
+    occurred_at: datetime
+    items: list[ListedItem]
+
+
+class MealList(BaseModel):
+    meals: list[ListedMeal]
 
 
 def stored_item(item: ConfirmItem, catalog: Mapping[str, FoodItem]) -> StoredItem:
@@ -211,6 +245,93 @@ async def confirm_meal(
     if row is None:
         raise RuntimeError("insert returned no row")
     return ConfirmResponse(id=row[0], items=payload.items)
+
+
+def listed_item(item: StoredItem, catalog: Mapping[str, FoodItem]) -> ListedItem:
+    food = catalog.get(item.catalog_id) if item.catalog_id else None
+    if item.catalog_id is None:
+        name = item.name or ""
+    else:
+        # A food that has since left the catalog still shows, by its id.
+        name = food.name_en if food else item.catalog_id
+    return ListedItem(
+        **item.model_dump(), display_name=name, portion_g=food.portion_g if food else None
+    )
+
+
+@router.get("/meals", response_model=MealList)
+async def list_meals(
+    request: Request,
+    user: Annotated[User, Depends(current_user)],
+    since: Annotated[datetime, Query(alias="from")],
+    until: Annotated[datetime, Query(alias="to")],
+) -> MealList:
+    """The user's meals with from <= occurred_at < to, oldest first. The browser sends its own
+    local midnights, so the server needs no time zone."""
+    if since.tzinfo is None or until.tzinfo is None:
+        raise HTTPException(422, "from and to need a time zone offset")
+    if not since < until <= since + MAX_WINDOW:
+        raise HTTPException(422, "to must be after from, at most 7 days later")
+    state = request.app.state
+    async with state.pool.connection() as conn:
+        cur = await conn.execute(
+            "select id, occurred_at, payload from log_entry"
+            " where user_id = %s and kind = 'meal' and occurred_at >= %s and occurred_at < %s"
+            " order by occurred_at",
+            (user.id, since, until),
+        )
+        rows = await cur.fetchall()
+    return MealList(
+        meals=[
+            ListedMeal(
+                id=row[0],
+                occurred_at=row[1],
+                items=[
+                    listed_item(item, state.catalog)
+                    for item in MealPayload.model_validate(row[2]).items
+                ],
+            )
+            for row in rows
+        ]
+    )
+
+
+@router.put("/meals/{meal_id}", response_model=ConfirmResponse)
+async def update_meal(
+    meal_id: UUID,
+    body: UpdateRequest,
+    request: Request,
+    user: Annotated[User, Depends(current_user)],
+) -> ConfirmResponse:
+    """Replace one of the user's meals with what they corrected; numbers come from the catalog."""
+    state = request.app.state
+    payload = MealPayload(items=[stored_item(item, state.catalog) for item in body.items])
+    async with state.pool.connection() as conn:
+        # Someone else's meal looks exactly like a missing one.
+        cur = await conn.execute(
+            "update log_entry set payload = %s"
+            " where id = %s and user_id = %s and kind = 'meal' returning id",
+            (Jsonb(payload.model_dump()), meal_id, user.id),
+        )
+        if await cur.fetchone() is None:
+            raise HTTPException(404, "unknown meal")
+    return ConfirmResponse(id=meal_id, items=payload.items)
+
+
+@router.delete("/meals/{meal_id}", status_code=204, response_class=Response)
+async def delete_meal(
+    meal_id: UUID, request: Request, user: Annotated[User, Depends(current_user)]
+) -> Response:
+    """Delete one of the user's meals. Its parse trace stays: it records how the card was made."""
+    async with request.app.state.pool.connection() as conn:
+        # Someone else's meal looks exactly like a missing one.
+        cur = await conn.execute(
+            "delete from log_entry where id = %s and user_id = %s and kind = 'meal' returning id",
+            (meal_id, user.id),
+        )
+        if await cur.fetchone() is None:
+            raise HTTPException(404, "unknown meal")
+    return Response(status_code=204)
 
 
 @dev_router.get("/dev/meal", response_class=HTMLResponse)

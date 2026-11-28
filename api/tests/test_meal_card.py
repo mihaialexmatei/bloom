@@ -89,3 +89,24 @@ def test_no_line_for_a_light_meal() -> None:
 def test_empty_meal() -> None:
     card = build_card(ParsedMeal(foods=[]), CATALOG, "nl")
     assert card == MealCard(title="", line=None, line_rule=None, items=[])
+
+
+def test_said_amount_is_capped_at_what_can_be_saved() -> None:
+    # POST /meals refuses more than 5000 g, so a card must never offer more.
+    grams = ParsedFood(words="pasta", catalog_id="pasta", grams=6000)
+    many = ParsedFood(words="pasta", catalog_id="pasta", count=100)
+    assert resolve_amount(grams, PASTA) == (5000, "said")
+    assert resolve_amount(many, PASTA) == (5000, "said")
+
+
+def test_card_keeps_at_most_30_foods() -> None:
+    # POST /meals takes at most 30 items, so the card stops there.
+    foods = [ParsedFood(words=f"pasta {i}", catalog_id="pasta") for i in range(40)]
+    assert len(build_card(ParsedMeal(foods=foods), CATALOG, "en").items) == 30
+
+
+def test_food_without_words_is_left_out() -> None:
+    # An unknown food is saved by name, and a blank name would be refused.
+    foods = [ParsedFood(words="  "), ParsedFood(words="pasta", catalog_id="pasta")]
+    card = build_card(ParsedMeal(foods=foods), CATALOG, "en")
+    assert [item.catalog_id for item in card.items] == ["pasta"]

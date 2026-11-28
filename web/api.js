@@ -9,6 +9,9 @@ export const API = (params.get('api') || (sameOrigin ? location.origin : 'http:/
 
 let token = null;
 
+// True once probe() has signed in.
+export function isOnline() { return token !== null; }
+
 async function timed(url, options, ms) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ms);
@@ -27,12 +30,40 @@ export async function probe() {
   } catch { return false; }
 }
 
+// The error carries the status, so a screen can tell 'model busy' (503) from the rest.
+function failure(response) {
+  const error = new Error(`Bloom answered ${response.status}`);
+  error.status = response.status;
+  return error;
+}
+
 export async function post(path, body, ms = 10000) {
   const response = await timed(`${API}${path}`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
     body: JSON.stringify(body),
   }, ms);
-  if (!response.ok) throw new Error(`Bloom answered ${response.status}`);
+  if (!response.ok) throw failure(response);
+  return response.json();
+}
+
+export async function get(path, ms = 10000) {
+  const response = await timed(`${API}${path}`, { headers: { authorization: `Bearer ${token}` } }, ms);
+  if (!response.ok) throw failure(response);
+  return response.json();
+}
+
+export async function del(path, ms = 10000) {
+  const response = await timed(`${API}${path}`, { method: 'DELETE', headers: { authorization: `Bearer ${token}` } }, ms);
+  if (!response.ok) throw failure(response);
+}
+
+export async function put(path, body, ms = 10000) {
+  const response = await timed(`${API}${path}`, {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    body: JSON.stringify(body),
+  }, ms);
+  if (!response.ok) throw failure(response);
   return response.json();
 }
