@@ -12,6 +12,7 @@ from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
+import psycopg
 import yaml
 from openai import AsyncOpenAI
 from psycopg_pool import AsyncConnectionPool
@@ -19,7 +20,7 @@ from pydantic import BaseModel
 
 from bloom.coach import Outcome, Reply, Route, Step, ask
 from bloom.db import connect_kwargs
-from bloom.errors import ModelError
+from bloom.errors import BloomError
 from bloom.ingest import load_sources
 from bloom.llm import make_client
 from bloom.settings import Settings
@@ -50,7 +51,6 @@ class Result(BaseModel):
     route: Route | None = None
     expected_outcome: Outcome
     outcome: Outcome | None = None
-    # Place of the first fair source in the search results, counted from 1.
     found_at: int | None = None
     cited: bool = False
     quote_attempts: int = 0
@@ -111,7 +111,8 @@ def share(part: int, whole: int) -> float:
 
 def summarize(results: Sequence[Result]) -> dict[str, float]:
     ran = [r for r in results if r.error is None]
-    sourced = [r for r in ran if r.expected_outcome == "answered"]
+    sourced = [r for r in results if r.expected_outcome == "answered"]
+    quoted = [r for r in ran if r.quote_attempts]
     answered = [r for r in ran if r.outcome == "answered"]
     return {
         "messages": float(len(results)),
@@ -119,11 +120,11 @@ def summarize(results: Sequence[Result]) -> dict[str, float]:
         "route_right": share(sum(r.route == r.expected_route for r in ran), len(results)),
         "outcome_right": share(sum(r.outcome == r.expected_outcome for r in ran), len(results)),
         "source_found": share(sum(r.found_at is not None for r in sourced), len(sourced)),
-        "source_in_top_3": share(sum((r.found_at or 99) <= 3 for r in sourced), len(sourced)),
-        "source_cited": share(sum(r.cited for r in sourced), len(sourced)),
-        "quotes_right_first_time": share(
-            sum(r.quote_attempts == 1 for r in answered), len(answered)
+        "source_in_top_3_passages": share(
+            sum((r.found_at or 99) <= 3 for r in sourced), len(sourced)
         ),
+        "source_cited": share(sum(r.cited for r in sourced), len(sourced)),
+        "quotes_right_first_time": share(sum(r.quote_attempts == 1 for r in quoted), len(quoted)),
         "claims_per_answer": round(sum(r.claims for r in answered) / len(answered), 2)
         if answered
         else 0.0,
@@ -152,12 +153,12 @@ async def run(
     for number, case in enumerate(cases, 1):
         try:
             steps = await ask(case.text, llm, pool, settings)
-        except ModelError as error:
+        except (BloomError, psycopg.Error) as error:
             failed = Result(
                 text=case.text,
                 expected_route=case.route,
                 expected_outcome=case.outcome,
-                error=str(error),
+                error=f"{type(error).__name__}: {error}",
             )
             results.append(failed)
         else:

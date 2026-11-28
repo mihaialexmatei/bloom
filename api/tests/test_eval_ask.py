@@ -1,5 +1,6 @@
 from bloom.coach import Step
 from bloom.eval_ask import Case, Result, load_cases, score, source_urls, summarize
+from bloom.guard import match_rule
 
 URLS = {"iron": "https://example.org/iron", "meat": "https://example.org/meat"}
 
@@ -44,10 +45,11 @@ def test_the_set_names_real_sources_and_only_for_questions_to_answer() -> None:
     for case in cases:
         assert set(case.sources) <= set(urls), case.text
         assert bool(case.sources) == (case.outcome == "answered"), case.text
+        assert match_rule(case.text) is None, case.text
 
 
 def test_score_reads_route_place_citation_retries_and_cost() -> None:
-    steps = answered_steps([URLS["meat"], URLS["iron"]], URLS["iron"], attempts=2)
+    steps = answered_steps([URLS["meat"], URLS["iron"], URLS["iron"]], URLS["iron"], attempts=2)
     result = score(IRON, steps, URLS)
     assert (result.route, result.outcome) == ("health_question", "answered")
     assert (result.found_at, result.cited, result.quote_attempts) == (2, True, 2)
@@ -86,6 +88,7 @@ def test_summary_counts_failures_as_wrong_and_scores_sources_on_questions_only()
     assert summary["route_right"] == 0.75
     assert summary["outcome_right"] == 0.75
     assert summary["source_found"] == 0.5
+    assert summary["source_in_top_3_passages"] == 0.5
     assert summary["source_cited"] == 0.5
     assert summary["quotes_right_first_time"] == 0.5
     assert summary["claims_per_answer"] == 1
