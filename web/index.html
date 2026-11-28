@@ -136,7 +136,13 @@
       </section>
       <section class="view reading-view activity-view" data-view="log" aria-labelledby="log-title" hidden>
         <header class="page-heading"><p class="eyebrow">Your log</p><h1 id="log-title" tabindex="-1">Your day, at your pace.</h1><p>Walks, workouts, and the movement in between.</p></header>
-        <div id="activity-types" class="activity-types" role="group" aria-label="Choose an activity to log">
+        <form id="sport-form" class="meal-form" novalidate>
+          <label for="sport-text">What did you do?</label>
+          <div class="meal-form-row"><input id="sport-text" name="sport" type="text" maxlength="500" autocomplete="off" placeholder="Football for an hour, pretty hard" aria-describedby="sport-note"><button type="submit" class="primary">Log</button></div>
+          <p id="sport-note" class="meal-form-note" role="status"></p>
+        </form>
+        <div id="sport-card" class="meal-confirm meal-card" hidden></div>
+        <div id="activity-types" class="activity-types" role="group" aria-label="Or choose an activity to log">
           <button type="button" class="activity-choice" data-activity-type="walk" aria-haspopup="dialog"><span class="activity-icon" data-icon="walk"></span><span class="activity-choice-title">Walk</span><span class="activity-choice-note">A little fresh air</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
           <button type="button" class="activity-choice" data-activity-type="workout" aria-haspopup="dialog"><span class="activity-icon" data-icon="workout"></span><span class="activity-choice-title">Workout</span><span class="activity-choice-note">A session, big or small</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
           <button type="button" class="activity-choice" data-activity-type="run" aria-haspopup="dialog"><span class="activity-icon" data-icon="run"></span><span class="activity-choice-title">Run</span><span class="activity-choice-note">Find your own rhythm</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
@@ -145,9 +151,9 @@
         <section class="activity-recent" aria-labelledby="activity-recent-title">
           <h2 id="activity-recent-title">Your recent movement</h2>
           <div id="activity-status" class="activity-status" role="status" aria-live="polite"></div>
-          <div id="activity-empty" class="activity-empty"><span data-icon="journal" aria-hidden="true"></span><p>A little space for what you do.<br><span>Choose an activity above to keep your first note.</span></p></div>
+          <div id="activity-empty" class="activity-empty"><span data-icon="journal" aria-hidden="true"></span><p>A little space for what you do.<br><span>Write what you did, or choose an activity above.</span></p></div>
           <div id="activity-list"></div>
-          <p class="activity-privacy">Kept in this tab for this visit.</p>
+          <p class="activity-privacy">The last 7 days. Saved with your Bloom account.</p>
         </section>
       </section>
       <section class="view reading-view settings-view" data-view="settings" aria-labelledby="preferences-title" hidden>

@@ -80,3 +80,9 @@
 @media (prefers-reduced-motion: reduce) {
   .activity-choice { transition: none; }
 }
+
+/* The sport card reuses the meal card; these are its own bits. */
+.sport-card-suggestions { margin-bottom: 10px; }
+.sport-card-note { display: block; margin-top: 14px; font-size: .8125rem; color: var(--muted); }
+.sport-card-note textarea { display: block; width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; resize: vertical; }
+#sport-card { margin: 0 0 28px; }

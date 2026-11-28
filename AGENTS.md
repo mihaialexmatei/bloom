@@ -73,6 +73,8 @@ meals without a model; `model` uses the chat model above. `BLOOM_DEV_ROUTES=true
 Sport logging (UC3) works the same way: `POST /sport/parse` and `POST /sport`, `BLOOM_SPORT_PARSER=fake|model`,
 test page `/dev/sport`. MET values come from `api/src/bloom/data/sport_catalog.csv` (2024 Adult Compendium
 codes per intensity, validated by `sport_catalog.py`); kcal needs the optional `weight_kg` on the request.
+`GET /sport?from=&to=` (at most 7 days), `PUT /sport/{id}` (may move `occurred_at`; trace stays) and
+`DELETE /sport/{id}` mirror the meal routes. Activities may carry `distance_km`, a session a `note`.
 
 Photo logging: `POST /meals/photo` takes a base64 JPEG in JSON (at most 1.5 MB; the browser shrinks and
 re-encodes it, so EXIF/GPS is gone) and returns the same confirm card as a sentence, with a `meal-photo-v2`

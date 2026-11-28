@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from datetime import datetime
 from typing import Any
 from uuid import uuid4
 
@@ -178,3 +179,137 @@ def test_dev_page_is_served(database_url: str, jwks_url: str) -> None:
     assert "/sport/parse" in response.text
     with client(database_url, jwks_url, dev_routes=False) as c:
         assert c.get("/dev/sport").status_code == 404
+
+
+DAY = "from=2026-11-24T00:00:00%2B01:00&to=2026-11-25T00:00:00%2B01:00"
+NOON = "2026-11-24T12:00:00+01:00"
+
+
+def save(c: TestClient, headers: dict[str, str], **body: Any) -> str:
+    response = c.post("/sport", json={"activities": [FOOTBALL]} | body, headers=headers)
+    assert response.status_code == 201
+    return str(response.json()["id"])
+
+
+def test_note_and_distance_are_stored(database_url: str, jwks_url: str) -> None:
+    run = {**FOOTBALL, "sport_id": "running", "distance_km": 5.2}
+    body = {"activities": [run], "note": "  By the canal  "}
+    response = confirm(database_url, jwks_url, body)
+    assert response.status_code == 201
+    payload = one(
+        database_url, "select payload from log_entry where id = %s", (response.json()["id"],)
+    )
+    assert payload["note"] == "By the canal"
+    assert payload["activities"][0]["distance_km"] == 5.2
+    blank = confirm(database_url, jwks_url, {"activities": [FOOTBALL], "note": "   "})
+    stored = one(database_url, "select payload from log_entry where id = %s", (blank.json()["id"],))
+    assert stored["note"] is None
+    far = {**FOOTBALL, "distance_km": 1001}
+    assert confirm(database_url, jwks_url, {"activities": [far]}).status_code == 422
+    assert (
+        confirm(database_url, jwks_url, {"activities": [FOOTBALL], "note": "n" * 501}).status_code
+        == 422
+    )
+
+
+def test_list_returns_own_sessions_in_the_window(database_url: str, jwks_url: str) -> None:
+    mine, other = auth(), auth()
+    unknown = {**FOOTBALL, "sport_id": None, "name": "Kayak polo"}
+    with client(database_url, jwks_url) as c:
+        late = save(c, mine, occurred_at="2026-11-24T20:00:00+01:00", activities=[unknown])
+        early = save(c, mine, occurred_at="2026-11-24T08:00:00+01:00", note="Morning")
+        save(c, mine, occurred_at="2026-11-25T00:00:00+01:00")
+        save(c, other, occurred_at=NOON)
+        response = c.get(f"/sport?{DAY}", headers=mine)
+    assert response.status_code == 200
+    sessions = response.json()["sessions"]
+    assert [s["id"] for s in sessions] == [early, late]
+    assert sessions[0]["note"] == "Morning"
+    assert sessions[0]["activities"][0]["display_name"] == "Football (soccer)"
+    assert sessions[1]["activities"][0]["display_name"] == "Kayak polo"
+
+
+def test_list_reads_payloads_from_before_notes(database_url: str, jwks_url: str) -> None:
+    headers = auth()
+    with client(database_url, jwks_url) as c:
+        log_id = save(c, headers, occurred_at=NOON)
+        with psycopg.connect(database_url) as conn:
+            conn.execute(
+                "update log_entry set payload = payload - 'note'"
+                " #- '{activities,0,distance_km}' where id = %s",
+                (log_id,),
+            )
+        sessions = c.get(f"/sport?{DAY}", headers=headers).json()["sessions"]
+    assert sessions[0]["note"] is None
+    assert sessions[0]["activities"][0]["distance_km"] is None
+
+
+def test_list_window_rules(database_url: str, jwks_url: str) -> None:
+    headers = auth()
+    with client(database_url, jwks_url) as c:
+        naive = c.get("/sport?from=2026-11-24T00:00:00&to=2026-11-25T00:00:00", headers=headers)
+        assert naive.status_code == 422
+        long = "from=2026-11-01T00:00:00%2B01:00&to=2026-11-09T00:00:00%2B01:00"
+        assert c.get(f"/sport?{long}", headers=headers).status_code == 422
+        week = "from=2026-11-01T00:00:00%2B01:00&to=2026-11-08T00:00:00%2B01:00"
+        assert c.get(f"/sport?{week}", headers=headers).status_code == 200
+        assert c.get(f"/sport?{DAY}").status_code == 401
+
+
+def test_update_recomputes_and_keeps_the_trace(database_url: str, jwks_url: str) -> None:
+    headers = auth()
+    with client(database_url, jwks_url) as c:
+        parsed = c.post("/sport/parse", json={"text": SENTENCE}, headers=headers).json()
+        log_id = save(c, headers, occurred_at=NOON, trace_id=parsed["trace_id"])
+        easy = {**FOOTBALL, "intensity": "light", "intensity_source": "edited", "met": 99}
+        body = {"activities": [easy], "note": "Easy one", "weight_kg": 70}
+        response = c.put(f"/sport/{log_id}", json=body, headers=headers)
+        assert response.status_code == 200
+        assert response.json()["activities"][0]["met"] != 99
+        session = c.get(f"/sport?{DAY}", headers=headers).json()["sessions"][0]
+    assert session["note"] == "Easy one"
+    assert session["activities"][0]["intensity"] == "light"
+    # Compare moments, not text: the database may answer in another time zone.
+    assert datetime.fromisoformat(session["occurred_at"]) == datetime.fromisoformat(
+        "2026-11-24T11:00:00+00:00"
+    )
+    trace = one(database_url, "select trace_id from log_entry where id = %s", (log_id,))
+    assert str(trace) == parsed["trace_id"]
+
+
+def test_update_can_move_the_day(database_url: str, jwks_url: str) -> None:
+    headers = auth()
+    with client(database_url, jwks_url) as c:
+        log_id = save(c, headers, occurred_at="2026-11-20T12:00:00+01:00")
+        body = {"activities": [FOOTBALL], "occurred_at": NOON}
+        assert c.put(f"/sport/{log_id}", json=body, headers=headers).status_code == 200
+        sessions = c.get(f"/sport?{DAY}", headers=headers).json()["sessions"]
+    assert [s["id"] for s in sessions] == [log_id]
+
+
+def test_update_and_delete_404_rules(database_url: str, jwks_url: str) -> None:
+    mine, other = auth(), auth()
+    body = {"activities": [FOOTBALL]}
+    with client(database_url, jwks_url) as c:
+        theirs = save(c, other)
+        meal = c.post(
+            "/meals",
+            json={"items": [{"name": "Soup", "amount_source": "said"}]},
+            headers=mine,
+        ).json()["id"]
+        for target in (theirs, meal, str(uuid4())):
+            assert c.put(f"/sport/{target}", json=body, headers=mine).status_code == 404
+            assert c.delete(f"/sport/{target}", headers=mine).status_code == 404
+        assert c.put(f"/sport/{theirs}", json=body).status_code == 401
+        assert c.delete(f"/sport/{theirs}").status_code == 401
+    assert one(database_url, "select count(*) from log_entry where id = %s", (theirs,)) == 1
+
+
+def test_delete_removes_the_session_but_not_its_trace(database_url: str, jwks_url: str) -> None:
+    headers = auth()
+    with client(database_url, jwks_url) as c:
+        parsed = c.post("/sport/parse", json={"text": SENTENCE}, headers=headers).json()
+        log_id = save(c, headers, trace_id=parsed["trace_id"])
+        assert c.delete(f"/sport/{log_id}", headers=headers).status_code == 204
+    assert one(database_url, "select count(*) from log_entry where id = %s", (log_id,)) == 0
+    assert one(database_url, "select count(*) from trace where id = %s", (parsed["trace_id"],)) == 1
