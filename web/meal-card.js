@@ -1,4 +1,5 @@
 import { post, put } from './api.js';
+import { shrinkPhoto } from './photo.js';
 
 // The meal confirm card (design of 3 Nov, "summary first"): one sentence in, a short summary out,
 // and nothing is saved until Save. Calories and protein only appear inside the details.
@@ -186,29 +187,69 @@ function render(container, session, card, items, onSaved) {
   container.replaceChildren(...parts);
 }
 
-export async function openMealCard({ text, container, onSaved }) {
+// One request becomes one card. `request` returns { card, trace_id }; `texts` holds the copy that
+// differs per entry point. The latest-session guard drops an answer for an older card.
+async function openRequestCard({ container, onSaved, waiting, request, texts }) {
   const session = { saving: false, editing: false };
   latest.set(container, session);
   container.hidden = false;
-  message(container, 'Reading your meal…');
+  message(container, waiting);
   let body;
   try {
-    body = await post('/meals/parse', { text, lang: 'en' }, 20000);
+    body = await request();
   } catch (error) {
     if (latest.get(container) !== session) return;
-    message(container, error.status === 503
-      ? 'Bloom can’t read that right now, try again in a moment.'
-      : 'Something went wrong. Your text is still here.');
+    message(container, error.status === 503 ? texts.unavailable : (error.decode ? texts.decode : texts.failed));
     return;
   }
   if (latest.get(container) !== session) return;
   if (!body.card.items.length) {
-    message(container, 'I couldn’t find a food in that. Try naming what was on the plate.');
+    message(container, texts.empty);
     return;
   }
   session.save = items => post('/meals', { items, trace_id: body.trace_id });
   render(container, session, body.card, body.card.items.map(withRates), onSaved);
   container.querySelector('.meal-card-title').focus({ preventScroll: true });
+}
+
+const UNAVAILABLE = 'Bloom can’t read that right now, try again in a moment.';
+
+export function openMealCard({ text, container, onSaved }) {
+  return openRequestCard({
+    container,
+    onSaved,
+    waiting: 'Reading your meal…',
+    request: () => post('/meals/parse', { text, lang: 'en' }, 20000),
+    texts: {
+      unavailable: UNAVAILABLE,
+      failed: 'Something went wrong. Your text is still here.',
+      empty: 'I couldn’t find a food in that. Try naming what was on the plate.',
+    },
+  });
+}
+
+// A photo of a meal: shrunk here, read by the server's vision model, then the same confirm card.
+export function openPhotoCard({ file, container, onSaved }) {
+  return openRequestCard({
+    container,
+    onSaved,
+    waiting: 'Looking at your photo…',
+    request: async () => {
+      let image;
+      try {
+        image = await shrinkPhoto(file);
+      } catch {
+        throw Object.assign(new Error('The photo could not be decoded.'), { decode: true });
+      }
+      return post('/meals/photo', { image, lang: 'en' }, 60000);
+    },
+    texts: {
+      unavailable: UNAVAILABLE,
+      failed: 'Something went wrong. Try again, or type what you ate.',
+      decode: 'Bloom can’t open this photo. Try a JPEG or a screenshot.',
+      empty: 'I couldn’t see a food in that photo. You can type it instead.',
+    },
+  });
 }
 
 // A meal from today's list, back in the card: Save writes over it (its time and trace stay).

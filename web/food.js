@@ -1,6 +1,6 @@
 import { getRecipe } from './recipes.js';
 import { del, get, isOnline, post, probe } from './api.js';
-import { editMealCard, openMealCard } from './meal-card.js';
+import { editMealCard, openMealCard, openPhotoCard } from './meal-card.js';
 
 // The Food tab: seasonal recipe ideas and the shopping list (kept in this tab), and meal logging
 // through the API: "What did you eat?", "I made this", and today's meals with change, remove and undo.
@@ -276,6 +276,17 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     // One parse at a time: each one is a model call with the real parser.
     for (const control of mealForm.elements) control.disabled = true;
     await openMealCard({ text, container: mealCard, onSaved: mealSaved });
+    updateMealForm();
+  });
+  // "Add a photo": the same card, from a picture. The picker's value is reset so the same photo can be chosen again.
+  const mealPhoto = document.getElementById('meal-photo');
+  mealPhoto.addEventListener('change', async () => {
+    const file = mealPhoto.files[0];
+    mealPhoto.value = '';
+    if (!file) return;
+    mealNote.textContent = '';
+    for (const control of mealForm.elements) control.disabled = true;
+    await openPhotoCard({ file, container: mealCard, onSaved: mealSaved });
     updateMealForm();
   });
   updateMealForm();

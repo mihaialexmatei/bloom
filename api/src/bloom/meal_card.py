@@ -10,7 +10,7 @@ from bloom.food_catalog import FoodItem
 
 Lang = Literal["en", "nl"]
 SizeWord = Literal["small", "normal", "big"]
-AmountSource = Literal["said", "assumed", "edited"]
+AmountSource = Literal["said", "assumed", "edited", "estimated"]
 
 SIZE_FACTORS: dict[SizeWord, float] = {"small": 0.5, "normal": 1.0, "big": 1.5}
 PROTEIN_LINE_G = 25
@@ -64,9 +64,11 @@ class MealCard(BaseModel):
     items: list[CardItem]
 
 
-def resolve_amount(food: ParsedFood, item: FoodItem) -> tuple[float, AmountSource]:
+def resolve_amount(
+    food: ParsedFood, item: FoodItem, grams_source: AmountSource = "said"
+) -> tuple[float, AmountSource]:
     if food.grams is not None:
-        return min(food.grams, MAX_GRAMS), "said"
+        return min(food.grams, MAX_GRAMS), grams_source
     if food.size is not None or food.count is not None:
         factor = SIZE_FACTORS[food.size or "normal"]
         return min(item.portion_g * factor * (food.count or 1), MAX_GRAMS), "said"
@@ -78,15 +80,16 @@ def nutrition(item: FoodItem, grams: float) -> tuple[float, float]:
     return round(item.kcal_100g * grams / 100), round(item.protein_g_100g * grams / 100, 1)
 
 
+def spelling_score(words: str, item: FoodItem) -> float:
+    """How much the words look like the food's id, English or Dutch name (0 to 1)."""
+    target = words.strip().lower()
+    names = (item.id.replace("_", " "), item.name_en, item.name_nl)
+    return max(SequenceMatcher(None, target, name.lower()).ratio() for name in names)
+
+
 def closest(words: str, catalog: Sequence[FoodItem], n: int = 3) -> list[FoodItem]:
     """The n catalog foods whose English, Dutch or id name looks most like the words."""
-    target = words.strip().lower()
-
-    def score(item: FoodItem) -> float:
-        names = (item.id.replace("_", " "), item.name_en, item.name_nl)
-        return max(SequenceMatcher(None, target, name.lower()).ratio() for name in names)
-
-    return sorted(catalog, key=score, reverse=True)[:n]
+    return sorted(catalog, key=lambda item: spelling_score(words, item), reverse=True)[:n]
 
 
 def gentle_line(foods: Sequence[tuple[FoodItem, float]], lang: Lang) -> tuple[str, str] | None:
@@ -99,7 +102,13 @@ def gentle_line(foods: Sequence[tuple[FoodItem, float]], lang: Lang) -> tuple[st
     return None
 
 
-def build_card(parsed: ParsedMeal, catalog: Mapping[str, FoodItem], lang: Lang) -> MealCard:
+def build_card(
+    parsed: ParsedMeal,
+    catalog: Mapping[str, FoodItem],
+    lang: Lang,
+    suggestions: Mapping[str, Sequence[FoodItem]] | None = None,
+    grams_source: AmountSource = "said",
+) -> MealCard:
     items: list[CardItem] = []
     known: list[tuple[FoodItem, float]] = []
     # A blank unknown food could not be saved by name; the card keeps what can be saved.
@@ -107,13 +116,16 @@ def build_card(parsed: ParsedMeal, catalog: Mapping[str, FoodItem], lang: Lang) 
     for food in foods[:MAX_ITEMS]:
         item = catalog.get(food.catalog_id) if food.catalog_id else None
         if item is None:
-            suggestions = [
+            offered = (suggestions or {}).get(food.words) or closest(
+                food.words, list(catalog.values())
+            )
+            options = [
                 Suggestion(
                     catalog_id=match.id,
                     name=match.name_nl if lang == "nl" else match.name_en,
                     portion_g=match.portion_g,
                 )
-                for match in closest(food.words, list(catalog.values()))
+                for match in offered
             ]
             items.append(
                 CardItem(
@@ -123,11 +135,11 @@ def build_card(parsed: ParsedMeal, catalog: Mapping[str, FoodItem], lang: Lang) 
                     amount_source="assumed",
                     kcal=None,
                     protein_g=None,
-                    suggestions=suggestions,
+                    suggestions=options,
                 )
             )
             continue
-        grams, source = resolve_amount(food, item)
+        grams, source = resolve_amount(food, item, grams_source)
         kcal, protein = nutrition(item, grams)
         known.append((item, grams))
         name = item.name_nl if lang == "nl" else item.name_en

@@ -1,7 +1,7 @@
 """Log a meal from a sentence: parse it into a card, then save what the user confirms."""
 
 import logging
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Annotated
@@ -15,12 +15,15 @@ from pydantic import BaseModel, Field
 from bloom.auth import User, current_user
 from bloom.errors import ModelError
 from bloom.food_catalog import FoodItem
+from bloom.food_match import FoodMatcher, rank_or_spell, synonym_for
 from bloom.meal_card import (
     MAX_GRAMS,
     MAX_ITEMS,
     AmountSource,
     Lang,
     MealCard,
+    ParsedFood,
+    ParsedMeal,
     build_card,
     nutrition,
 )
@@ -140,7 +143,11 @@ def plural(count: int, word: str) -> str:
 
 
 def log_steps(
-    result: ParseResult, card: MealCard, catalog: Mapping[str, FoodItem]
+    result: ParseResult,
+    card: MealCard,
+    catalog: Mapping[str, FoodItem],
+    suggested_by: str,
+    synonym: Sequence[str],
 ) -> list[LogStep]:
     foods = result.meal.foods
     known = [item for item in card.items if item.catalog_id]
@@ -168,7 +175,12 @@ def log_steps(
         LogStep(
             name="match",
             summary=matched,
-            detail={"matched": [item.catalog_id for item in known], "unknown": unknown},
+            detail={
+                "matched": [item.catalog_id for item in known],
+                "unknown": unknown,
+                "synonym": list(synonym),
+                "suggested_by": suggested_by,
+            },
         ),
         LogStep(
             name="amounts",
@@ -209,10 +221,36 @@ async def parse_meal(
         # The message names the error type, never the user's words.
         log.warning("meal parse failed: %s", error)
         raise HTTPException(503, "Bloom can't read that meal right now") from None
-    card = build_card(result.meal, catalog, body.lang)
+    matcher: FoodMatcher = state.food_matcher
+    synonyms: Mapping[str, str] = state.synonyms
+    # The synonym list fills in obvious foods; amounts stay as the parser read them.
+    filled: list[str] = []
+    foods: list[ParsedFood] = []
+    for food in result.meal.foods:
+        hit = None if food.catalog_id in catalog else synonym_for(food.words, synonyms)
+        if hit:
+            filled.append(hit)
+            food = food.model_copy(update={"catalog_id": hit})
+        foods.append(food)
+    meal = ParsedMeal(foods=foods)
+    words = list(
+        dict.fromkeys(
+            food.words
+            for food in meal.foods
+            if food.catalog_id not in catalog and food.words.strip()
+        )
+    )
+    suggestions: dict[str, list[FoodItem]] = {}
+    if words:
+        ranks, matcher = await rank_or_spell(matcher, list(catalog.values()), words)
+        suggestions = {
+            word: [catalog[match.catalog_id] for match in ranked]
+            for word, ranked in zip(words, ranks, strict=True)
+        }
+    card = build_card(meal, catalog, body.lang, suggestions)
     async with state.pool.connection() as conn:
         trace_id = await save_log_trace(
-            conn, user.id, state.settings, log_steps(result, card, catalog)
+            conn, user.id, state.settings, log_steps(result, card, catalog, matcher.kind, filled)
         )
     return ParseResponse(card=card, trace_id=trace_id)
 

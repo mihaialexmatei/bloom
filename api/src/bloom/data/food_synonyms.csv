@@ -1,0 +1,129 @@
+words,catalog_id
+spaghetti,pasta
+penne,pasta
+macaroni,pasta
+tagliatelle,pasta
+fusilli,pasta
+tomato sauce,tomato_passata
+tomatensaus,tomato_passata
+passata,tomato_passata
+grilled chicken,chicken_breast
+chicken fillet,chicken_breast
+kippenborst,chicken_breast
+bell pepper,red_pepper
+bell peppers,red_pepper
+peppers,red_pepper
+rice,white_rice
+rijst,white_rice
+basmati rice,white_rice
+jasmine rice,white_rice
+toast,white_bread
+baguette,white_bread
+sandwich bread,white_bread
+whole wheat bread,wholemeal_bread
+wholegrain bread,wholemeal_bread
+brown bread,wholemeal_bread
+bruin brood,wholemeal_bread
+volkoren brood,wholemeal_bread
+potato,potatoes
+aardappel,potatoes
+mashed potatoes,potatoes
+mashed potato,potatoes
+boiled potatoes,potatoes
+aardappelpuree,potatoes
+potato wedges,frozen_fries
+oven fries,frozen_fries
+ground beef,minced_beef
+beef mince,minced_beef
+ham,cooked_ham
+turkey,turkey_fillet
+turkey breast,turkey_fillet
+tuna,canned_tuna
+tonijn,canned_tuna
+zalm,salmon
+shrimp,grey_shrimps
+shrimps,grey_shrimps
+garnalen,grey_shrimps
+sardines,canned_sardines
+white fish,frozen_white_fish
+cod,frozen_white_fish
+pollock,frozen_white_fish
+egg,eggs
+ei,eggs
+boiled egg,eggs
+scrambled eggs,eggs
+gouda,gouda_cheese
+young cheese,gouda_cheese
+old cheese,gouda_cheese
+jonge kaas,gouda_cheese
+oude kaas,gouda_cheese
+parmesan cheese,parmesan
+parmigiano,parmesan
+feta cheese,feta
+mushroom,mushrooms
+zucchini,courgette
+bok choy,chinese_cabbage
+pak choi,chinese_cabbage
+cucumber slices,cucumber
+corn,canned_sweetcorn
+sweetcorn,canned_sweetcorn
+sweet corn,canned_sweetcorn
+mais,canned_sweetcorn
+cherry tomatoes,tomato
+cherry tomato,tomato
+green bean,green_beans
+sperziebonen,green_beans
+brussels sprout,brussels_sprouts
+ui,onion
+strawberry,strawberries
+raspberry,raspberries
+blueberry,blueberries
+bosbessen,blueberries
+blackberry,blackberries
+cherry,cherries
+plum,plums
+grape,grapes
+watermelon,melon
+watermeloen,melon
+clementine,mandarin
+tangerine,mandarin
+raisin,raisins
+cola,soft_drink
+coca cola,soft_drink
+coke,soft_drink
+bier,beer
+pils,beer
+melk,milk
+yogurt,yoghurt
+yoghurt natuur,yoghurt
+soy milk,soy_drink
+soya milk,soy_drink
+sojadrink,soy_drink
+oat milk,oat_drink
+haverdrink,oat_drink
+pindakaas,peanut_butter
+potato chips,crisps
+potato crisps,crisps
+cookie,cookies
+biscuit,cookies
+biscuits,cookies
+koekjes,cookies
+cornflakes,fortified_cereal
+chickpeas,canned_chickpeas
+kikkererwten,canned_chickpeas
+black beans,canned_black_beans
+zwarte bonen,canned_black_beans
+kidney beans,canned_kidney_beans
+white beans,canned_white_beans
+witte bonen,canned_white_beans
+brown beans,canned_brown_beans
+bruine bonen,canned_brown_beans
+cashew,cashews
+almond,almonds
+amandelen,almonds
+walnut,walnuts
+walnoten,walnuts
+hazelnut,hazelnuts
+hazelnoten,hazelnuts
+peanut,peanuts
+pinda's,peanuts

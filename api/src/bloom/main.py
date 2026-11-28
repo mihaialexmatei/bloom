@@ -18,10 +18,13 @@ from bloom.auth import User, current_user
 from bloom.coach_api import router as coach_router
 from bloom.dev_routes import router as dev_router
 from bloom.food_catalog import load_catalog
-from bloom.llm import make_client
+from bloom.food_match import EmbeddingMatcher, FoodMatcher, SpellingMatcher, load_synonyms
+from bloom.llm import embed, make_client
 from bloom.meal_parser import FakeMealParser, LlmMealParser, MealParser
 from bloom.meal_routes import dev_router as meal_dev_router
 from bloom.meal_routes import router as meal_router
+from bloom.photo_parser import FakePhotoParser, LlmPhotoParser, PhotoParser
+from bloom.photo_routes import router as photo_router
 from bloom.proactive.routes import router as proactive_router
 from bloom.settings import Settings
 from bloom.sport_catalog import load_sports
@@ -53,6 +56,8 @@ def create_app(
     meal_parser: MealParser | None = None,
     sport_parser: SportParser | None = None,
     weather: WeatherService | None = None,
+    food_matcher: FoodMatcher | None = None,
+    photo_parser: PhotoParser | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
     llm = llm or make_client(settings)
@@ -77,9 +82,24 @@ def create_app(
     app.state.settings = settings
     app.state.pool = pool
     app.state.llm = llm
-    app.state.catalog = {item.id: item for item in load_catalog()}
+    items = load_catalog()
+    app.state.catalog = {item.id: item for item in items}
+    app.state.synonyms = load_synonyms(items)
+
+    async def embed_vectors(texts: list[str]) -> list[list[float]]:
+        vectors, _ = await embed(llm, settings.embedding_model, texts)
+        return vectors
+
+    app.state.food_matcher = food_matcher or (
+        EmbeddingMatcher(embed_vectors, items, settings.embedding_model)
+        if settings.food_matcher == "meaning"
+        else SpellingMatcher(items)
+    )
     app.state.meal_parser = meal_parser or (
         LlmMealParser(llm, settings) if settings.meal_parser == "model" else FakeMealParser()
+    )
+    app.state.photo_parser = photo_parser or (
+        LlmPhotoParser(llm, settings) if settings.photo_parser == "model" else FakePhotoParser()
     )
     app.state.sports = {sport.id: sport for sport in load_sports()}
     app.state.sport_parser = sport_parser or (
@@ -116,6 +136,7 @@ def create_app(
 
     app.include_router(coach_router)
     app.include_router(meal_router)
+    app.include_router(photo_router)
     app.include_router(sport_router)
     app.include_router(proactive_router)
     app.include_router(weather_router)

@@ -1,0 +1,26 @@
+{
+  "cases": 25,
+  "hit_at_3": 0.36,
+  "matcher": "meaning",
+  "model": "qwen3-embedding:0.6b",
+  "git_commit": "dev",
+  "started_at": "2026-11-24T20:46:03.204924Z",
+  "misses": [
+    "pesto",
+    "granola",
+    "sushi",
+    "croissant",
+    "pancake",
+    "frikandel",
+    "stamppot",
+    "hagelslag",
+    "bitterbal",
+    "boterham",
+    "roerei",
+    "kibbeling",
+    "rookworst",
+    "vla",
+    "ontbijtkoek",
+    "erwtensoep"
+  ]
+}

@@ -1,3 +1,4 @@
+import base64
 import html
 import re
 import time
@@ -283,16 +284,56 @@ async def ask(
 async def call_model[T: BaseModel](
     llm: AsyncOpenAI, settings: Settings, name: str, system: str, user: str, schema: type[T]
 ) -> tuple[T, Usage]:
+    return await _parse_call(
+        llm,
+        name,
+        settings.chat_model,
+        [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        schema,
+        # qwen3 thinks first unless told not to: 4-5x slower, and the JSON parses either
+        # way. gpt-4.1-mini has no thinking mode, so Azure gets no reasoning_effort.
+        reasoning_effort="none" if settings.llm_provider == "ollama" else omit,
+    )
+
+
+async def call_vision_model[T: BaseModel](
+    llm: AsyncOpenAI,
+    settings: Settings,
+    name: str,
+    system: str,
+    image: bytes,
+    media_type: str,
+    schema: type[T],
+) -> tuple[T, Usage]:
+    url = f"data:{media_type};base64,{base64.b64encode(image).decode('ascii')}"
+    part = {"type": "image_url", "image_url": {"url": url, "detail": "low"}}
+    # qwen2.5vl has no thinking mode, so no reasoning_effort.
+    # No SDK retry: the browser gives up after 60 s, so the server must too.
+    return await _parse_call(
+        llm.with_options(max_retries=0),
+        name,
+        settings.vision_model,
+        [{"role": "system", "content": system}, {"role": "user", "content": [part]}],
+        schema,
+    )
+
+
+async def _parse_call[T: BaseModel](
+    llm: AsyncOpenAI,
+    name: str,
+    model: str,
+    messages: list[dict[str, Any]],
+    schema: type[T],
+    reasoning_effort: Any = omit,
+) -> tuple[T, Usage]:
     try:
         response = await llm.chat.completions.parse(
-            model=settings.chat_model,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            model=model,
+            messages=messages,  # type: ignore[arg-type]
             response_format=schema,
             temperature=0,
             max_completion_tokens=1000,
-            # qwen3 thinks first unless told not to: 4-5x slower, and the JSON parses either
-            # way. gpt-4.1-mini has no thinking mode, so Azure gets no reasoning_effort.
-            reasoning_effort="none" if settings.llm_provider == "ollama" else omit,
+            reasoning_effort=reasoning_effort,
         )
     except ContentFilterFinishReasonError as error:
         raise FilteredError(f"{name}: content filter") from error
@@ -309,7 +350,6 @@ async def call_model[T: BaseModel](
     parsed = schema.model_validate_json(parsed.model_dump_json().replace("\\u0000", ""))
     tokens_in = response.usage.prompt_tokens if response.usage else 0
     tokens_out = response.usage.completion_tokens if response.usage else 0
-    model = settings.chat_model
     return parsed, Usage(
         model=model,
         tokens_in=tokens_in,

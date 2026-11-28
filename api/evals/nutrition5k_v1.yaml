@@ -1,0 +1,2067 @@
+dishes:
+- id: dish_1564169298
+  split: tune
+  total_mass_g: 299.0
+  total_kcal: 187.1
+  ingredients:
+  - name: lemon juice
+    grams: 5.7
+  - name: kale
+    grams: 14.2
+  - name: tatsoi
+    grams: 56.7
+  - name: parsley
+    grams: 0.5
+  - name: garlic
+    grams: 0.7
+  - name: sandwiches
+    grams: 50.0
+  - name: salt
+    grams: 0.4
+  - name: pepper
+    grams: 5.7
+  - name: watermelon
+    grams: 151.0
+  - name: cucumbers
+    grams: 14.2
+- id: dish_1559244546
+  split: tune
+  total_mass_g: 281.0
+  total_kcal: 469.9
+  ingredients:
+  - name: salt
+    grams: 1.2
+  - name: chard
+    grams: 6.0
+  - name: brown rice
+    grams: 24.2
+  - name: garlic
+    grams: 1.2
+  - name: olive oil
+    grams: 4.6
+  - name: rosemary
+    grams: 0.3
+  - name: basil
+    grams: 0.3
+  - name: chive
+    grams: 0.3
+  - name: parsley
+    grams: 0.3
+  - name: lemon juice
+    grams: 0.9
+  - name: chicken
+    grams: 241.7
+- id: dish_1567023375
+  split: tune
+  total_mass_g: 268.0
+  total_kcal: 248.6
+  ingredients:
+  - name: tofu
+    grams: 151.0
+  - name: almonds
+    grams: 1.0
+  - name: chard
+    grams: 8.5
+  - name: blueberries
+    grams: 3.9
+  - name: vinegar
+    grams: 1.7
+  - name: pecans
+    grams: 0.7
+  - name: arugula
+    grams: 26.6
+  - name: carrot
+    grams: 2.6
+  - name: mustard
+    grams: 0.3
+  - name: olive oil
+    grams: 4.8
+  - name: garlic
+    grams: 0.1
+  - name: greek salad
+    grams: 64.0
+  - name: raspberries
+    grams: 2.6
+  - name: salt
+    grams: 0.2
+- id: dish_1558632080
+  split: tune
+  total_mass_g: 68.0
+  total_kcal: 72.1
+  ingredients:
+  - name: corn on the cob
+    grams: 68.0
+- id: dish_1564675411
+  split: tune
+  total_mass_g: 308.0
+  total_kcal: 235.5
+  ingredients:
+  - name: egg whites
+    grams: 285.0
+  - name: turkey bacon
+    grams: 23.0
+- id: dish_1562774531
+  split: tune
+  total_mass_g: 254.0
+  total_kcal: 379.8
+  ingredients:
+  - name: berries
+    grams: 78.0
+  - name: sausage
+    grams: 69.0
+  - name: roasted potatoes
+    grams: 59.0
+  - name: watermelon
+    grams: 48.0
+- id: dish_1567024066
+  split: tune
+  total_mass_g: 86.0
+  total_kcal: 228.7
+  ingredients:
+  - name: cheese pizza
+    grams: 86.0
+- id: dish_1563827482
+  split: tune
+  total_mass_g: 621.0
+  total_kcal: 894.5
+  ingredients:
+  - name: caesar salad
+    grams: 138.0
+  - name: garlic
+    grams: 3.6
+  - name: broccoli
+    grams: 36.7
+  - name: zucchini
+    grams: 36.7
+  - name: lime
+    grams: 3.6
+  - name: olive oil
+    grams: 0.5
+  - name: steak
+    grams: 272.6
+  - name: squash
+    grams: 36.7
+  - name: wheat berry
+    grams: 54.5
+  - name: salt
+    grams: 1.8
+  - name: cauliflower
+    grams: 36.3
+- id: dish_1559238608
+  split: tune
+  total_mass_g: 438.0
+  total_kcal: 237.4
+  ingredients:
+  - name: berries
+    grams: 109.0
+  - name: orange
+    grams: 127.0
+  - name: pears
+    grams: 202.0
+- id: dish_1563911185
+  split: tune
+  total_mass_g: 133.0
+  total_kcal: 159.8
+  ingredients:
+  - name: olive oil
+    grams: 3.7
+  - name: green beans
+    grams: 36.1
+  - name: onions
+    grams: 2.7
+  - name: tomatoes
+    grams: 6.8
+  - name: bell peppers
+    grams: 6.8
+  - name: salt
+    grams: 1.4
+  - name: millet
+    grams: 13.7
+  - name: chicken
+    grams: 54.7
+  - name: garlic
+    grams: 1.4
+  - name: pepper
+    grams: 0.3
+  - name: spinach (raw)
+    grams: 2.7
+  - name: jalapenos
+    grams: 2.7
+- id: dish_1568320338
+  split: tune
+  total_mass_g: 163.0
+  total_kcal: 390.2
+  ingredients:
+  - name: olive oil
+    grams: 0.4
+  - name: onions
+    grams: 2.0
+  - name: cheese pizza
+    grams: 85.0
+  - name: millet
+    grams: 7.9
+  - name: spinach (cooked)
+    grams: 2.0
+  - name: shallots
+    grams: 4.0
+  - name: salt
+    grams: 0.1
+  - name: bok choy
+    grams: 2.0
+  - name: beef
+    grams: 59.6
+  - name: vinegar
+    grams: 0.1
+- id: dish_1562007817
+  split: tune
+  total_mass_g: 391.0
+  total_kcal: 444.1
+  ingredients:
+  - name: garlic
+    grams: 5.6
+  - name: shallots
+    grams: 1.0
+  - name: quinoa
+    grams: 198.5
+  - name: brussels sprouts
+    grams: 23.6
+  - name: thyme
+    grams: 1.0
+  - name: wheat berry
+    grams: 6.7
+  - name: cabbage
+    grams: 6.7
+  - name: lemon juice
+    grams: 1.2
+  - name: caesar salad
+    grams: 65.0
+  - name: carrot
+    grams: 1.7
+  - name: pepper
+    grams: 0.2
+  - name: mayonnaise
+    grams: 1.3
+  - name: jalapenos
+    grams: 0.1
+  - name: arugula
+    grams: 19.9
+  - name: pork
+    grams: 50.2
+  - name: olive oil
+    grams: 1.6
+  - name: parsley
+    grams: 4.3
+  - name: salt
+    grams: 2.4
+- id: dish_1559244417
+  split: tune
+  total_mass_g: 59.0
+  total_kcal: 72.8
+  ingredients:
+  - name: pepper
+    grams: 0.0
+  - name: chard
+    grams: 7.1
+  - name: blueberries
+    grams: 2.8
+  - name: vinegar
+    grams: 1.3
+  - name: arugula
+    grams: 39.8
+  - name: olive oil
+    grams: 5.7
+  - name: mustard
+    grams: 0.4
+  - name: walnuts
+    grams: 1.4
+  - name: salt
+    grams: 0.3
+- id: dish_1562169762
+  split: tune
+  total_mass_g: 210.0
+  total_kcal: 262.3
+  ingredients:
+  - name: scrambled eggs
+    grams: 160.0
+  - name: salt
+    grams: 0.2
+  - name: brussels sprouts
+    grams: 49.2
+  - name: olive oil
+    grams: 0.5
+  - name: pepper
+    grams: 0.1
+- id: dish_1560455158
+  split: tune
+  total_mass_g: 55.0
+  total_kcal: 69.1
+  ingredients:
+  - name: olive oil
+    grams: 5.2
+  - name: arugula
+    grams: 19.4
+  - name: vinegar
+    grams: 2.6
+  - name: carrot
+    grams: 5.2
+  - name: mixed greens
+    grams: 12.9
+  - name: mustard
+    grams: 0.4
+  - name: lettuce
+    grams: 6.5
+  - name: pumpkin seeds
+    grams: 2.6
+  - name: salt
+    grams: 0.2
+- id: dish_1566416299
+  split: tune
+  total_mass_g: 86.0
+  total_kcal: 45.0
+  ingredients:
+  - name: green beans
+    grams: 83.8
+  - name: olive oil
+    grams: 2.1
+- id: dish_1558457530
+  split: tune
+  total_mass_g: 64.0
+  total_kcal: 16.0
+  ingredients:
+  - name: cauliflower
+    grams: 64.0
+- id: dish_1560787781
+  split: tune
+  total_mass_g: 97.0
+  total_kcal: 108.6
+  ingredients:
+  - name: bacon
+    grams: 7.0
+  - name: berries
+    grams: 61.0
+  - name: yam
+    grams: 29.0
+- id: dish_1565811335
+  split: tune
+  total_mass_g: 219.0
+  total_kcal: 121.5
+  ingredients:
+  - name: bok choy
+    grams: 127.0
+  - name: olive oil
+    grams: 2.7
+  - name: wheat berry
+    grams: 89.3
+- id: dish_1563823390
+  split: tune
+  total_mass_g: 372.0
+  total_kcal: 670.2
+  ingredients:
+  - name: cauliflower
+    grams: 20.3
+  - name: vinegar
+    grams: 0.5
+  - name: steak
+    grams: 152.0
+  - name: green beans
+    grams: 2.6
+  - name: wheat berry
+    grams: 30.4
+  - name: olive oil
+    grams: 0.5
+  - name: soy sauce
+    grams: 0.5
+  - name: broccoli
+    grams: 2.6
+  - name: garlic
+    grams: 3.1
+  - name: white rice
+    grams: 10.3
+  - name: chicken
+    grams: 103.5
+  - name: tofu
+    grams: 39.0
+  - name: ginger
+    grams: 0.5
+  - name: spinach (raw)
+    grams: 2.6
+  - name: lime
+    grams: 2.0
+  - name: salt
+    grams: 1.1
+  - name: green onions
+    grams: 0.5
+- id: dish_1560975346
+  split: test
+  total_mass_g: 224.0
+  total_kcal: 326.3
+  ingredients:
+  - name: bell peppers
+    grams: 3.4
+  - name: lime
+    grams: 0.2
+  - name: olive oil
+    grams: 0.6
+  - name: chicken thighs
+    grams: 168.3
+  - name: jalapenos
+    grams: 0.4
+  - name: salt
+    grams: 0.1
+  - name: cabbage
+    grams: 16.8
+  - name: parsley
+    grams: 0.4
+  - name: lemon juice
+    grams: 0.6
+  - name: garlic
+    grams: 0.8
+  - name: hominy
+    grams: 11.5
+  - name: tomatoes
+    grams: 11.5
+  - name: chili
+    grams: 9.3
+- id: dish_1562086501
+  split: test
+  total_mass_g: 132.0
+  total_kcal: 195.4
+  ingredients:
+  - name: scrambled eggs
+    grams: 132.0
+- id: dish_1562958998
+  split: test
+  total_mass_g: 104.0
+  total_kcal: 109.1
+  ingredients:
+  - name: arugula
+    grams: 3.4
+  - name: quinoa
+    grams: 13.8
+  - name: fish
+    grams: 68.9
+  - name: tomatillo
+    grams: 6.9
+  - name: pepper
+    grams: 2.8
+  - name: jalapenos
+    grams: 0.2
+  - name: cilantro
+    grams: 0.7
+  - name: garlic
+    grams: 0.3
+  - name: lemon juice
+    grams: 1.4
+  - name: onions
+    grams: 2.8
+  - name: salt
+    grams: 0.2
+  - name: olive oil
+    grams: 2.8
+- id: dish_1563464670
+  split: test
+  total_mass_g: 156.0
+  total_kcal: 384.2
+  ingredients:
+  - name: cream cheese
+    grams: 23.0
+  - name: bagels
+    grams: 92.0
+  - name: cucumbers
+    grams: 15.0
+  - name: mozzarella cheese
+    grams: 26.0
+- id: dish_1566849295
+  split: test
+  total_mass_g: 239.0
+  total_kcal: 348.8
+  ingredients:
+  - name: mixed greens
+    grams: 70.0
+  - name: avocado
+    grams: 47.0
+  - name: parmesan cheese
+    grams: 36.0
+  - name: olives
+    grams: 86.0
+- id: dish_1559846585
+  split: test
+  total_mass_g: 201.0
+  total_kcal: 115.0
+  ingredients:
+  - name: pears
+    grams: 201.0
+- id: dish_1560889061
+  split: test
+  total_mass_g: 281.0
+  total_kcal: 402.5
+  ingredients:
+  - name: shallots
+    grams: 0.0
+  - name: blue cheese
+    grams: 7.5
+  - name: pepper
+    grams: 0.1
+  - name: vinegar
+    grams: 5.0
+  - name: spinach (raw)
+    grams: 2.7
+  - name: wheat berry
+    grams: 10.6
+  - name: thyme
+    grams: 0.3
+  - name: walnuts
+    grams: 5.0
+  - name: lemon juice
+    grams: 0.5
+  - name: garlic
+    grams: 0.8
+  - name: salt
+    grams: 0.8
+  - name: carrot
+    grams: 82.8
+  - name: mustard
+    grams: 0.3
+  - name: olive oil
+    grams: 12.9
+  - name: parsley
+    grams: 1.1
+  - name: lettuce
+    grams: 32.3
+  - name: mixed greens
+    grams: 12.4
+  - name: chicken
+    grams: 106.1
+- id: dish_1561740385
+  split: test
+  total_mass_g: 139.0
+  total_kcal: 99.4
+  ingredients:
+  - name: radishes
+    grams: 5.4
+  - name: salt
+    grams: 0.2
+  - name: broccoli
+    grams: 42.0
+  - name: olive oil
+    grams: 6.5
+  - name: mustard
+    grams: 0.3
+  - name: cucumbers
+    grams: 6.8
+  - name: vinegar
+    grams: 2.7
+  - name: strawberries
+    grams: 68.0
+  - name: garlic
+    grams: 0.3
+  - name: bell peppers
+    grams: 6.8
+- id: dish_1562703382
+  split: test
+  total_mass_g: 145.0
+  total_kcal: 203.9
+  ingredients:
+  - name: pizza
+    grams: 58.0
+  - name: berries
+    grams: 87.0
+- id: dish_1561575688
+  split: test
+  total_mass_g: 362.0
+  total_kcal: 607.9
+  ingredients:
+  - name: olive oil
+    grams: 7.6
+  - name: chard
+    grams: 8.4
+  - name: vinegar
+    grams: 1.8
+  - name: millet
+    grams: 16.1
+  - name: bok choy
+    grams: 4.0
+  - name: shallots
+    grams: 8.0
+  - name: salt
+    grams: 0.5
+  - name: onions
+    grams: 4.0
+  - name: blueberries
+    grams: 3.4
+  - name: arugula
+    grams: 47.3
+  - name: beef
+    grams: 120.6
+  - name: pepper
+    grams: 0.1
+  - name: walnuts
+    grams: 1.7
+  - name: roasted potatoes
+    grams: 134.0
+  - name: spinach (cooked)
+    grams: 4.0
+  - name: mustard
+    grams: 0.5
+- id: dish_1566590056
+  split: test
+  total_mass_g: 519.0
+  total_kcal: 815.6
+  ingredients:
+  - name: tomatoes
+    grams: 14.2
+  - name: pepper
+    grams: 0.5
+  - name: millet
+    grams: 28.5
+  - name: vinegar
+    grams: 2.7
+  - name: tofu
+    grams: 122.0
+  - name: jalapenos
+    grams: 5.7
+  - name: mustard
+    grams: 0.3
+  - name: olive oil
+    grams: 11.0
+  - name: bell peppers
+    grams: 14.2
+  - name: cherry tomatoes
+    grams: 6.7
+  - name: chicken
+    grams: 114.0
+  - name: chard
+    grams: 13.4
+  - name: spinach (raw)
+    grams: 25.8
+  - name: pizza
+    grams: 135.0
+  - name: cucumbers
+    grams: 6.7
+  - name: onions
+    grams: 5.7
+  - name: garlic
+    grams: 2.8
+  - name: salt
+    grams: 3.0
+  - name: figs
+    grams: 6.7
+- id: dish_1558639630
+  split: test
+  total_mass_g: 110.0
+  total_kcal: 116.7
+  ingredients:
+  - name: corn on the cob
+    grams: 110.0
+- id: dish_1558718680
+  split: test
+  total_mass_g: 23.0
+  total_kcal: 133.0
+  ingredients:
+  - name: almonds
+    grams: 23.0
+- id: dish_1562945393
+  split: test
+  total_mass_g: 401.0
+  total_kcal: 319.4
+  ingredients:
+  - name: chia seeds
+    grams: 16.4
+  - name: broccoli
+    grams: 65.4
+  - name: greek yogurt
+    grams: 65.5
+  - name: egg whites
+    grams: 106.0
+  - name: sweet potato
+    grams: 74.1
+  - name: olive oil
+    grams: 3.5
+  - name: milk
+    grams: 70.1
+- id: dish_1563898786
+  split: test
+  total_mass_g: 344.0
+  total_kcal: 420.9
+  ingredients:
+  - name: mustard
+    grams: 0.5
+  - name: olive oil
+    grams: 8.0
+  - name: bell peppers
+    grams: 9.9
+  - name: broccoli
+    grams: 93.0
+  - name: radishes
+    grams: 8.0
+  - name: salt
+    grams: 0.2
+  - name: garlic
+    grams: 0.5
+  - name: scrambled eggs
+    grams: 210.0
+  - name: vinegar
+    grams: 4.0
+  - name: cucumbers
+    grams: 9.9
+- id: dish_1563207364
+  split: test
+  total_mass_g: 271.0
+  total_kcal: 309.3
+  ingredients:
+  - name: scrambled eggs
+    grams: 68.0
+  - name: yam
+    grams: 50.0
+  - name: grapes
+    grams: 30.0
+  - name: egg whites
+    grams: 67.0
+  - name: olive oil
+    grams: 6.0
+  - name: sweet potato
+    grams: 50.0
+- id: dish_1565972674
+  split: test
+  total_mass_g: 426.0
+  total_kcal: 613.6
+  ingredients:
+  - name: salt
+    grams: 0.4
+  - name: scrambled eggs
+    grams: 237.0
+  - name: chicken apple sausage
+    grams: 122.0
+  - name: cherry tomatoes
+    grams: 6.3
+  - name: pepper
+    grams: 0.2
+  - name: lettuce
+    grams: 15.6
+  - name: mixed greens
+    grams: 23.4
+  - name: lime
+    grams: 0.8
+  - name: olive oil
+    grams: 6.3
+  - name: vinegar
+    grams: 3.1
+  - name: onions
+    grams: 3.1
+  - name: cucumbers
+    grams: 7.8
+- id: dish_1564429184
+  split: test
+  total_mass_g: 202.0
+  total_kcal: 389.7
+  ingredients:
+  - name: tempeh
+    grams: 202.0
+- id: dish_1566936352
+  split: test
+  total_mass_g: 368.0
+  total_kcal: 424.3
+  ingredients:
+  - name: quinoa
+    grams: 11.2
+  - name: chive
+    grams: 0.2
+  - name: pepper
+    grams: 0.1
+  - name: garlic
+    grams: 1.0
+  - name: shallots
+    grams: 1.1
+  - name: couscous
+    grams: 50.0
+  - name: onions
+    grams: 4.1
+  - name: mushroom
+    grams: 5.6
+  - name: cauliflower
+    grams: 52.0
+  - name: eggplant
+    grams: 5.6
+  - name: white beans
+    grams: 16.4
+  - name: wine
+    grams: 0.6
+  - name: fish
+    grams: 82.0
+  - name: bell peppers
+    grams: 1.6
+  - name: salt
+    grams: 0.3
+  - name: artichokes
+    grams: 4.1
+  - name: spinach (cooked)
+    grams: 2.8
+  - name: arugula
+    grams: 2.5
+  - name: olive oil
+    grams: 3.6
+  - name: snow peas
+    grams: 3.3
+  - name: lemon juice
+    grams: 0.1
+  - name: parsley
+    grams: 0.2
+  - name: chicken thighs
+    grams: 112.3
+  - name: squash
+    grams: 5.6
+  - name: lime
+    grams: 1.6
+- id: dish_1558636388
+  split: test
+  total_mass_g: 96.0
+  total_kcal: 24.0
+  ingredients:
+  - name: cauliflower
+    grams: 96.0
+- id: dish_1565640549
+  split: test
+  total_mass_g: 139.0
+  total_kcal: 45.5
+  ingredients:
+  - name: tomatoes
+    grams: 10.7
+  - name: cilantro
+    grams: 1.1
+  - name: olive oil
+    grams: 1.1
+  - name: mustard greens
+    grams: 21.4
+  - name: lemon juice
+    grams: 1.6
+  - name: onions
+    grams: 2.1
+  - name: cucumbers
+    grams: 10.7
+  - name: salt
+    grams: 0.1
+  - name: arugula
+    grams: 32.1
+  - name: jalapenos
+    grams: 1.1
+  - name: asparagus
+    grams: 34.0
+  - name: lime
+    grams: 1.6
+  - name: mangos
+    grams: 10.7
+  - name: cherry tomatoes
+    grams: 10.7
+- id: dish_1558459276
+  split: test
+  total_mass_g: 79.0
+  total_kcal: 102.7
+  ingredients:
+  - name: white rice
+    grams: 79.0
+- id: dish_1561393764
+  split: test
+  total_mass_g: 182.0
+  total_kcal: 280.8
+  ingredients:
+  - name: broccoli
+    grams: 49.0
+  - name: scrambled eggs
+    grams: 116.0
+  - name: bacon
+    grams: 17.0
+- id: dish_1563464429
+  split: test
+  total_mass_g: 103.0
+  total_kcal: 141.0
+  ingredients:
+  - name: bacon
+    grams: 17.0
+  - name: berries
+    grams: 86.0
+- id: dish_1565379788
+  split: test
+  total_mass_g: 101.0
+  total_kcal: 49.6
+  ingredients:
+  - name: carrot
+    grams: 99.6
+  - name: olive oil
+    grams: 1.0
+  - name: salt
+    grams: 0.4
+  - name: pepper
+    grams: 0.1
+- id: dish_1561749857
+  split: test
+  total_mass_g: 447.0
+  total_kcal: 366.6
+  ingredients:
+  - name: arugula
+    grams: 4.9
+  - name: brown rice
+    grams: 24.3
+  - name: cucumbers
+    grams: 55.0
+  - name: salmon
+    grams: 121.6
+  - name: cherry tomatoes
+    grams: 66.0
+  - name: pepper
+    grams: 6.1
+  - name: radishes
+    grams: 25.0
+  - name: salt
+    grams: 0.6
+  - name: broccoli
+    grams: 87.0
+  - name: brussels sprouts
+    grams: 51.2
+  - name: olive oil
+    grams: 5.1
+  - name: thyme
+    grams: 0.2
+- id: dish_1560454562
+  split: test
+  total_mass_g: 299.0
+  total_kcal: 318.8
+  ingredients:
+  - name: corn
+    grams: 23.6
+  - name: arugula
+    grams: 5.9
+  - name: green beans
+    grams: 20.0
+  - name: fish
+    grams: 117.8
+  - name: vinegar
+    grams: 2.2
+  - name: cherry tomatoes
+    grams: 5.5
+  - name: wild rice
+    grams: 57.0
+  - name: pepper
+    grams: 2.4
+  - name: olive oil
+    grams: 9.7
+  - name: cucumbers
+    grams: 4.4
+  - name: chive
+    grams: 0.3
+  - name: sour cream
+    grams: 5.9
+  - name: garlic
+    grams: 1.0
+  - name: carrot
+    grams: 8.6
+  - name: jicama
+    grams: 4.7
+  - name: parsley
+    grams: 0.6
+  - name: nopales
+    grams: 3.5
+  - name: lime
+    grams: 3.5
+  - name: salt
+    grams: 0.4
+  - name: mixed greens
+    grams: 22.0
+- id: dish_1568664972
+  split: test
+  total_mass_g: 221.0
+  total_kcal: 303.4
+  ingredients:
+  - name: vinegar
+    grams: 3.1
+  - name: garlic
+    grams: 2.9
+  - name: jalapenos
+    grams: 4.6
+  - name: bell peppers
+    grams: 11.5
+  - name: mustard
+    grams: 0.4
+  - name: mustard greens
+    grams: 7.8
+  - name: olive oil
+    grams: 10.9
+  - name: tomatoes
+    grams: 15.4
+  - name: pepper
+    grams: 0.4
+  - name: chicken
+    grams: 91.8
+  - name: millet
+    grams: 22.9
+  - name: spinach (raw)
+    grams: 36.0
+  - name: cucumbers
+    grams: 6.3
+  - name: onions
+    grams: 4.6
+  - name: salt
+    grams: 2.5
+- id: dish_1562775241
+  split: test
+  total_mass_g: 220.0
+  total_kcal: 140.4
+  ingredients:
+  - name: oatmeal
+    grams: 136.0
+  - name: berries
+    grams: 84.0
+- id: dish_1560888849
+  split: test
+  total_mass_g: 107.0
+  total_kcal: 169.0
+  ingredients:
+  - name: lemon juice
+    grams: 0.3
+  - name: wheat berry
+    grams: 6.2
+  - name: parsley
+    grams: 0.6
+  - name: chicken
+    grams: 62.4
+  - name: salt
+    grams: 0.1
+  - name: olive oil
+    grams: 1.2
+  - name: roasted potatoes
+    grams: 34.0
+  - name: garlic
+    grams: 0.3
+  - name: thyme
+    grams: 0.2
+  - name: shallots
+    grams: 0.0
+  - name: spinach (raw)
+    grams: 1.6
+- id: dish_1565974409
+  split: test
+  total_mass_g: 228.0
+  total_kcal: 688.6
+  ingredients:
+  - name: chicken apple sausage
+    grams: 143.0
+  - name: bacon
+    grams: 85.0
+- id: dish_1565210037
+  split: test
+  total_mass_g: 346.0
+  total_kcal: 291.8
+  ingredients:
+  - name: green beans
+    grams: 36.1
+  - name: vinegar
+    grams: 3.3
+  - name: pepper
+    grams: 0.1
+  - name: brussels sprouts
+    grams: 82.7
+  - name: white rice
+    grams: 66.1
+  - name: pineapple
+    grams: 72.5
+  - name: kale
+    grams: 16.5
+  - name: garlic
+    grams: 3.3
+  - name: cilantro
+    grams: 1.7
+  - name: salt
+    grams: 1.2
+  - name: lemon juice
+    grams: 3.3
+  - name: olive oil
+    grams: 5.1
+  - name: onions
+    grams: 23.1
+  - name: chicken thighs
+    grams: 31.0
+- id: dish_1564687013
+  split: test
+  total_mass_g: 224.0
+  total_kcal: 330.8
+  ingredients:
+  - name: fish
+    grams: 97.8
+  - name: onions
+    grams: 4.6
+  - name: steak
+    grams: 50.9
+  - name: ketchup
+    grams: 23.3
+  - name: vinegar
+    grams: 0.3
+  - name: spinach (raw)
+    grams: 1.7
+  - name: white rice
+    grams: 19.6
+  - name: kale
+    grams: 4.9
+  - name: jalapenos
+    grams: 2.0
+  - name: bell peppers
+    grams: 3.6
+  - name: cilantro
+    grams: 2.0
+  - name: lime
+    grams: 1.0
+  - name: millet
+    grams: 6.8
+  - name: olive oil
+    grams: 4.3
+  - name: shallots
+    grams: 1.0
+  - name: salt
+    grams: 0.3
+- id: dish_1560368764
+  split: test
+  total_mass_g: 270.0
+  total_kcal: 207.1
+  ingredients:
+  - name: olive oil
+    grams: 11.4
+  - name: mustard
+    grams: 0.8
+  - name: pumpkin seeds
+    grams: 5.3
+  - name: carrot
+    grams: 10.5
+  - name: mixed greens
+    grams: 26.4
+  - name: lettuce
+    grams: 13.2
+  - name: salt
+    grams: 1.3
+  - name: asparagus
+    grams: 30.0
+  - name: tofu
+    grams: 45.0
+  - name: arugula
+    grams: 39.5
+  - name: eggplant
+    grams: 81.4
+  - name: vinegar
+    grams: 5.3
+- id: dish_1565195436
+  split: test
+  total_mass_g: 164.0
+  total_kcal: 341.0
+  ingredients:
+  - name: olive oil
+    grams: 2.5
+  - name: chicken apple sausage
+    grams: 23.0
+  - name: sweet potato
+    grams: 100.5
+  - name: bacon
+    grams: 38.0
+- id: dish_1568405273
+  split: test
+  total_mass_g: 288.0
+  total_kcal: 386.2
+  ingredients:
+  - name: tomatoes
+    grams: 4.2
+  - name: salmon
+    grams: 102.1
+  - name: vinegar
+    grams: 3.3
+  - name: cucumbers
+    grams: 6.7
+  - name: kale
+    grams: 68.8
+  - name: mustard
+    grams: 0.4
+  - name: thyme
+    grams: 0.1
+  - name: pepper
+    grams: 5.1
+  - name: salt
+    grams: 0.5
+  - name: brown rice
+    grams: 20.4
+  - name: parmesan cheese
+    grams: 7.2
+  - name: spinach (raw)
+    grams: 33.5
+  - name: arugula
+    grams: 4.1
+  - name: mustard greens
+    grams: 8.4
+  - name: caesar dressing
+    grams: 11.5
+  - name: olive oil
+    grams: 10.6
+  - name: garlic
+    grams: 0.6
+  - name: croutons
+    grams: 0.5
+- id: dish_1563996464
+  split: test
+  total_mass_g: 146.0
+  total_kcal: 100.5
+  ingredients:
+  - name: blueberries
+    grams: 3.1
+  - name: vinegar
+    grams: 1.5
+  - name: arugula
+    grams: 43.9
+  - name: chard
+    grams: 7.8
+  - name: pepper
+    grams: 0.0
+  - name: olive oil
+    grams: 6.3
+  - name: cauliflower
+    grams: 81.0
+  - name: walnuts
+    grams: 1.6
+  - name: salt
+    grams: 0.3
+  - name: mustard
+    grams: 0.5
+- id: dish_1558721669
+  split: test
+  total_mass_g: 97.0
+  total_kcal: 24.2
+  ingredients:
+  - name: cauliflower
+    grams: 97.0
+- id: dish_1562603598
+  split: test
+  total_mass_g: 156.0
+  total_kcal: 175.3
+  ingredients:
+  - name: berries
+    grams: 94.0
+  - name: bacon
+    grams: 14.0
+  - name: sweet potato
+    grams: 46.8
+  - name: olive oil
+    grams: 1.2
+- id: dish_1565721828
+  split: test
+  total_mass_g: 239.0
+  total_kcal: 129.2
+  ingredients:
+  - name: zucchini
+    grams: 85.5
+  - name: chayote squash
+    grams: 85.5
+  - name: roasted potatoes
+    grams: 68.0
+- id: dish_1565119642
+  split: test
+  total_mass_g: 78.0
+  total_kcal: 26.5
+  ingredients:
+  - name: kale
+    grams: 39.0
+  - name: chard
+    grams: 39.0
+- id: dish_1558641211
+  split: test
+  total_mass_g: 8.0
+  total_kcal: 3.3
+  ingredients:
+  - name: carrot
+    grams: 8.0
+- id: dish_1557937079
+  split: test
+  total_mass_g: 27.0
+  total_kcal: 146.1
+  ingredients:
+  - name: bacon
+    grams: 27.0
+- id: dish_1561663855
+  split: test
+  total_mass_g: 139.0
+  total_kcal: 179.1
+  ingredients:
+  - name: parsley
+    grams: 0.3
+  - name: lemon juice
+    grams: 1.2
+  - name: chive
+    grams: 0.1
+  - name: garlic
+    grams: 0.2
+  - name: millet
+    grams: 4.0
+  - name: apple
+    grams: 5.0
+  - name: brown rice
+    grams: 4.2
+  - name: corn on the cob
+    grams: 44.0
+  - name: vinegar
+    grams: 1.0
+  - name: onions
+    grams: 2.0
+  - name: olive oil
+    grams: 4.6
+  - name: rosemary
+    grams: 0.1
+  - name: basil
+    grams: 0.1
+  - name: salt
+    grams: 0.3
+  - name: chicken
+    grams: 41.9
+  - name: mixed greens
+    grams: 24.9
+  - name: carrot
+    grams: 4.2
+  - name: chard
+    grams: 1.0
+- id: dish_1557937615
+  split: test
+  total_mass_g: 21.0
+  total_kcal: 6.9
+  ingredients:
+  - name: strawberries
+    grams: 21.0
+- id: dish_1562615103
+  split: test
+  total_mass_g: 110.0
+  total_kcal: 94.3
+  ingredients:
+  - name: apple
+    grams: 6.4
+  - name: salt
+    grams: 0.3
+  - name: figs
+    grams: 6.4
+  - name: lemon juice
+    grams: 2.5
+  - name: mustard greens
+    grams: 31.8
+  - name: olive oil
+    grams: 5.6
+  - name: squash
+    grams: 49.3
+  - name: arugula
+    grams: 6.4
+  - name: goat cheese
+    grams: 1.3
+- id: dish_1558635489
+  split: test
+  total_mass_g: 74.0
+  total_kcal: 78.5
+  ingredients:
+  - name: corn on the cob
+    grams: 74.0
+- id: dish_1562873002
+  split: test
+  total_mass_g: 307.0
+  total_kcal: 278.3
+  ingredients:
+  - name: chive
+    grams: 0.2
+  - name: cherry tomatoes
+    grams: 54.0
+  - name: green beans
+    grams: 18.5
+  - name: parsley
+    grams: 0.2
+  - name: olive oil
+    grams: 4.1
+  - name: sour cream
+    grams: 4.1
+  - name: carrot
+    grams: 4.1
+  - name: salt
+    grams: 0.2
+  - name: fish
+    grams: 81.2
+  - name: pepper
+    grams: 1.6
+  - name: corn
+    grams: 16.2
+  - name: jicama
+    grams: 3.2
+  - name: nopales
+    grams: 2.4
+  - name: arugula
+    grams: 4.1
+  - name: garlic
+    grams: 0.4
+  - name: lime
+    grams: 2.4
+  - name: couscous
+    grams: 110.0
+- id: dish_1566849208
+  split: test
+  total_mass_g: 70.0
+  total_kcal: 19.6
+  ingredients:
+  - name: mixed greens
+    grams: 70.0
+- id: dish_1561739760
+  split: test
+  total_mass_g: 937.0
+  total_kcal: 452.2
+  ingredients:
+  - name: vinaigrette
+    grams: 2.6
+  - name: granola
+    grams: 6.5
+  - name: blackberries
+    grams: 2.6
+  - name: berries
+    grams: 249.0
+  - name: mixed greens
+    grams: 25.8
+  - name: broccoli
+    grams: 264.0
+  - name: raspberries
+    grams: 2.6
+  - name: cantaloupe
+    grams: 300.0
+  - name: sweet potato
+    grams: 84.0
+- id: dish_1562702469
+  split: test
+  total_mass_g: 529.0
+  total_kcal: 541.7
+  ingredients:
+  - name: vinaigrette
+    grams: 8.4
+  - name: quinoa
+    grams: 56.3
+  - name: cauliflower
+    grams: 128.0
+  - name: vinegar
+    grams: 0.2
+  - name: onions
+    grams: 8.2
+  - name: lettuce
+    grams: 42.1
+  - name: cherry tomatoes
+    grams: 10.5
+  - name: beef
+    grams: 120.6
+  - name: salt
+    grams: 0.2
+  - name: watermelon
+    grams: 86.0
+  - name: olives
+    grams: 4.2
+  - name: millet
+    grams: 16.1
+  - name: feta cheese
+    grams: 4.2
+  - name: cucumbers
+    grams: 21.1
+  - name: olive oil
+    grams: 2.5
+  - name: spinach (cooked)
+    grams: 4.0
+  - name: bell peppers
+    grams: 4.2
+  - name: shallots
+    grams: 8.0
+  - name: bok choy
+    grams: 4.0
+- id: dish_1560441464
+  split: test
+  total_mass_g: 50.0
+  total_kcal: 28.5
+  ingredients:
+  - name: berries
+    grams: 50.0
+- id: dish_1565799617
+  split: test
+  total_mass_g: 520.0
+  total_kcal: 294.2
+  ingredients:
+  - name: olive oil
+    grams: 1.9
+  - name: egg whites
+    grams: 318.0
+  - name: watermelon
+    grams: 61.0
+  - name: berries
+    grams: 63.0
+  - name: sweet potato
+    grams: 76.1
+- id: dish_1559846688
+  split: test
+  total_mass_g: 73.0
+  total_kcal: 82.8
+  ingredients:
+  - name: vinegar
+    grams: 3.7
+  - name: beets
+    grams: 5.6
+  - name: arugula
+    grams: 37.2
+  - name: onions
+    grams: 3.7
+  - name: mustard
+    grams: 0.2
+  - name: carrot
+    grams: 5.6
+  - name: olive oil
+    grams: 7.4
+  - name: salt
+    grams: 0.2
+  - name: lettuce
+    grams: 9.3
+- id: dish_1559846528
+  split: test
+  total_mass_g: 267.0
+  total_kcal: 322.7
+  ingredients:
+  - name: pears
+    grams: 201.0
+  - name: broccoli
+    grams: 32.0
+  - name: almonds
+    grams: 34.0
+- id: dish_1560357427
+  split: test
+  total_mass_g: 241.0
+  total_kcal: 93.7
+  ingredients:
+  - name: grapefruit juice
+    grams: 241.0
+- id: dish_1561580552
+  split: test
+  total_mass_g: 89.0
+  total_kcal: 22.2
+  ingredients:
+  - name: cauliflower
+    grams: 89.0
+- id: dish_1561575327
+  split: test
+  total_mass_g: 289.0
+  total_kcal: 453.7
+  ingredients:
+  - name: olive oil
+    grams: 0.7
+  - name: onions
+    grams: 3.7
+  - name: roasted potatoes
+    grams: 90.0
+  - name: bell peppers
+    grams: 54.0
+  - name: salt
+    grams: 0.1
+  - name: spinach (cooked)
+    grams: 3.7
+  - name: shallots
+    grams: 7.4
+  - name: bok choy
+    grams: 3.7
+  - name: millet
+    grams: 14.8
+  - name: beef
+    grams: 110.7
+  - name: vinegar
+    grams: 0.2
+- id: dish_1558639089
+  split: test
+  total_mass_g: 28.0
+  total_kcal: 19.3
+  ingredients:
+  - name: grapes
+    grams: 28.0
+- id: dish_1558721559
+  split: test
+  total_mass_g: 92.0
+  total_kcal: 37.7
+  ingredients:
+  - name: carrot
+    grams: 92.0
+- id: dish_1564086709
+  split: test
+  total_mass_g: 307.0
+  total_kcal: 393.3
+  ingredients:
+  - name: pesto
+    grams: 9.1
+  - name: cheese pizza
+    grams: 49.0
+  - name: caesar salad
+    grams: 99.0
+  - name: cherry tomatoes
+    grams: 5.7
+  - name: pasta
+    grams: 56.6
+  - name: cheese
+    grams: 1.1
+  - name: spinach (raw)
+    grams: 2.3
+  - name: corn on the cob
+    grams: 82.0
+  - name: onions
+    grams: 2.3
+- id: dish_1560802853
+  split: test
+  total_mass_g: 118.0
+  total_kcal: 136.5
+  ingredients:
+  - name: pepper
+    grams: 0.4
+  - name: parmesan cheese
+    grams: 1.2
+  - name: spinach (raw)
+    grams: 1.2
+  - name: squash
+    grams: 34.5
+  - name: olive oil
+    grams: 1.0
+  - name: parsley
+    grams: 0.1
+  - name: lemon juice
+    grams: 0.2
+  - name: salt
+    grams: 0.2
+  - name: garlic
+    grams: 0.5
+  - name: white rice
+    grams: 19.0
+  - name: chicken breast
+    grams: 48.5
+  - name: cherry tomatoes
+    grams: 2.4
+  - name: wheat berry
+    grams: 4.8
+  - name: thyme
+    grams: 0.1
+  - name: kale
+    grams: 2.2
+  - name: bulgur
+    grams: 0.5
+  - name: chickpeas
+    grams: 1.1
+- id: dish_1568666061
+  split: test
+  total_mass_g: 253.0
+  total_kcal: 260.4
+  ingredients:
+  - name: garlic
+    grams: 0.5
+  - name: jalapenos
+    grams: 0.7
+  - name: tatsoi
+    grams: 17.4
+  - name: cucumbers
+    grams: 4.3
+  - name: parsley
+    grams: 0.2
+  - name: bell peppers
+    grams: 1.6
+  - name: salt
+    grams: 0.6
+  - name: caesar salad
+    grams: 109.0
+  - name: kale
+    grams: 4.3
+  - name: millet
+    grams: 3.3
+  - name: pepper
+    grams: 1.8
+  - name: chicken
+    grams: 13.1
+  - name: spinach (raw)
+    grams: 0.7
+  - name: olive oil
+    grams: 1.0
+  - name: brussels sprouts
+    grams: 32.5
+  - name: lemon juice
+    grams: 1.7
+  - name: cheese pizza
+    grams: 58.0
+  - name: tomatoes
+    grams: 1.6
+  - name: onions
+    grams: 0.7
+- id: dish_1565383026
+  split: test
+  total_mass_g: 287.0
+  total_kcal: 171.6
+  ingredients:
+  - name: spinach (raw)
+    grams: 57.0
+  - name: cucumbers
+    grams: 101.0
+  - name: olives
+    grams: 129.0
+- id: dish_1562096372
+  split: test
+  total_mass_g: 287.0
+  total_kcal: 346.7
+  ingredients:
+  - name: chicken thighs
+    grams: 173.1
+  - name: squash
+    grams: 8.7
+  - name: mushroom
+    grams: 8.7
+  - name: quinoa
+    grams: 17.3
+  - name: eggplant
+    grams: 8.7
+  - name: wine
+    grams: 0.9
+  - name: shallots
+    grams: 1.7
+  - name: spinach (cooked)
+    grams: 4.3
+  - name: garlic
+    grams: 0.9
+  - name: salt
+    grams: 0.2
+  - name: lemon juice
+    grams: 0.2
+  - name: cucumbers
+    grams: 62.0
+  - name: olive oil
+    grams: 0.4
+- id: dish_1560874548
+  split: test
+  total_mass_g: 72.0
+  total_kcal: 41.0
+  ingredients:
+  - name: berries
+    grams: 72.0
+- id: dish_1561577947
+  split: test
+  total_mass_g: 424.0
+  total_kcal: 623.2
+  ingredients:
+  - name: olive oil
+    grams: 18.4
+  - name: basil
+    grams: 1.0
+  - name: arugula
+    grams: 119.7
+  - name: blueberries
+    grams: 8.2
+  - name: vinegar
+    grams: 3.8
+  - name: mustard
+    grams: 1.3
+  - name: walnuts
+    grams: 4.1
+  - name: white wine
+    grams: 0.5
+  - name: salt
+    grams: 2.7
+  - name: rosemary
+    grams: 0.6
+  - name: oregano
+    grams: 0.6
+  - name: cream
+    grams: 7.9
+  - name: mushroom
+    grams: 9.9
+  - name: wheat berry
+    grams: 19.8
+  - name: chard
+    grams: 20.5
+  - name: pepper
+    grams: 1.1
+  - name: chicken
+    grams: 197.8
+  - name: shallots
+    grams: 1.0
+  - name: garlic
+    grams: 2.0
+  - name: butter
+    grams: 2.0
+  - name: lemon juice
+    grams: 0.5
+  - name: thyme
+    grams: 0.6
+- id: dish_1559149719
+  split: test
+  total_mass_g: 268.0
+  total_kcal: 432.1
+  ingredients:
+  - name: bacon
+    grams: 23.0
+  - name: carrot
+    grams: 64.0
+  - name: eggs
+    grams: 181.0
+- id: dish_1563897981
+  split: test
+  total_mass_g: 138.0
+  total_kcal: 243.5
+  ingredients:
+  - name: scrambled eggs
+    grams: 128.0
+  - name: bacon
+    grams: 10.0
+- id: dish_1560543755
+  split: test
+  total_mass_g: 264.0
+  total_kcal: 257.9
+  ingredients:
+  - name: green onions
+    grams: 1.2
+  - name: chicken
+    grams: 43.0
+  - name: cauliflower
+    grams: 75.0
+  - name: green beans
+    grams: 1.1
+  - name: spinach (raw)
+    grams: 1.1
+  - name: ginger
+    grams: 0.2
+  - name: olive oil
+    grams: 1.1
+  - name: roasted potatoes
+    grams: 86.0
+  - name: mixed greens
+    grams: 9.8
+  - name: carrot
+    grams: 4.9
+  - name: broccoli
+    grams: 1.1
+  - name: salt
+    grams: 0.0
+  - name: white rice
+    grams: 4.3
+  - name: vinegar
+    grams: 2.2
+  - name: rice noodles
+    grams: 19.7
+  - name: cabbage
+    grams: 9.8
+  - name: radishes
+    grams: 2.0
+  - name: soy sauce
+    grams: 0.7
+  - name: garlic
+    grams: 0.8
+- id: dish_1563222775
+  split: test
+  total_mass_g: 75.0
+  total_kcal: 190.6
+  ingredients:
+  - name: white rice
+    grams: 2.8
+  - name: garlic
+    grams: 0.1
+  - name: olive oil
+    grams: 0.1
+  - name: parsley
+    grams: 0.1
+  - name: zucchini
+    grams: 1.4
+  - name: onions
+    grams: 1.0
+  - name: rosemary
+    grams: 0.1
+  - name: salt
+    grams: 0.0
+  - name: pork
+    grams: 20.7
+  - name: arugula
+    grams: 0.7
+  - name: pepperoni pizza
+    grams: 48.0
+- id: dish_1561575068
+  split: test
+  total_mass_g: 436.0
+  total_kcal: 421.9
+  ingredients:
+  - name: eggplant
+    grams: 149.0
+  - name: thyme
+    grams: 0.5
+  - name: lemon juice
+    grams: 0.4
+  - name: rosemary
+    grams: 0.5
+  - name: salt
+    grams: 2.9
+  - name: white wine
+    grams: 0.4
+  - name: basil
+    grams: 0.7
+  - name: lettuce
+    grams: 41.3
+  - name: chicken
+    grams: 145.6
+  - name: cucumbers
+    grams: 20.6
+  - name: cherry tomatoes
+    grams: 10.3
+  - name: pepper
+    grams: 0.7
+  - name: mushroom
+    grams: 7.3
+  - name: oregano
+    grams: 0.5
+  - name: wheat berry
+    grams: 14.6
+  - name: olive oil
+    grams: 2.9
+  - name: butter
+    grams: 1.5
+  - name: onions
+    grams: 4.1
+  - name: shallots
+    grams: 0.7
+  - name: garlic
+    grams: 1.5
+  - name: bell peppers
+    grams: 4.1
+  - name: olives
+    grams: 4.1
+  - name: vinaigrette
+    grams: 8.3
+  - name: feta cheese
+    grams: 4.1
+  - name: arugula
+    grams: 3.6
+  - name: cream
+    grams: 5.8
+- id: dish_1566488956
+  split: test
+  total_mass_g: 489.0
+  total_kcal: 280.9
+  ingredients:
+  - name: egg whites
+    grams: 342.0
+  - name: olive oil
+    grams: 2.1
+  - name: sweet potato
+    grams: 83.9
+  - name: cantaloupe
+    grams: 61.0
+- id: dish_1558641075
+  split: test
+  total_mass_g: 69.0
+  total_kcal: 12.4
+  ingredients:
+  - name: cherry tomatoes
+    grams: 69.0
+- id: dish_1559843185
+  split: test
+  total_mass_g: 161.0
+  total_kcal: 64.3
+  ingredients:
+  - name: strawberries
+    grams: 77.0
+  - name: mandarin oranges
+    grams: 53.0
+  - name: broccoli
+    grams: 31.0
+- id: dish_1566934487
+  split: test
+  total_mass_g: 468.0
+  total_kcal: 553.0
+  ingredients:
+  - name: fish
+    grams: 212.5
+  - name: white beans
+    grams: 42.5
+  - name: cauliflower
+    grams: 34.0
+  - name: garlic
+    grams: 1.1
+  - name: parsley
+    grams: 0.5
+  - name: olive oil
+    grams: 10.3
+  - name: bell peppers
+    grams: 4.2
+  - name: chive
+    grams: 0.5
+  - name: lime
+    grams: 4.2
+  - name: pepper
+    grams: 0.3
+  - name: bok choy
+    grams: 71.2
+  - name: cookies
+    grams: 17.0
+  - name: arugula
+    grams: 6.4
+  - name: snow peas
+    grams: 8.5
+  - name: onions
+    grams: 10.6
+  - name: artichokes
+    grams: 10.6
+  - name: salt
+    grams: 0.5
+  - name: cheese pizza
+    grams: 33.0
+- id: dish_1560444616
+  split: test
+  total_mass_g: 240.0
+  total_kcal: 265.9
+  ingredients:
+  - name: scrambled eggs
+    grams: 114.0
+  - name: yam
+    grams: 61.0
+  - name: strawberries
+    grams: 65.0
+- id: dish_1557937427
+  split: test
+  total_mass_g: 17.0
+  total_kcal: 26.4
+  ingredients:
+  - name: eggs
+    grams: 17.0
+- id: dish_1559149688
+  split: test
+  total_mass_g: 181.0
+  total_kcal: 281.5
+  ingredients:
+  - name: eggs
+    grams: 181.0
+- id: dish_1566416701
+  split: test
+  total_mass_g: 122.0
+  total_kcal: 198.5
+  ingredients:
+  - name: garlic
+    grams: 0.9
+  - name: mushroom
+    grams: 4.7
+  - name: wheat berry
+    grams: 9.5
+  - name: olive oil
+    grams: 0.9
+  - name: butter
+    grams: 0.9
+  - name: salt
+    grams: 0.9
+  - name: shallots
+    grams: 0.5
+  - name: white wine
+    grams: 0.2
+  - name: pepper
+    grams: 0.5
+  - name: arugula
+    grams: 2.4
+  - name: cream
+    grams: 3.8
+  - name: oregano
+    grams: 0.3
+  - name: thyme
+    grams: 0.3
+  - name: basil
+    grams: 0.5
+  - name: rosemary
+    grams: 0.3
+  - name: lemon juice
+    grams: 0.2
+  - name: chicken
+    grams: 95.0

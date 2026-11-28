@@ -24,5 +24,10 @@ class Settings(BaseSettings):
     dev_routes: bool = False
     # "fake" reads meals without a model, for local work without Ollama; "model" uses chat_model.
     meal_parser: Literal["fake", "model"] = "fake"
+    # How unknown foods get suggestions: "spelling", or "meaning" through the embedding model.
+    food_matcher: Literal["spelling", "meaning"] = "spelling"
+    # Meal photos: "fake" reads a fixed plate, "model" uses the vision model.
+    photo_parser: Literal["fake", "model"] = "fake"
+    vision_model: str = "qwen2.5vl"
     # The same choice for sport sentences.
     sport_parser: Literal["fake", "model"] = "fake"

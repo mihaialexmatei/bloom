@@ -16,3 +16,5 @@ snapshots/
 .dev-auth/
 
 .superpowers/
+api/evals/nutrition5k_images/
+api/evals/nutrition5k_cache/

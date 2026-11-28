@@ -11,7 +11,8 @@ from bloom.coach import Usage
 from bloom.settings import Settings
 from bloom.traces import release_id
 
-POLICY_VERSION = "meal-parse-v1"
+POLICY_VERSION = "meal-parse-v2"
+PHOTO_POLICY_VERSION = "meal-photo-v2"
 
 # Meals use parse, match, amounts and line; sport uses parse, match, defaults and met.
 LogStepName = Literal["parse", "match", "amounts", "line", "defaults", "met"]
