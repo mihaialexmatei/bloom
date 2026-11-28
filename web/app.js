@@ -8,10 +8,13 @@ import { createIcon, foodIcon } from './icons.js';
 import { probe } from './api.js';
 import { ask, showTrace } from './coach.js';
 import { fetchToday, applyToday, rememberSnooze, forgetSnooze } from './proactive.js';
-import { initTour } from './tour.js';
+import { initLife, setWeather } from './life.js';
+import { initWeather } from './weather.js';
+import { initPlant } from './plant.js';
+import { isLive, setLive, refresh, liveTime, liveSeason, liveWeather } from './live.js';
 
 const root = document.documentElement;
-const routes = ['today', 'ask', 'food', 'log'];
+const routes = ['today', 'ask', 'food', 'log', 'settings'];
 root.style.setProperty('--nav-count', routes.length);
 const allowed = {
   time: ['morning', 'day', 'evening', 'night'],
@@ -129,13 +132,17 @@ function renderFood() {
   renderShopping();
 }
 function render() {
+  if (isLive()) { state.time = liveTime(state.region); state.season = liveSeason(state.region); }
   root.dataset.page = state.view;
   root.style.setProperty('--nav-index', routes.indexOf(state.view));
   for (const key of Object.keys(allowed)) root.dataset[key] = state[key];
   const place = BLOOM.regions[state.region];
   const content = place.seasons[state.season];
   const season = state.season[0].toUpperCase() + state.season.slice(1);
-  fill('place', `${season} in ${place.name}`);
+  const outside = liveWeather(state.region);
+  const sky = { clear: 'Clear', cloudy: 'Cloudy', rain: 'Rain', snow: 'Snow' };
+  fill('place', outside ? `${sky[outside.kind]} in ${place.name} · ${Math.round(outside.temperature_c)}°` : `${season} in ${place.name}`);
+  setWeather(outside);
   fill('greeting', { morning: 'Good morning, Ada.', day: 'A little pause, Ada.', evening: 'Good evening, Ada.', night: 'Take it slow, Ada.' }[state.time]);
   const [title, description] = seasonalIdeas[state.region][state.season];
   fill('idea-title', state.time === 'evening' ? title : title.replace('evening', state.time === 'night' ? 'night' : 'day'));
@@ -151,6 +158,9 @@ function render() {
   document.getElementById('undo-idea').textContent = quiet ? 'Change your preferences' : 'Bring it back';
   const form = document.getElementById('preferences-form');
   for (const key of Object.keys(allowed)) form.elements[key].value = state[key];
+  form.elements.live.checked = isLive();
+  form.elements.time.disabled = isLive();
+  form.elements.season.disabled = isLive();
   form.elements.pace.value = state.pace;
   document.querySelectorAll('[data-view]').forEach(panel => { panel.hidden = panel.dataset.view !== state.view; });
   document.querySelectorAll('.navigation [data-route]').forEach(link => {
@@ -181,11 +191,15 @@ function focusView() {
 }
 function navigate(view, push = true) {
   if (!routes.includes(view) || state.view === view) return;
-  state.view = view;
-  if (push) writeLocation(true);
-  render();
-  window.scrollTo({ top: 0, behavior: 'instant' });
-  focusView();
+  root.dataset.dir = routes.indexOf(view) > routes.indexOf(state.view) ? 'forward' : 'back';
+  const show = () => {
+    state.view = view;
+    if (push) writeLocation(true);
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(show).finished.then(focusView);
+  else { show(); focusView(); }
 }
 document.querySelector('.skip-link').addEventListener('click', event => {
   event.preventDefault();
@@ -239,21 +253,28 @@ document.querySelectorAll('dialog').forEach(dialog => {
     if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
   });
 });
-document.getElementById('preferences-button').addEventListener('click', () => openDialog('preferences-dialog'));
 document.getElementById('why-button').addEventListener('click', () => openDialog('why-dialog'));
 document.getElementById('preferences-form').addEventListener('change', event => {
   const { name, value } = event.target;
+  if (name === 'live') { setLive(event.target.checked); syncLive(); render(); return; }
+  if (name === 'region') refresh(value).then(render);
   if (allowed[name]?.includes(value) || (name === 'pace' && ['gentle', 'weekly', 'quiet'].includes(value))) {
     state[name] = value; persist(); writeLocation(); render();
   }
 });
-document.getElementById('preferences-form').addEventListener('submit', event => { event.preventDefault(); document.getElementById('preferences-dialog').close(); });
+document.getElementById('preferences-form').addEventListener('submit', event => { event.preventDefault(); navigate('today'); });
+document.querySelectorAll('.ask-idea').forEach(button => button.addEventListener('click', () => {
+  const box = document.getElementById('question');
+  box.value = button.textContent;
+  box.dispatchEvent(new Event('input'));
+  box.focus();
+}));
 document.querySelectorAll('[data-idea-action]').forEach(button => button.addEventListener('click', () => {
   if (button.dataset.ideaAction === 'later') rememberSnooze(today.card);
   state.idea = button.dataset.ideaAction; persist(); render(); document.getElementById('why-dialog').close();
 }));
 document.getElementById('undo-idea').addEventListener('click', () => {
-  if (state.pace === 'quiet') { openDialog('preferences-dialog'); return; }
+  if (state.pace === 'quiet') { navigate('settings'); return; }
   forgetSnooze();
   state.idea = ''; persist(); render(); document.getElementById('why-button').focus();
 });
@@ -315,10 +336,24 @@ document.getElementById('question-form').addEventListener('submit', async event 
     status.textContent = 'Your question is kept here while you explore. The live coach isn’t running right now; try the sample below.';
     return;
   }
-  status.textContent = 'Looking through the reviewed sources. This can take a little while…';
+  const asked = input.value.trim();
+  const page = document.querySelector('[data-view="ask"]');
+  const wait = document.getElementById('ask-wait');
+  const steps = [...wait.querySelectorAll('li')];
+  document.getElementById('wait-question').textContent = asked;
+  steps.forEach(step => step.classList.remove('on', 'now'));
+  steps[0].classList.add('on', 'now');
+  wait.hidden = false;
+  page.classList.add('ask-waiting');
+  let shown = 1;
+  const pace = setInterval(() => {
+    if (shown >= steps.length) return;
+    steps[shown - 1].classList.remove('now');
+    steps[shown].classList.add('on', 'now');
+    shown += 1;
+  }, 850);
   send.disabled = true;
   try {
-    const asked = input.value.trim();
     const trace = await ask(asked);
     status.textContent = '';
     showTrace(trace, asked);
@@ -332,6 +367,9 @@ document.getElementById('question-form').addEventListener('submit', async event 
   } catch {
     status.textContent = 'I couldn’t reach the live coach just now. Your question is kept here; try again in a moment.';
   } finally {
+    clearInterval(pace);
+    wait.hidden = true;
+    page.classList.remove('ask-waiting');
     send.disabled = false;
   }
 });
@@ -350,4 +388,14 @@ initActivity({ openDialog });
 render();
 writeLocation();
 initRoomMotion({ navigate, openDialog });
-initTour({ navigate });
+initLife();
+initWeather();
+initPlant();
+async function syncLive() {
+  if (!isLive()) return;
+  await refresh(state.region);
+  render();
+}
+syncLive();
+setInterval(syncLive, 10 * 60 * 1000);
+setInterval(() => { if (isLive() && liveTime(state.region) !== state.time) render(); }, 60 * 1000);
