@@ -285,8 +285,8 @@ def test_a_nul_character_from_the_model_does_not_break_the_trace(
     ("route", "outcome", "words"),
     [
         ("other", "declined", "health coach"),
-        ("log_meal", "handoff", "Food tab"),
-        ("log_sport", "handoff", "Activity tab"),
+        ("log_meal", "handoff", "meal to log"),
+        ("log_sport", "handoff", "training to log"),
     ],
 )
 def test_the_chat_routes_a_message_that_is_not_a_health_question(

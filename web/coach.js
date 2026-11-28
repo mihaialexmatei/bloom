@@ -11,18 +11,6 @@ const REASONS = {
   off_topic: 'off topic', wrong_population: 'written for another group', superseded: 'replaced by newer guidance',
   lower_tier_conflict: 'disagrees with a stronger source', unverified_user_source: 'a source you added, not reviewed',
 };
-const TITLES = {
-  answered: 'Here’s what the sources say.',
-  guarded: 'Let’s pause here.',
-  not_enough_evidence: 'I’d rather not guess.',
-  declined: 'That’s not my field.',
-  handoff: 'Let’s log that.',
-};
-
-const LOG_TABS = {
-  log_meal: { view: 'food', label: 'Open Food' },
-  log_sport: { view: 'log', label: 'Open Activity' },
-};
 
 export function el(tag, options = {}, ...children) {
   const node = document.createElement(tag);
@@ -38,34 +26,6 @@ export function el(tag, options = {}, ...children) {
 // A model answer takes a few seconds per step, so this waits longer than the other calls.
 export function ask(question) {
   return post('/chat', { message: question }, 90000);
-}
-
-function renderAnswer(trace, body) {
-  const [, ...notes] = trace.answer.split('\n\n');
-  if (trace.outcome !== 'answered') {
-    body.append(el('div', { class: `coach-reply coach-${trace.outcome}` }, trace.answer.split('\n\n').map(text => el('p', { text }))));
-    const tab = LOG_TABS[trace.route];
-    if (tab) body.append(el('a', { class: 'primary', href: `#view=${tab.view}`, text: tab.label }));
-    return;
-  }
-  trace.claims.forEach((claim, i) => {
-    body.append(el('p', { class: 'claim' }, claim.text, ' ',
-      el('a', { class: 'source-link', href: `#source-${i + 1}`, 'aria-label': `Source ${i + 1}`, text: `[${i + 1}]` })));
-  });
-  for (const text of notes) body.append(el('p', { class: 'claim claim-caveat', text }));
-}
-
-function renderSources(claims, container) {
-  container.replaceChildren();
-  if (!claims.length) return;
-  container.append(el('h3', { class: 'eyebrow', text: 'Sources, quoted word for word' }));
-  container.append(el('ol', { class: 'source-list' }, claims.map((c, i) => el('li', { id: `source-${i + 1}` },
-    el('span', { class: 'source-number', text: `${i + 1}` }),
-    el('div', {},
-      el('a', { href: c.url, target: '_blank', rel: 'noreferrer', text: `${c.publisher} ↗` }),
-      el('span', { class: `tier tier-${c.tier}`, text: `Tier ${c.tier}` }),
-      el('q', { text: c.quote }),
-      el('small', { text: `${c.title} · ${c.locator}` }))))));
 }
 
 export function checkpointList(checkpoint) {
@@ -115,34 +75,53 @@ function stepBody(step) {
   }
 }
 
-function renderTrace(trace, list, note) {
+function sourceList(claims) {
+  return el('ol', { class: 'source-list' }, claims.map((c, i) => el('li', {},
+    el('span', { class: 'source-number', text: `${i + 1}` }),
+    el('div', {},
+      el('a', { href: c.url, target: '_blank', rel: 'noreferrer', text: `${c.publisher} ↗` }),
+      el('span', { class: `tier tier-${c.tier}`, text: `Tier ${c.tier}` }),
+      el('q', { text: c.quote }),
+      el('small', { text: `${c.title} · ${c.locator}` })))));
+}
+
+function stepList(trace) {
   const used = trace.steps.filter(step => step.usage);
   const models = [...new Set(used.map(step => step.usage.model))];
   const cost = used.reduce((sum, step) => sum + step.usage.cost_eur, 0);
   const seconds = trace.steps.reduce((sum, step) => sum + step.duration_ms, 0) / 1000;
-  note.textContent = `Live from Bloom's API · ${models.length ? models.join(', ') : 'no model call'} · €${cost.toFixed(4)} · ${seconds.toFixed(1)} s`;
-  list.replaceChildren();
-  trace.steps.filter(step => step.name !== 'reply').forEach((step, i) => {
+  const note = `${models.length ? models.join(', ') : 'no model call'} · €${cost.toFixed(4)} · ${seconds.toFixed(1)} s`;
+  const list = el('ol', { class: 'trace-list live-trace' }, trace.steps.filter(step => step.name !== 'reply').map((step, i) => {
     const title = step.name === 'check' ? CHECK_TITLES[step.detail.checkpoint] : STEP_TITLES[step.name];
-    const details = el('details', {},
+    return el('li', {}, el('details', {},
       el('summary', {}, el('span', { class: 'step', text: `${i + 1}` }),
         el('span', { class: 'trace-copy' }, el('strong', { text: title }), el('span', { text: step.summary }))),
-      el('div', { class: 'step-body' }, stepBody(step)));
-    details.addEventListener('toggle', () => {
-      if (details.open) list.querySelectorAll('details').forEach(other => { if (other !== details) other.open = false; });
-    });
-    list.append(el('li', {}, details));
-  });
+      el('div', { class: 'step-body' }, stepBody(step))));
+  }));
+  return [el('p', { class: 'trace-note', text: note }), list];
 }
 
-export function showTrace(trace, question) {
-  document.getElementById('live-question').textContent = question;
-  document.getElementById('live-title').textContent = TITLES[trace.outcome];
-  const body = document.getElementById('live-body');
-  body.replaceChildren();
-  renderAnswer(trace, body);
-  renderSources(trace.claims, document.getElementById('live-sources'));
-  renderTrace(trace, document.getElementById('live-trace'), document.getElementById('live-trace-note'));
-  document.getElementById('live-trace-panel').hidden = false;
-  document.getElementById('live-trace-toggle').setAttribute('aria-expanded', 'true');
+function fold(label, content) {
+  return el('details', { class: 'fold' }, el('summary', {}, el('span', { text: label }), el('span', { class: 'fold-mark', 'aria-hidden': 'true', text: '⌄' })), content);
+}
+
+// One reply from Bloom as a chat message: the answer, then its sources and its reasoning,
+// folded away until asked for.
+export function replyMessage(trace) {
+  const message = el('article', { class: `msg msg-bloom outcome-${trace.outcome}` });
+  const [first, ...rest] = trace.answer.split('\n\n');
+  const sources = trace.claims.length ? fold(`Sources · ${trace.claims.length}`, sourceList(trace.claims)) : null;
+  if (trace.outcome === 'answered') {
+    trace.claims.forEach((claim, i) => {
+      const chip = el('button', { type: 'button', class: 'cite', 'aria-label': `Source ${i + 1}`, text: `${i + 1}` });
+      chip.addEventListener('click', () => { sources.open = true; sources.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+      message.append(el('p', {}, claim.text, ' ', chip));
+    });
+    rest.forEach(text => message.append(el('p', { class: 'msg-note', text })));
+  } else {
+    [first, ...rest].forEach(text => message.append(el('p', { text })));
+  }
+  if (sources) message.append(sources);
+  message.append(fold('How Bloom decided', stepList(trace)));
+  return message;
 }

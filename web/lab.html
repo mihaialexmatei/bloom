@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-time="day" data-season="autumn" data-region="kortrijk" data-motion="living" data-weather="clear">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom — character lab</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <style>
+    body { margin: 0; padding: 20px; background: #efe9df; font: 400 14px var(--body); color: #3b3346; }
+    h1 { font: 400 22px var(--head); margin: 0 0 4px; }
+    .controls { display: flex; gap: 10px; align-items: center; margin: 10px 0 16px; flex-wrap: wrap; }
+    .controls button { padding: 6px 12px; border: 0; border-radius: 100px; background: #3b3346; color: #fff; font: inherit; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    figure { margin: 0; padding: 8px; border-radius: 16px; background: #fbf8f2; text-align: center; }
+    figure svg { width: 100%; height: auto; display: block; }
+    figcaption { font-size: 12px; color: #6d6272; }
+    .paused * { animation-play-state: paused !important; }
+  </style>
+</head>
+<body>
+  <h1>Character lab</h1>
+  <p>Each figure walks on the spot. The ground marks move at the speed the figure would cross the window, so a foot on the ground must stay on its mark.</p>
+  <div class="controls">
+    <button type="button" id="pause">Pause</button>
+    <button type="button" id="step">Step 1/10 cycle</button>
+    <button type="button" id="slow">Half speed</button>
+    <button type="button" id="again">New people</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <script type="module" src="lab.js"></script>
+</body>
+</html>
