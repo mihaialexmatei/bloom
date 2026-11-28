@@ -25,6 +25,9 @@ coaching. ChatGPT / Claude over MCP is an add-on.
 - `POST /coach/ask` runs the answer pipeline in `api/src/bloom/coach.py` (guard, plan, search,
   select, answer, checks) and stores a decision trace; `GET /coach/traces/{id}` returns it to its
   owner only. Prompts and `POLICY_VERSION` live in `prompts.py`.
+- `uv run python -m bloom.eval_ask` scores the chat on the 30 messages in `api/evals/ask_v1.yaml`
+  (route, how the reply ends, whether a fair source was found and cited, quote retries, cost).
+  It needs the ingested knowledge base; an Azure run needs `--yes-paid` and Alex's approval first.
 - `POST /proactive/today` runs the Today card engine in `api/src/bloom/proactive/` (triggers,
   gentleness gate, context, candidates, template wording, tone guard). It calls no model. Each card
   made is stored as a `card` trace. Try it at a chosen time with
