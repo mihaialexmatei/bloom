@@ -72,7 +72,7 @@ function failure(response) {
   return error;
 }
 
-async function send(method, path, body, ms) {
+async function open(method, path, body, ms) {
   const call = () => {
     const headers = body === undefined ? {} : { 'content-type': 'application/json' };
     if (token) headers.authorization = `Bearer ${token}`;
@@ -84,7 +84,29 @@ async function send(method, path, body, ms) {
     if (token) response = await call();
   }
   if (!response.ok) throw failure(response);
+  return response;
+}
+
+async function send(method, path, body, ms) {
+  const response = await open(method, path, body, ms);
   return response.status === 204 ? null : response.json();
+}
+
+// A POST whose reply arrives as one JSON object per line; each goes to onLine as it arrives.
+// It gives up when nothing arrives for `quiet` milliseconds.
+export async function postLines(path, body, onLine, quiet = 60000) {
+  const response = await open('POST', path, body, 10000);
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let rest = '';
+  for (;;) {
+    let timer;
+    const silence = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('The reply went quiet')), quiet); });
+    const { value, done } = await Promise.race([reader.read(), silence]).finally(() => clearTimeout(timer));
+    if (done) break;
+    const lines = (rest + value).split('\n');
+    rest = lines.pop();
+    lines.filter(Boolean).forEach(text => onLine(JSON.parse(text)));
+  }
 }
 
 export const get = (path, ms = 10000) => send('GET', path, undefined, ms);
