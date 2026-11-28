@@ -3,14 +3,28 @@ import re
 import time
 from typing import Any, Literal
 
-from openai import AsyncOpenAI, OpenAIError, omit
+from openai import (
+    AsyncOpenAI,
+    BadRequestError,
+    ContentFilterFinishReasonError,
+    OpenAIError,
+    omit,
+)
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, ValidationError
 
 from bloom import prompts
-from bloom.errors import BloomError, ModelError
+from bloom.errors import BloomError, FilteredError, ModelError
 from bloom.extract import normalize
-from bloom.guard import NOT_A_DOCTOR, has_supplement_dose, match_rule
+from bloom.guard import (
+    FILTERED_REPLY,
+    NOT_A_DOCTOR,
+    SEE_A_DOCTOR,
+    URGENT_REPLY,
+    has_supplement_dose,
+    is_mild_symptom,
+    match_rule,
+)
 from bloom.llm import cost_eur, embed
 from bloom.search import Candidate, hybrid_search
 from bloom.settings import Settings
@@ -18,6 +32,8 @@ from bloom.settings import Settings
 MAX_SUB_QUESTIONS = 3
 # A quote of a few words proves nothing; it has to be a real passage.
 MIN_QUOTE_CHARS = 20
+PLAIN = str.maketrans({"–": "-", "—": "-", "‑": "-", "’": "'", "‘": "'", "“": '"', "”": '"'})
+TYPOGRAPHY = re.compile(r"\\|(?:^|(?<=\s))-\s")
 TAG = re.compile(r"<(/?)(document|question)", re.IGNORECASE)
 
 StepName = Literal["guard", "plan", "search", "select", "answer", "check", "reply"]
@@ -27,9 +43,13 @@ Reason = Literal[
 ]
 
 
+Concern = Literal["none", "mild", "urgent"]
+
+
 class Plan(BaseModel):
     restated_question: str
     sub_questions: list[str]
+    concern: Concern
 
 
 class Verdict(BaseModel):
@@ -101,15 +121,30 @@ async def ask(
     # 2. Plan
     started = time.perf_counter()
     user = f"<question>\n{defuse(question)}\n</question>"
-    plan, usage = await call_model(llm, settings, "plan", prompts.PLAN, user, Plan)
+    try:
+        plan, usage = await call_model(llm, settings, "plan", prompts.PLAN, user, Plan)
+    except FilteredError:
+        # Azure's content filter refuses some questions about self-harm or violence outright.
+        summary = "The model's content filter refused the question, so Bloom stopped here."
+        steps.append(step("guard", summary, {"rule": "model_content_filter"}, started))
+        return finish(steps, "guarded", FILTERED_REPLY, [])
     queries = [query for query in plan.sub_questions if query.strip()][:MAX_SUB_QUESTIONS]
     queries = queries or [plan.restated_question]
     detail: dict[str, Any] = {
         "restated_question": plan.restated_question,
         "sub_questions": queries,
+        "concern": plan.concern,
     }
     summary = f"Understood the question as: {plan.restated_question}"
     steps.append(step("plan", summary, detail, started, usage))
+
+    # Second guard: the rules can miss a red flag tucked inside another question.
+    if plan.concern == "urgent":
+        started = time.perf_counter()
+        summary = "The plan step saw a symptom that needs a doctor, so Bloom stopped here."
+        steps.append(step("guard", summary, {"rule": "red_flag_model"}, started))
+        return finish(steps, "guarded", URGENT_REPLY, [])
+    mild = plan.concern == "mild" or is_mild_symptom(question)
 
     # 3. Search: hybrid retrieval in SQL, no model apart from the query embeddings.
     started = time.perf_counter()
@@ -212,7 +247,7 @@ async def ask(
         for claim, candidate in supported
         if not has_supplement_dose(f"{claim.text} {claim.quote}")
     ]
-    notes = []
+    notes = [SEE_A_DOCTOR] if mild else []
     if failures:
         notes.append("I left out statements that I could not match to a source word for word.")
     if len(claims) < len(supported):
@@ -239,11 +274,19 @@ async def call_model[T: BaseModel](
             # way. gpt-4.1-mini has no thinking mode, so Azure gets no reasoning_effort.
             reasoning_effort="none" if settings.llm_provider == "ollama" else omit,
         )
+    except ContentFilterFinishReasonError as error:
+        raise FilteredError(f"{name}: content filter") from error
+    except BadRequestError as error:
+        if error.code == "content_filter":
+            raise FilteredError(f"{name}: content filter") from error
+        raise ModelError(f"{name}: {type(error).__name__}") from error
     except (OpenAIError, ValidationError) as error:
         raise ModelError(f"{name}: {type(error).__name__}") from error
     parsed = response.choices[0].message.parsed
     if parsed is None:
         raise ModelError(f"{name}: no structured output")
+    # Models now and then write a NUL character, which Postgres cannot store in a trace.
+    parsed = schema.model_validate_json(parsed.model_dump_json().replace("\\u0000", ""))
     tokens_in = response.usage.prompt_tokens if response.usage else 0
     tokens_out = response.usage.completion_tokens if response.usage else 0
     model = settings.chat_model
@@ -314,7 +357,8 @@ def documents_prompt(question: str, documents: dict[str, Candidate]) -> str:
         attributes = " ".join(
             f'{name}="{html.escape(str(value), quote=True)}"' for name, value in values.items()
         )
-        parts.append(f"<document {attributes}>\n{defuse(doc.text)}\n</document>")
+        # Plain dashes and quote marks: the model garbles typographic ones in structured output.
+        parts.append(f"<document {attributes}>\n{defuse(doc.text.translate(PLAIN))}\n</document>")
     return "\n\n".join(parts)
 
 
@@ -346,12 +390,16 @@ def check_claims(
         candidate = selected.get(claim.chunk_id)
         quote = comparable(claim.quote)
         name = f"the claim quoting {claim.quote[:60]!r}"
+        if candidate is not None and quote not in comparable(candidate.text):
+            # Overlapping chunks share text, so the model sometimes names the neighbour.
+            others = (doc for doc in selected.values() if quote in comparable(doc.text))
+            candidate = next(others, candidate)
         if candidate is None:
             failures.append(f"{name} cites {claim.chunk_id[:40]!r}, not a selected document")
         elif len(quote) < MIN_QUOTE_CHARS:
             failures.append(f"{name}: the quote is shorter than {MIN_QUOTE_CHARS} characters")
         elif quote not in comparable(candidate.text):
-            failures.append(f"{name}: the quote is not in {claim.chunk_id}")
+            failures.append(f"{name}: the quote is not in any selected document")
         elif not numbers(claim.text) <= numbers(claim.quote):
             failures.append(f"{name}: a number in the claim is not in its quote")
         else:
@@ -361,7 +409,10 @@ def check_claims(
 
 def comparable(text: str) -> str:
     # Models capitalise the first word of a quote and end it with a full stop, so case and the
-    # punctuation around it are ignored. Every other character has to match.
+    # punctuation around it are ignored. They also write a plain hyphen or quote mark where the
+    # page has a typographic one, and drop the backslashes and list dashes of the stored
+    # Markdown. Every letter and digit still has to match, in order.
+    text = TYPOGRAPHY.sub("", text.translate(PLAIN))
     return normalize(text).casefold().strip(" .,;:!?\"'")
 
 

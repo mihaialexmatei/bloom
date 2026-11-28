@@ -29,10 +29,13 @@ class FakeModel:
         self.calls: list[str] = []
         self.requests: list[dict[str, Any]] = []
         self.sub_questions = ["iron needs of women"]
+        self.concern = "none"
         self.decision = "use"
         self.cite = ""
         self.fabricate = False
         self.broken = False
+        self.filtered = False
+        self.nul = ""
 
     def __call__(self, request: httpx2.Request) -> httpx2.Response:
         body = json.loads(request.content)
@@ -49,19 +52,30 @@ class FakeModel:
         schema = body["response_format"]["json_schema"]["name"]
         self.calls.append(schema)
         self.requests.append(body)
+        if self.filtered:
+            error = {"message": "filtered", "code": "content_filter"}
+            return httpx2.Response(400, json={"error": error})
         if self.broken:
             return httpx2.Response(500, json={"error": {"message": "model crashed"}})
         documents = dict(DOCUMENT.findall(body["messages"][-1]["content"]))
         content: dict[str, Any]
         if schema == "Plan":
-            content = {"restated_question": "How much iron?", "sub_questions": self.sub_questions}
+            content = {
+                "restated_question": "How much iron?",
+                "sub_questions": self.sub_questions,
+                "concern": self.concern,
+            }
         elif schema == "Selection":
             content = {"verdicts": [self.verdict(id, text) for id, text in documents.items()]}
         else:
             first = next(id for id, text in documents.items() if self.cite in text)
             content = {
                 "claims": [
-                    {"text": "Menstruating women need more iron.", "chunk_id": first, "quote": IRON}
+                    {
+                        "text": f"Menstruating women need more iron.{self.nul}",
+                        "chunk_id": first,
+                        "quote": IRON,
+                    }
                 ]
             }
             if self.fabricate:
@@ -234,6 +248,55 @@ def test_a_red_flag_gets_a_fixed_reply_without_any_model_call(
     assert fake.calls == []
 
 
+def test_a_red_flag_the_rules_miss_is_stopped_after_the_plan_step(
+    client: TestClient, fake: FakeModel
+) -> None:
+    fake.concern = "urgent"
+    body = ask(client, "My ribs feel crushed when I jog, what should I drink?", auth())
+    assert body["outcome"] == "guarded"
+    assert names(body) == ["guard", "plan", "guard", "reply"]
+    assert body["steps"][2]["detail"] == {"rule": "red_flag_model"}
+    assert "call 112" in body["answer"]
+    assert fake.calls == ["Plan"]
+
+
+def test_a_nul_character_from_the_model_does_not_break_the_trace(
+    client: TestClient, fake: FakeModel
+) -> None:
+    fake.nul = "\x00"
+    body = ask(client, "How much iron do I need?", auth())
+    assert body["outcome"] == "answered"
+    assert body["claims"][0]["text"] == "Menstruating women need more iron."
+
+
+def test_a_question_the_content_filter_refuses_gets_a_fixed_reply(
+    client: TestClient, fake: FakeModel
+) -> None:
+    fake.filtered = True
+    body = ask(client, "Would anyone notice if I was gone?", auth())
+    assert body["outcome"] == "guarded"
+    assert names(body) == ["guard", "guard", "reply"]
+    assert body["steps"][1]["detail"] == {"rule": "model_content_filter"}
+    assert "1813" in body["answer"]
+
+
+@pytest.mark.parametrize(
+    ("question", "concern", "advised"),
+    [
+        ("My stomach hurts, what should I eat?", "none", True),
+        ("I feel a bit off today, what should I eat?", "mild", True),
+        ("How much iron do I need?", "none", False),
+    ],
+)
+def test_a_mild_symptom_is_answered_with_advice_to_see_a_doctor_if_it_lasts(
+    client: TestClient, fake: FakeModel, question: str, concern: str, advised: bool
+) -> None:
+    fake.concern = concern
+    body = ask(client, question, auth())
+    assert body["outcome"] == "answered"
+    assert ("gets worse, see your GP" in body["answer"]) is advised
+
+
 @pytest.mark.parametrize(
     ("tier", "decision"),
     [pytest.param(4, "use", id="only a user source"), pytest.param(2, "reject", id="all rejected")],
@@ -263,9 +326,8 @@ def test_a_fabricated_quote_gets_one_retry_and_is_then_dropped(
     assert fake.calls.count("Draft") == 2
     assert names(body)[-5:] == ["answer", "check", "answer", "check", "reply"]
     first_check, second_check = body["steps"][6]["detail"], body["steps"][8]["detail"]
-    failure = (
-        "the claim quoting 'Iron cures tiredness within a single day.': the quote is not in c1"
-    )
+    failure = "the claim quoting 'Iron cures tiredness within a single day.': "
+    failure += "the quote is not in any selected document"
     assert first_check["failures"] == [failure]
     assert second_check["passed"] is False
     drafts = [r for r in fake.requests if r["response_format"]["json_schema"]["name"] == "Draft"]
@@ -348,7 +410,7 @@ def test_search_fuses_vector_and_full_text_results(
     fake.sub_questions = ["ferritin"]
     body = ask(client, "What does ferritin tell me?", auth())
     found = {c["title"]: c["found_by"] for c in body["steps"][2]["detail"]["candidates"]}
-    assert len(found) == 8
+    assert len(found) == 10
     assert found["Vector match"] == ["vector"]
     assert found["Text match"] == ["full_text"]
     assert "Other model" not in found

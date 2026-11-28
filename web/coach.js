@@ -67,15 +67,21 @@ export function checkpointList(checkpoint) {
       el('span', {}, el('strong', { text: rule.id }), ` ${rule.detail}`)))));
 }
 
+const GUARDS = {
+  red_flag_model: 'Second check: the plan step read the whole question and saw a symptom that needs a doctor.',
+  model_content_filter: "Second check: the model provider's own content filter refused the question.",
+};
+
 function stepBody(step) {
   const d = step.detail;
   switch (step.name) {
     case 'guard':
-      return [el('p', { text: 'Rules only, checked before anything else. No model is asked.' }),
+      return [el('p', { text: GUARDS[d.rule] || 'Rules only, checked before anything else. No model is asked.' }),
         d.rule ? el('p', {}, 'Matched ', el('code', { text: d.rule })) : null];
     case 'plan':
       return [el('p', { class: 'list-title', text: 'Searched for' }),
-        el('ul', { class: 'plain' }, d.sub_questions.map(text => el('li', { text })))];
+        el('ul', { class: 'plain' }, d.sub_questions.map(text => el('li', { text }))),
+        d.concern && d.concern !== 'none' ? el('p', {}, 'Health concern: ', el('code', { text: d.concern })) : null];
     case 'search':
       return [el('p', { text: 'Meaning search and word search over the knowledge base, merged into one ranking.' }),
         el('ol', { class: 'plain candidates' }, d.candidates.map(c => el('li', {},
