@@ -38,6 +38,8 @@ MAX_SUB_QUESTIONS = 3
 MIN_QUOTE_CHARS = 20
 PLAIN = str.maketrans({"–": "-", "—": "-", "‑": "-", "’": "'", "‘": "'", "“": '"', "”": '"'})
 TYPOGRAPHY = re.compile(r"\\|(?:^|(?<=\s))-\s")
+# Reference marks such as [85] or [12, 14-16] point at a bibliography and carry no fact.
+REFERENCE = re.compile(r"\s*\\?\[\d+(?:\s*[,\-–]\s*\d+)*\\?\]")
 TAG = re.compile(r"<(/?)(document|question|context)", re.IGNORECASE)
 HISTORY_CHARS = 400
 
@@ -577,14 +579,15 @@ def check_claims(
 
 
 def comparable(text: str) -> str:
-    # Case, dashes, quote marks and Markdown marks are ignored; every letter and digit must match.
-    text = TYPOGRAPHY.sub("", text.translate(PLAIN))
+    # Case, dashes, quote marks, Markdown and reference marks are ignored; every other letter
+    # and digit must match.
+    text = TYPOGRAPHY.sub("", REFERENCE.sub("", text).translate(PLAIN))
     return normalize(text).casefold().strip(" .,;:!?\"'")
 
 
 def numbers(text: str) -> set[float]:
     # A comma before three digits separates thousands (1,000); any other comma is a decimal.
-    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text).replace(",", ".")
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", REFERENCE.sub("", text)).replace(",", ".")
     return {float(number) for number in re.findall(r"\d+(?:\.\d+)?", text)}
 
 

@@ -37,7 +37,9 @@ def test_a_claim_with_a_number_that_is_not_in_its_quote_fails() -> None:
 
 def test_a_quote_matches_despite_typography_and_a_wrong_document_id() -> None:
     page = candidate()
-    stored = "- try to relax \u2013 stress can make headaches worse - one study \\[89\\] agrees"
+    stored = (
+        "- try to relax \u2013 stress can make headaches worse - one large study \\[89\\] agrees"
+    )
     other = Candidate(
         **{**page.__dict__, "chunk_id": uuid4(), "text": stored, "title": "Headaches"}
     )
@@ -45,7 +47,7 @@ def test_a_quote_matches_despite_typography_and_a_wrong_document_id() -> None:
         DraftClaim(
             text="Relax.", chunk_id="c1", quote="Try to relax - stress can make headaches worse"
         ),
-        DraftClaim(text="A study agrees.", chunk_id="c2", quote="one study [89] agrees"),
+        DraftClaim(text="A study agrees.", chunk_id="c2", quote="one large study [89] agrees"),
         DraftClaim(text="Sleep more.", chunk_id="c2", quote="sleeping more makes headaches better"),
     ]
     supported, failures = check_claims(claims, {"c1": page, "c2": other})
