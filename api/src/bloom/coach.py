@@ -37,7 +37,7 @@ MAX_SUB_QUESTIONS = 3
 # A quote of a few words proves nothing; it has to be a real passage.
 MIN_QUOTE_CHARS = 20
 PLAIN = str.maketrans({"–": "-", "—": "-", "‑": "-", "’": "'", "‘": "'", "“": '"', "”": '"'})
-TYPOGRAPHY = re.compile(r"\\|(?:^|(?<=\s))-\s")
+TYPOGRAPHY = re.compile(r"\\|</?su[bp]>|(?:^|(?<=\s))-\s")
 # Reference marks such as [85] or [12, 14-16] point at a bibliography and carry no fact.
 REFERENCE = re.compile(r"\s*\\?\[\d+(?:\s*[,\-–]\s*\d+)*\\?\]")
 TAG = re.compile(r"<(/?)(document|question|context)", re.IGNORECASE)

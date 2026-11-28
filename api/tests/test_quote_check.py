@@ -73,3 +73,13 @@ def test_a_number_written_like_a_reference_mark_in_the_claim_is_still_checked() 
     found = failures("Eat [85] g of protein.", quote)
     assert len(found) == 1
     assert found[0].endswith("a number in the claim is not in its quote")
+
+
+def test_a_quote_matches_text_stored_with_subscript_tags() -> None:
+    stored = "Eat carbohydrate before higher-intensity (≥ 70% VO<sub>2</sub>max) exercise."
+    claim = DraftClaim(
+        text="Eat carbohydrate before hard exercise.",
+        chunk_id="c1",
+        quote="Eat carbohydrate before higher-intensity (≥ 70% VO2max) exercise",
+    )
+    assert check_claims([claim], selected(stored))[1] == []

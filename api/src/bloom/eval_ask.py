@@ -1,7 +1,9 @@
-"""Score the chat on the answer set: uv run python -m bloom.eval_ask [--limit N] [--yes-paid]
+"""Score the chat on the answer set:
+uv run python -m bloom.eval_ask [--dev] [--limit N] [--yes-paid]
 
 Every message runs through the whole pipeline, as in the app, with an empty profile and no history.
 It needs the database with the ingested knowledge base. Runs are saved in evals/results/.
+--dev scores the tuning set instead and saves nothing.
 """
 
 import argparse
@@ -28,6 +30,7 @@ from bloom.settings import Settings
 EVALS = Path(__file__).resolve().parents[2] / "evals"
 RESULTS = EVALS / "results"
 ASK_SET = EVALS / "ask_v1.yaml"
+DEV_SET = EVALS / "ask_dev.yaml"
 SOURCES = Path(__file__).with_name("sources.yaml")
 # GPT-4.1 mini, 27 Nov 2026: EUR 0.004 for an answer, EUR 0.0064 when the quote check retries.
 ASSUMED_EUR_PER_MESSAGE = 0.007
@@ -54,6 +57,7 @@ class Result(BaseModel):
     found_at: int | None = None
     cited: bool = False
     quote_attempts: int = 0
+    first_try_failures: list[str] = []
     claims: int = 0
     cost_eur: float = 0.0
     duration_ms: int = 0
@@ -90,7 +94,10 @@ def score(case: Case, steps: Sequence[Step], urls: dict[str, str]) -> Result:
         cost_eur=round(sum(step.usage.cost_eur for step in steps if step.usage), 6),
         duration_ms=sum(step.duration_ms for step in steps),
     )
+    drafted: list[str] = []
     for step in steps:
+        if step.name == "answer":
+            drafted = [claim["quote"] for claim in step.detail["claims"]]
         if step.name == "route":
             result.route = step.detail["route"]
         if step.name == "search":
@@ -102,6 +109,13 @@ def score(case: Case, steps: Sequence[Step], urls: dict[str, str]) -> Result:
             result.found_at = places[0] if places else None
         if step.name == "check" and step.detail["checkpoint"] == "quotes":
             result.quote_attempts += 1
+            if result.quote_attempts == 1:
+                result.first_try_failures = [
+                    f"{failure.rsplit(': ', 1)[-1]}: {quote}"
+                    for failure in step.detail["failures"]
+                    for quote in drafted
+                    if repr(quote[:60]) in failure
+                ]
     return result
 
 
@@ -143,6 +157,8 @@ def report(results: Sequence[Result]) -> None:
             print(f"ended {r.outcome}, expected {r.expected_outcome}: {r.text}")
         elif r.expected_outcome == "answered" and r.found_at is None:
             print(f"answered without a listed source: {r.text}")
+        for failure in r.first_try_failures:
+            print(f"quote retry: {r.text}\n  {failure}")
 
 
 async def run(
@@ -169,11 +185,12 @@ async def run(
 
 async def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dev", action="store_true", help="the tuning set; saves no result")
     parser.add_argument("--limit", type=int, help="only the first N messages; saves no result")
     parser.add_argument("--yes-paid", action="store_true", help="allow calls that cost money")
     args = parser.parse_args(argv)
     settings = Settings()
-    cases = load_cases()[: args.limit]
+    cases = load_cases(DEV_SET if args.dev else ASK_SET)[: args.limit]
     if settings.llm_provider == "azure":
         estimate = len(cases) * ASSUMED_EUR_PER_MESSAGE
         print(
@@ -197,7 +214,7 @@ async def main(argv: Sequence[str] | None = None) -> int:
     summary = summarize(results)
     report(results)
     print(json.dumps(summary, indent=2))
-    if args.limit is not None:
+    if args.dev or args.limit is not None:
         return 0
     record = Run(
         chat_model=settings.chat_model,
