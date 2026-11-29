@@ -37,7 +37,9 @@ MAX_SUB_QUESTIONS = 3
 # A quote of a few words proves nothing; it has to be a real passage.
 MIN_QUOTE_CHARS = 20
 PLAIN = str.maketrans({"–": "-", "—": "-", "‑": "-", "’": "'", "‘": "'", "“": '"', "”": '"'})
-TYPOGRAPHY = re.compile(r"\\|(?:^|(?<=\s))-\s")
+TYPOGRAPHY = re.compile(r"\\|</?sub>|(?:^|(?<=\s))-\s")
+# Reference marks such as [85] or [12, 14-16] point at a bibliography and carry no fact.
+REFERENCE = re.compile(r"(?<![\d\s])\s*\\?\[\d+(?:\s*[,\-–]\s*\d+)*\\?\](?!\w)")
 TAG = re.compile(r"<(/?)(document|question|context)", re.IGNORECASE)
 HISTORY_CHARS = 400
 
@@ -569,7 +571,7 @@ def check_claims(
             failures.append(f"{name}: the quote is shorter than {MIN_QUOTE_CHARS} characters")
         elif quote not in comparable(candidate.text):
             failures.append(f"{name}: the quote is not in any selected document")
-        elif not numbers(claim.text) <= numbers(claim.quote):
+        elif not numbers(claim.text) <= numbers(REFERENCE.sub("", claim.quote)):
             failures.append(f"{name}: a number in the claim is not in its quote")
         else:
             supported.append((claim, candidate))
@@ -577,8 +579,9 @@ def check_claims(
 
 
 def comparable(text: str) -> str:
-    # Case, dashes, quote marks and Markdown marks are ignored; every letter and digit must match.
-    text = TYPOGRAPHY.sub("", text.translate(PLAIN))
+    # Case, dashes, quote marks, Markdown and reference marks are ignored; every other letter
+    # and digit must match.
+    text = TYPOGRAPHY.sub("", REFERENCE.sub("", text).translate(PLAIN))
     return normalize(text).casefold().strip(" .,;:!?\"'")
 
 
