@@ -2,6 +2,7 @@ import base64
 import html
 import re
 import time
+from collections.abc import Callable
 from typing import Any, Literal
 
 from openai import (
@@ -143,14 +144,26 @@ class Reply(BaseModel):
     layout: Layout = "sentences"
 
 
+class Steps(list[Step]):
+    def __init__(self, on_step: Callable[[Step], None] | None) -> None:
+        super().__init__()
+        self.on_step = on_step
+
+    def append(self, step: Step) -> None:
+        super().append(step)
+        if self.on_step:
+            self.on_step(step)
+
+
 async def ask(
     question: str,
     llm: AsyncOpenAI,
     pool: AsyncConnectionPool,
     settings: Settings,
     context: Context | None = None,
+    on_step: Callable[[Step], None] | None = None,
 ) -> list[Step]:
-    steps: list[Step] = []
+    steps = Steps(on_step)
     context = context or Context()
 
     # 1. Guard: rules only, so a red flag never reaches the model.

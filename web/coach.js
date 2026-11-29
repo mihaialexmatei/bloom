@@ -2,7 +2,7 @@
 // When the API is not running, the Ask screen keeps its design-preview behaviour.
 // Everything from the API is rendered as text, never as HTML.
 
-import { post } from './api.js';
+import { postLines } from './api.js';
 import { currentPhase } from './cycle.js';
 
 const STEP_TITLES = { guard: 'Check safety', context: 'About you', plan: 'Understand', route: 'Route', search: 'Look up', select: 'Choose', answer: 'Answer', reply: 'Reply' };
@@ -26,10 +26,20 @@ export function el(tag, options = {}, ...children) {
   return node;
 }
 
-// A model answer takes a few seconds per step, so this waits longer than the other calls.
-export function ask(question) {
+// The API sends each step as it finishes (onStep gets its name), then the whole reply.
+export async function ask(question, onStep) {
   const phase = currentPhase();
-  return post('/chat', phase ? { message: question, cycle_phase: phase } : { message: question }, 90000);
+  let trace = null;
+  let failed = null;
+  await postLines('/chat/stream', phase ? { message: question, cycle_phase: phase } : { message: question }, (event) => {
+    if (event.step) onStep(event.step.name);
+    if (event.trace) trace = event.trace;
+    if (event.error) failed = event;
+  });
+  if (trace) return trace;
+  const error = new Error(failed?.error ?? 'The reply stopped early');
+  error.status = failed?.status ?? 503;
+  throw error;
 }
 
 export function checkpointList(checkpoint) {
