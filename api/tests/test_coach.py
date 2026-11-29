@@ -34,6 +34,8 @@ class FakeModel:
         self.decision = "use"
         self.cite = ""
         self.fabricate = False
+        self.layout = "sentences"
+        self.second_quote = ""
         self.broken = False
         self.filtered = False
         self.nul = ""
@@ -72,14 +74,19 @@ class FakeModel:
         else:
             first = next(id for id, text in documents.items() if self.cite in text)
             content = {
+                "layout": self.layout,
                 "claims": [
                     {
                         "text": f"Menstruating women need more iron.{self.nul}",
                         "chunk_id": first,
                         "quote": IRON,
                     }
-                ]
+                ],
             }
+            if self.second_quote:
+                text = "They lose iron every month."
+                second = {"text": text, "chunk_id": first, "quote": self.second_quote}
+                content["claims"].append(second)
             if self.fabricate:
                 made_up = "Iron cures tiredness within a single day."
                 content["claims"].append({"text": made_up, "chunk_id": first, "quote": made_up})
@@ -416,6 +423,25 @@ def test_a_fabricated_quote_gets_one_retry_and_is_then_dropped(
     assert [claim["quote"] for claim in body["claims"]] == [IRON]
     assert "Iron cures" not in body["answer"]
     assert "could not match to a source word for word" in body["answer"]
+
+
+def test_claims_of_the_same_kind_come_back_as_a_list(client: TestClient, fake: FakeModel) -> None:
+    fake.layout = "list"
+    fake.second_quote = "Women who menstruate lose iron every month"
+    body = ask(client, "How much iron do I need?", auth())
+    assert body["layout"] == "list"
+    lines = body["answer"].split("\n\n")[0].split("\n")
+    assert lines == [
+        "- Menstruating women need more iron. [1]",
+        "- They lose iron every month. [2]",
+    ]
+
+
+def test_one_claim_is_never_a_list(client: TestClient, fake: FakeModel) -> None:
+    fake.layout = "list"
+    body = ask(client, "How much iron do I need?", auth())
+    assert body["layout"] == "sentences"
+    assert body["answer"].startswith("Menstruating women need more iron. [1]")
 
 
 def test_an_answer_that_rests_only_on_a_user_source_is_not_given(

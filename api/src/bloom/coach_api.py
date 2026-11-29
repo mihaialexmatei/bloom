@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
 from bloom.auth import User, current_user
-from bloom.coach import Claim, Context, Outcome, Phase, Reply, Route, Step, ask
+from bloom.coach import Claim, Context, Layout, Outcome, Phase, Reply, Route, Step, ask
 from bloom.errors import ModelError
 from bloom.guard import match_rule
 from bloom.profile import load_profile
@@ -39,6 +39,7 @@ class Trace(BaseModel):
     route: Route | None
     answer: str
     claims: list[Claim]
+    layout: Layout
     steps: list[Step]
 
 
@@ -52,6 +53,7 @@ def trace_view(trace_id: UUID, steps: list[Step]) -> Trace:
         route=routes[0] if routes else None,
         answer=reply.answer,
         claims=reply.claims,
+        layout=reply.layout,
         steps=steps,
     )
 
