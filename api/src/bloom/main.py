@@ -15,6 +15,7 @@ from psycopg_pool import AsyncConnectionPool, PoolTimeout
 from pydantic import BaseModel
 
 from bloom.auth import SignIn, User, current_user, sign_in
+from bloom.barcode_routes import router as barcode_router
 from bloom.coach_api import router as coach_router
 from bloom.db import connect_kwargs
 from bloom.dev_routes import router as dev_router
@@ -39,6 +40,7 @@ from bloom.meal_routes import router as meal_router
 from bloom.photo_parser import FakePhotoParser, LlmPhotoParser, PhotoParser
 from bloom.photo_routes import router as photo_router
 from bloom.proactive.routes import router as proactive_router
+from bloom.product_lookup import FakeLookup, OffLookup, ProductLookup
 from bloom.profile import router as profile_router
 from bloom.settings import Settings
 from bloom.sport_catalog import load_sports
@@ -74,6 +76,7 @@ def create_app(
     photo_parser: PhotoParser | None = None,
     exercise_ranker: ExerciseRanker | None = None,
     goal_planner: GoalPlanner | None = None,
+    product_lookup: ProductLookup | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
     llm = llm or make_client(settings)
@@ -124,6 +127,9 @@ def create_app(
     )
     app.state.photo_parser = photo_parser or (
         LlmPhotoParser(llm, settings) if settings.photo_parser == "model" else FakePhotoParser()
+    )
+    app.state.product_lookup = product_lookup or (
+        OffLookup(settings.off_user_agent) if settings.barcode_lookup == "off" else FakeLookup()
     )
     app.state.sports = {sport.id: sport for sport in load_sports()}
     exercises = load_exercises()
@@ -190,6 +196,7 @@ def create_app(
     app.include_router(coach_router)
     app.include_router(meal_router)
     app.include_router(photo_router)
+    app.include_router(barcode_router)
     app.include_router(sport_router)
     app.include_router(routine_router)
     app.include_router(gym_router)

@@ -1,18 +1,20 @@
 """Log a meal from a sentence: parse it into a card, then save what the user confirms."""
 
 import logging
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Annotated
 from uuid import UUID
 
+import psycopg
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, Response
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
 from bloom.auth import User, current_user
+from bloom.barcode import normalise
 from bloom.errors import ModelError
 from bloom.food_catalog import FoodItem
 from bloom.food_match import FoodMatcher, rank_or_spell, synonym_for
@@ -29,6 +31,9 @@ from bloom.meal_card import (
 )
 from bloom.meal_parser import MealParser, ParseResult
 from bloom.meal_trace import LogStep, save_log_trace
+from bloom.product_card import product_amount, product_name, product_nutrition
+from bloom.product_lookup import Product
+from bloom.product_store import read_products
 
 log = logging.getLogger(__name__)
 router = APIRouter()
@@ -53,6 +58,7 @@ class ParseResponse(BaseModel):
 
 class ConfirmItem(BaseModel):
     catalog_id: str | None = None
+    barcode: str | None = Field(default=None, max_length=20)
     name: str | None = None
     grams: float | None = Field(default=None, gt=0, le=MAX_GRAMS)
     amount_source: AmountSource
@@ -65,9 +71,11 @@ class ConfirmRequest(BaseModel):
 
 
 class StoredItem(BaseModel):
-    """One food as saved: catalog id and numbers, or only a name when the food is unknown."""
+    """One food as saved: a catalog id or a product barcode with numbers, or only a name."""
 
     catalog_id: str | None
+    # Meals saved before barcodes have no such key; None reads them unchanged.
+    barcode: str | None = None
     name: str | None
     grams: float | None
     kcal: float | None
@@ -108,8 +116,29 @@ class MealList(BaseModel):
     meals: list[ListedMeal]
 
 
-def stored_item(item: ConfirmItem, catalog: Mapping[str, FoodItem]) -> StoredItem:
-    """Check one confirmed food and recompute its numbers from the catalog."""
+def stored_item(
+    item: ConfirmItem, catalog: Mapping[str, FoodItem], products: Mapping[str, Product]
+) -> StoredItem:
+    """Check one confirmed food and recompute its numbers from the catalog or the product table."""
+    if item.barcode is not None:
+        if item.catalog_id is not None:
+            raise HTTPException(422, "an item is either a catalog food or a product")
+        code = normalise(item.barcode)
+        product = products.get(code) if code else None
+        if code is None or product is None:
+            raise HTTPException(422, f"unknown product {item.barcode!r}")
+        if item.grams is None:
+            raise HTTPException(422, f"{code} needs grams")
+        kcal, protein = product_nutrition(product, item.grams)
+        return StoredItem(
+            catalog_id=None,
+            barcode=code,
+            name=None,
+            grams=item.grams,
+            kcal=kcal,
+            protein_g=protein,
+            amount_source=item.amount_source,
+        )
     if item.catalog_id is None:
         name = (item.name or "").strip()[:NAME_MAX]
         if not name:
@@ -260,8 +289,11 @@ async def confirm_meal(
     body: ConfirmRequest, request: Request, user: Annotated[User, Depends(current_user)]
 ) -> ConfirmResponse:
     state = request.app.state
-    payload = MealPayload(items=[stored_item(item, state.catalog) for item in body.items])
     async with state.pool.connection() as conn:
+        products = await products_for(conn, (item.barcode for item in body.items))
+        payload = MealPayload(
+            items=[stored_item(item, state.catalog, products) for item in body.items]
+        )
         if body.trace_id is not None:
             # Someone else's trace looks exactly like a missing one.
             cur = await conn.execute(
@@ -285,7 +317,27 @@ async def confirm_meal(
     return ConfirmResponse(id=row[0], items=payload.items)
 
 
-def listed_item(item: StoredItem, catalog: Mapping[str, FoodItem]) -> ListedItem:
+async def products_for(
+    conn: psycopg.AsyncConnection, barcodes: Iterable[str | None]
+) -> dict[str, Product]:
+    """The cached products behind these barcodes, read in one query."""
+    codes = {code for code in map(normalise, filter(None, barcodes)) if code}
+    cached = await read_products(conn, sorted(codes))
+    return {code: row.product for code, row in cached.items()}
+
+
+def listed_item(
+    item: StoredItem, catalog: Mapping[str, FoodItem], products: Mapping[str, Product]
+) -> ListedItem:
+    if item.barcode is not None:
+        product = products.get(item.barcode)
+        # A product whose row has gone still shows, by its barcode.
+        if product is None:
+            return ListedItem(**item.model_dump(), display_name=item.barcode)
+        portion = round(product_amount(product)[0])
+        return ListedItem(
+            **item.model_dump(), display_name=product_name(product), portion_g=portion
+        )
     food = catalog.get(item.catalog_id) if item.catalog_id else None
     if item.catalog_id is None:
         name = item.name or ""
@@ -319,17 +371,18 @@ async def list_meals(
             (user.id, since, until),
         )
         rows = await cur.fetchall()
+        payloads = [MealPayload.model_validate(row[2]) for row in rows]
+        products = await products_for(
+            conn, (item.barcode for payload in payloads for item in payload.items)
+        )
     return MealList(
         meals=[
             ListedMeal(
                 id=row[0],
                 occurred_at=row[1],
-                items=[
-                    listed_item(item, state.catalog)
-                    for item in MealPayload.model_validate(row[2]).items
-                ],
+                items=[listed_item(item, state.catalog, products) for item in payload.items],
             )
-            for row in rows
+            for row, payload in zip(rows, payloads, strict=True)
         ]
     )
 
@@ -343,8 +396,11 @@ async def update_meal(
 ) -> ConfirmResponse:
     """Replace one of the user's meals with what they corrected; numbers come from the catalog."""
     state = request.app.state
-    payload = MealPayload(items=[stored_item(item, state.catalog) for item in body.items])
     async with state.pool.connection() as conn:
+        products = await products_for(conn, (item.barcode for item in body.items))
+        payload = MealPayload(
+            items=[stored_item(item, state.catalog, products) for item in body.items]
+        )
         # Someone else's meal looks exactly like a missing one.
         cur = await conn.execute(
             "update log_entry set payload = %s"

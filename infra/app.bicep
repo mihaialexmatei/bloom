@@ -74,6 +74,7 @@ var settings = [
   { name: 'BLOOM_MEAL_PARSER', value: 'model' }
   { name: 'BLOOM_SPORT_PARSER', value: 'model' }
   { name: 'BLOOM_PHOTO_PARSER', value: 'model' }
+  { name: 'BLOOM_BARCODE_LOOKUP', value: 'off' }
   { name: 'BLOOM_VISION_MODEL', value: chatModel }
   {
     name: 'BLOOM_DATABASE_URL'

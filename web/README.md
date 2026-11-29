@@ -10,7 +10,10 @@ uses `POST /coach/ask` and Today uses `POST /proactive/today`; see "Run the web 
 - `api.js`: sign-in and calls to the API. The dev token lives in memory only.
 - `coach.js`: draws an answer, its quoted sources and "How Bloom decided".
 - `meal-card.js`: the meal confirm card (`POST /meals/parse`, then `POST /meals` on Save), used by
-  the Food tab box and "I made this".
+  the Food tab box, a photo, a barcode and "I made this".
+- `barcode.js`: the "Scan a barcode" sheet in the Food tab: the live camera picture, read by the
+  browser's `BarcodeDetector` or the vendored reader in `vendor/` (see `vendor/README.md`), and a typed
+  number. Only the number leaves the device; `meal-card.js` then opens the card from `POST /meals/barcode`.
 - `sport-card.js`: the sport confirm card (`POST /sport/parse`, then `POST /sport` on Save), used by
   the Activity tab box and to correct a saved session (`PUT /sport/{id}`).
 - `workout.js`: the live workout (start from a routine, the last workout or blank; tick sets; rate

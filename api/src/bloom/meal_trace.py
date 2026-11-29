@@ -13,10 +13,11 @@ from bloom.traces import release_id
 
 POLICY_VERSION = "meal-parse-v2"
 PHOTO_POLICY_VERSION = "meal-photo-v2"
+BARCODE_POLICY_VERSION = "meal-barcode-v1"
 
 # Meals use parse, match, amounts and line; sport uses parse, match, defaults and met;
 # the gym log's rule trace has one rule step per exercise.
-# Goals add guard, read, search, draft and check.
+# Goals add guard, read, search, draft and check; a barcode scan has lookup and card.
 LogStepName = Literal[
     "parse",
     "match",
@@ -30,6 +31,8 @@ LogStepName = Literal[
     "search",
     "draft",
     "check",
+    "lookup",
+    "card",
 ]
 
 

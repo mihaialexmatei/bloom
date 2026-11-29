@@ -1,0 +1,45 @@
+{
+  "5411188112709": {
+    "status": 1,
+    "product": {
+      "product_name": "Alpro Soya Plain",
+      "brands": "Alpro",
+      "nutriments": {
+        "energy-kcal_100g": 39,
+        "proteins_100g": 3.0,
+        "carbohydrates_100g": 0.0,
+        "fat_100g": 1.8,
+        "fiber_100g": 0.6,
+        "sugars_100g": 0.0,
+        "salt_100g": 0.09
+      },
+      "serving_quantity": 250,
+      "product_quantity": 1000
+    }
+  },
+  "8710398500366": {
+    "status": 1,
+    "product": {
+      "product_name": "Whole wheat crispbread",
+      "brands": "Example Bakery",
+      "nutriments": {"energy-kcal_100g": 365, "proteins_100g": 11.0, "carbohydrates_100g": 62.0},
+      "product_quantity": 400
+    }
+  },
+  "5400141000016": {
+    "status": 1,
+    "product": {
+      "product_name": "Granola with nuts",
+      "nutriments": {"energy-kj_100g": 1600, "proteins_100g": 9.5},
+      "serving_quantity": 45,
+      "product_quantity": 500
+    }
+  },
+  "5410041001204": {
+    "status": 1,
+    "product": {
+      "product_name": "Mystery crackers",
+      "nutriments": {"proteins_100g": 8.0}
+    }
+  }
+}
