@@ -168,6 +168,13 @@ h2, .sheet h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.015em; }
 .account-card .eyebrow { margin-bottom: 4px; }
 .account-card .account-email { margin: 0; font-size: .8125rem; }
 .account-card > button { grid-column: 2; grid-row: 1 / span 3; }
+.profile-card .eyebrow { margin: 14px 0 2px; }
+.soft-card .profile-note { flex-direction: column; align-items: stretch; gap: 8px; padding: 14px 0; }
+.profile-note textarea { min-height: 64px; padding: 10px 16px; border: 0; border-radius: 18px; background: var(--field); color: var(--ink); font: 400 .9375rem/1.5 var(--body); box-shadow: var(--well); resize: none; outline: 0; }
+.profile-note textarea:focus-visible { box-shadow: var(--well), var(--ring); }
+.profile-note textarea::placeholder { color: var(--muted); opacity: .85; }
+.profile-status { margin: 0 0 12px; font-size: .75rem; color: var(--muted); }
+.profile-status:empty { display: none; }
 .meal-confirm { margin: 0 0 24px; padding: 16px; }
 .meal-confirm p { font-size: .8125rem; line-height: 1.5; }
 .meal-card-line { margin-top: 4px; }
