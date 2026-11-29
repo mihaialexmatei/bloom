@@ -52,6 +52,9 @@ main::after { transition: opacity .3s; }
 [data-time="night"] .msg-you { color: #302639; }
 .msg-bloom { align-self: flex-start; margin: 0; border-radius: 20px 20px 20px 6px; background: var(--card); border: 1px solid var(--edge); box-shadow: var(--lift); }
 .msg-bloom p + p { margin-top: 8px; }
+.msg-list { margin: 0; padding-left: 1.2em; list-style: disc; }
+.msg-list li + li { margin-top: 6px; }
+.msg-list + p { margin-top: 8px; }
 .msg-note { font-size: .8125rem; color: var(--muted); }
 .msg-error { color: var(--muted); }
 .msg-waiting .wait-steps { padding: 0; border: 0; box-shadow: none; background: none; max-width: none; }

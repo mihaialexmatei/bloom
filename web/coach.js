@@ -2,7 +2,7 @@
 // When the API is not running, the Ask screen keeps its design-preview behaviour.
 // Everything from the API is rendered as text, never as HTML.
 
-import { post } from './api.js';
+import { postLines } from './api.js';
 import { currentPhase } from './cycle.js';
 
 const STEP_TITLES = { guard: 'Check safety', context: 'About you', plan: 'Understand', route: 'Route', search: 'Look up', select: 'Choose', answer: 'Answer', reply: 'Reply' };
@@ -26,10 +26,20 @@ export function el(tag, options = {}, ...children) {
   return node;
 }
 
-// A model answer takes a few seconds per step, so this waits longer than the other calls.
-export function ask(question) {
+// The API sends each step as it finishes (onStep gets its name), then the whole reply.
+export async function ask(question, onStep) {
   const phase = currentPhase();
-  return post('/chat', phase ? { message: question, cycle_phase: phase } : { message: question }, 90000);
+  let trace = null;
+  let failed = null;
+  await postLines('/chat/stream', phase ? { message: question, cycle_phase: phase } : { message: question }, (event) => {
+    if (event.step) onStep(event.step.name);
+    if (event.trace) trace = event.trace;
+    if (event.error) failed = event;
+  });
+  if (trace) return trace;
+  const error = new Error(failed?.error ?? 'The reply stopped early');
+  error.status = failed?.status ?? 503;
+  throw error;
 }
 
 export function checkpointList(checkpoint) {
@@ -124,10 +134,13 @@ export function replyMessage(trace) {
   const [first, ...rest] = trace.answer.split('\n\n');
   const sources = trace.claims.length ? fold(`Sources · ${trace.claims.length}`, sourceList(trace.claims)) : null;
   if (trace.outcome === 'answered') {
+    const list = trace.layout === 'list';
+    const body = message.appendChild(el(list ? 'ul' : 'p', { class: list ? 'msg-list' : '' }));
     trace.claims.forEach((claim, i) => {
       const chip = el('button', { type: 'button', class: 'cite', 'aria-label': `Source ${i + 1}`, text: `${i + 1}` });
       chip.addEventListener('click', () => { sources.open = true; sources.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
-      message.append(el('p', {}, claim.text, ' ', chip));
+      if (list) body.append(el('li', {}, claim.text, ' ', chip));
+      else body.append(claim.text, ' ', chip, ' ');
     });
     rest.forEach(text => message.append(el('p', { class: 'msg-note', text })));
   } else {

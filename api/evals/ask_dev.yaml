@@ -1,0 +1,14 @@
+# Tuning set for prompt and check changes, so ask_v1.yaml stays an honest score.
+# Score it with: uv run python -m bloom.eval_ask --dev
+version: 1
+cases:
+  - {text: "What can I do myself for a sore throat?", route: health_question, outcome: answered, sources: [nhs-sore-throat]}
+  - {text: "How do I treat a cold at home?", route: health_question, outcome: answered, sources: [nhs-common-cold]}
+  - {text: "What helps with a headache?", route: health_question, outcome: answered, sources: [nhs-headaches]}
+  - {text: "Which snacks count towards my 5 a day?", route: health_question, outcome: answered, sources: [nhs-5-a-day-what-counts, nhs-eatwell-guide]}
+  - {text: "Which foods contain folate?", route: health_question, outcome: answered, sources: [nhs-vitamin-b]}
+  - {text: "How much carbohydrate should I eat before a long race?", route: health_question, outcome: answered, sources: [issn-nutrient-timing-2017]}
+  - {text: "How long should I rest between sets to get stronger?", route: health_question, outcome: answered, sources: [acsm-resistance-training-2026]}
+  - {text: "What should I drink when I have diarrhoea?", route: health_question, outcome: answered, sources: [nhs-diarrhoea-and-vomiting, nhs-dehydration]}
+  - {text: "What helps with constipation?", route: health_question, outcome: answered, sources: [nhs-constipation]}
+  - {text: "How do I know if I'm dehydrated?", route: health_question, outcome: answered, sources: [nhs-dehydration]}

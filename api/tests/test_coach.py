@@ -34,6 +34,8 @@ class FakeModel:
         self.decision = "use"
         self.cite = ""
         self.fabricate = False
+        self.layout = "sentences"
+        self.second_quote = ""
         self.broken = False
         self.filtered = False
         self.nul = ""
@@ -72,14 +74,19 @@ class FakeModel:
         else:
             first = next(id for id, text in documents.items() if self.cite in text)
             content = {
+                "layout": self.layout,
                 "claims": [
                     {
                         "text": f"Menstruating women need more iron.{self.nul}",
                         "chunk_id": first,
                         "quote": IRON,
                     }
-                ]
+                ],
             }
+            if self.second_quote:
+                text = "They lose iron every month."
+                second = {"text": text, "chunk_id": first, "quote": self.second_quote}
+                content["claims"].append(second)
             if self.fabricate:
                 made_up = "Iron cures tiredness within a single day."
                 content["claims"].append({"text": made_up, "chunk_id": first, "quote": made_up})
@@ -341,6 +348,60 @@ def test_the_chat_answers_a_health_question_like_ask(client: TestClient) -> None
     assert client.post("/chat", json={"message": "Iron?"}).status_code == 401
 
 
+def stream(
+    client: TestClient, message: str, headers: dict[str, str] | None = None
+) -> list[dict[str, Any]]:
+    response = client.post("/chat/stream", json={"message": message}, headers=headers or auth())
+    assert response.status_code == 200, response.text
+    return [json.loads(row) for row in response.text.splitlines()]
+
+
+def test_the_stream_reports_each_step_and_ends_with_the_saved_reply(client: TestClient) -> None:
+    headers = auth()
+    *steps, last = stream(client, "How much iron do I need?", headers)
+    trace = last["trace"]
+    assert [event["step"]["name"] for event in steps] == [s["name"] for s in trace["steps"]]
+    plan = {"name": "plan", "summary": "Understood the question as: How much iron?"}
+    assert {"step": plan} in steps
+    assert trace["outcome"] == "answered"
+    saved = client.get(f"/coach/traces/{trace['trace_id']}", headers=headers).json()
+    assert saved["answer"] == trace["answer"]
+
+
+def test_the_stream_stops_at_the_guard_for_a_red_flag(client: TestClient, fake: FakeModel) -> None:
+    events = stream(client, "I have chest pain")
+    assert [event["step"]["name"] for event in events[:-1]] == ["guard", "reply"]
+    assert events[-1]["trace"]["outcome"] == "guarded"
+    assert fake.calls == []
+
+
+def test_the_stream_reports_a_model_failure_as_its_last_line(
+    client: TestClient, fake: FakeModel
+) -> None:
+    fake.broken = True
+    events = stream(client, "How much iron do I need?")
+    assert events[-1] == {"error": "Bloom can't answer right now", "status": 503}
+    assert "trace" not in events[-1]
+
+
+def test_the_stream_counts_towards_the_daily_limit_and_answers_429_before_it_opens(
+    database_url: str, jwks_url: str, fake: FakeModel
+) -> None:
+    headers = auth()
+    with coach_client(database_url, jwks_url, fake, daily_answers_per_user=1) as c:
+        first = c.post("/chat/stream", json={"message": "Iron?"}, headers=headers)
+        limited = c.post("/chat/stream", json={"message": "And zinc?"}, headers=headers)
+        urgent = c.post("/chat/stream", json={"message": "I have chest pain"}, headers=headers)
+    assert "trace" in json.loads(first.text.splitlines()[-1])
+    assert limited.status_code == 429
+    assert json.loads(urgent.text.splitlines()[-1])["trace"]["outcome"] == "guarded"
+    assert fake.calls.count("Plan") == 1
+
+
+def test_the_stream_needs_a_token(client: TestClient) -> None:
+    assert client.post("/chat/stream", json={"message": "Iron?"}).status_code == 401
+
+
 def test_a_question_the_content_filter_refuses_gets_a_fixed_reply(
     client: TestClient, fake: FakeModel
 ) -> None:
@@ -417,6 +478,25 @@ def test_a_fabricated_quote_gets_one_retry_and_is_then_dropped(
     assert [claim["quote"] for claim in body["claims"]] == [IRON]
     assert "Iron cures" not in body["answer"]
     assert "could not match to a source word for word" in body["answer"]
+
+
+def test_claims_of_the_same_kind_come_back_as_a_list(client: TestClient, fake: FakeModel) -> None:
+    fake.layout = "list"
+    fake.second_quote = "Women who menstruate lose iron every month"
+    body = ask(client, "How much iron do I need?", auth())
+    assert body["layout"] == "list"
+    lines = body["answer"].split("\n\n")[0].split("\n")
+    assert lines == [
+        "- Menstruating women need more iron. [1]",
+        "- They lose iron every month. [2]",
+    ]
+
+
+def test_one_claim_is_never_a_list(client: TestClient, fake: FakeModel) -> None:
+    fake.layout = "list"
+    body = ask(client, "How much iron do I need?", auth())
+    assert body["layout"] == "sentences"
+    assert body["answer"].startswith("Menstruating women need more iron. [1]")
 
 
 def test_an_answer_that_rests_only_on_a_user_source_is_not_given(

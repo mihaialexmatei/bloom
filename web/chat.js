@@ -5,7 +5,13 @@ import { openMealCard } from './meal-card.js';
 import { openSportCard } from './sport-card.js';
 import { openGoalCard } from './goals.js';
 
-const WAITING = ['Checking it is safe to answer', 'Understanding what you need', 'Working on a reply'];
+const FIRST = 'Checking it is safe to answer';
+// What Bloom starts on once the named step has finished.
+const NEXT = {
+  guard: 'Understanding what you need', context: 'Understanding what you need',
+  plan: 'Looking through the sources', route: 'Looking through the sources',
+  search: 'Choosing what fits you', select: 'Writing a reply', answer: 'Checking every quote',
+};
 const OFFLINE = 'I can\u2019t reach Bloom right now. Try again in a moment.';
 const LIMITED = 'Bloom has answered a lot today. Try again tomorrow.';
 const SIGN_IN = 'Sign in to chat with Bloom.';
@@ -30,17 +36,17 @@ export function initChat({ online, onLogged }) {
   }
 
   function waiting() {
-    const steps = WAITING.map((text) => el('li', { text }));
-    const node = el('article', { class: 'msg msg-bloom msg-waiting' }, el('ol', { class: 'wait-steps' }, steps));
-    steps[0].classList.add('on', 'now');
-    let shown = 1;
-    const timer = setInterval(() => {
-      if (shown >= steps.length) return;
-      steps[shown - 1].classList.remove('now');
-      steps[shown].classList.add('on', 'now');
-      shown += 1;
-    }, 900);
-    return { node, stop: () => clearInterval(timer) };
+    const list = el('ol', { class: 'wait-steps' });
+    const node = el('article', { class: 'msg msg-bloom msg-waiting' }, list);
+    let now = null;
+    function show(text) {
+      if (!text || text === now?.textContent) return;
+      now?.classList.remove('now');
+      now = list.appendChild(el('li', { class: 'on now', text }));
+      thread.scrollTo({ top: thread.scrollHeight, behavior: 'smooth' });
+    }
+    show(FIRST);
+    return { node, step: (name) => show(NEXT[name]) };
   }
 
   function fit() {
@@ -84,7 +90,7 @@ export function initChat({ online, onLogged }) {
     add(wait.node);
     try {
       if (!(await online())) throw new Error('offline');
-      const trace = await ask(text);
+      const trace = await ask(text, wait.step);
       const reply = replyMessage(trace);
       wait.node.replaceWith(reply);
       reply.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -94,7 +100,6 @@ export function initChat({ online, onLogged }) {
       input.value = text;
       fit();
     } finally {
-      wait.stop();
       busy = false;
       send.disabled = false;
     }

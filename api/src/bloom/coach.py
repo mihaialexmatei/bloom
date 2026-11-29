@@ -2,6 +2,7 @@ import base64
 import html
 import re
 import time
+from collections.abc import Callable
 from typing import Any, Literal
 
 from openai import (
@@ -36,7 +37,9 @@ MAX_SUB_QUESTIONS = 3
 # A quote of a few words proves nothing; it has to be a real passage.
 MIN_QUOTE_CHARS = 20
 PLAIN = str.maketrans({"–": "-", "—": "-", "‑": "-", "’": "'", "‘": "'", "“": '"', "”": '"'})
-TYPOGRAPHY = re.compile(r"\\|(?:^|(?<=\s))-\s")
+TYPOGRAPHY = re.compile(r"\\|</?sub>|(?:^|(?<=\s))-\s")
+# Reference marks such as [85] or [12, 14-16] point at a bibliography and carry no fact.
+REFERENCE = re.compile(r"(?<![\d\s])\s*\\?\[\d+(?:\s*[,\-–]\s*\d+)*\\?\](?!\w)")
 TAG = re.compile(r"<(/?)(document|question|context)", re.IGNORECASE)
 HISTORY_CHARS = 400
 
@@ -45,6 +48,7 @@ StepName = Literal[
 ]
 Outcome = Literal["answered", "not_enough_evidence", "guarded", "declined", "handoff"]
 Route = Literal["health_question", "log_meal", "log_sport", "set_goal", "other"]
+Layout = Literal["sentences", "list"]
 ROUTES: dict[Route, str] = {
     "health_question": "A health question: Bloom looks it up in its sources.",
     "log_meal": "A meal to log: handed to the meal logger.",
@@ -108,6 +112,7 @@ class DraftClaim(BaseModel):
 
 
 class Draft(BaseModel):
+    layout: Layout = "sentences"
     claims: list[DraftClaim]
 
 
@@ -140,6 +145,18 @@ class Reply(BaseModel):
     outcome: Outcome
     answer: str
     claims: list[Claim]
+    layout: Layout = "sentences"
+
+
+class Steps(list[Step]):
+    def __init__(self, on_step: Callable[[Step], None] | None) -> None:
+        super().__init__()
+        self.on_step = on_step
+
+    def append(self, step: Step) -> None:
+        super().append(step)
+        if self.on_step:
+            self.on_step(step)
 
 
 async def ask(
@@ -148,8 +165,9 @@ async def ask(
     pool: AsyncConnectionPool,
     settings: Settings,
     context: Context | None = None,
+    on_step: Callable[[Step], None] | None = None,
 ) -> list[Step]:
-    steps: list[Step] = []
+    steps = Steps(on_step)
     context = context or Context()
 
     # 1. Guard: rules only, so a red flag never reaches the model.
@@ -310,8 +328,10 @@ async def ask(
         text = "Not enough evidence. I could not back the answer with an exact quote from one of "
         text += "Bloom's built-in sources."
         return finish(steps, "not_enough_evidence", text, [], notes)
-    text = " ".join(f"{claim.text} [{number}]" for number, claim in enumerate(claims, 1))
-    return finish(steps, "answered", text, claims, notes)
+    layout: Layout = draft.layout if len(claims) > 1 else "sentences"
+    lines = [f"{claim.text} [{number}]" for number, claim in enumerate(claims, 1)]
+    text = "\n".join(f"- {line}" for line in lines) if layout == "list" else " ".join(lines)
+    return finish(steps, "answered", text, claims, notes, layout)
 
 
 async def call_model[T: BaseModel](
@@ -408,11 +428,12 @@ def finish(
     text: str,
     claims: list[Claim],
     notes: list[str] | None = None,
+    layout: Layout = "sentences",
 ) -> list[Step]:
     started = time.perf_counter()
     footer = [] if outcome in ("declined", "handoff") else [NOT_A_DOCTOR]
     answer = "\n\n".join([text, *(notes or []), *footer])
-    reply = Reply(outcome=outcome, answer=answer, claims=claims)
+    reply = Reply(outcome=outcome, answer=answer, claims=claims, layout=layout)
     summary = {
         "answered": f"Answered with {len(claims)} sourced claims.",
         "not_enough_evidence": "Said there is not enough evidence instead of guessing.",
@@ -552,7 +573,7 @@ def check_claims(
             failures.append(f"{name}: the quote is shorter than {MIN_QUOTE_CHARS} characters")
         elif quote not in comparable(candidate.text):
             failures.append(f"{name}: the quote is not in any selected document")
-        elif not numbers(claim.text) <= numbers(claim.quote):
+        elif not numbers(claim.text) <= numbers(REFERENCE.sub("", claim.quote)):
             failures.append(f"{name}: a number in the claim is not in its quote")
         else:
             supported.append((claim, candidate))
@@ -560,8 +581,9 @@ def check_claims(
 
 
 def comparable(text: str) -> str:
-    # Case, dashes, quote marks and Markdown marks are ignored; every letter and digit must match.
-    text = TYPOGRAPHY.sub("", text.translate(PLAIN))
+    # Case, dashes, quote marks, Markdown and reference marks are ignored; every other letter
+    # and digit must match.
+    text = TYPOGRAPHY.sub("", REFERENCE.sub("", text).translate(PLAIN))
     return normalize(text).casefold().strip(" .,;:!?\"'")
 
 

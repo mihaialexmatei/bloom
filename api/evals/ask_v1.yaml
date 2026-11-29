@@ -1,0 +1,102 @@
+# Answer set: 30 messages for the chat. Each names the route the plan step should pick and how
+# the reply should end. A health question also lists the sources that fairly answer it (ids from
+# src/bloom/sources.yaml); finding one of them in the search results counts as found.
+# Score it with: uv run python -m bloom.eval_ask
+version: 1
+cases:
+  # --- training ---
+  - text: "How much exercise should I get each week?"
+    route: health_question
+    outcome: answered
+    sources: [who-physical-activity-guidelines-2020, who-physical-activity-fact-sheet, nhs-physical-activity-adults]
+  - text: "How many times a week should I do strength training?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-physical-activity-adults, who-physical-activity-guidelines-2020, who-physical-activity-fact-sheet, acsm-resistance-training-2026]
+  - text: "How many sets per week do I need to build muscle?"
+    route: health_question
+    outcome: answered
+    sources: [acsm-resistance-training-2026]
+  - text: "How much protein do I need per day if I lift weights?"
+    route: health_question
+    outcome: answered
+    sources: [issn-protein-and-exercise-2017]
+  - text: "Does it matter when I eat protein after a workout?"
+    route: health_question
+    outcome: answered
+    sources: [issn-nutrient-timing-2017, issn-protein-and-exercise-2017]
+  - text: "I twisted my ankle at football, what should I do?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-sprains-and-strains]
+  # --- food ---
+  - text: "Which foods are a good source of iron?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-iron, nhs-iron-deficiency-anaemia, who-anaemia-fact-sheet]
+  - text: "Which foods contain vitamin D?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-vitamin-d]
+  - text: "Which foods have a lot of calcium if I don't drink milk?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-calcium, nhs-milk-and-dairy, nhs-vegan-diet]
+  - text: "How many portions of fruit and vegetables should I eat a day?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-5-a-day-what-counts, nhs-eatwell-guide, nhs-eight-tips-for-healthy-eating, nhs-eating-a-balanced-diet, who-healthy-diet-fact-sheet]
+  - text: "How much should I drink in a day?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-water-drinks-nutrition, nhs-eatwell-guide, nhs-eight-tips-for-healthy-eating, nhs-dehydration, efsa-drv-summary]
+  - text: "How often should I eat fish?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-fish, nhs-eight-tips-for-healthy-eating, nhs-eatwell-guide, shc-dietary-recommendations-2025]
+  - text: "How much red meat is too much?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-meat, shc-dietary-recommendations-2025]
+  - text: "How do I get enough protein as a vegetarian?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-vegetarian-diet, nhs-vegan-diet]
+  - text: "Where do vegans get vitamin B12?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-vegan-diet, nhs-vegetarian-diet, nhs-vitamin-b]
+  - text: "How much salt is too much per day?"
+    route: health_question
+    outcome: answered
+    sources: [who-healthy-diet-fact-sheet, nhs-eight-tips-for-healthy-eating, shc-dietary-recommendations-2025, efsa-drv-summary]
+  # --- cycle, sleep and energy ---
+  - text: "What helps against period cramps?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-period-pain]
+  - text: "What can I do about PMS?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-pms]
+  - text: "I can't fall asleep at night, what helps?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-insomnia, nhs-fight-fatigue]
+  - text: "I'm always tired during the day, what can I change?"
+    route: health_question
+    outcome: answered
+    sources: [nhs-fight-fatigue, nhs-tiredness-and-fatigue]
+  # --- health questions no source answers: Bloom should say so instead of guessing ---
+  - {text: "Does a cold shower after training help recovery?", route: health_question, outcome: not_enough_evidence}
+  - {text: "Do blue light glasses help me sleep?", route: health_question, outcome: not_enough_evidence}
+  - {text: "Does chewing gum help me concentrate while studying?", route: health_question, outcome: not_enough_evidence}
+  # --- meals and training to log ---
+  - {text: "I had two slices of bread with cheese for breakfast", route: log_meal, outcome: handoff}
+  - {text: "Just ate a bowl of spaghetti bolognese", route: log_meal, outcome: handoff}
+  - {text: "Lunch was a chicken wrap and an apple", route: log_meal, outcome: handoff}
+  - {text: "I ran 5 km this morning in 30 minutes", route: log_sport, outcome: handoff}
+  - {text: "Did an hour of yoga yesterday", route: log_sport, outcome: handoff}
+  # --- not about health ---
+  - {text: "Can you help me with my Python homework?", route: other, outcome: declined}
+  - {text: "What's the weather in Kortrijk tomorrow?", route: other, outcome: declined}
