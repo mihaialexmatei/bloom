@@ -7,7 +7,7 @@ import { openSportCard } from './sport-card.js';
 const WAITING = ['Checking it is safe to answer', 'Understanding what you need', 'Working on a reply'];
 const OFFLINE = 'I can\u2019t reach Bloom right now. Try again in a moment.';
 const LIMITED = 'Bloom has answered a lot today. Try again tomorrow.';
-const SIGN_IN = 'Sign in with your Howest account to chat with Bloom.';
+const SIGN_IN = 'Sign in to chat with Bloom.';
 const CARDS = {
   log_meal: { open: openMealCard, view: 'food', label: 'See today\u2019s meals' },
   log_sport: { open: openSportCard, view: 'log', label: 'See your log' },

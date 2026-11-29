@@ -9,8 +9,11 @@ if (wide) {
   phone.src = window.location.href;
   // The app inside the frame finishes a sign-in; the address bar keeps only the view.
   history.replaceState(null, '', window.location.pathname + window.location.hash);
+  const shell = document.createElement('div');
+  shell.className = 'phone-shell';
+  shell.append(phone);
   document.body.className = 'desk';
-  document.body.replaceChildren(phone);
+  document.body.replaceChildren(shell);
 } else {
   import('./app.js');
 }

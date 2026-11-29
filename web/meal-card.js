@@ -103,7 +103,7 @@ function unknownRow(item, onPick, onLeaveOut) {
     row.append(nameLine(item, item.name, onLeaveOut), node('p', 'meal-card-numbers', 'Saved by name.'));
     return row;
   }
-  row.append(nameLine(item, `I don’t know “${item.name}” yet. Is it one of these?`, onLeaveOut));
+  row.append(nameLine(item, `Is “${item.name}” one of these?`, onLeaveOut));
   const choices = node('div', 'meal-card-sizes');
   for (const suggestion of item.suggestions) {
     choices.append(button('size-choice', suggestion.name, () => onPick(suggestion)));
@@ -128,7 +128,7 @@ function render(container, session, card, items, onSaved) {
   if (card.line) parts.push(node('p', 'meal-card-line', card.line));
 
   const details = node('details', 'meal-card-details');
-  details.append(node('summary', '', 'Show foods and amounts'));
+  details.append(node('summary', '', 'Foods and amounts'));
   const list = node('ul', 'meal-card-items');
   items.forEach((item, index) => {
     const redraw = changed => {
