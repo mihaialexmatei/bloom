@@ -150,7 +150,7 @@ get their fixed reply.
 ## Verification
 
 1. `cd api && uv run ruff check && uv run ruff format --check && uv run mypy src tests && uv run pytest`
-2. `docker compose up -d --build`, then `curl` `/health`, `/ready` and `/version` on port 8000:
+2. `docker compose up -d --build` (the image is built from the repository root), then `curl` `/health`, `/ready` and `/version` on port 8000:
    all 200. `/version` reports `dev` locally; CI and deploys bake the commit in with
    `--build-arg GIT_COMMIT=<sha>`.
 3. Stop the database (`docker compose stop db`): `/ready` must return 503 while `/health` stays 200.

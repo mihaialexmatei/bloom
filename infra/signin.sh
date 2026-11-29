@@ -8,7 +8,11 @@ set -euo pipefail
 
 SUBSCRIPTION="Azure for Students"
 APP_NAME="Bloom sign-in"
-REDIRECTS=(http://localhost:8000/app/ "$@")
+REDIRECTS=(
+  https://ca-bloom.greenriver-5e52dcae.polandcentral.azurecontainerapps.io/app/
+  http://localhost:8000/app/
+  "$@"
+)
 
 az account set --subscription "$SUBSCRIPTION"
 tenant_id=$(az account show --query tenantId -o tsv)
