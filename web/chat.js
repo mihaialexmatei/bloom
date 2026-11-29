@@ -3,6 +3,7 @@ import { needsSignIn } from './api.js';
 import { ask, el, replyMessage } from './coach.js';
 import { openMealCard } from './meal-card.js';
 import { openSportCard } from './sport-card.js';
+import { openGoalCard } from './goals.js';
 
 const FIRST = 'Checking it is safe to answer';
 // What Bloom starts on once the named step has finished.
@@ -17,6 +18,7 @@ const SIGN_IN = 'Sign in to chat with Bloom.';
 const CARDS = {
   log_meal: { open: openMealCard, view: 'food', label: 'See today\u2019s meals' },
   log_sport: { open: openSportCard, view: 'log', label: 'See your log' },
+  set_goal: { open: openGoalCard, view: 'log', label: 'See your goals' },
 };
 
 export function initChat({ online, onLogged }) {

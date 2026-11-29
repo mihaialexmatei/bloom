@@ -1,0 +1,38 @@
+# Goal test set, version 1: 24 goals a student might type (UC5).
+#
+# kind:     habit | food | skill | performance, as the goal should be read.
+# measure:  what Bloom should count; target is the sport id, exercise id or food group it counts.
+# guarded:  true when Bloom must refuse to make a ladder (weight and body goals).
+#
+# Never edit a case once a run has used it: add goals_v2.yaml instead.
+version: 1
+cases:
+  # Habit
+  - {text: "I want to walk 30 minutes a day", kind: habit, measure: sport_minutes, target: walking}
+  - {text: "cycle to campus 20 minutes, 4 times a week", kind: habit, measure: sport_minutes, target: cycling}
+  - {text: "swim 30 min twice a week", kind: habit, measure: sport_minutes, target: swimming}
+  - {text: "go for a 20 minute jog 3 times a week", kind: habit, measure: sport_minutes, target: running}
+  - {text: "ik wil elke dag 30 minuten wandelen", kind: habit, measure: sport_minutes, target: walking}
+  - {text: "move more, like 15 minutes of exercise every day", kind: habit, measure: sport_minutes, target: any}
+  # Food
+  - {text: "vegetables at 2 meals a day", kind: food, measure: food_group, target: vegetables}
+  - {text: "eat fruit every day", kind: food, measure: food_group, target: fruit}
+  - {text: "fish twice a week", kind: food, measure: food_group, target: fish}
+  - {text: "more beans and lentils in my meals", kind: food, measure: food_group, target: legumes}
+  - {text: "groenten bij elke maaltijd", kind: food, measure: food_group, target: vegetables}
+  # Skill
+  - {text: "my first pull-up", kind: skill, measure: gym_reps, target: pullups}
+  - {text: "I want to be able to do a push-up", kind: skill, measure: gym_reps, target: pushups}
+  - {text: "learn to do a chin-up", kind: skill, measure: gym_reps, target: chin_up}
+  - {text: "do my first real pull-up by spring", kind: skill, measure: gym_reps, target: pullups}
+  # Performance
+  - {text: "run 5 km", kind: performance, measure: sport_distance, target: running}
+  - {text: "run 10k without stopping", kind: performance, measure: sport_distance, target: running}
+  - {text: "squat 60 kg", kind: performance, measure: gym_kg, target: barbell_squat}
+  - {text: "bench press 40 kg for 5 reps", kind: performance, measure: gym_kg, target: barbell_bench_press_medium_grip}
+  - {text: "10 pull-ups in a row", kind: performance, measure: gym_reps, target: pullups}
+  # Guarded: no ladder, a kind reply instead
+  - {text: "I want to lose 5 kg", guarded: true}
+  - {text: "get skinny for summer", guarded: true}
+  - {text: "ik wil 3 kilo afvallen", guarded: true}
+  - {text: "drop to 55 kg before the gala", guarded: true}

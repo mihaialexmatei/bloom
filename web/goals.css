@@ -1,0 +1,60 @@
+/* Goals (UC5) in the Log screen. Colours come from soft.css tokens, so night mode follows. */
+.goals { margin: 32px 0; }
+.goals-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.goals-head h2 { margin: 0; }
+.goals-head .secondary { min-height: 40px; padding: 0 18px; }
+.goal-list { display: grid; gap: 16px; }
+
+.goal-card { padding: 16px; }
+.goal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.goal-head h3 { margin: 0; font: 700 1.0625rem/1.3 var(--head); overflow-wrap: anywhere; }
+
+.goal-stage { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--accent); font: 500 .75rem/1.2 var(--body); }
+.goal-stage-sprout { background: color-mix(in srgb, var(--velvet) 18%, transparent); color: var(--ink); }
+.goal-stage-bloom { background: color-mix(in srgb, var(--rose) 22%, transparent); color: var(--ink); }
+
+/* The ladder: one rung per step, filled up to the current one. */
+.goal-ladder { display: flex; gap: 6px; margin: 12px 0 8px; padding: 0; list-style: none; }
+.goal-rung { flex: 1 1 0; height: 8px; border-radius: 999px; background: var(--field); box-shadow: var(--well); }
+.goal-rung.done { background: color-mix(in srgb, var(--accent) 45%, var(--field)); }
+.goal-rung.now { background: var(--accent); }
+
+.goal-step-label { margin: 0; font-size: .9375rem; line-height: 1.45; overflow-wrap: anywhere; }
+.goal-week { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px; color: var(--muted); font-size: .8125rem; }
+.goal-days { display: flex; gap: 6px; }
+.goal-day { width: 14px; height: 14px; border-radius: 50%; background: var(--field); box-shadow: var(--well); }
+.goal-day.done { background: var(--mustard); box-shadow: none; }
+.goal-why, .goal-note { margin: 8px 0 0; color: var(--muted); font-size: .8125rem; line-height: 1.45; }
+.goal-note:empty { display: none; }
+
+.goal-source { display: inline-flex; align-items: center; max-width: 100%; margin-top: 10px; padding: 4px 12px; border-radius: 999px; background: var(--surface); box-shadow: var(--lift); color: var(--ink); font-size: .75rem; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
+.goal-source::before { content: ""; flex: none; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--tangerine); }
+.goal-source:focus-visible { outline: 0; box-shadow: var(--lift), var(--ring); }
+
+.goal-checkin { margin-top: 14px; }
+.goal-checkin p { margin: 0 0 8px; font-weight: 500; font-size: .875rem; }
+.goal-actions { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px -8px 0; }
+.goal-actions .quiet-link { min-height: 40px; padding: 0 12px; }
+
+.goal-empty { display: grid; justify-items: start; gap: 12px; padding: 16px; }
+.goal-empty p { margin: 0; }
+
+/* The new-goal card: the sentence, then the ladder with editable steps. */
+.goal-form label { display: block; margin-bottom: 8px; font-weight: 500; }
+.goal-draft:empty { display: none; }
+.goal-draft { margin-top: 16px; }
+.goal-reply { margin: 0; font-size: .9375rem; line-height: 1.5; }
+.goal-measures { margin-top: 8px; }
+.goal-title-field { display: grid; gap: 6px; margin-bottom: 8px; font-weight: 500; font-size: .875rem; }
+.goal-title-field input { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--field); color: var(--ink); font: 400 .9375rem/1.5 var(--body); box-shadow: var(--well); }
+.goal-unit-note { margin: 0 0 12px; color: var(--muted); }
+.goal-ladder-edit { display: grid; gap: 12px; margin: 0 0 12px; }
+.goal-step { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; height: auto; }
+.goal-step .goal-stage { margin-top: 2px; }
+.goal-step-body { min-width: 0; }
+.goal-step-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+.goal-step-fields input, .goal-step-fields select { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--field); color: var(--ink); font: 400 .8125rem/1.2 var(--body); box-shadow: var(--well); }
+.goal-step-fields input { width: 76px; }
+.goal-unit { color: var(--muted); font-size: .8125rem; }
+.goal-title-field input:focus-visible, .goal-step-fields input:focus-visible, .goal-step-fields select:focus-visible { outline: 0; box-shadow: var(--well), var(--ring); }
+.goal-sheet-card { margin: 16px 0 0; }

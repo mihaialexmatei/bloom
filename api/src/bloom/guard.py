@@ -220,6 +220,34 @@ def match_rule(question: str) -> Rule | None:
     return next((candidate for candidate in RULES if candidate.pattern.search(question)), None)
 
 
+# Goals: Bloom never sets weight or body goals (decision F18); it offers a habit goal instead.
+WEIGHT_GOAL = rule(
+    "weight_goal",
+    [
+        r"\blos(e|ing) (\d+([.,]\d+)? ?(kg|kilos?|pounds|lbs?)|(some )?weight|fat)\b",
+        r"\bweight ?loss\b",
+        r"\b(get|be|look|become) (skinny|thin|thinner|skinnier|slim|slimmer)\b",
+        r"\b(drop|get down) to \d+([.,]\d+)? ?(kg|kilos?|pounds|lbs?)\b",
+        r"\bweigh (less|under|\d+)",
+        r"\bafvallen\b",
+        r"\bkilo'?s? (kwijt|verliezen|afvallen)\b",
+        r"\b(gewicht|vet) verliezen\b",
+        r"\b(dunner|slanker) (worden|zijn)\b",
+    ],
+    "Bloom doesn't set weight goals. A goal you can feel, like walking more or eating more"
+    " vegetables, is a kind place to start. Want to try one of those?",
+)
+
+
+def match_goal_rule(text: str) -> Rule | None:
+    """The chat's own safety rules first, then the weight-goal rule."""
+    text = clean(text)
+    found = match_rule(text)
+    if found is not None:
+        return found
+    return WEIGHT_GOAL if WEIGHT_GOAL.pattern.search(text) else None
+
+
 def is_mild_symptom(question: str) -> bool:
     return MILD.pattern.search(clean(question)) is not None
 

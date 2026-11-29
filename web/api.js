@@ -66,9 +66,11 @@ export function localIso(date) {
 }
 
 // The error carries the status, so a screen can tell 'model busy' (503) from the rest.
-function failure(response) {
+// It also carries the server's detail when there is one (a goal ladder's refused steps, say).
+async function failure(response) {
   const error = new Error(`Bloom answered ${response.status}`);
   error.status = response.status;
+  try { error.detail = (await response.json()).detail; } catch { /* no JSON body */ }
   return error;
 }
 
@@ -83,7 +85,7 @@ async function open(method, path, body, ms) {
     token = await refresh(config);
     if (token) response = await call();
   }
-  if (!response.ok) throw failure(response);
+  if (!response.ok) throw await failure(response);
   return response;
 }
 

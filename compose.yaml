@@ -31,6 +31,7 @@ services:
       BLOOM_EXERCISE_MATCHER: ${BLOOM_EXERCISE_MATCHER:-spelling}
       BLOOM_PHOTO_PARSER: ${BLOOM_PHOTO_PARSER:-fake}
       BLOOM_VISION_MODEL: ${BLOOM_VISION_MODEL:-qwen2.5vl}
+      BLOOM_GOAL_PLANNER: ${BLOOM_GOAL_PLANNER:-fake}
       # Ollama runs on the host, not in a container.
       BLOOM_LLM_BASE_URL: ${BLOOM_LLM_BASE_URL:-http://host.docker.internal:11434/v1}
       # Empty means sign-in is off and every protected route answers 401 (see AGENTS.md).

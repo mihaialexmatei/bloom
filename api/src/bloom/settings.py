@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     food_matcher: Literal["spelling", "meaning"] = "spelling"
     # Suggestions for an exercise name the catalog doesn't know (never a match on its own).
     exercise_matcher: Literal["spelling", "meaning"] = "spelling"
+    # Goal ladders: "fake" reads goals with rules and uses the table ladder, "model" drafts them.
+    goal_planner: Literal["fake", "model"] = "fake"
     # Meal photos: "fake" reads a fixed plate, "model" uses the vision model.
     photo_parser: Literal["fake", "model"] = "fake"
     vision_model: str = "qwen2.5vl"
