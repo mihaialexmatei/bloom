@@ -35,6 +35,15 @@ export async function initAccount({ openDialog }) {
     if (event.target.closest('[data-sign-in]')) signIn();
     else if (event.target.closest('[data-sign-out]')) { signOut(); location.reload(); }
   });
+  // Signed out, the log forms look ready; using one asks for the sign-in first.
+  for (const type of ['click', 'submit']) {
+    document.addEventListener(type, (event) => {
+      if (!needsSignIn() || !event.target.closest('[data-sign-in-first]')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      openDialog('signin-dialog');
+    }, true);
+  }
   await probe();
   renderCard(card);
   if (needsSignIn()) askOnce(openDialog);

@@ -1,5 +1,5 @@
 import { createIcon } from './icons.js';
-import { del, get, isOnline, localIso, post, probe } from './api.js';
+import { del, get, isOnline, localIso, needsSignIn, post, probe } from './api.js';
 import { EFFORTS, editSportCard, openSportCard } from './sport-card.js';
 import { openWorkout, setsText, workoutBody } from './workout.js';
 import { initGymProgress } from './gym-progress.js';
@@ -313,9 +313,11 @@ export function initActivity({ openDialog }) {
   }
 
   function updateOnline() {
-    const online = isOnline();
-    for (const control of [...sportForm.elements, ...types.querySelectorAll('button')]) control.disabled = !online;
-    if (!online) sportNote.textContent = OFFLINE;
+    const signInFirst = needsSignIn();
+    const usable = isOnline() || signInFirst;
+    for (const gated of [sportForm, types]) gated.toggleAttribute('data-sign-in-first', signInFirst);
+    for (const control of [...sportForm.elements, ...types.querySelectorAll('button')]) control.disabled = !usable;
+    if (!usable) sportNote.textContent = OFFLINE;
     else if (sportNote.textContent === OFFLINE) sportNote.textContent = '';
   }
 
