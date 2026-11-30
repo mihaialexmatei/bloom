@@ -21,6 +21,7 @@ from bloom.llm import embed, make_client
 from bloom.settings import Settings
 
 SOURCES = Path(__file__).parent / "sources.yaml"
+BUNDLED = Path(__file__).parent / "data" / "sources"
 MAX_BYTES = 20 * 1024 * 1024
 USER_AGENT = "BloomIngest/0.1"
 
@@ -38,6 +39,8 @@ class Source(BaseModel):
     publisher: str = Field(min_length=1)
     url: str = Field(pattern=r"^https://")
     kind: Literal["html", "pdf"]
+    # A copy kept in data/sources, for a site the app's host cannot reach.
+    file: str | None = Field(default=None, pattern=r"^[a-z0-9-]+\.(html|pdf)$")
     tier: int = Field(ge=1, le=4)
     population: list[Population] = Field(min_length=1)
 
@@ -86,7 +89,7 @@ async def ingest_source(
     source: Source,
     snapshot_dir: Path,
 ) -> tuple[str, int]:
-    data = await fetch(http, source)
+    data = (BUNDLED / source.file).read_bytes() if source.file else await fetch(http, source)
     if source.kind == "pdf":
         sections = extract_pdf(data)
     else:

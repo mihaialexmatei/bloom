@@ -21,7 +21,9 @@ coaching. ChatGPT / Claude over MCP is an add-on.
 - `api/src/bloom/sources.yaml`: the guideline documents in the knowledge base, with tier and
   population tags. `uv run python -m bloom.ingest` (or `--only <id>`) fetches them, keeps raw
   snapshots in the gitignored `api/snapshots/`, and embeds the chunks through Ollama
-  (`BLOOM_LLM_BASE_URL`, default `http://127.0.0.1:11434/v1`).
+  (`BLOOM_LLM_BASE_URL`, default `http://127.0.0.1:11434/v1`). A source with `file:` is read from
+  `api/src/bloom/data/sources/` instead of downloaded (for a site Azure cannot reach); replace
+  that file by hand when the document changes.
 - `POST /coach/ask` runs the answer pipeline in `api/src/bloom/coach.py` (guard, plan, search,
   select, answer, checks) and stores a decision trace; `GET /coach/traces/{id}` returns it to its
   owner only. Prompts and `POLICY_VERSION` live in `prompts.py`.

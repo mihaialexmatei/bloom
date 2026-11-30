@@ -164,3 +164,31 @@ def test_sources_removed_from_the_list_are_deleted(
     assert asyncio.run(go([SOURCE])) == []
     assert asyncio.run(go([])) == ["test-iron"]
     assert db.execute("select count(*) from chunk").fetchone() == (0,)
+
+
+def test_a_source_with_a_bundled_file_is_read_without_a_download(
+    database_url: str, db: psycopg.Connection, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    bundled = tmp_path / "bundled"
+    bundled.mkdir()
+    (bundled / "iron.html").write_bytes(PAGE)
+    monkeypatch.setattr(ingest, "BUNDLED", bundled)
+    source = SOURCE.model_copy(update={"file": "iron.html"})
+
+    async def fake_embed(texts: list[str]) -> list[list[float]]:
+        return [[1.0] + [0.0] * 1023 for _ in texts]
+
+    def refuse(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectTimeout("unreachable", request=request)
+
+    async def go() -> tuple[str, int]:
+        async with (
+            httpx.AsyncClient(transport=httpx.MockTransport(refuse)) as http,
+            await psycopg.AsyncConnection.connect(database_url, autocommit=True) as conn,
+        ):
+            return await ingest_source(conn, http, fake_embed, MODEL, source, tmp_path / "snap")
+
+    status, count = asyncio.run(go())
+    assert status == "added"
+    assert count > 0
+    assert db.execute("select url from document").fetchone() == (SOURCE.url,)

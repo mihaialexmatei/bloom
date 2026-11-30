@@ -5,7 +5,7 @@ import pytest
 from pydantic import ValidationError
 
 from bloom.errors import IngestError
-from bloom.ingest import SOURCES, Source, load_sources
+from bloom.ingest import BUNDLED, SOURCES, Source, load_sources
 
 VALID: dict[str, Any] = {
     "id": "who-example",
@@ -26,6 +26,15 @@ def test_the_source_list_in_git_is_valid() -> None:
     assert len(urls) == len(set(urls))
 
 
+def test_every_bundled_file_in_the_source_list_exists_and_is_of_its_kind() -> None:
+    bundled = [(source, source.file) for source in load_sources(SOURCES) if source.file]
+    assert bundled
+    for source, file in bundled:
+        data = (BUNDLED / file).read_bytes()
+        assert file.endswith(f".{source.kind}")
+        assert data.startswith(b"%PDF-") == (source.kind == "pdf")
+
+
 def test_a_valid_source_is_accepted() -> None:
     assert Source.model_validate(VALID).id == "who-example"
 
@@ -41,6 +50,8 @@ def test_a_valid_source_is_accepted() -> None:
         {"population": []},
         {"url": "http://www.who.int/example"},
         {"id": "../outside"},
+        {"file": "../outside.pdf"},
+        {"file": "notes.txt"},
     ],
 )
 def test_an_invalid_source_is_rejected(change: dict[str, Any]) -> None:
