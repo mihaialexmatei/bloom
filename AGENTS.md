@@ -147,6 +147,9 @@ removes; at most 5, only the hash is stored). A personal token opens `/mcp` only
 and is limited to `BLOOM_MCP_DAILY_CALLS` tool calls a day. `BLOOM_MCP_HOSTS` (a JSON list) names the public
 host the endpoint answers on; other hosts get 421. In Claude: add a custom connector with the address
 `…/mcp`, no sign-in, and the request header `Authorization: Bearer <token>`.
+`uv run python -m bloom.eval_mcp` scores the tools through a real MCP client on the 30 cases in
+`api/evals/mcp_v1.yaml` (use, guard, injection, limits); `--free` uses the rule parsers and skips the
+cases that need the answer model, an Azure run needs `--yes-paid` and Alex's approval first.
 
 On Windows, point tests at `BLOOM_DATABASE_URL=postgresql://bloom@127.0.0.1:5432/bloom`: `localhost` costs
 about 5 s per connection, which makes the test suite look stuck. Running uvicorn directly on Windows fails (async psycopg can't
