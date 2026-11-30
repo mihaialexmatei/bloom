@@ -88,6 +88,7 @@ var settings = [
   { name: 'BLOOM_CHAT_MODEL', value: chatModel }
   { name: 'BLOOM_EMBEDDING_MODEL', value: embeddingModel }
   { name: 'BLOOM_IMAGE_DIGEST', value: imageDigest }
+  { name: 'BLOOM_MCP_HOSTS', value: '["${name}.${environment.properties.defaultDomain}"]' }
 ]
 
 resource app 'Microsoft.App/containerApps@2024-03-01' = {

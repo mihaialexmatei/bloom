@@ -228,9 +228,13 @@ def build(app: FastAPI) -> tuple[MCPServer, ASGIApp]:
             )
             for shown, stored in zip(card, saved["items"], strict=True)
         ]
+        unknown = [entry.name for entry in entries if entry.kcal is None]
+        message = "Saved. Amounts Bloom assumed are normal portions."
+        if unknown:
+            message += f" Saved by name only, without numbers: {', '.join(unknown)}."
         return Logged(
             status="saved",
-            message="Saved. Amounts Bloom assumed are normal portions.",
+            message=message,
             entries=entries,
             undo_ids=[f"meal:{saved['id']}"],
         )

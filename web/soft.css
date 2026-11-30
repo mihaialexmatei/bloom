@@ -260,3 +260,19 @@ h2, .sheet h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.015em; }
   .primary, .secondary, .quiet-link, .size-choice, .recipe-selection, .ask-idea, .activity-choice, .disclosure-row, .close-button, .cite, .meal-list .meal, .meal-form label.meal-photo-button, .chat-view .send-button, .live-switch input::before { transition: none; }
   :is(.primary, .secondary, .quiet-link, .size-choice, .recipe-selection, .ask-idea, .activity-choice, .disclosure-row, .close-button, .cite, .meal-list .meal, .meal-form label.meal-photo-button, .chat-view .send-button):is(:hover, :active, :has(:active)) { transform: none; }
 }
+
+.connect-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+.connect-card > p, .connect-card h2 { margin: 0; }
+.connect-card h2 { font-size: 1.0625rem; }
+.connect-card > p:not(.eyebrow), .connect-fresh > p { font-size: .875rem; color: var(--muted); }
+.connect-fresh { align-self: stretch; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 20px; background: var(--tint); }
+.connect-fresh[hidden] { display: none; }
+.connect-fresh > p { margin: 0; }
+.connect-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.connect-label { font-size: .75rem; color: var(--muted); }
+.connect-row code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8125rem; }
+.connect-list { align-self: stretch; margin: 0; padding: 0; list-style: none; }
+.connect-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
+.connect-list li > span { display: flex; flex-direction: column; min-width: 0; }
+.connect-list small { font-size: .75rem; color: var(--muted); }
+.connect-status:empty { display: none; }

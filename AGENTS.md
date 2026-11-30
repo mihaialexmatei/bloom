@@ -138,6 +138,16 @@ details). Found products are kept in the shared `product` table for 30 days; sav
 is ODbL, credited in the card. The scanner (`web/barcode.js`) needs the camera, so `https` or `localhost`;
 it uses the browser's `BarcodeDetector` or the vendored reader in `web/vendor/` (see its README).
 
+MCP (UC8): `POST /mcp` is a Streamable HTTP MCP server (`api/src/bloom/mcp_server.py`, stateless, JSON
+replies) with the tools `ask`, `log_meal`, `log_activity`, `goals`, `week_summary` and `undo`. Each tool
+calls Bloom's own routes inside the process, so the guard, the validation and the daily answer cap are the
+same as in the web app; a log is saved at once and answers an undo id. It needs a personal token
+(`bloom_…`), made in Settings through `POST /connect/tokens` (`GET` lists, `DELETE /connect/tokens/{id}`
+removes; at most 5, only the hash is stored). A personal token opens `/mcp` only, never the other routes,
+and is limited to `BLOOM_MCP_DAILY_CALLS` tool calls a day. `BLOOM_MCP_HOSTS` (a JSON list) names the public
+host the endpoint answers on; other hosts get 421. In Claude: add a custom connector with the address
+`…/mcp`, no sign-in, and the request header `Authorization: Bearer <token>`.
+
 On Windows, point tests at `BLOOM_DATABASE_URL=postgresql://bloom@127.0.0.1:5432/bloom`: `localhost` costs
 about 5 s per connection, which makes the test suite look stuck. Running uvicorn directly on Windows fails (async psycopg can't
 use Windows' default event loop), so on Windows run the API in Docker; the container reaches the key
