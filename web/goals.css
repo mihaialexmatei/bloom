@@ -7,7 +7,7 @@
 
 .goal-card { padding: 16px; }
 .goal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.goal-head h3 { margin: 0; font: 700 1.0625rem/1.3 var(--head); overflow-wrap: anywhere; }
+.goal-head h3 { margin: 0; font: 400 1.0625rem/1.3 var(--head); overflow-wrap: anywhere; }
 
 .goal-stage { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--accent); font: 500 .75rem/1.2 var(--body); }
 .goal-stage-sprout { background: color-mix(in srgb, var(--velvet) 18%, transparent); color: var(--ink); }

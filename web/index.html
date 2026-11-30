@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Corben:wght@400;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="details.css">
@@ -69,7 +69,7 @@
       </section>
 
       <section class="view reading-view" data-view="food" aria-labelledby="food-title" hidden>
-        <header class="page-heading"><p class="eyebrow" data-copy="food-season">From the autumn kitchen</p><h1 id="food-title" tabindex="-1">A few good things.</h1><p>Simple and seasonal.</p></header>
+        <header class="page-heading"><h1 id="food-title" tabindex="-1" data-copy="food-season">Autumn kitchen</h1></header>
         <form id="meal-form" class="meal-form" novalidate>
           <label for="meal-text">What did you eat?</label>
           <div class="meal-form-row"><input id="meal-text" name="meal" type="text" maxlength="500" autocomplete="off" placeholder="Pasta and a salad" aria-describedby="meal-note"><button type="submit" class="primary">Log</button></div>
@@ -79,7 +79,6 @@
         <div id="meal-card" class="meal-confirm meal-card" hidden></div>
         <div id="food-log" class="meal-log" hidden></div>
         <div id="meal-list" class="meal-list"></div>
-        <p class="treat">And perhaps <span data-copy="treat">apple and oat crumble</span>.</p>
         <button id="shopping-button" class="disclosure-row" aria-expanded="false" aria-controls="shopping-panel"><span>Your shopping list</span><span class="chevron" aria-hidden="true">⌄</span></button>
         <div id="shopping-panel" hidden><p class="list-note">A starting list for these meal ideas. Check what you have at home.</p><div id="shopping-items"></div></div>
       </section>
@@ -92,10 +91,10 @@
         </form>
         <div id="sport-card" class="meal-confirm meal-card" hidden></div>
         <div id="activity-types" class="activity-types" role="group" aria-label="Or choose an activity to log">
-          <button type="button" class="activity-choice" data-activity-type="walk" aria-haspopup="dialog"><span class="activity-icon" data-icon="walk"></span><span class="activity-choice-title">Walk</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
-          <button type="button" class="activity-choice" data-activity-type="workout" aria-haspopup="dialog"><span class="activity-icon" data-icon="workout"></span><span class="activity-choice-title">Workout</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
-          <button type="button" class="activity-choice" data-activity-type="run" aria-haspopup="dialog"><span class="activity-icon" data-icon="run"></span><span class="activity-choice-title">Run</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
-          <button type="button" class="activity-choice" data-activity-type="other" aria-haspopup="dialog"><span class="activity-icon" data-icon="other"></span><span class="activity-choice-title">Other</span><span class="activity-choice-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="activity-choice" data-activity-type="walk" aria-haspopup="dialog"><span class="activity-icon" data-icon="walk"></span><span class="activity-choice-title">Walk</span></button>
+          <button type="button" class="activity-choice" data-activity-type="workout" aria-haspopup="dialog"><span class="activity-icon" data-icon="workout"></span><span class="activity-choice-title">Workout</span></button>
+          <button type="button" class="activity-choice" data-activity-type="run" aria-haspopup="dialog"><span class="activity-icon" data-icon="run"></span><span class="activity-choice-title">Run</span></button>
+          <button type="button" class="activity-choice" data-activity-type="other" aria-haspopup="dialog"><span class="activity-icon" data-icon="other"></span><span class="activity-choice-title">Other</span></button>
         </div>
         <section id="goals" class="goals" aria-labelledby="goals-title">
           <div class="goals-head"><h2 id="goals-title">Your goals</h2><button type="button" id="goal-new" class="secondary" aria-haspopup="dialog">New goal</button></div>

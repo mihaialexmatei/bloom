@@ -55,7 +55,8 @@ export async function startSignIn(config) {
     code_challenge: challenge,
     code_challenge_method: 'S256',
   });
-  location.assign(`${config.authority}/oauth2/v2.0/authorize?${query}`);
+  // Microsoft refuses to load in a frame, and on a wide screen the app runs in one.
+  window.top.location.assign(`${config.authority}/oauth2/v2.0/authorize?${query}`);
 }
 
 async function tokens(config, fields) {
