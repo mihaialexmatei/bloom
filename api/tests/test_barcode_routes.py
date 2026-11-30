@@ -1,4 +1,5 @@
-from collections.abc import Sequence
+from collections.abc import AsyncIterator, Sequence
+from contextlib import asynccontextmanager
 from typing import Any
 from uuid import uuid4
 
@@ -241,16 +242,31 @@ def test_scanned_upce_is_stored_as_ean13(database_url: str, jwks_url: str) -> No
 
 
 class PoolCheckingLookup(CountingLookup):
-    """Fails the scan if the route holds a pool connection while the lookup runs."""
+    """Counts the pool connections the app has checked out, and notes the count at each lookup."""
 
     def __init__(self) -> None:
         super().__init__()
-        self.pool: Any = None
-        self.free_during_lookup: bool | None = None
+        self.held = 0
+        self.checkouts = 0
+        self.held_during_lookup: int | None = None
+
+    def watch(self, pool: Any) -> None:
+        connection = pool.connection
+
+        @asynccontextmanager
+        async def counted(*args: Any, **kwargs: Any) -> AsyncIterator[Any]:
+            async with connection(*args, **kwargs) as conn:
+                self.held += 1
+                self.checkouts += 1
+                try:
+                    yield conn
+                finally:
+                    self.held -= 1
+
+        pool.connection = counted
 
     async def lookup(self, barcode: str, lang: Lang) -> LookupResult:
-        stats = self.pool.get_stats()
-        self.free_during_lookup = stats["pool_size"] == stats["pool_available"]
+        self.held_during_lookup = self.held
         return await super().lookup(barcode, lang)
 
 
@@ -258,6 +274,7 @@ def test_lookup_runs_without_holding_a_connection(database_url: str, jwks_url: s
     forget(database_url, GRANOLA)
     lookup = PoolCheckingLookup()
     with client(database_url, jwks_url, lookup) as c:
-        lookup.pool = c.app.state.pool  # type: ignore[attr-defined]
+        lookup.watch(c.app.state.pool)  # type: ignore[attr-defined]
         assert scan(c, GRANOLA).status_code == 200
-    assert lookup.free_during_lookup is True
+    assert lookup.checkouts >= 2
+    assert lookup.held_during_lookup == 0
