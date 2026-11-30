@@ -61,14 +61,18 @@ async def owner_of(pool: AsyncConnectionPool, token: str) -> Owner | None:
     return Owner(token_id=row[0], user_id=row[1]) if row else None
 
 
-async def count_call(pool: AsyncConnectionPool, token_id: UUID, limit: int) -> bool:
-    """Count one tool call for today; False once the token is over its daily limit."""
+async def count_call(pool: AsyncConnectionPool, owner: Owner, limit: int) -> bool:
+    """Count one tool call for the person today; False once they are over the daily limit."""
     async with pool.connection() as conn:
+        await conn.execute(
+            "update mcp_token set last_used_at = now() where id = %s", (owner.token_id,)
+        )
         cur = await conn.execute(
-            "update mcp_token set last_used_at = now(), calls_day = current_date,"
-            " calls = case when calls_day = current_date then calls + 1 else 1 end"
-            " where id = %s returning calls",
-            (token_id,),
+            "insert into mcp_usage (user_id, day, calls) values (%s, current_date, 1)"
+            " on conflict (user_id) do update set day = current_date, calls = case"
+            " when mcp_usage.day = current_date then mcp_usage.calls + 1 else 1 end"
+            " returning calls",
+            (owner.user_id,),
         )
         row = await cur.fetchone()
     return row is not None and row[0] <= limit
@@ -86,6 +90,8 @@ async def create_token(
 ) -> CreatedToken:
     token = PREFIX + secrets.token_urlsafe(32)
     async with request.app.state.pool.connection() as conn:
+        # One at a time per person, so two requests cannot both pass the count.
+        await conn.execute("select 1 from app_user where id = %s for update", (user.id,))
         cur = await conn.execute("select count(*) from mcp_token where user_id = %s", (user.id,))
         row = await cur.fetchone()
         if row is not None and row[0] >= MAX_TOKENS:

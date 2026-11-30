@@ -7,8 +7,7 @@ const ADDRESS = `${API}/mcp`;
 function copyRow(label, value) {
   const button = el('button', { type: 'button', class: 'quiet-link', text: 'Copy' });
   button.addEventListener('click', async () => {
-    await navigator.clipboard.writeText(value);
-    button.textContent = 'Copied';
+    try { await navigator.clipboard.writeText(value); button.textContent = 'Copied'; } catch { button.textContent = 'Select and copy'; }
   });
   return el('div', { class: 'connect-row' }, el('span', { class: 'connect-label', text: label }), el('code', { text: value }), button);
 }
@@ -26,11 +25,16 @@ export async function initConnect() {
   const status = el('p', { class: 'connect-status', role: 'status' });
   const create = el('button', { type: 'button', class: 'secondary', text: 'Create a token' });
 
+  const forget = () => { fresh.replaceChildren(); fresh.hidden = true; };
+  window.addEventListener('hashchange', forget);
+
   async function refresh() {
     const { tokens } = await get('/connect/tokens');
     list.replaceChildren(...tokens.map((token) => {
       const remove = el('button', { type: 'button', class: 'quiet-link', text: 'Remove' });
-      remove.addEventListener('click', async () => { await del(`/connect/tokens/${token.id}`); fresh.hidden = true; await refresh(); });
+      remove.addEventListener('click', async () => {
+        try { await del(`/connect/tokens/${token.id}`); forget(); await refresh(); } catch { status.textContent = 'That did not work. Try again.'; }
+      });
       return el('li', {}, el('span', {}, el('strong', { text: token.name }), el('small', { text: usedText(token) })), remove);
     }));
   }
