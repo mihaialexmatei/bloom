@@ -105,8 +105,7 @@ function renderFood() {
     const heading = document.createElement('span'); heading.className = 'meal-title'; heading.textContent = recipe.title;
     const body = document.createElement('span'); body.className = 'meal-description'; body.textContent = recipe.description;
     const meta = document.createElement('span'); meta.className = 'meal-meta'; meta.textContent = `${recipe.minutes} min · ${recipe.servings} portions`;
-    const arrow = document.createElement('span'); arrow.className = 'meal-arrow'; arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '↗';
-    text.append(heading, body, meta); button.append(icon, text, arrow); article.append(button); return article;
+    text.append(heading, body, meta); button.append(icon, text); article.append(button); return article;
   }));
   renderShopping();
 }
@@ -125,7 +124,6 @@ function render() {
   syncMotion();
   const place = BLOOM.regions[state.region];
   document.querySelectorAll('[data-copy="food-season"]').forEach((node) => { node.textContent = `From the ${state.season} kitchen`; });
-  document.querySelectorAll('[data-copy="treat"]').forEach((node) => { node.textContent = place.seasons[state.season].treat; });
   const form = document.getElementById('preferences-form');
   for (const key of Object.keys(CHOICES)) form.elements[key].value = state[key];
   form.elements.live.checked = isLive();
