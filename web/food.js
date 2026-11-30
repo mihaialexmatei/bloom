@@ -1,5 +1,5 @@
 import { getRecipe } from './recipes.js';
-import { del, get, isOnline, localIso, post, probe } from './api.js';
+import { del, get, isOnline, localIso, needsSignIn, post, probe } from './api.js';
 import { openScanner } from './barcode.js';
 import { editMealCard, openBarcodeCard, openMealCard, openPhotoCard } from './meal-card.js';
 
@@ -177,7 +177,8 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
     status.id = 'recipe-status';
     status.setAttribute('role', 'status');
     // A cooked recipe is logged through the same card as a typed meal, from its name.
-    made.disabled = !isOnline();
+    made.toggleAttribute('data-sign-in-first', needsSignIn());
+    made.disabled = !isOnline() && !needsSignIn();
     if (made.disabled) status.textContent = 'Logging needs the Bloom server.';
     actions.append(made, card, status);
     const note = node('p', 'sheet-note', 'Quantities are for the whole recipe.');
@@ -203,7 +204,8 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
           loadToday();
         },
       });
-      made.disabled = !isOnline();
+      made.toggleAttribute('data-sign-in-first', needsSignIn());
+      made.disabled = !isOnline() && !needsSignIn();
       // After the card has loaded, so all of it comes into view.
       card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
     });
@@ -250,9 +252,11 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
   const mealNote = document.getElementById('meal-note');
   const mealCard = document.getElementById('meal-card');
   function updateMealForm() {
-    const online = isOnline();
-    for (const control of mealForm.elements) control.disabled = !online;
-    if (!online) mealNote.textContent = 'Logging needs the Bloom server.';
+    const signInFirst = needsSignIn();
+    const usable = isOnline() || signInFirst;
+    mealForm.toggleAttribute('data-sign-in-first', signInFirst);
+    for (const control of mealForm.elements) control.disabled = !usable;
+    if (!usable) mealNote.textContent = 'Logging needs the Bloom server.';
     else if (mealNote.textContent === 'Logging needs the Bloom server.') mealNote.textContent = '';
   }
   function mealSaved() {

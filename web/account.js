@@ -21,12 +21,18 @@ function renderCard(card) {
   }
 }
 
+// Beside the desktop phone frame there is room for the sign-in, so the room stays in view.
+function ask(openDialog) {
+  if (window.top !== window.self && window.top.innerWidth >= 1120) window.top.dispatchEvent(new Event('bloom-sign-in-asked'));
+  else openDialog('signin-dialog');
+}
+
 function askOnce(openDialog) {
   try {
     if (sessionStorage.getItem(ASKED_KEY)) return;
     sessionStorage.setItem(ASKED_KEY, 'yes');
   } catch { /* Then the sheet shows on every visit. */ }
-  openDialog('signin-dialog');
+  ask(openDialog);
 }
 
 export async function initAccount({ openDialog }) {
@@ -35,6 +41,15 @@ export async function initAccount({ openDialog }) {
     if (event.target.closest('[data-sign-in]')) signIn();
     else if (event.target.closest('[data-sign-out]')) { signOut(); location.reload(); }
   });
+  // Signed out, the log forms look ready; using one asks for the sign-in first.
+  for (const type of ['click', 'submit']) {
+    document.addEventListener(type, (event) => {
+      if (!needsSignIn() || !event.target.closest('[data-sign-in-first]')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      ask(openDialog);
+    }, true);
+  }
   await probe();
   renderCard(card);
   if (needsSignIn()) askOnce(openDialog);

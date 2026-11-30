@@ -12,7 +12,7 @@
   --lift: var(--puff), var(--drop);
   --lift-press: inset 0 2px 6px #4a2f6426, 0 4px 10px -8px #4a2f6466;
   --spring: cubic-bezier(.3, 1.6, .5, 1);
-  --head: 'Corben', Georgia, serif; --body: 'Rubik', system-ui, sans-serif;
+  --head: 'Calistoga', Georgia, serif; --body: 'Figtree', system-ui, sans-serif;
   --gutter: 20px; --rule: color-mix(in srgb, var(--ink) 9%, transparent);
   --field: #f3ece4; --well: inset 0 2px 5px #4a2f6421, inset 0 -1px 0 #ffffffb3;
   --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
@@ -33,13 +33,13 @@ body { background: var(--bg); }
 /* A faint boucle grain, so big surfaces feel like fabric rather than flat paint. */
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
 [data-time="night"] body::before { opacity: .1; }
-h1, h2, h3 { font-family: var(--head); font-weight: 700; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: var(--head); font-weight: 400; letter-spacing: -.01em; }
 
 /* Type: screen title, section title, card title, body, small. */
 h1, .page-heading h1, .chat-head h1 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; }
 h2, .sheet h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.015em; }
 .activity-recent > h2, .cycle-today h2, .meal-log h3, .recipe-sheet h3 { font-size: 1.25rem; line-height: 1.3; }
-.meal-title, .activity-choice-title, .meal-card-title { font: 700 1.0625rem/1.3 var(--head); letter-spacing: -.01em; }
+.meal-title, .activity-choice-title, .meal-card-title { font: 400 1.0625rem/1.3 var(--head); letter-spacing: -.01em; }
 .eyebrow { margin-bottom: 8px; font-size: .6875rem; }
 
 /* Screens: one gutter, and room for the soft shadows inside the scrolling area. */
@@ -126,10 +126,12 @@ h2, .sheet h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.015em; }
 /* Menu: a cushion bar with a soft lilac seat under the open screen. */
 .navigation { background: color-mix(in srgb, var(--surface) 88%, transparent); border: 0; box-shadow: var(--puff), 0 16px 34px -16px #4a2f6480, 0 3px 8px -2px #4a2f6420; }
 [data-time="night"] .navigation { box-shadow: var(--puff), 0 16px 34px -16px #000000b3; }
-.navigation::before { background: var(--tint); box-shadow: inset 0 2px 0 #ffffff80, inset 0 -4px 8px -4px #4a2f6430; }
-[data-time="night"] .navigation::before { box-shadow: inset 0 1px 0 #ffffff26, inset 0 -4px 8px -4px #00000050; }
+.navigation::before { background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 50%, #fff), var(--tint)); box-shadow: inset 0 2px 1px #ffffffb3, inset 0 -6px 10px -6px #4a2f6438, 0 6px 12px -7px #4a2f6466; transition: transform .5s var(--spring), background-color .2s; }
+[data-time="night"] .navigation::before { background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 86%, #fff), var(--tint)); box-shadow: inset 0 1px 0 #ffffff33, inset 0 -6px 10px -6px #00000059, 0 6px 12px -7px #000000a6; }
 .navigation a { font: 500 .6875rem/1.1 var(--body); letter-spacing: 0; }
 .navigation a[aria-current="page"] { background: transparent; color: var(--accent); }
+.navigation a[aria-current="page"] svg { transform: translateY(-1px) scale(1.1); }
+.navigation a:active svg { transform: scale(.84); }
 [data-time="night"] .navigation a[aria-current="page"] { color: var(--ink); }
 .navigation a:focus-visible { box-shadow: inset 0 0 0 3px var(--focus); }
 
@@ -237,7 +239,6 @@ h2, .sheet h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.015em; }
 .activity-choice:active { transform: scale(1.02, .95); transition-duration: .12s; box-shadow: var(--lift-press); }
 .activity-choice:disabled { opacity: .5; transform: none; box-shadow: var(--lift); cursor: default; }
 .activity-choice-title { margin-top: 12px; }
-.activity-choice-arrow { top: 14px; right: 16px; }
 .food-icon, .activity-icon, .activity-entry-icon { color: var(--ink); }
 .activity-recent { margin-top: 32px; }
 .activity-recent > h2 { margin-bottom: 12px; }
@@ -250,13 +251,21 @@ h2, .sheet h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.015em; }
 .meal-open { gap: 12px; padding: 16px; border-radius: 24px; }
 .meal-description { margin-top: 2px; }
 .meal-meta { margin-top: 6px; }
-.treat { margin-top: 24px; }
 .disclosure-row { min-height: 56px; margin-top: 16px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--card); font-weight: 500; box-shadow: var(--lift); transition: var(--press); }
 .disclosure-row:active { transform: scale(1.01, .96); transition-duration: .12s; box-shadow: var(--lift-press); }
 #shopping-panel { padding-top: 16px; }
 .list-note { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
+  .navigation::before, .navigation svg { transition: none; }
   .primary, .secondary, .quiet-link, .size-choice, .recipe-selection, .ask-idea, .activity-choice, .disclosure-row, .close-button, .cite, .meal-list .meal, .meal-form label.meal-photo-button, .chat-view .send-button, .live-switch input::before { transition: none; }
   :is(.primary, .secondary, .quiet-link, .size-choice, .recipe-selection, .ask-idea, .activity-choice, .disclosure-row, .close-button, .cite, .meal-list .meal, .meal-form label.meal-photo-button, .chat-view .send-button):is(:hover, :active, :has(:active)) { transform: none; }
 }
+
+.desk-signin { position: absolute; top: 50%; left: calc(100% + 48px); width: 320px; padding: 28px; border-radius: 32px; background: var(--surface); color: var(--ink); box-shadow: var(--puff), 0 30px 80px -24px #000; translate: 0 -50%; display: flex; flex-direction: column; gap: 8px; }
+.desk-signin[hidden] { display: none; }
+@media (max-width: 1119px) { .desk-signin { display: none; } }
+.desk-signin h2, .desk-signin p { margin: 0; }
+.desk-signin > p:not(.eyebrow) { font-size: .875rem; line-height: 1.55; color: var(--muted); }
+.desk-signin .primary { margin-top: 16px; }
+.desk-signin .quiet-link { min-height: 48px; }

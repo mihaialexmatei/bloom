@@ -145,7 +145,6 @@ summary::-webkit-details-marker { display: none; }
 .meal-number { font: 1rem var(--head); color: var(--accent); background: var(--tint); width: 44px; height: 44px; border-radius: 50% 46% 48% 42%; display: grid; place-items: center; }
 .meal h2 { font-size: 1.25rem; line-height: 1.4; letter-spacing: -.025em; }
 .meal p { margin-top: 6px; color: var(--muted); font-size: .875rem; }
-.treat { margin-top: 28px; font-size: .875rem; color: var(--muted); }
 .list-note { font-size: .8125rem; color: var(--muted); margin: 0 0 20px; }
 .shopping-group { border: 0; padding: 0; margin: 24px 0; min-width: 0; }
 .shopping-group legend { font-size: .75rem; color: var(--muted); margin-bottom: 8px; }

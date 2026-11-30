@@ -7,8 +7,6 @@
 .meal-title { font: 400 1.2rem/1.4 var(--head); letter-spacing: -.025em; }
 .meal-description { margin-top: 6px; color: var(--muted); font-size: .875rem; }
 .meal-meta { margin-top: 10px; color: var(--accent); font-size: .75rem; }
-.meal-arrow { color: var(--muted); transition: transform .2s var(--ease); }
-.meal-open:hover .meal-arrow { transform: translate(2px, -2px); }
 .recipe-sheet { width: min(580px, calc(100% - 32px)); }
 .recipe-sheet h2 { padding-right: 12px; max-width: none; }
 .recipe-sheet h3 { margin: 28px 0 14px; font-size: 1.2rem; }
@@ -57,6 +55,5 @@
   .meal-confirm { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .meal-arrow { transition: none; }
   .meal-confirm { animation: none; }
 }
