@@ -205,7 +205,7 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
         },
       });
       made.toggleAttribute('data-sign-in-first', needsSignIn());
-    made.disabled = !isOnline() && !needsSignIn();
+      made.disabled = !isOnline() && !needsSignIn();
       // After the card has loaded, so all of it comes into view.
       card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
     });
