@@ -2,6 +2,25 @@
 // because Bloom is designed for a phone.
 const wide = window.top === window.self && window.innerWidth >= 700;
 
+function signInCard() {
+  const card = document.createElement('aside');
+  card.className = 'desk-signin';
+  card.hidden = true;
+  card.innerHTML = `<p class="eyebrow">Welcome to Bloom</p>
+    <h2>Sign in to chat and log</h2>
+    <p>For every Howest student and teacher. Your meals and questions stay yours.</p>
+    <button type="button" class="primary">Sign in with Howest</button>
+    <button type="button" class="quiet-link">Look around first</button>`;
+  card.querySelector('.primary').addEventListener('click', async () => {
+    const { probe, signIn } = await import('./api.js');
+    await probe();
+    signIn();
+  });
+  card.querySelector('.quiet-link').addEventListener('click', () => { card.hidden = true; });
+  window.addEventListener('bloom-sign-in-asked', () => { card.hidden = false; card.querySelector('.primary').focus(); });
+  return card;
+}
+
 if (wide) {
   const phone = document.createElement('iframe');
   phone.className = 'phone';
@@ -12,6 +31,7 @@ if (wide) {
   const shell = document.createElement('div');
   shell.className = 'phone-shell';
   shell.append(phone);
+  shell.append(signInCard());
   document.body.className = 'desk';
   document.body.replaceChildren(shell);
 } else {
