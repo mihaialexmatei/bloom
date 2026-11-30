@@ -123,7 +123,7 @@ function render() {
   setWeather(liveWeather(state.region));
   syncMotion();
   const place = BLOOM.regions[state.region];
-  document.querySelectorAll('[data-copy="food-season"]').forEach((node) => { node.textContent = `From the ${state.season} kitchen`; });
+  document.querySelectorAll('[data-copy="food-season"]').forEach((node) => { node.textContent = `${state.season[0].toUpperCase()}${state.season.slice(1)} kitchen`; });
   const form = document.getElementById('preferences-form');
   for (const key of Object.keys(CHOICES)) form.elements[key].value = state[key];
   form.elements.live.checked = isLive();
