@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     # cannot run up the model bill. Red flags are always answered: they need no model.
     daily_answers: int = 300
     daily_answers_per_user: int = 40
+    mcp_daily_calls: int = 200
+    # The public host names the MCP endpoint answers on, besides localhost.
+    mcp_hosts: list[str] = []
     auth_issuer: str | None = None
     auth_audience: str | None = None
     auth_jwks_url: str | None = None
