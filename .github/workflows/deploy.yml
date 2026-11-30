@@ -55,7 +55,7 @@ jobs:
           curl --fail --silent --show-error --retry 6 --retry-delay 10 --retry-all-errors "$URL/ready"
           # The previous revision keeps answering until the new one is ready.
           for _ in $(seq 1 30); do
-            version=$(curl --fail --silent --show-error "$URL/version" || true)
+            version=$(curl --fail --silent --show-error --max-time 15 "$URL/version" || true)
             [ "$(jq -r .git_commit <<<"$version" 2>/dev/null)" = "$GITHUB_SHA" ] && break
             sleep 10
           done
