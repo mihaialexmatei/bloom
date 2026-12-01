@@ -18,11 +18,12 @@ from pydantic import BaseModel
 
 from bloom.auth import User, current_user
 from bloom.coach import Phase, Usage
-from bloom.coach_api import LIMITED, over_daily_limit
+from bloom.coach_api import over_daily_limit
 from bloom.errors import ModelError
 from bloom.goal_planner import search_with
 from bloom.goal_routes import food_groups, monday_of
 from bloom.meal_trace import LogStep, save_log_trace
+from bloom.model_usage import LIMITED, count_request
 from bloom.review_agent import ReviewAgent, ReviewTools
 from bloom.review_facts import goal_progress, intake_summary, load_week, week_sessions
 from bloom.review_models import REVIEW_POLICY_VERSION, Fact, Review
@@ -114,6 +115,7 @@ async def review_week(
             return review_out(existing)
     if await over_daily_limit(user, request):
         raise HTTPException(429, detail=LIMITED)
+    await count_request(request, user)
     async with state.pool.connection() as conn:
         rows = await load_week(conn, user.id, start)
     agent: ReviewAgent = state.review_agent
