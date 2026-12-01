@@ -24,6 +24,9 @@ SOURCES = Path(__file__).parent / "sources.yaml"
 BUNDLED = Path(__file__).parent / "data" / "sources"
 MAX_BYTES = 20 * 1024 * 1024
 USER_AGENT = "BloomIngest/0.1"
+# A bot check or error page ("Checking your browser ...") is a sentence or two; the shortest
+# real source is over 1,000 characters. Below this the page is refused and the stored one kept.
+MIN_TEXT_CHARS = 300
 
 Population = Literal[
     "adults", "older-adults", "children", "women", "men", "pregnancy", "athletes", "vegetarians"
@@ -97,6 +100,9 @@ async def ingest_source(
     chunks = chunk_sections(sections)
     if not chunks:
         raise IngestError("no text extracted")
+    characters = sum(len(chunk.text) for chunk in chunks)
+    if characters < MIN_TEXT_CHARS:
+        raise IngestError(f"too little text ({characters} characters), probably a bot check")
     digest = content_hash(source.title, chunks)
     snapshot_sha256 = hashlib.sha256(data).hexdigest()
     snapshot = snapshot_dir / source.id / f"{snapshot_sha256}.{source.kind}"
