@@ -39,6 +39,20 @@ export function currentPhase() {
   return now ? PHASE_KEYS[now.phase] : null;
 }
 
+// The days before the next period that count as a dip, like the period itself.
+export const DIP_DAYS_BEFORE = 3;
+
+// Whether a dip in strength is expected on a workout's day, for the gym rule R: true on period
+// days and the last days of the cycle, false on other days, null when tracking is off or the day
+// is unknown. The dates stay on this device; only this yes/no goes with a workout.
+export function dipOn(when = new Date(), saved = read()) {
+  if (!saved.on || !saved.start) return null;
+  const length = saved.length || 28;
+  const now = cycleToday({ start: saved.start, length }, new Date(when).getTime());
+  if (!now) return null;
+  return now.phase === 0 || now.day > length - DIP_DAYS_BEFORE;
+}
+
 function ring({ day, length }) {
   const ends = phaseEnds(length);
   const point = (share, radius) => {
