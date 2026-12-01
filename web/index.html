@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="activity.css">
   <link rel="stylesheet" href="workout.css">
   <link rel="stylesheet" href="goals.css">
+  <link rel="stylesheet" href="review.css">
   <link rel="stylesheet" href="coach.css">
   <link rel="stylesheet" href="depth.css">
   <link rel="stylesheet" href="room.css">
@@ -96,6 +97,11 @@
           <button type="button" class="activity-choice" data-activity-type="run" aria-haspopup="dialog"><span class="activity-icon" data-icon="run"></span><span class="activity-choice-title">Run</span></button>
           <button type="button" class="activity-choice" data-activity-type="other" aria-haspopup="dialog"><span class="activity-icon" data-icon="other"></span><span class="activity-choice-title">Other</span></button>
         </div>
+        <section id="review" class="review" aria-labelledby="review-title">
+          <div class="goals-head"><h2 id="review-title">Your week</h2><span id="review-week" class="review-week"></span></div>
+          <p id="review-status" class="activity-status" role="status" aria-live="polite"></p>
+          <div id="review-body"></div>
+        </section>
         <section id="goals" class="goals" aria-labelledby="goals-title">
           <div class="goals-head"><h2 id="goals-title">Your goals</h2><button type="button" id="goal-new" class="secondary" aria-haspopup="dialog">New goal</button></div>
           <p id="goal-status" class="activity-status" role="status" aria-live="polite"></p>
