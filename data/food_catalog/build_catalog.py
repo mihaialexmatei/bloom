@@ -214,7 +214,6 @@ FOODS = [
     ("smoked_sausage", "Smoked sausage (cooked)", "Rookworst", "meat", "red", 4, "ALL", DS, 2, 324, 100, "", "", "fresh"),
     ("frikandel", "Frikandel (deep-fried)", "Frikandel", "meat", "red", 4, "ALL", DS, 1, 322, 70, "", "", "frozen"),
     ("bitterbal", "Bitterballen (deep-fried)", "Bitterballen", "rest_group", "red", 4, "ALL", DS, 1, 5560, 60, "", "gluten;milk", "frozen"),
-    ("pesto", "Green pesto", "Groene pesto", "fats_oils", "orange", 3, "ALL", DS, 2, 2178, 30, "", "milk;nuts", "pantry"),
     ("sushi", "Sushi (salmon and cucumber)", "Sushi (zalm en komkommer)", "grains_potatoes", "grey", 3, "ALL", S, 3, 5360, 200, "", "fish", "fresh"),
     ("burrito", "Burrito with minced meat", "Burrito met gehakt", "grains_potatoes", "grey", 4, "ALL", S, 2, 5457, 250, "", "gluten;milk", "fresh"),
 ]
