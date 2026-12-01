@@ -18,3 +18,5 @@ param budget = {
   startDate: '2026-11-01'
   contactEmails: ['mihai.matei@student.howest.be']
 }
+
+param developerIds = ['22da3402-f316-45f4-ae47-5f12137c2d95'] // Ada López González (Howest)
