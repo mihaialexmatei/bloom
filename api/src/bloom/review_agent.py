@@ -87,8 +87,20 @@ async def call_fact_tool(tools: ReviewTools, name: str) -> list[Fact]:
     raise KeyError(name)
 
 
+def trace_args(name: str, args: dict[str, Any]) -> dict[str, Any]:
+    """A tool's arguments as the trace may hold them: a search query only by its length."""
+    if name == SEARCH_TOOL:
+        return {"query_chars": len(str(args.get("query", "")))}
+    return {}
+
+
+def trace_label(label: str, known: set[str]) -> str:
+    """A cited label for the trace: a label the agent was given, never free text."""
+    return trace_id_of(label) if label in known else "unknown"
+
+
 def tool_step(name: str, args: dict[str, Any], facts: Sequence[Fact], started: float) -> LogStep:
-    detail = {"tool": name, "args": args, "facts": trace_facts(facts)}
+    detail = {"tool": name, "args": trace_args(name, args), "facts": trace_facts(facts)}
     return timed("tool", TOOL_SUMMARIES.get(name, f"Called {name}."), detail, started)
 
 
@@ -97,12 +109,15 @@ def facts_step(facts: Sequence[Fact], started: float) -> LogStep:
     return timed("facts", summary, {"facts": trace_facts(facts)}, started)
 
 
-def draft_step(draft: ReviewDraft, source: str, started: float, usage: Any = None) -> LogStep:
+def draft_step(
+    draft: ReviewDraft, source: str, started: float, known: set[str], usage: Any = None
+) -> LogStep:
+    """`known` holds the guideline labels and fact ids the agent was given."""
     # The words stay out of the trace: they can hold goal titles and exercise names.
     detail = {
         "source": source,
         "ideas": [
-            {"kind": i.kind, "area": i.area, "source_label": trace_id_of(i.source_label)}
+            {"kind": i.kind, "area": i.area, "source_label": trace_label(i.source_label, known)}
             for i in draft.ideas
         ],
         "summary_chars": len(draft.summary),
@@ -256,7 +271,7 @@ class FakeReviewAgent:
         trace.append(facts_step(facts, time.perf_counter()))
         started = time.perf_counter()
         draft = ReviewDraft(summary=template_summary(facts), ideas=rule_ideas(facts))
-        trace.append(draft_step(draft, "template", started))
+        trace.append(draft_step(draft, "template", started, {f.id for f in facts}))
         started = time.perf_counter()
         results = check_draft(draft, facts, set())
         trace.append(check_step(results, 1, started))

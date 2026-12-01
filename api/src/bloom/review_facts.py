@@ -162,6 +162,11 @@ def goal_progress(
                 value=goal.step.times_per_week,
                 label=f"days a week the current step of the goal '{goal.title}' asks for",
             ),
+            Fact(
+                id=f"goal.{goal.id}.amount",
+                value=goal.step.amount,
+                label=f"amount a day the current step of the goal '{goal.title}' asks for",
+            ),
         ]
     if goals:
         facts += [
@@ -189,14 +194,21 @@ def trace_id_of(fact_id: str) -> str:
 
 
 async def load_week(conn: psycopg.AsyncConnection, user_id: UUID, week_start: datetime) -> WeekRows:
-    """The week's logs, the gym logs of the weeks before, and the active goals with swap days."""
+    """The week's logs, the gym logs of the weeks before, and that week's goals with swap days.
+
+    A goal is judged on the step it had that week: once the week's check-in moved it, the
+    step before the move. A goal reached since that week still belongs to it.
+    """
     end = week_start + timedelta(days=7)
     entries = await load_entries(conn, user_id, week_start, end)
     earlier = await load_entries(conn, user_id, week_start - timedelta(days=HISTORY_DAYS), end)
     cursor = await conn.execute(
-        "select id, title, steps, current_step from goal"
-        " where user_id = %s and status = 'active' order by created_at",
-        (user_id,),
+        "select g.id, g.title, g.steps, coalesce(w.step_before, g.current_step) from goal g"
+        " left join goal_week w on w.goal_id = g.id and w.week_start = %s"
+        " where g.user_id = %s and g.created_at < %s"
+        " and (g.status = 'active' or (g.status = 'reached' and g.updated_at >= %s))"
+        " order by g.created_at",
+        (week_start.date(), user_id, end, week_start),
     )
     goals = [
         GoalRow(

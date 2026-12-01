@@ -141,6 +141,7 @@ def test_goal_done_and_needed() -> None:
     # Monday counts, Wednesday's 10 min counts as a swap day (half the step), Thursday counts.
     assert fact(facts, f"goal.{goal.id}.done").value == 3
     assert fact(facts, f"goal.{goal.id}.needed").value == 3
+    assert fact(facts, f"goal.{goal.id}.amount").value == 20
 
 
 def test_cycle_facts_only_with_a_phase() -> None:
@@ -196,8 +197,8 @@ def test_load_week_reads_own_window_and_goals(database_url: str) -> None:
             "target_times_per_week": 3,
         }
         goal = conn.execute(
-            "insert into goal (user_id, kind, title, spec, steps) values"
-            " (%s, 'habit', 'Walk', %s, %s) returning id",
+            "insert into goal (user_id, kind, title, spec, steps, created_at) values"
+            " (%s, 'habit', 'Walk', %s, %s, '2026-11-01') returning id",
             (mine, Jsonb(spec), Jsonb([step.model_dump(mode="json")])),
         ).fetchone()
         assert goal
@@ -234,3 +235,51 @@ def test_goal_totals() -> None:
     assert fact(facts, "goals.active").value == 2
     assert fact(facts, "goals.met").value == 1
     assert not has(goal_progress([], [], {}, GROUPS, BRUSSELS), "goals.active")
+
+
+def test_load_week_uses_the_step_of_that_week(database_url: str) -> None:
+    def step(amount: float) -> dict[str, Any]:
+        walk = Measure(name="sport_minutes", sport_id="any")
+        return GoalStep(
+            label=f"{amount:g} min", measure=walk, amount=amount, times_per_week=3
+        ).model_dump(mode="json")
+
+    spec: dict[str, Any] = {
+        "kind": "habit",
+        "title": "Walk",
+        "measure": {"name": "sport_minutes", "sport_id": "any"},
+        "target_amount": 30,
+        "target_times_per_week": 3,
+    }
+    with psycopg.connect(database_url, autocommit=True) as conn:
+        row = conn.execute(
+            "insert into app_user (entra_subject) values (%s) returning id", (str(uuid4()),)
+        ).fetchone()
+        assert row
+        user = row[0]
+        try:
+            ids = []
+            for title, status in (("Moved on", "reached"), ("Put away", "archived")):
+                goal = conn.execute(
+                    "insert into goal (user_id, kind, title, spec, steps, current_step, status,"
+                    " created_at) values (%s, 'habit', %s, %s, %s, 1, %s, '2026-11-01')"
+                    " returning id",
+                    (user, title, Jsonb(spec), Jsonb([step(20), step(30)]), status),
+                ).fetchone()
+                assert goal
+                ids.append(goal[0])
+            # Sunday's check-in judged that week on step 0, then moved the goal to step 1.
+            conn.execute(
+                "insert into goal_week (goal_id, week_start, feeling, count, rule, step_before,"
+                " step_after) values (%s, %s, 'easy', 3, 'G-UP', 0, 1)",
+                (ids[0], MONDAY.date()),
+            )
+
+            async def run() -> Any:
+                async with await psycopg.AsyncConnection.connect(database_url) as aconn:
+                    return await load_week(aconn, user, MONDAY)
+
+            rows = asyncio.run(run())
+            assert [(g.title, g.step.amount) for g in rows.goals] == [("Moved on", 20)]
+        finally:
+            conn.execute("delete from app_user where id = %s", (user,))

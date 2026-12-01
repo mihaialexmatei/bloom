@@ -1,10 +1,18 @@
 import asyncio
+import time
 from uuid import uuid4
 
 from bloom.coach import Phase, Usage
-from bloom.review_agent import FakeReviewAgent, ReviewResult, ReviewTools, template_summary
+from bloom.review_agent import (
+    FakeReviewAgent,
+    ReviewResult,
+    ReviewTools,
+    draft_step,
+    template_summary,
+    tool_step,
+)
 from bloom.review_checks import check_draft
-from bloom.review_models import Fact
+from bloom.review_models import Fact, Idea, ReviewDraft
 from bloom.search import Candidate
 
 GOAL = uuid4()
@@ -128,3 +136,22 @@ def test_template_summary_uses_only_facts() -> None:
 def test_trace_holds_no_goal_titles_or_summary() -> None:
     result = review(BUSY)
     assert "Walk" not in str([s.detail for s in result.trace])
+
+
+def test_draft_step_hides_unknown_labels() -> None:
+    ideas = [
+        Idea(kind="food", area="food", text="Beans", source_label="S1"),
+        Idea(kind="keep", area="goal", text="Keep", source_label="Walk with Lisa"),
+        Idea(
+            kind="lighter", area="gym", text="Lighter", source_label="gym.hard_in_a_row.own:my lift"
+        ),
+    ]
+    known = {"S1", "gym.hard_in_a_row.own:my lift"}
+    step = draft_step(ReviewDraft(summary="x", ideas=ideas), "model", time.perf_counter(), known)
+    labels = [i["source_label"] for i in step.detail["ideas"]]
+    assert labels == ["S1", "unknown", "gym.hard_in_a_row.own"]
+
+
+def test_search_args_hold_no_query() -> None:
+    step = tool_step("search_guidelines", {"query": "walk with Lisa"}, [], time.perf_counter())
+    assert step.detail["args"] == {"query_chars": 14}

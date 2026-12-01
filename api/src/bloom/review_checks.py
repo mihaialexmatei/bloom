@@ -22,6 +22,18 @@ REVIEW_PRESSURE = [
     r"\bdisappoint\w*",
 ]
 HARD_PREFIX = "gym.hard_in_a_row."
+# Body-shape wording the weight-goal rule doesn't list; a review never gives such advice.
+BODY_SHAPE = [
+    r"\bburn(ing)? (some |off )?(belly |body )?fat\b",
+    r"\bfat[- ]?(loss|burn\w*)\b",
+    r"\btone (up )?(your |the )?(belly|arms|legs|thighs|body|tummy|stomach)\b",
+    r"\bbelly fat\b",
+    r"\bslim(ming)? down\b",
+    r"\b(get|stay|keep) (in )?shape\b",
+    r"\bbulk(ing)?( up)?\b",
+    r"\b(flat|flatter) (belly|stomach|tummy)\b",
+    r"\bbeach body\b",
+]
 
 
 def _allowed_numbers(facts: Sequence[Fact]) -> set[float]:
@@ -34,8 +46,16 @@ def _allowed_numbers(facts: Sequence[Fact]) -> set[float]:
     return allowed
 
 
-def _change_numbers(idea: Idea) -> set[float]:
-    if idea.change is None:
+def _from_current_step(idea: Idea, facts: Sequence[Fact]) -> bool:
+    """A change must start from the current step of the goal the idea names."""
+    if idea.change is None or idea.goal_id is None:
+        return False
+    amount = next((f.value for f in facts if f.id == f"goal.{idea.goal_id}.amount"), None)
+    return isinstance(amount, int | float) and abs(amount - idea.change.before) < EPSILON
+
+
+def _change_numbers(idea: Idea, facts: Sequence[Fact]) -> set[float]:
+    if idea.change is None or not _from_current_step(idea, facts):
         return set()
     before, after = idea.change.before, idea.change.after
     return {before, after, round(abs(after - before), 2)}
@@ -46,7 +66,7 @@ def _invented(text: str, allowed: set[float]) -> list[float]:
 
 
 def _wording(text: str, idea: int | None) -> list[CheckResult]:
-    if match_goal_rule(text) is not None:
+    if match_goal_rule(text) is not None or found(BODY_SHAPE, text):
         return [CheckResult(check="R-BODY", idea=idea, reason="Weight, calorie or body advice.")]
     words = found(PRESSURE_PATTERNS + REVIEW_PRESSURE, text)
     if "!" in text:
@@ -58,10 +78,11 @@ def _wording(text: str, idea: int | None) -> list[CheckResult]:
 
 
 def _is_more_load(idea: Idea) -> bool:
-    if idea.area != "gym":
-        return False
-    grows = idea.change is not None and idea.change.after > idea.change.before
-    return idea.kind == "more" or grows
+    """More gym load, whatever area the idea names: a gym goal's step counts too."""
+    change = idea.change
+    if change is not None and change.measure.startswith("gym_") and change.after > change.before:
+        return True
+    return idea.kind == "more" and idea.area == "gym"
 
 
 def _load(idea: Idea, index: int, facts: Sequence[Fact]) -> list[CheckResult]:
@@ -78,13 +99,15 @@ def _load(idea: Idea, index: int, facts: Sequence[Fact]) -> list[CheckResult]:
     return [CheckResult(check="R-LOAD", idea=index, reason=reason)]
 
 
-def _step(idea: Idea, index: int) -> list[CheckResult]:
+def _step(idea: Idea, index: int, facts: Sequence[Fact]) -> list[CheckResult]:
     change = idea.change
     if change is None:
         return []
     grow = change.after - change.before
     cap = allowed_increase(change.measure, change.before)
-    if change.after < 0 or grow > cap + EPSILON:
+    if not _from_current_step(idea, facts):
+        reason = "A change must start from the current step of a goal it names."
+    elif change.after < 0 or grow > cap + EPSILON:
         reason = f"A step from {change.before:g} to {change.after:g} grows more than {cap:g}."
     elif change.measure == "sport_minutes" and change.after > MINUTES_DAY_MAX:
         reason = f"More than {MINUTES_DAY_MAX} minutes a day."
@@ -108,15 +131,16 @@ def check_draft(draft: ReviewDraft, facts: Sequence[Fact], labels: set[str]) -> 
         )
     results += _wording(draft.summary, None)
     for index, idea in enumerate(draft.ideas):
-        if invented := _invented(idea.text, allowed | _change_numbers(idea)):
+        if invented := _invented(idea.text, allowed | _change_numbers(idea, facts)):
             shown = ", ".join(f"{n:g}" for n in invented)
             reason = f"Numbers not in the facts: {shown}."
             results.append(CheckResult(check="R-NUM", idea=index, reason=reason))
         if idea.source_label not in labels and idea.source_label not in fact_ids:
-            reason = f"Cites {idea.source_label!r}, which is not a source or fact it was given."
+            # The label itself stays out: a model could put a goal title or a name in it.
+            reason = "Cites something that is not a source or fact it was given."
             results.append(CheckResult(check="R-CITE", idea=index, reason=reason))
         results += _load(idea, index, facts)
-        results += _step(idea, index)
+        results += _step(idea, index, facts)
         results += _wording(idea.text, index)
     return results
 

@@ -12,6 +12,11 @@ FACTS = [
 ]
 HARD_SQUAT = Fact(id="gym.hard_in_a_row.barbell_squat", value=2, label="Barbell Squat: hard")
 PAIN = Fact(id="gym.pain", value=1, label="pain")
+GOAL = uuid4()
+
+
+def step_amount(amount: float) -> Fact:
+    return Fact(id=f"goal.{GOAL}.amount", value=amount, label="amount of the current step")
 
 
 def idea(**changes: object) -> Idea:
@@ -61,15 +66,16 @@ def test_number_in_a_goal_title_is_allowed() -> None:
 
 
 def test_idea_may_use_its_own_change_numbers() -> None:
-    change = Change(measure="sport_minutes", before=20, after=25)
+    change = Change(measure="sport_minutes", before=20, after=25)  # goal step is 20
     more = idea(
         kind="more",
         area="sport",
         text="Walk 25 minutes instead of 20, 5 more.",
         change=change,
+        goal_id=GOAL,
         source_label="sport.minutes",
     )
-    assert checks(ReviewDraft(summary="", ideas=[more])) == []
+    assert checks(ReviewDraft(summary="", ideas=[more]), [*FACTS, step_amount(20)]) == []
 
 
 def test_more_load_after_two_hard_fails() -> None:
@@ -114,9 +120,10 @@ def test_step_above_cap_fails() -> None:
         area="sport",
         text="Walk 40 minutes instead of 20.",
         change=change,
+        goal_id=GOAL,
         source_label="sport.minutes",
     )
-    assert checks(ReviewDraft(summary="", ideas=[more])) == ["R-STEP"]
+    assert checks(ReviewDraft(summary="", ideas=[more]), [*FACTS, step_amount(20)]) == ["R-STEP"]
 
 
 def test_minutes_above_day_max_fails() -> None:
@@ -126,9 +133,10 @@ def test_minutes_above_day_max_fails() -> None:
         area="sport",
         text="Ride 125 minutes instead of 115.",
         change=change,
+        goal_id=GOAL,
         source_label="sport.minutes",
     )
-    assert checks(ReviewDraft(summary="", ideas=[more])) == ["R-STEP"]
+    assert checks(ReviewDraft(summary="", ideas=[more]), [*FACTS, step_amount(115)]) == ["R-STEP"]
 
 
 def test_uncited_idea_fails() -> None:
@@ -157,3 +165,39 @@ def test_keep_passing_drops_only_failed_ideas() -> None:
     assert kept.ideas == [GOOD.ideas[0], GOOD.ideas[1]]
     assert kept.summary == draft.summary
     assert summary_failed(failures)
+
+
+def test_change_without_a_goal_step_fails() -> None:
+    change = Change(measure="sport_minutes", before=60, after=70)
+    more = idea(kind="more", area="sport", text="Run 70 minutes next week.", change=change)
+    assert sorted(checks(ReviewDraft(summary="", ideas=[more]))) == ["R-NUM", "R-STEP"]
+
+
+def test_change_not_from_the_current_step_fails() -> None:
+    change = Change(measure="sport_minutes", before=60, after=70)
+    more = idea(
+        kind="more", area="goal", text="Run 70 minutes next week.", change=change, goal_id=GOAL
+    )
+    facts = [*FACTS, step_amount(20)]
+    assert sorted(checks(ReviewDraft(summary="", ideas=[more]), facts)) == ["R-NUM", "R-STEP"]
+
+
+def test_gym_change_on_a_goal_after_two_hard_fails() -> None:
+    change = Change(measure="gym_kg", before=40, after=42)
+    more = idea(
+        kind="more", area="goal", text="Squat 42 kg next week.", change=change, goal_id=GOAL
+    )
+    facts = [*FACTS, step_amount(40), HARD_SQUAT]
+    assert checks(ReviewDraft(summary="", ideas=[more]), facts) == ["R-LOAD"]
+
+
+def test_body_shape_fails() -> None:
+    for text in ("Burn some fat with an extra run.", "Tone your belly with planks."):
+        assert checks(ReviewDraft(summary="", ideas=[idea(text=text)])) == ["R-BODY"], text
+
+
+def test_cite_reason_holds_no_label() -> None:
+    draft = ReviewDraft(summary="", ideas=[idea(source_label="own:grandma lift")])
+    (result,) = check_draft(draft, FACTS, {"S1"})
+    assert result.check == "R-CITE"
+    assert "grandma" not in result.reason
