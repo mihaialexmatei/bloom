@@ -230,6 +230,12 @@ def test_goal_read_prompt_offers_any_sport() -> None:
     assert "'any'" in GOAL_READ
 
 
+def test_goal_read_prompt_tells_a_weekly_habit_from_one_best_effort() -> None:
+    # Without this, "jog 20 minutes 3 times a week" read as performance.
+    assert "minutes of a sport on some days a week is a habit" in GOAL_READ
+    assert "performance (one best effort" in GOAL_READ
+
+
 def test_model_uncited_step_dropped() -> None:
     uncited: Ladder = [(15, 3, "S1"), (22, 3, "S9"), (30, 3, "S1")]
     draft, _ = model_draft([uncited, GOOD])
