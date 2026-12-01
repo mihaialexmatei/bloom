@@ -7,8 +7,8 @@ import pytest
 from bloom.settings import Settings
 
 APP_BICEP = Path(__file__).resolve().parents[2] / "infra" / "app.bicep"
-COMMENT = re.compile(r"/\*.*?\*/|^[ \t]*//[^\n]*", re.DOTALL | re.MULTILINE)
-SETTING = re.compile(r"\{\s*name:\s*'(BLOOM_\w+)',?\s+value:\s*'([^']*)',?\s*\}")
+BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
+SETTING_LINE = re.compile(r" *\{ name: '(BLOOM_\w+)', value: '([^']*)' \}")
 
 
 def text_options(annotation: Any) -> set[str]:
@@ -16,8 +16,9 @@ def text_options(annotation: Any) -> set[str]:
     return {option for option in options if isinstance(option, str)}
 
 
-BICEP = COMMENT.sub("", APP_BICEP.read_text(encoding="utf-8"))
-ON_AZURE = dict(SETTING.findall(BICEP))
+BICEP = BLOCK_COMMENT.sub("", APP_BICEP.read_text(encoding="utf-8"))
+MATCHES = [SETTING_LINE.fullmatch(line) for line in BICEP.splitlines()]
+ON_AZURE = {match[1]: match[2] for match in MATCHES if match}
 OPTIONS = {name: text_options(field.annotation) for name, field in Settings.model_fields.items()}
 REAL_OPTIONS = {
     f"BLOOM_{name.upper()}": options - {"fake"}
@@ -36,5 +37,6 @@ def test_an_optional_choice_is_still_a_choice() -> None:
 
 @pytest.mark.parametrize("variable", REAL_OPTIONS)
 def test_azure_never_runs_a_fake(variable: str) -> None:
-    assert BICEP.count(f"'{variable}'") == 1
-    assert ON_AZURE.get(variable) in REAL_OPTIONS[variable]
+    rule = f"set {variable} once in app.bicep, on a line of its own, to a real option"
+    assert BICEP.count(f"'{variable}'") == 1, rule
+    assert ON_AZURE.get(variable) in REAL_OPTIONS[variable], rule
