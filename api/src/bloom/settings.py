@@ -36,6 +36,8 @@ class Settings(BaseSettings):
     exercise_matcher: Literal["spelling", "meaning"] = "spelling"
     # Goal ladders: "fake" reads goals with rules and uses the table ladder, "model" drafts them.
     goal_planner: Literal["fake", "model"] = "fake"
+    # "model" arrives with the model review agent (LlmReviewAgent).
+    review_agent: Literal["fake"] = "fake"
     # Meal photos: "fake" reads a fixed plate, "model" uses the vision model.
     photo_parser: Literal["fake", "model"] = "fake"
     vision_model: str = "qwen2.5vl"

@@ -114,6 +114,15 @@ table when the draft breaks a cap twice. Caps live in `goal_rules.py`; the weekl
 are refused by `guard.match_goal_rule`. Score with `uv run python -m bloom.eval_goals [--planner model]`
 (24 cases in `api/evals/goals_v1.yaml`; a paid model needs `--approved`).
 
+Weekly review (UC7): `POST /review/week {week_start, cycle_phase?}` (a local Monday with offset; the phase only
+when cycle tracking is on) runs the review agent over that week and stores one review per user and week
+(`weekly_review`, a `review` trace with policy `weekly-review-v1`). Regenerating replaces a draft; once an idea is
+accepted the review stands (200 with the stored one). `GET /review/week?week_start=`,
+`POST /review/{id}/ideas/{index} {choice: accept|dismiss}` and `GET /review/traces/{id}` (owner only). Facts are
+computed in code (`review_facts.py`), the draft is checked in code (`review_checks.py`: R-NUM, R-CITE, R-LOAD,
+R-STEP, R-BODY, R-TONE). `BLOOM_REVIEW_AGENT=fake` (the default and, for now, the only one) uses the tools in a
+fixed order with a template summary and rule ideas. A review counts as one answer against the daily caps.
+
 Photo logging: `POST /meals/photo` takes a base64 JPEG in JSON (at most 1.5 MB; the browser shrinks and
 re-encodes it, so EXIF/GPS is gone) and returns the same confirm card as a sentence, with a `meal-photo-v2`
 trace. The photo is never stored. `BLOOM_PHOTO_PARSER=fake|model` (`fake` is the default),

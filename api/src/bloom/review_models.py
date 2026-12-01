@@ -4,7 +4,7 @@ Facts are computed in code (bloom.review_facts); the agent (bloom.review_agent) 
 around them, and code (bloom.review_checks) decides what the student sees.
 """
 
-from datetime import datetime
+from datetime import date
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
@@ -63,7 +63,8 @@ class CheckResult(BaseModel):
 
 class Review(BaseModel):
     id: UUID
-    week_start: datetime
+    # The local Monday the week starts on.
+    week_start: date
     facts: list[Fact]
     summary: str
     ideas: list[Idea]

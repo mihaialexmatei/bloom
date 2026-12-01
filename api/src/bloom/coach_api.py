@@ -130,7 +130,8 @@ async def over_daily_limit(user: User, request: Request) -> bool:
     async with request.app.state.pool.connection() as conn:
         cur = await conn.execute(
             "select count(*) filter (where user_id = %s), count(*) from trace"
-            " where kind = 'answer' and created_at > now() - interval '1 day'",
+            # A weekly review counts as one answer.
+            " where kind in ('answer', 'review') and created_at > now() - interval '1 day'",
             (user.id,),
         )
         row = await cur.fetchone()
