@@ -1,6 +1,6 @@
 // Weekly review (UC7): Bloom looks back on a week. The server counts, writes and checks; this
 // only shows the review, keeps the student's Accept / Not now, and opens the trace on request.
-import { get, isOnline, localIso, post } from './api.js';
+import { get, isOnline, localIso, post, probe } from './api.js';
 import { el } from './coach.js';
 import { currentPhase } from './cycle.js';
 
@@ -172,7 +172,7 @@ export function initReview() {
 
   async function refresh() {
     status.textContent = '';
-    if (!isOnline()) { offer(); return; }
+    if (!(await probe())) { offer(); return; }
     try {
       render(await get(`/review/week?week_start=${encodeURIComponent(weekStart)}`));
     } catch (error) {
