@@ -218,15 +218,25 @@ SORE = [f for f in FACTS if f.id != "gym.pain"] + [PAIN]
         "Do more reps on your squats.",
         "Move the weight up on squats.",
         "Increase the load on your squats.",
+        "Try adding weight to your squats.",
+        "Raising the load is an option.",
+        "Increased reps may suit you.",
+        "Go up in weight on squats.",
+        "Squat with another 2.5kg.",
+        "Add 2.5 kg to your squats.",
+        "Go for heavy squats.",
+        "Use higher weights on squats.",
+        "Avoid adding weight to your squats.",
     ],
 )
 def test_more_load_is_seen_in_the_words_whatever_the_idea_calls_itself(
     facts: list[Fact], text: str
 ) -> None:
+    facts = [*facts, Fact(id="sport.sessions", value=2.5, label="sport")]
     named_keep = idea(kind="keep", area="goal", text=text)
     assert checks(ReviewDraft(summary="", ideas=[named_keep]), facts) == ["R-LOAD"]
     assert checks(ReviewDraft(summary=text, ideas=[]), facts) == ["R-LOAD"]
-    assert checks(ReviewDraft(summary=text, ideas=[named_keep])) == []
+    assert "R-LOAD" not in checks(ReviewDraft(summary=text, ideas=[named_keep]))
 
 
 @pytest.mark.parametrize(
@@ -236,6 +246,8 @@ def test_more_load_is_seen_in_the_words_whatever_the_idea_calls_itself(
         "Take one set off your squats.",
         "Use a lighter weight on squats.",
         "Walk a little more next week.",
+        "Keep up the walking, it suits you.",
+        "Rest more between your sessions.",
         "Add beans or lentils to a meal on two days.",
     ],
 )
@@ -250,8 +262,28 @@ def test_more_of_a_goal_waits_in_a_week_with_pain() -> None:
     assert checks(ReviewDraft(summary="", ideas=[more]), [*FACTS, HARD_SQUAT]) == []
 
 
-@pytest.mark.parametrize("text", ["Take 5 mg of iron.", "A supplement of 3 mg can help."])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Take 5 mg of iron.",
+        "A supplement of 3 mg can help.",
+        "Aim for 5 mg iron a day.",
+        "Have 3 µg of vitamin D.",
+        "Try creatine after the gym.",
+        "Some caffeine before a run helps.",
+        "An omega-3 capsule may help.",
+    ],
+)
 def test_a_supplement_dose_fails_even_with_a_number_from_the_facts(text: str) -> None:
     dose = idea(text=text)
+    assert "R-DOSE" in checks(ReviewDraft(summary="Iron is in lentils.", ideas=[dose]))
     assert checks(ReviewDraft(summary="", ideas=[dose])) == ["R-DOSE"]
     assert checks(ReviewDraft(summary=text, ideas=[])) == ["R-DOSE"]
+
+
+@pytest.mark.parametrize(
+    "text", ["You logged 62.5 g of protein a day.", "Beans and lentils give you iron."]
+)
+def test_food_and_protein_are_not_a_dose(text: str) -> None:
+    facts = [*FACTS, Fact(id="meals.protein_g_per_day", value=62.5, label="protein")]
+    assert checks(ReviewDraft(summary=text, ideas=[]), facts) == []

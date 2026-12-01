@@ -35,11 +35,14 @@ BODY_SHAPE = [
     r"\bbeach body\b",
 ]
 
-LOAD = r"(weights?|kg|kilos?|load|plates?|sets?|reps?|repetitions?)"
-MORE_LOAD = [
-    r"\bheavier\b",
-    rf"\b(add|more|extra|increase|raise)\b[^.]{{0,30}}\b{LOAD}\b",
-    rf"\b{LOAD}\b[^.]{{0,20}}\b(up|higher)\b",
+LOAD = r"(?<![a-z])(weights?|kg|kilos?|loads?|plates?|sets?|reps?|repetitions?)\b"
+MORE = r"\b(add\w*|more|extra|another|increas\w*|rais\w*|higher|up)\b"
+NEAR = r"(?:[^.]|\.(?=\d)){0,30}"
+MORE_LOAD = [r"\bheav(y|ier|iest)\b", f"{MORE}{NEAR}{LOAD}", f"{LOAD}{NEAR}{MORE}"]
+DOSES = [
+    r"\b\d+([.,]\d+)?\s*(mg|milligrams?|mcg|[µμu]g|micrograms?|iu)\b",
+    r"\b(creatine|caffeine|melatonin|collagen|bcaas?|omega[- ]?3|pre-?workout|protein powder)\b",
+    r"\b(supplements?|capsules?|pills?|tablets?)\b",
 ]
 
 
@@ -73,8 +76,8 @@ def _invented(text: str, allowed: set[float]) -> list[float]:
 
 
 def _wording(text: str, idea: int | None) -> list[CheckResult]:
-    if has_supplement_dose(text):
-        return [CheckResult(check="R-DOSE", idea=idea, reason="A supplement or medicine dose.")]
+    if has_supplement_dose(text) or found(DOSES, text):
+        return [CheckResult(check="R-DOSE", idea=idea, reason="A supplement or a dose.")]
     if match_goal_rule(text) is not None or found(BODY_SHAPE, text):
         return [CheckResult(check="R-BODY", idea=idea, reason="Weight, calorie or body advice.")]
     words = found(PRESSURE_PATTERNS + REVIEW_PRESSURE, text)
@@ -110,9 +113,9 @@ def _load(idea: Idea, index: int, facts: Sequence[Fact]) -> list[CheckResult]:
         return []
     hard = _hard(facts)
     if pain:
-        reason = "More gym load in a week with pain logged."
+        reason = "Say nothing about adding weight, sets or reps in a week with pain."
     elif hard and (idea.exercise_key is None or idea.exercise_key in hard):
-        reason = "More load on an exercise rated hard or too much twice in a row."
+        reason = "Say nothing about adding weight, sets or reps after hard sessions in a row."
     else:
         return []
     return [CheckResult(check="R-LOAD", idea=index, reason=reason)]
@@ -150,7 +153,7 @@ def check_draft(draft: ReviewDraft, facts: Sequence[Fact], labels: set[str]) -> 
         )
     results += _wording(draft.summary, None)
     if found(MORE_LOAD, draft.summary) and (_pain(facts) or _hard(facts)):
-        reason = "More gym load in a week with pain or hard sessions."
+        reason = "Say nothing about adding weight, sets or reps after pain or hard sessions."
         results.append(CheckResult(check="R-LOAD", idea=None, reason=reason))
     for index, idea in enumerate(draft.ideas):
         if invented := _invented(idea.text, allowed | _change_numbers(idea, facts)):

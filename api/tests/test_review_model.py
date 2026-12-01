@@ -427,6 +427,20 @@ def test_what_the_model_writes_too_long_or_wrong_is_made_to_fit() -> None:
     assert [i.goal_id for i in result.draft.ideas] == [None, GOAL, None]
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Add wei\u200bght to your squats.",
+        "Add \uff57\uff45\uff49\uff47\uff48\uff54 to your squats.",
+    ],
+)
+def test_hidden_or_look_alike_letters_do_not_slip_past_the_checks(text: str) -> None:
+    draft = written(idea(text=text), summary=text)
+    result, _ = look_back([[SESSIONS, SEARCH], DONE, draft, draft])
+    assert result.draft.ideas == []
+    assert result.draft.summary == template_summary(result.facts)
+
+
 def test_a_draft_without_a_summary_gets_the_template() -> None:
     result, _ = look_back([[SESSIONS, SEARCH], DONE, written(idea(), summary=" ")])
     assert result.draft.summary == template_summary(result.facts)

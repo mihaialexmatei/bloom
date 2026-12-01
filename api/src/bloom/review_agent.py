@@ -31,6 +31,7 @@ from bloom.coach import (
 )
 from bloom.errors import BloomError, ModelError
 from bloom.goal_planner import SearchFn, sum_usage, timed
+from bloom.guard import clean
 from bloom.meal_trace import LogStep
 from bloom.review_checks import check_draft, keep_passing, summary_failed
 from bloom.review_facts import cycle_facts, trace_facts, trace_id_of
@@ -357,9 +358,9 @@ def draft_from(written: WrittenReview, facts: Sequence[Fact]) -> ReviewDraft:
             source_label=idea.source_label,
         )
         for idea in written.ideas
-        if (text := shorten(idea.text, 160, placeholder="…"))
+        if (text := shorten(clean(idea.text), 160, placeholder="…"))
     ]
-    summary = shorten(written.summary, 600, placeholder="…") or template_summary(facts)
+    summary = shorten(clean(written.summary), 600, placeholder="…") or template_summary(facts)
     return ReviewDraft(summary=summary, ideas=ideas[:MAX_IDEAS])
 
 
