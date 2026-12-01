@@ -1,9 +1,5 @@
-from datetime import date
-from uuid import uuid4
-
 import pytest
 
-from bloom.cycle import expected_dip
 from bloom.progression import PAIN_SOURCE, PastSession, SetLog, Target, lighter, suggest
 
 BENCH = [SetLog(reps=8, kg=40), SetLog(reps=8, kg=40), SetLog(reps=7, kg=40)]
@@ -151,7 +147,3 @@ def test_no_done_sets_uses_planned_sets() -> None:
 )
 def test_lighter(kg: float, result: float) -> None:
     assert lighter(kg) == result
-
-
-def test_expected_dip_is_off_until_cycle_tracking() -> None:
-    assert expected_dip(uuid4(), date(2026, 11, 25)) is None

@@ -1,4 +1,5 @@
 import { get, post, put } from './api.js';
+import { dipForWorkout } from './cycle.js';
 
 // The live workout (UC2): start from a routine, the last workout or a blank page, tick sets,
 // change only what differs, say how each exercise felt, and Finish. The server matches names,
@@ -80,10 +81,11 @@ function fromStored(exercise) {
 function blankExercise() {
   return { key: null, exercise_id: null, name: '', sets: [{ reps: 8, kg: null, done: false }], rating: null, pain: false, last_time: null };
 }
-// What POST /gym and PUT /gym/{id} accept.
-export function workoutBody(exercises, note) {
+// What POST /gym and PUT /gym/{id} accept. `when` is the workout's day, for the cycle rule R.
+export function workoutBody(exercises, note, when = new Date()) {
   return {
     note: note.trim() || null,
+    expected_dip: dipForWorkout(exercises, when),
     exercises: exercises.map(exercise => ({
       exercise_id: exercise.exercise_id,
       name: exercise.exercise_id ? null : exercise.name.trim(),
@@ -282,7 +284,7 @@ export function openWorkout(content, { entry = null, onSaved, onClose, onJustMin
       if (problem) { status.textContent = problem; return; }
       finish.disabled = true;
       status.textContent = '';
-      const body = workoutBody(state.exercises, state.note);
+      const body = workoutBody(state.exercises, state.note, state.editing?.occurred_at ?? new Date());
       if (state.routineId) body.routine_id = state.routineId;
       try {
         const result = state.editing ? await put(`/gym/${state.editing.id}`, body) : await post('/gym', body);

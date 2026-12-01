@@ -3,7 +3,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 
 from bloom.exercise_match import ExerciseHit
 from bloom.gym_stats import Record, RecordKind, Split
@@ -38,6 +38,8 @@ class WorkoutBody(BaseModel):
     note: str | None = Field(default=None, max_length=NOTE_MAX)
     duration_min: int | None = Field(default=None, ge=1, le=600)
     routine_id: UUID | None = None
+    # From the phone's cycle tracking (rule R); null when it is off or the day is unknown.
+    expected_dip: StrictBool | None = None
     exercises: list[ExerciseIn] = Field(min_length=1, max_length=MAX_EXERCISES)
 
     _clean_note = field_validator("note")(clean_note)
@@ -70,7 +72,7 @@ class GymPayload(BaseModel):
     note: str | None
     duration_min: int | None
     routine_id: UUID | None
-    # None while cycle tracking doesn't exist (see bloom.cycle).
+    # Kept only when rule R fired; None otherwise (also when cycle tracking is off).
     expected_dip: bool | None
     rule_trace_id: UUID
     exercises: list[StoredExercise]

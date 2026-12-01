@@ -91,8 +91,10 @@ records. `GET /gym?from=&to=` (at most 7 days), `PUT /gym/{id}` and `DELETE /gym
 wger's, CC BY-SA); `data/exercise_catalog/README.md` says how to rebuild both. Names match by name or
 alias only (`exercise_match.py`); anything else stays the user's own exercise (`own:<name>`). The rule
 is `progression.py` (ids P, R, N, E1, G1, H1, H2, T1; policy `progression-v1`), stored per save as a
-`rule` trace. The cycle rule R reads `cycle.expected_dip`, which returns None until cycle tracking
-exists. `/sport/parse` also reads gym exercises from the sentence (`sport-parse-v2`); without a model it
+`rule` trace. The cycle rule R reads `expected_dip` from the request: the web app works it out on the
+phone (`dipOn` in `web/cycle.js`: period days and the 3 days before the next one) and sends only that
+yes/no, and only when an exercise was rated hard or too much; it is null when cycle tracking is off.
+The server keeps it only when R fired. Test the date maths with `node --test "web/tests/*.test.mjs"`. `/sport/parse` also reads gym exercises from the sentence (`sport-parse-v2`); without a model it
 knows "name NxM [at kg]", effort words (moderate, ok, light, rustig…) and a known exercise name on its
 own. For a name the catalog doesn't know, the card offers the three closest exercises:
 `BLOOM_EXERCISE_MATCHER=meaning` ranks them with the embedding model (the catalog is embedded in the
