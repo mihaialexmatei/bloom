@@ -270,3 +270,59 @@ def test_own_exercise_keeps_its_key_on_a_round_trip(database_url: str, jwks_url:
         assert renamed["exercises"][0]["exercise_id"] == BENCH_ID
         catalog_key = save(c, h, {"name": "bench", "key": BENCH_ID, "sets": sets(1)})
         assert catalog_key["exercises"][0]["exercise_id"] == BENCH_ID
+
+
+def rule_dips(database_url: str, trace_id: str) -> Any:
+    """The expected_dip of each rule step in a rule trace."""
+    return one(
+        database_url,
+        "select json_agg(output->'detail'->'expected_dip' order by seq) from trace_step"
+        " where trace_id = %s",
+        (trace_id,),
+    )
+
+
+def test_expected_dip_turns_rule_r_on(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        h = auth()
+        save(c, h, bench("hard"), occurred_at="2026-11-24T18:00:00Z")
+        saved = save(c, h, bench("hard"), occurred_at="2026-11-25T18:00:00Z", expected_dip=True)
+        suggestion = saved["exercises"][0]["suggestion"]
+        assert suggestion["rule_id"] == "R"
+        assert suggestion["target"]["kg"] == 40
+        assert rule_dips(database_url, saved["rule_trace_id"]) == [True]
+
+
+def test_no_dip_keeps_the_hard_rules(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        h = auth()
+        save(c, h, bench("hard"), occurred_at="2026-11-23T18:00:00Z")
+        off = save(c, h, bench("hard"), occurred_at="2026-11-24T18:00:00Z", expected_dip=False)
+        unknown = save(c, h, bench("hard"), occurred_at="2026-11-25T18:00:00Z")
+        assert off["exercises"][0]["suggestion"]["rule_id"] == "H2"
+        assert unknown["exercises"][0]["suggestion"]["rule_id"] == "H2"
+        assert rule_dips(database_url, off["rule_trace_id"]) == [False]
+        assert rule_dips(database_url, unknown["rule_trace_id"]) == [None]
+
+
+def test_put_uses_the_dip_it_is_sent(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        h = auth()
+        save(c, h, bench("hard"), occurred_at="2026-11-24T18:00:00Z")
+        second = save(c, h, bench("hard"), occurred_at="2026-11-25T18:00:00Z")
+        assert second["exercises"][0]["suggestion"]["rule_id"] == "H2"
+        r = c.put(
+            f"/gym/{second['id']}",
+            headers=h,
+            json={"exercises": [bench("hard")], "expected_dip": True},
+        )
+        assert r.status_code == 200, r.text
+        assert r.json()["exercises"][0]["suggestion"]["rule_id"] == "R"
+
+
+def test_expected_dip_must_be_a_boolean(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        h = auth()
+        for value in ("yes", 1):
+            body = {"exercises": [bench("hard")], "expected_dip": value}
+            assert c.post("/gym", headers=h, json=body).status_code == 422

@@ -15,7 +15,6 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import Response
 from psycopg.types.json import Jsonb
 
-from bloom import cycle
 from bloom.auth import User, current_user
 from bloom.exercise_catalog import Exercise
 from bloom.exercise_match import OWN_PREFIX, match_exercise, own_key, search
@@ -227,7 +226,7 @@ async def build_payload(
 ) -> GymPayload:
     """Match every exercise, run the rule against its history, and store the rule trace."""
     exercises: Mapping[str, Exercise] = state.exercises
-    expected_dip = cycle.expected_dip(user.id, occurred_at.date())
+    expected_dip = body.expected_dip
     stored: list[StoredExercise] = []
     for item in body.exercises:
         key, exercise_id, name = resolve(
