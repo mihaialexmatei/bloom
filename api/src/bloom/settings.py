@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     # cannot run up the model bill. Red flags are always answered: they need no model.
     daily_answers: int = 300
     daily_answers_per_user: int = 40
+    daily_requests_per_user: int = 150
     # MCP tool calls one person may make a day; the log tools call the model.
     mcp_daily_calls: int = 100
     # The public host names the MCP endpoint answers on, besides localhost.

@@ -31,6 +31,7 @@ from bloom.meal_card import (
 )
 from bloom.meal_parser import MealParser, ParseResult
 from bloom.meal_trace import LogStep, save_log_trace
+from bloom.model_usage import count_request
 from bloom.product_card import product_amount, product_name, product_nutrition
 from bloom.product_lookup import Product
 from bloom.product_store import read_products
@@ -244,6 +245,7 @@ async def parse_meal(
     state = request.app.state
     catalog: Mapping[str, FoodItem] = state.catalog
     parser: MealParser = state.meal_parser
+    await count_request(request, user)
     try:
         result = await parser.parse(body.text, list(catalog.values()))
     except ModelError as error:

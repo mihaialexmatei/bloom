@@ -17,6 +17,7 @@ from bloom.errors import ModelError
 from bloom.exercise_match import SuggestionKind, match_exercise, suggest_exercises
 from bloom.meal_card import Lang
 from bloom.meal_trace import LogStep, save_log_trace
+from bloom.model_usage import count_request
 from bloom.sport_card import MAX_MINUTES, Source, SportCard, build_card, exercise_name, kcal
 from bloom.sport_catalog import Intensity, Sport
 from bloom.sport_parser import ParseResult, SportParser
@@ -266,6 +267,7 @@ async def parse_sport(
     state = request.app.state
     sports: Mapping[str, Sport] = state.sports
     parser: SportParser = state.sport_parser
+    await count_request(request, user)
     try:
         result = await parser.parse(body.text, list(sports.values()))
     except ModelError as error:

@@ -13,13 +13,13 @@ from bloom.auth import User, current_user
 from bloom.coach import Claim, Context, Layout, Outcome, Phase, Reply, Route, Step, ask
 from bloom.errors import ModelError
 from bloom.guard import match_rule
+from bloom.model_usage import LIMITED, count_request
 from bloom.profile import load_profile
 from bloom.settings import Settings
 from bloom.traces import load_trace, recent_exchanges, save_trace
 
 log = logging.getLogger(__name__)
 router = APIRouter()
-LIMITED = "Bloom has answered a lot today. Try again tomorrow."
 UNAVAILABLE = "Bloom can't answer right now"
 running: set[asyncio.Task[None]] = set()
 
@@ -130,8 +130,8 @@ async def over_daily_limit(user: User, request: Request) -> bool:
     async with request.app.state.pool.connection() as conn:
         cur = await conn.execute(
             "select count(*) filter (where user_id = %s), count(*) from trace"
-            # A weekly review counts as one answer.
-            " where kind in ('answer', 'review') and created_at > now() - interval '1 day'",
+            " where kind in ('answer', 'goal', 'review')"
+            " and created_at > now() - interval '1 day'",
             (user.id,),
         )
         row = await cur.fetchone()
@@ -142,8 +142,11 @@ async def over_daily_limit(user: User, request: Request) -> bool:
 
 
 async def check_limit(text: str, request: Request, user: User) -> None:
-    if match_rule(text) is None and await over_daily_limit(user, request):
+    if match_rule(text) is not None:
+        return
+    if await over_daily_limit(user, request):
         raise HTTPException(status_code=429, detail=LIMITED)
+    await count_request(request, user)
 
 
 async def reply_to(
