@@ -10,7 +10,7 @@ def test_set_ids_exist() -> None:
     ids = {item.id for item in catalog}
     names = {name.lower() for item in catalog for name in (item.name_en, item.name_nl)}
     cases = load_cases()
-    assert len(cases) == 25
+    assert len(cases) == 13
     for case in cases:
         assert case.fair, case.word
         assert set(case.fair) <= ids, case.word

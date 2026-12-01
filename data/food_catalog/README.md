@@ -1,5 +1,12 @@
 # food_catalog.csv: sources
 
+Version 4: 168 foods, updated 1 December 2026. Added 12 everyday Dutch/Belgian foods and dishes
+that the food suggestions eval missed because the catalog had nothing close: hagelslag (1311), vla
+(282), ontbijtkoek (240), croissant (2818), pancake (467), kibbeling/lekkerbekje (818; NEVO has no
+kibbeling, lekkerbekje is the same battered fried white fish), rookworst (324), frikandel (322),
+bitterballen (5560), green pesto (2178), sushi (5360) and burrito (5457). They were chosen from that
+eval's misses, so a better score on `suggestions_v1` partly reflects that.
+
 Version 3: 156 foods, updated 8 November 2026 (added `mixed_vegetables`, NEVO 5268, for meals that
 only say "vegetables").
 

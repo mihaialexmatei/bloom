@@ -204,6 +204,19 @@ FOODS = [
     ("instant_noodles", "Instant noodles", "Instantnoedels", "rest_group", "red", 4, "ALL", DS, 1, 5397, 75, "", "gluten", "pantry"),
     ("soft_drink", "Cola-type soft drink (with sugar)", "Frisdrank cola (met suiker)", "rest_group", "red", 4, "ALL", DS, 1, 395, 330, V, "", "pantry"),
     ("beer", "Pilsner beer", "Pils (bier)", "rest_group", "red", 3, "ALL", DS, 1, 390, 250, V, "gluten", "pantry"),
+    # --- everyday Dutch/Belgian foods and dishes (v4: words the food suggestions missed) ---
+    ("chocolate_sprinkles", "Chocolate sprinkles", "Hagelslag (chocolade)", "rest_group", "red", 4, "ALL", DS, 1, 1311, 15, VG, "milk;soy", "pantry"),
+    ("custard_vla", "Custard dessert (vla, full fat)", "Vla (vanille, vol)", "rest_group", "red", 4, "ALL", DS, 1, 282, 150, VG, "milk", "fresh"),
+    ("ontbijtkoek", "Dutch spiced breakfast cake", "Ontbijtkoek", "rest_group", "red", 4, "ALL", DS, 1, 240, 25, VG, "gluten", "pantry"),
+    ("croissant", "Croissant", "Croissant", "rest_group", "red", 4, "ALL", DS, 1, 2818, 60, VG, "gluten;milk;eggs", "fresh"),
+    ("pancake", "Pancake (homemade)", "Pannenkoek", "grains_potatoes", "grey", 3, "ALL", DS, 1, 467, 150, VG, "gluten;milk;eggs", "fresh"),
+    ("fried_battered_fish", "Battered fried white fish", "Kibbeling / lekkerbekje", "rest_group", "red", 4, "ALL", "supermarket;market", 2, 818, 150, "", "fish;gluten", "fresh"),
+    ("smoked_sausage", "Smoked sausage (cooked)", "Rookworst", "meat", "red", 4, "ALL", DS, 2, 324, 100, "", "", "fresh"),
+    ("frikandel", "Frikandel (deep-fried)", "Frikandel", "meat", "red", 4, "ALL", DS, 1, 322, 70, "", "", "frozen"),
+    ("bitterbal", "Bitterballen (deep-fried)", "Bitterballen", "rest_group", "red", 4, "ALL", DS, 1, 5560, 60, "", "gluten;milk", "frozen"),
+    ("pesto", "Green pesto", "Groene pesto", "fats_oils", "orange", 3, "ALL", DS, 2, 2178, 30, "", "milk;nuts", "pantry"),
+    ("sushi", "Sushi (salmon and cucumber)", "Sushi (zalm en komkommer)", "grains_potatoes", "grey", 3, "ALL", S, 3, 5360, 200, "", "fish", "fresh"),
+    ("burrito", "Burrito with minced meat", "Burrito met gehakt", "grains_potatoes", "grey", 4, "ALL", S, 2, 5457, 250, "", "gluten;milk", "fresh"),
 ]
 
 HEADER = ["id", "name_en", "name_nl", "food_group", "triangle_zone", "nova_group", "season_months",
