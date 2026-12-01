@@ -72,7 +72,7 @@ class GymPayload(BaseModel):
     note: str | None
     duration_min: int | None
     routine_id: UUID | None
-    # Sent by the phone; None when cycle tracking is off.
+    # Kept only when rule R fired; None otherwise (also when cycle tracking is off).
     expected_dip: bool | None
     rule_trace_id: UUID
     exercises: list[StoredExercise]

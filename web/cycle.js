@@ -53,6 +53,13 @@ export function dipOn(when = new Date(), saved = read()) {
   return now.phase === 0 || now.day > length - DIP_DAYS_BEFORE;
 }
 
+// What a workout sends: the dip only matters (rule R) when an exercise felt hard or too much,
+// so on any other workout nothing about the cycle leaves the phone.
+export function dipForWorkout(exercises, when = new Date(), saved = read()) {
+  const hard = exercises.some(exercise => exercise.rating === 'hard' || exercise.rating === 'too_much');
+  return hard ? dipOn(when, saved) : null;
+}
+
 function ring({ day, length }) {
   const ends = phaseEnds(length);
   const point = (share, radius) => {

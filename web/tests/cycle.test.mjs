@@ -1,8 +1,11 @@
-// Run with: node --test web/tests/
+// Run with: node --test "web/tests/*.test.mjs"
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { dipOn } from '../cycle.js';
+import { dipForWorkout, dipOn } from '../cycle.js';
+
+// The phone's own time zone decides the day; pin one so the tests don't depend on the machine.
+process.env.TZ = 'Europe/Brussels';
 
 const saved = { on: true, start: '2026-11-01', length: 28 };
 
@@ -38,4 +41,16 @@ test('a day before the saved start is unknown', () => {
 test('tracking off or without a start is unknown', () => {
   assert.equal(dipOn('2026-11-01T10:00', { ...saved, on: false }), null);
   assert.equal(dipOn('2026-11-01T10:00', { on: true }), null);
+});
+
+test('a workout without a hard rating sends nothing', () => {
+  const hard = [{ rating: 'easy' }, { rating: 'too_much' }];
+  assert.equal(dipForWorkout(hard, '2026-11-02T10:00', saved), true);
+  assert.equal(dipForWorkout(hard, '2026-11-10T10:00', saved), false);
+  assert.equal(dipForWorkout([{ rating: 'good' }, { rating: null }], '2026-11-02T10:00', saved), null);
+});
+
+test('a server time in UTC counts the local day', () => {
+  assert.equal(dipOn('2026-11-05T22:30:00Z', saved), true);
+  assert.equal(dipOn('2026-11-05T23:30:00Z', saved), false);
 });

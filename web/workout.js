@@ -1,5 +1,5 @@
 import { get, post, put } from './api.js';
-import { dipOn } from './cycle.js';
+import { dipForWorkout } from './cycle.js';
 
 // The live workout (UC2): start from a routine, the last workout or a blank page, tick sets,
 // change only what differs, say how each exercise felt, and Finish. The server matches names,
@@ -85,7 +85,7 @@ function blankExercise() {
 export function workoutBody(exercises, note, when = new Date()) {
   return {
     note: note.trim() || null,
-    expected_dip: dipOn(when),
+    expected_dip: dipForWorkout(exercises, when),
     exercises: exercises.map(exercise => ({
       exercise_id: exercise.exercise_id,
       name: exercise.exercise_id ? null : exercise.name.trim(),

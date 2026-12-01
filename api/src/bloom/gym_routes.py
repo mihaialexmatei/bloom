@@ -254,6 +254,10 @@ async def build_payload(
                 suggestion=suggestion,
             )
         )
+    # Keep the dip only when it changed a suggestion: stored on every workout, the yes/no pattern
+    # would show the user's cycle.
+    if not any(exercise.suggestion.rule_id == "R" for exercise in stored):
+        expected_dip = None
     steps = rule_steps(stored, expected_dip)
     steps[0] = steps[0].model_copy(update={"summary": rule_summary(stored)})
     trace_id = await save_log_trace(

@@ -301,7 +301,8 @@ def test_no_dip_keeps_the_hard_rules(database_url: str, jwks_url: str) -> None:
         unknown = save(c, h, bench("hard"), occurred_at="2026-11-25T18:00:00Z")
         assert off["exercises"][0]["suggestion"]["rule_id"] == "H2"
         assert unknown["exercises"][0]["suggestion"]["rule_id"] == "H2"
-        assert rule_dips(database_url, off["rule_trace_id"]) == [False]
+        # Only a dip that changed the suggestion is kept: a stored false would show the cycle too.
+        assert rule_dips(database_url, off["rule_trace_id"]) == [None]
         assert rule_dips(database_url, unknown["rule_trace_id"]) == [None]
 
 
@@ -326,3 +327,13 @@ def test_expected_dip_must_be_a_boolean(database_url: str, jwks_url: str) -> Non
         for value in ("yes", 1):
             body = {"exercises": [bench("hard")], "expected_dip": value}
             assert c.post("/gym", headers=h, json=body).status_code == 422
+
+
+def test_a_dip_that_changes_nothing_is_not_stored(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url) as c:
+        saved = save(c, auth(), bench("easy"), expected_dip=True)
+        assert saved["exercises"][0]["suggestion"]["rule_id"] == "E1"
+        assert rule_dips(database_url, saved["rule_trace_id"]) == [None]
+        sql = "select payload->'expected_dip' from log_entry where id = %s"
+        stored = one(database_url, sql, (saved["id"],))
+        assert stored is None
