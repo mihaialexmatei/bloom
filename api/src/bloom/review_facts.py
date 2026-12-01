@@ -146,9 +146,11 @@ def goal_progress(
 ) -> list[Fact]:
     """Days each goal's current step was met this week, counted the same way as GET /goals."""
     facts: list[Fact] = []
+    met = 0
     for goal in goals:
         values = day_values(entries, goal.step.measure, tz, food_groups)
         done = week_count(values, goal.step, swaps.get(goal.id, set()))
+        met += done >= goal.step.times_per_week
         facts += [
             Fact(
                 id=f"goal.{goal.id}.done",
@@ -161,6 +163,11 @@ def goal_progress(
                 label=f"days a week the current step of the goal '{goal.title}' asks for",
             ),
         ]
+    if goals:
+        facts += [
+            Fact(id="goals.active", value=len(goals), label="active goals"),
+            Fact(id="goals.met", value=met, label="goals whose step was met this week"),
+        ]
     return facts
 
 
@@ -172,11 +179,13 @@ def cycle_facts(phase: Phase | None) -> list[Fact]:
 
 def trace_facts(facts: Sequence[Fact]) -> dict[str, float | str]:
     """Fact ids and values for the trace, with the user's own exercise names taken out (D20)."""
-    view: dict[str, float | str] = {}
-    for fact in facts:
-        head, _, key = fact.id.partition(f".{OWN_PREFIX}")
-        view[f"{head}.own" if key else fact.id] = fact.value
-    return view
+    return {trace_id_of(fact.id): fact.value for fact in facts}
+
+
+def trace_id_of(fact_id: str) -> str:
+    """A fact id as the trace may hold it: an own exercise's name becomes "own"."""
+    head, _, key = fact_id.partition(f".{OWN_PREFIX}")
+    return f"{head}.own" if key else fact_id
 
 
 async def load_week(conn: psycopg.AsyncConnection, user_id: UUID, week_start: datetime) -> WeekRows:

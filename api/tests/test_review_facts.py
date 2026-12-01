@@ -218,3 +218,19 @@ def test_load_week_reads_own_window_and_goals(database_url: str) -> None:
             assert rows.tz.utcoffset(None) == timedelta(hours=1)
         finally:
             conn.execute("delete from app_user where id = any(%s)", (users,))
+
+
+def test_goal_totals() -> None:
+    walk = Measure(name="sport_minutes", sport_id="any")
+    met = GoalRow(
+        id=uuid4(),
+        title="Walk",
+        step=GoalStep(label="a", measure=walk, amount=20, times_per_week=1),
+    )
+    not_met = GoalRow(
+        id=uuid4(), title="Run", step=GoalStep(label="b", measure=walk, amount=60, times_per_week=2)
+    )
+    facts = goal_progress([met, not_met], [sport(0, 25)], {}, GROUPS, BRUSSELS)
+    assert fact(facts, "goals.active").value == 2
+    assert fact(facts, "goals.met").value == 1
+    assert not has(goal_progress([], [], {}, GROUPS, BRUSSELS), "goals.active")
