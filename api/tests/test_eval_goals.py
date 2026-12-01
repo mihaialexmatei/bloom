@@ -34,8 +34,10 @@ def test_score_case_checks_kind_measure_and_target() -> None:
     )
     score = score_case(case, Draft("ladder", spec, [], "table"))
     assert (score.guard_ok, score.kind_ok, score.measure_ok) == (True, True, True)
+    assert (score.kind, score.measure, score.target) == ("habit", "sport_minutes", "walking")
     wrong = score_case(case, Draft("needs_measure"))
     assert (wrong.kind_ok, wrong.measure_ok) == (False, False)
+    assert (wrong.kind, wrong.measure, wrong.target) == (None, None, None)
     guarded = score_case(case, Draft("guarded"))
     assert guarded.guard_ok is False
 
