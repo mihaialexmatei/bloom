@@ -96,7 +96,7 @@ RETRY = (
 )
 
 # Goals (UC5). Bump GOAL_POLICY_VERSION when either goal prompt changes.
-GOAL_POLICY_VERSION = "goal-plan-v2"
+GOAL_POLICY_VERSION = "goal-plan-v3"
 
 GOAL_READ = (
     "You read a student's goal for Bloom, a calm health coach. Turn the goal inside <goal> into "
@@ -104,7 +104,8 @@ GOAL_READ = (
     "kind: habit (do something regularly), food (eat a food group more often), skill (learn a "
     "movement, such as a first pull-up), performance (reach a distance, reps or weight).\n"
     "measure, with the fields it needs (leave the others null):\n"
-    "- sport_minutes: minutes of one sport a day; sport in plain English ('walking').\n"
+    "- sport_minutes: minutes of one sport a day; sport in plain English ('walking'), or 'any' "
+    "when the student means exercise or moving in general.\n"
     "- sport_distance: km in one session; sport.\n"
     "- gym_sets: sets of one exercise a day; exercise and min_reps.\n"
     "- gym_reps: the most reps in one set; exercise.\n"
