@@ -12,6 +12,7 @@ import { initChat } from './chat.js';
 import { initAccount } from './account.js';
 import { initCycle } from './cycle.js';
 import { initProfile } from './profile.js';
+import { initConnect } from './connect.js';
 import { enterRoom, initRoom, syncRoom } from './room.js';
 import { initLife, setWeather } from './life.js';
 import { initWeather } from './weather.js';
@@ -214,6 +215,7 @@ initChat({ online: probe, onLogged: () => { food.refreshLogs(); activity.refresh
 initAccount({ openDialog });
 initCycle();
 initProfile();
+probe().then(initConnect);
 listen();
 render();
 writeLocation();

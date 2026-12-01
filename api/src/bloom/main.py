@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from openai import AsyncOpenAI
 from psycopg_pool import AsyncConnectionPool, PoolTimeout
 from pydantic import BaseModel
+from starlette.routing import Route
 
 from bloom.auth import SignIn, User, current_user, sign_in
 from bloom.barcode_routes import router as barcode_router
@@ -34,6 +35,9 @@ from bloom.goal_routes import router as goal_router
 from bloom.gym_routes import router as gym_router
 from bloom.gym_routines import router as routine_router
 from bloom.llm import embed, make_client
+from bloom.mcp_server import PATH as MCP_PATH
+from bloom.mcp_server import build as build_mcp
+from bloom.mcp_tokens import router as mcp_token_router
 from bloom.meal_parser import FakeMealParser, LlmMealParser, MealParser
 from bloom.meal_routes import dev_router as meal_dev_router
 from bloom.meal_routes import router as meal_router
@@ -101,7 +105,8 @@ def create_app(
             # In the background: the API answers right away; the first sentence finds it ready.
             warming = asyncio.create_task(ranker.warm())
         try:
-            yield
+            async with mcp.session_manager.run():
+                yield
         finally:
             if warming is not None:
                 warming.cancel()
@@ -209,6 +214,9 @@ def create_app(
     app.include_router(proactive_router)
     app.include_router(weather_router)
     app.include_router(profile_router)
+    app.include_router(mcp_token_router)
+    mcp, mcp_endpoint = build_mcp(app)
+    app.router.routes.append(Route(MCP_PATH, endpoint=mcp_endpoint))
     if settings.dev_routes:
         app.include_router(meal_dev_router)
         app.include_router(sport_dev_router)
