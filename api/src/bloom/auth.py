@@ -1,4 +1,5 @@
 import asyncio
+import secrets
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -13,6 +14,7 @@ from bloom.settings import Settings
 
 bearer = HTTPBearer()
 MICROSOFT = "https://login.microsoftonline.com/"
+MCP_BEARER = "mcp."
 
 
 class User(BaseModel):
@@ -44,9 +46,28 @@ def unauthorized() -> HTTPException:
     )
 
 
+def mcp_bearer(secret: str, user_id: UUID) -> str:
+    return f"{MCP_BEARER}{secret}.{user_id}"
+
+
+def mcp_caller(request: Request, token: str) -> User:
+    """The user an MCP tool acts for. Only this process knows the secret."""
+    secret, _, user_id = token.removeprefix(MCP_BEARER).rpartition(".")
+    if not secrets.compare_digest(secret.encode(), request.app.state.mcp_secret.encode()):
+        raise unauthorized()
+    try:
+        user = User(id=UUID(user_id))
+    except ValueError:
+        raise unauthorized() from None
+    request.state.via_mcp = True
+    return user
+
+
 async def current_user(
     request: Request, credentials: Annotated[HTTPAuthorizationCredentials, Depends(bearer)]
 ) -> User:
+    if credentials.credentials.startswith(MCP_BEARER):
+        return mcp_caller(request, credentials.credentials)
     settings: Settings = request.app.state.settings
     jwks: jwt.PyJWKClient | None = request.app.state.jwks
     pool: AsyncConnectionPool = request.app.state.pool
