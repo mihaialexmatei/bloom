@@ -24,8 +24,13 @@ function phaseEnds(length) {
   return [5, ovulation - 1, ovulation + 1, length];
 }
 
+function calendarDay(when) {
+  const date = new Date(when);
+  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS;
+}
+
 export function cycleToday({ start, length }, now = Date.now()) {
-  const since = Math.floor((now - new Date(`${start}T00:00`).getTime()) / DAY_MS);
+  const since = calendarDay(now) - calendarDay(`${start}T00:00`);
   if (!Number.isFinite(since) || since < 0) return null;
   const day = (since % length) + 1;
   const phase = phaseEnds(length).findIndex((end) => day <= end);
