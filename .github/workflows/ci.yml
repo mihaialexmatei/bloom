@@ -36,5 +36,7 @@ jobs:
       - run: uv run ruff format --check
       - run: uv run mypy src tests
       - run: uv run pytest
+      - run: node --test web/tests/*.test.mjs
+        working-directory: .
       - run: docker build --file api/Dockerfile --build-arg GIT_COMMIT=${{ github.sha }} -t bloom-api .
         working-directory: .

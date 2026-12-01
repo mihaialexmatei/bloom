@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-process.env.TZ = 'Europe/Brussels';
-const { cycleToday } = await import('../cycle.js');
+import { cycleToday } from '../cycle.js';
 
-const day = (start, when) => cycleToday({ start, length: 28 }, new Date(when).getTime())?.day ?? null;
+function day(start, when, zone = 'Europe/Brussels') {
+  process.env.TZ = zone;
+  return cycleToday({ start, length: 28 }, new Date(when).getTime())?.day ?? null;
+}
 
 test('the day after the clocks go forward counts from its first minute', () => {
   assert.equal(day('2026-03-25', '2026-03-29T12:00'), 5);
@@ -23,5 +25,11 @@ test('a new cycle starts after the last day', () => {
 
 test('no day before the start or without a date', () => {
   assert.equal(day('2026-12-05', '2026-12-01T12:00'), null);
+  assert.equal(day('2026-12-05', '2026-12-04T23:30'), null);
   assert.equal(day('rubbish', '2026-12-01T12:00'), null);
+});
+
+test('the start is the day that was picked, also west of UTC', () => {
+  assert.equal(day('2026-06-01', '2026-06-01T00:30', 'America/Los_Angeles'), 1);
+  assert.equal(day('2026-06-01', '2026-06-01T23:30', 'America/Los_Angeles'), 1);
 });
