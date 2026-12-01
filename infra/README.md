@@ -8,11 +8,10 @@ Postgres server is in Norway East, see `postgresLocation`).
 | `main.bicep` | The API's managed identity, a monthly budget, and the modules below |
 | `modules/monitoring.bicep` | Log Analytics workspace (30 days, 1 GB/day cap) |
 | `modules/registry.bicep` | Container Registry Basic, no admin user; AcrPull for the API identity |
-| `modules/openai.bicep` | Azure OpenAI with key auth off, the model deployments (EU Data Zone); OpenAI User for the API identity and for the developer (the Postgres admin), so the coach can call the models from a laptop after `az login` |
+| `modules/openai.bicep` | Azure OpenAI with key auth off, the model deployments (EU Data Zone); OpenAI User for the API identity and for the developers (the Postgres admin and `developerIds`), so they can call the models from a laptop after `az login` |
 | `modules/postgres.bicep` | PostgreSQL 17 Flexible Server B1ms, Entra sign-in only, pgvector allowed, database `bloom`; the API identity is an administrator; the firewall admits Azure-hosted callers |
 | `modules/environment.bicep` | Container Apps environment (consumption) that sends logs to the workspace |
-| `main.bicepparam` | The values: Postgres region and admin, models, budget |
-
+| `main.bicepparam` | The values: Postgres region and admin, developers, models, budget |
 | `app.bicep`, `app.bicepparam` | The app `ca-bloom`: the Container App (API + web app under `/app/`) and its manual ingest job |
 
 ## The app
@@ -49,7 +48,8 @@ Nothing is deployed from a laptop. A pull request that touches `infra/` runs `in
 1. **build**: lint and compile, no Azure access.
 2. **what-if**: lists what would change, in the job summary.
 
-Merging to `main` runs **deploy** with the same template. The what-if job also previews the app.
+Merging to `main` deploys `main.bicep`. The app changes only with the `deploy` workflow (see "The
+app"); the what-if job previews both.
 
 GitHub signs in to Azure with federated credentials (OIDC), so no Azure secret is stored in
 GitHub. There are two identities, each usable from one place only:
