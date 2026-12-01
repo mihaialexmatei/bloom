@@ -166,7 +166,7 @@ docker compose up -d --build api                       # then open http://127.0.
 
 ## Run the web app
 
-`web/` is the app (Today, Ask, Food, Log). The API serves it under `/app/` and, for local work,
+`web/` is the app (Home, Chat, Log, Food, Cycle, Settings). The API serves it under `/app/` and, for local work,
 signs the browser in with a dev token:
 
 ```sh
@@ -177,8 +177,8 @@ uv run uvicorn bloom.main:app                # then open http://127.0.0.1:8000/a
 ```
 
 `/dev/token` and `/dev/jwks.json` exist only with `BLOOM_DEV_ROUTES` and only while the issuer is
-`bloom-dev`. Today cards need no model. Ask needs the chat and embedding models (Ollama locally,
-or Azure once the infrastructure is applied) and an ingested knowledge base.
+`bloom-dev`. The chat needs the chat and embedding models (Ollama locally, or
+Azure) and an ingested knowledge base.
 
 Howest sign-in: `infra/signin.sh` keeps the "Bloom sign-in" app registration in the Howest tenant
 (sign-in only, no secret) and prints the three `BLOOM_AUTH_*` settings for it. With those, the web
