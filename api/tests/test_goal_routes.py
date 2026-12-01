@@ -14,12 +14,13 @@ from bloom.settings import Settings
 WALK_GOAL = "I want to walk 30 minutes a day"
 
 
-def client(database_url: str, jwks_url: str) -> TestClient:
+def client(database_url: str, jwks_url: str, **overrides: Any) -> TestClient:
     settings = Settings(
         database_url=database_url,
         auth_issuer=ISSUER,
         auth_audience=AUDIENCE,
         auth_jwks_url=jwks_url,
+        **overrides,
     )
     return TestClient(create_app(settings))
 
@@ -92,6 +93,36 @@ def test_draft_save_and_list(database_url: str, jwks_url: str) -> None:
     assert goal["week"]["count"] == 0 and goal["week"]["days"] == [False] * 7
     kind = rows(database_url, "select kind from trace where id = %s", (draft["trace_id"],))
     assert kind == [("goal",)]
+
+
+def test_goal_drafts_stop_at_the_daily_limit_but_a_guarded_goal_still_gets_its_reply(
+    database_url: str, jwks_url: str
+) -> None:
+    headers = auth()
+    with client(database_url, jwks_url, daily_answers_per_user=1) as c:
+        first = c.post("/goals/draft", json={"text": WALK_GOAL}, headers=headers)
+        limited = c.post("/goals/draft", json={"text": WALK_GOAL}, headers=headers)
+        guarded = c.post("/goals/draft", json={"text": "I want to lose 5 kg"}, headers=headers)
+        other = c.post("/goals/draft", json={"text": WALK_GOAL}, headers=auth())
+    assert first.status_code == 200
+    assert limited.status_code == 429
+    assert limited.json() == {"detail": "Bloom has answered a lot today. Try again tomorrow."}
+    assert guarded.json()["outcome"] == "guarded"
+    assert other.status_code == 200
+
+
+def test_goal_drafts_stop_at_the_daily_limit_for_everyone(database_url: str, jwks_url: str) -> None:
+    with client(database_url, jwks_url, daily_answers=0) as c:
+        assert c.post("/goals/draft", json={"text": WALK_GOAL}, headers=auth()).status_code == 429
+
+
+def test_goal_drafts_and_chat_answers_share_one_daily_limit(
+    database_url: str, jwks_url: str
+) -> None:
+    headers = auth()
+    with client(database_url, jwks_url, daily_answers_per_user=1) as c:
+        assert c.post("/goals/draft", json={"text": WALK_GOAL}, headers=headers).status_code == 200
+        assert c.post("/chat", json={"message": "Iron?"}, headers=headers).status_code == 429
 
 
 def test_logs_tick_the_week(database_url: str, jwks_url: str) -> None:

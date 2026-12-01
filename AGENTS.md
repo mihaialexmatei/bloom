@@ -184,9 +184,9 @@ Howest sign-in: `infra/signin.sh` keeps the "Bloom sign-in" app registration in 
 (sign-in only, no secret) and prints the three `BLOOM_AUTH_*` settings for it. With those, the web
 app signs in with a Howest account (authorization code with PKCE, `web/signin.js`) and sends the ID
 token; `GET /auth/config` tells it which sign-in to use. The registered addresses include
-`http://localhost:8000/app/`, so open the app on `localhost`, not `127.0.0.1`. Chat answers are
-capped per 24 hours (`BLOOM_DAILY_ANSWERS`, `BLOOM_DAILY_ANSWERS_PER_USER`); red flags always
-get their fixed reply.
+`http://localhost:8000/app/`, so open the app on `localhost`, not `127.0.0.1`. Chat answers
+and goal drafts share a cap per 24 hours (`BLOOM_DAILY_ANSWERS`, `BLOOM_DAILY_ANSWERS_PER_USER`);
+red flags always get their fixed reply.
 
 ## Verification
 

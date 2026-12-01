@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 from bloom import goal_ladder, prompts
 from bloom.auth import User, current_user
 from bloom.coach import Context
+from bloom.coach_api import check_limit
 from bloom.errors import ModelError
 from bloom.goal_count import current_level as best_day
 from bloom.goal_count import day_values, load_entries, week_count, week_tz
@@ -34,6 +35,7 @@ from bloom.goal_models import (
 )
 from bloom.goal_planner import GoalPlanner
 from bloom.goal_rules import check_ladder, stage, swap_amount, table_ladder
+from bloom.guard import match_goal_rule
 from bloom.meal_trace import LogStep, save_log_trace
 from bloom.profile import load_profile
 
@@ -184,6 +186,8 @@ async def owned_goal(conn: psycopg.AsyncConnection, user_id: UUID, goal_id: UUID
 async def draft_goal(
     body: DraftRequest, request: Request, user: Annotated[User, Depends(current_user)]
 ) -> DraftResponse:
+    if match_goal_rule(body.text) is None:
+        await check_limit(body.text, request, user)
     state = request.app.state
     planner: GoalPlanner = state.goal_planner
     async with state.pool.connection() as conn:

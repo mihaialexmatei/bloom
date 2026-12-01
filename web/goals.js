@@ -53,6 +53,7 @@ function stepText(step) {
 
 function friendly(error) {
   if (error?.status === 409) return 'You have 5 goals already. Archive one to start another.';
+  if (error?.status === 429) return 'Bloom has answered a lot today. Try again tomorrow.';
   if (error?.status === 503) return 'Bloom can’t plan that right now. Try again in a moment.';
   if (error?.status === 422 && Array.isArray(error.detail?.reasons)) {
     return `A step grows faster than Bloom’s safety limits allow (${error.detail.reasons.join('; ')}).`;
