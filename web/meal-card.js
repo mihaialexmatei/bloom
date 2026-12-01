@@ -206,7 +206,8 @@ async function openRequestCard({ container, onSaved, waiting, request, texts }) 
     body = await request();
   } catch (error) {
     if (latest.get(container) !== session) return;
-    message(container, error.status === 503 ? texts.unavailable : (error.decode ? texts.decode : texts.failed));
+    const byStatus = { 429: error.detail, 503: texts.unavailable };
+    message(container, byStatus[error.status] ?? (error.decode ? texts.decode : texts.failed));
     return;
   }
   if (latest.get(container) !== session || body === null) return;
