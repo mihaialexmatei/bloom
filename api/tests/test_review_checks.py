@@ -227,6 +227,10 @@ SORE = [f for f in FACTS if f.id != "gym.pain"] + [PAIN]
         "Go for heavy squats.",
         "Use higher weights on squats.",
         "Avoid adding weight to your squats.",
+        "Add the same weight again on squats.",
+        "Add a set with the same weight.",
+        "Put the weight higher on squats.",
+        "Lift heavy on squats.",
     ],
 )
 def test_more_load_is_seen_in_the_words_whatever_the_idea_calls_itself(
@@ -248,6 +252,12 @@ def test_more_load_is_seen_in_the_words_whatever_the_idea_calls_itself(
         "Walk a little more next week.",
         "Keep up the walking, it suits you.",
         "Rest more between your sessions.",
+        "Keep Pull up at the same weight next week, or take one set off.",
+        "Take one set off your Push up.",
+        "Keep the weight the same and add a rest day.",
+        "Keep squats at the same weight, but increase your water.",
+        "Drink more water and keep the same weight.",
+        "Keep Heavy squats at the same weight next week.",
         "Add beans or lentils to a meal on two days.",
     ],
 )

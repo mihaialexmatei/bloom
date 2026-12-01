@@ -4,6 +4,7 @@ Each failure names its check id, the idea it concerns (None for the summary) and
 goes back to the model on a retry and into the trace.
 """
 
+import re
 from collections.abc import Sequence
 
 from bloom.coach import numbers
@@ -36,9 +37,15 @@ BODY_SHAPE = [
 ]
 
 LOAD = r"(?<![a-z])(weights?|kg|kilos?|loads?|plates?|sets?|reps?|repetitions?)\b"
-MORE = r"\b(add\w*|more|extra|another|increas\w*|rais\w*|higher|up)\b"
+MORE = r"\b(add\w*|more|extra|another|increas\w*|rais\w*|higher|(go|going|mov\w*|step\w*) up)\b"
 NEAR = r"(?:[^.]|\.(?=\d)){0,30}"
-MORE_LOAD = [r"\bheav(y|ier|iest)\b", f"{MORE}{NEAR}{LOAD}", f"{LOAD}{NEAR}{MORE}"]
+MORE_LOAD = [
+    r"\bheavi(er|est)\b",
+    r"\b(go|going|lift\w*|train\w*) (for )?heavy\b",
+    f"{MORE}{NEAR}{LOAD}",
+    rf"{LOAD} (up|higher)\b",
+]
+SAME_LOAD = re.compile(rf"\b(at|with|keep\w*|use|using) the same {LOAD}", re.IGNORECASE)
 DOSES = [
     r"\b\d+([.,]\d+)?\s*(mg|milligrams?|mcg|[µμu]g|micrograms?|iu)\b",
     r"\b(creatine|caffeine|melatonin|collagen|bcaas?|omega[- ]?3|pre-?workout|protein powder)\b",
@@ -89,8 +96,12 @@ def _wording(text: str, idea: int | None) -> list[CheckResult]:
     return []
 
 
+def _more_load_words(text: str) -> bool:
+    return bool(found(MORE_LOAD, SAME_LOAD.sub("", text)))
+
+
 def _is_more_load(idea: Idea) -> bool:
-    if found(MORE_LOAD, idea.text):
+    if _more_load_words(idea.text):
         return True
     change = idea.change
     if change is not None and change.measure.startswith("gym_") and change.after > change.before:
@@ -152,7 +163,7 @@ def check_draft(draft: ReviewDraft, facts: Sequence[Fact], labels: set[str]) -> 
             CheckResult(check="R-NUM", idea=None, reason=f"Numbers not in the facts: {shown}.")
         )
     results += _wording(draft.summary, None)
-    if found(MORE_LOAD, draft.summary) and (_pain(facts) or _hard(facts)):
+    if _more_load_words(draft.summary) and (_pain(facts) or _hard(facts)):
         reason = "Say nothing about adding weight, sets or reps after pain or hard sessions."
         results.append(CheckResult(check="R-LOAD", idea=None, reason=reason))
     for index, idea in enumerate(draft.ideas):

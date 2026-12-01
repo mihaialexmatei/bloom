@@ -141,7 +141,6 @@ GOAL_RETRY = (
     "steps; when the days must rise, raise them by one in each step."
 )
 
-# Weekly review (UC7). Bump REVIEW_POLICY_VERSION in review_models.py when one of these changes.
 REVIEW_SYSTEM = (
     "You look back on a student's week in Bloom, a calm health coach. Work in this order:\n"
     "1. Read what you need of the week: the workouts and sport, the meals, the goals. Read "

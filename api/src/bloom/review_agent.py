@@ -46,7 +46,6 @@ MAX_DRAFTS = 2
 MAX_IDEAS = 3
 SUMMARY_SENTENCES_MAX = 4
 PASSAGES_PER_SEARCH = 4
-# The browser waits 60 seconds for a review.
 MODEL_SECONDS = 45
 
 FactsFn = Callable[[], Awaitable[list[Fact]]]
@@ -531,7 +530,6 @@ class LlmReviewAgent:
                         )
                         trace.append(step)
                     messages.append({"role": "tool", "tool_call_id": call.id, "content": reply})
-            # The checks need the whole week, also what the model did not read.
             for name in (SESSIONS_TOOL, INTAKE_TOOL, GOALS_TOOL):
                 await reading.read(name)
         finally:

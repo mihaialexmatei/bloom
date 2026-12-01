@@ -2,6 +2,8 @@ import asyncio
 import time
 from uuid import uuid4
 
+import pytest
+
 from bloom.coach import Phase, Usage
 from bloom.review_agent import (
     FakeReviewAgent,
@@ -155,3 +157,11 @@ def test_draft_step_hides_unknown_labels() -> None:
 def test_search_args_hold_no_query() -> None:
     step = tool_step("search_guidelines", {"query": "walk with Lisa"}, [], time.perf_counter())
     assert step.detail["args"] == {"query_chars": 14}
+
+
+@pytest.mark.parametrize("name", ["Pull up", "Push up", "Heavy squats"])
+def test_the_name_of_an_exercise_does_not_drop_the_lighter_idea(name: str) -> None:
+    hard = Fact(id="gym.hard_in_a_row.own", value=2, label=f"{name}: rated hard in a row")
+    result = review({**BUSY, "sessions": [*BUSY["sessions"][:4], hard]})
+    assert [i.kind for i in result.draft.ideas][0] == "lighter"
+    assert not result.fallback
