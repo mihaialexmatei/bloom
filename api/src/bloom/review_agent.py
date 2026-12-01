@@ -34,7 +34,7 @@ from bloom.goal_planner import SearchFn, sum_usage, timed
 from bloom.meal_trace import LogStep
 from bloom.review_checks import check_draft, keep_passing, summary_failed
 from bloom.review_facts import cycle_facts, trace_facts, trace_id_of
-from bloom.review_models import Change, CheckResult, Fact, Idea, IdeaArea, IdeaKind, ReviewDraft
+from bloom.review_models import CheckResult, Fact, Idea, IdeaArea, IdeaKind, ReviewDraft
 from bloom.search import Candidate
 from bloom.settings import Settings
 
@@ -331,7 +331,6 @@ class WrittenIdea(BaseModel):
     text: str
     goal_id: str | None
     exercise_key: str | None
-    change: Change | None
     source_label: str
 
 
@@ -355,7 +354,6 @@ def draft_from(written: WrittenReview, facts: Sequence[Fact]) -> ReviewDraft:
             exercise_key=(
                 idea.exercise_key if f"gym.hard_in_a_row.{idea.exercise_key}" in known else None
             ),
-            change=idea.change,
             source_label=idea.source_label,
         )
         for idea in written.ideas
@@ -461,7 +459,7 @@ class LlmReviewAgent:
             async with asyncio.timeout(MODEL_SECONDS):
                 return await self.write(tools, trace)
         except (ModelError, TimeoutError) as error:
-            log.warning("weekly review written by rules: %s", error or "too slow")
+            log.warning("weekly review written by rules: %s", str(error) or "too slow")
         summary = "The model gave no answer, so Bloom wrote this with its rules."
         trace.append(timed("fallback", summary, {"reason": "model_error"}, time.perf_counter()))
         result = await FakeReviewAgent().review(tools)
@@ -476,6 +474,7 @@ class LlmReviewAgent:
         await self.read_week(reading, messages, trace)
         facts = list(reading.facts.values())
         labels = set(reading.documents)
+        known = labels | reading.facts.keys()
         ask = prompts.REVIEW_DRAFT.format(sentences=SUMMARY_SENTENCES_MAX, ideas=MAX_IDEAS)
         for attempt in range(1, MAX_DRAFTS + 1):
             messages.append({"role": "user", "content": ask})
@@ -484,7 +483,6 @@ class LlmReviewAgent:
                 self.llm, self.settings, "review_draft", messages, WrittenReview
             )
             draft = draft_from(written, facts)
-            known = labels | reading.facts.keys()
             trace.append(draft_step(draft, "model", started, known, usage))
             started = time.perf_counter()
             results = check_draft(draft, facts, labels)
@@ -525,11 +523,11 @@ class LlmReviewAgent:
                     if calls > MAX_TOOL_CALLS:
                         reply = json.dumps({"error": "No more calls. Write the review now."})
                     else:
-                        function = getattr(call, "function", None)
-                        name, arguments = (
-                            (function.name, function.arguments) if function else (UNKNOWN_TOOL, "")
+                        function = call.function if call.type == "function" else None
+                        reply, step = await reading.call(
+                            function.name if function else UNKNOWN_TOOL,
+                            function.arguments if function else "",
                         )
-                        reply, step = await reading.call(name, arguments)
                         trace.append(step)
                     messages.append({"role": "tool", "tool_call_id": call.id, "content": reply})
             # The checks need the whole week, also what the model did not read.

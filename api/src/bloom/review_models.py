@@ -21,7 +21,7 @@ FactId = str
 
 IdeaKind = Literal["keep", "lighter", "more", "rest", "food"]
 IdeaArea = Literal["gym", "sport", "food", "goal"]
-CheckId = Literal["R-NUM", "R-CITE", "R-LOAD", "R-STEP", "R-BODY", "R-TONE"]
+CheckId = Literal["R-NUM", "R-CITE", "R-LOAD", "R-STEP", "R-BODY", "R-TONE", "R-DOSE"]
 ReviewStatus = Literal["draft", "accepted"]
 
 

@@ -20,6 +20,7 @@ const CHECKS = {
   'R-STEP': 'Steps stay small',
   'R-BODY': 'No weight or calorie advice',
   'R-TONE': 'Kind words only',
+  'R-DOSE': 'No supplement doses',
 };
 
 // The week to look back on: this one on Sunday, otherwise the last full week.
@@ -48,7 +49,7 @@ function factValue(review, id) {
 }
 
 function sourceOf(review, idea) {
-  const found = review.sources.find((s) => s.label === idea.source_label);
+  const found = review.sources.find((s) => s.id === idea.source_label);
   if (found?.url?.startsWith('https://')) {
     return el('a', { class: 'goal-source', href: found.url, target: '_blank', rel: 'noopener', text: found.publisher || found.title || 'Source' });
   }
@@ -61,6 +62,8 @@ function stepBody(step) {
   switch (step.name) {
     case 'tool':
     case 'facts': {
+      if (d.sources) return el('ul', { class: 'plain' }, d.sources.map((s) => el('li', {}, el('code', { text: s.id }), ` ${s.publisher}: ${s.title}`)));
+      if (d.tool === 'search_guidelines') return el('p', { text: 'No passages found.' });
       const rows = Object.entries(d.facts || {});
       return rows.length
         ? el('ul', { class: 'plain' }, rows.map(([id, value]) => el('li', {}, el('code', { text: id }), ` ${value}`)))

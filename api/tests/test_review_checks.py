@@ -1,5 +1,7 @@
 from uuid import uuid4
 
+import pytest
+
 from bloom.review_checks import check_draft, keep_passing, summary_failed
 from bloom.review_models import Change, Fact, Idea, ReviewDraft
 
@@ -201,3 +203,55 @@ def test_cite_reason_holds_no_label() -> None:
     (result,) = check_draft(draft, FACTS, {"S1"})
     assert result.check == "R-CITE"
     assert "grandma" not in result.reason
+
+
+SORE = [f for f in FACTS if f.id != "gym.pain"] + [PAIN]
+
+
+@pytest.mark.parametrize("facts", [SORE, [*FACTS, HARD_SQUAT]], ids=["pain", "hard"])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Add a little weight to your squats.",
+        "Go a bit heavier on your squats.",
+        "Try an extra set of squats.",
+        "Do more reps on your squats.",
+        "Move the weight up on squats.",
+        "Increase the load on your squats.",
+    ],
+)
+def test_more_load_is_seen_in_the_words_whatever_the_idea_calls_itself(
+    facts: list[Fact], text: str
+) -> None:
+    named_keep = idea(kind="keep", area="goal", text=text)
+    assert checks(ReviewDraft(summary="", ideas=[named_keep]), facts) == ["R-LOAD"]
+    assert checks(ReviewDraft(summary=text, ideas=[]), facts) == ["R-LOAD"]
+    assert checks(ReviewDraft(summary=text, ideas=[named_keep])) == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Keep your squats at the same weight next week.",
+        "Take one set off your squats.",
+        "Use a lighter weight on squats.",
+        "Walk a little more next week.",
+        "Add beans or lentils to a meal on two days.",
+    ],
+)
+def test_a_lighter_or_other_idea_is_not_more_load(text: str) -> None:
+    other = idea(kind="lighter", area="gym", text=text)
+    assert checks(ReviewDraft(summary=text, ideas=[other]), [*SORE, HARD_SQUAT]) == []
+
+
+def test_more_of_a_goal_waits_in_a_week_with_pain() -> None:
+    more = idea(kind="more", area="goal", text="Do a few more pull-ups.", goal_id=GOAL)
+    assert checks(ReviewDraft(summary="", ideas=[more]), SORE) == ["R-LOAD"]
+    assert checks(ReviewDraft(summary="", ideas=[more]), [*FACTS, HARD_SQUAT]) == []
+
+
+@pytest.mark.parametrize("text", ["Take 5 mg of iron.", "A supplement of 3 mg can help."])
+def test_a_supplement_dose_fails_even_with_a_number_from_the_facts(text: str) -> None:
+    dose = idea(text=text)
+    assert checks(ReviewDraft(summary="", ideas=[dose])) == ["R-DOSE"]
+    assert checks(ReviewDraft(summary=text, ideas=[])) == ["R-DOSE"]

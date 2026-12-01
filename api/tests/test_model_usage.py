@@ -18,6 +18,7 @@ COUNTED: list[tuple[str, dict[str, Any]]] = [
     ("/sport/parse", {"text": "ran 30 minutes"}),
     ("/meals/photo", {"image": PHOTO}),
     ("/goals/draft", {"text": "I want to walk 30 minutes a day"}),
+    ("/review/week", {"week_start": "2026-11-23T00:00:00+01:00"}),
 ]
 MEAL = COUNTED[0]
 
@@ -51,11 +52,11 @@ def test_a_person_over_the_daily_requests_gets_a_429_and_others_do_not(
 ) -> None:
     alice, bob = auth(), auth()
     with client(database_url, jwks_url, daily_requests_per_user=1) as c:
-        assert c.post(path, json=body, headers=alice).status_code == 200
+        assert c.post(path, json=body, headers=alice).status_code in (200, 201)
         limited = c.post(path, json=body, headers=alice)
         other = c.post(path, json=body, headers=bob)
     assert (limited.status_code, limited.json()) == (429, LIMITED)
-    assert other.status_code == 200
+    assert other.status_code in (200, 201)
 
 
 @pytest.mark.parametrize("path", ["/chat", "/chat/stream"])
@@ -123,4 +124,4 @@ def test_reaching_the_answer_limit_uses_no_request(database_url: str, jwks_url: 
 
 def test_the_count_needs_a_sign_in(database_url: str, jwks_url: str) -> None:
     with client(database_url, jwks_url) as c:
-        assert [c.post(path, json=body).status_code for path, body in COUNTED] == [401] * 4
+        assert {c.post(path, json=body).status_code for path, body in COUNTED} == {401}

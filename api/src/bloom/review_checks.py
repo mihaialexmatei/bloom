@@ -8,7 +8,7 @@ from collections.abc import Sequence
 
 from bloom.coach import numbers
 from bloom.goal_rules import EPSILON, MINUTES_DAY_MAX, allowed_increase
-from bloom.guard import match_goal_rule
+from bloom.guard import has_supplement_dose, match_goal_rule
 from bloom.proactive.tone import PRESSURE_PATTERNS, found
 from bloom.review_models import CheckResult, Fact, Idea, ReviewDraft
 
@@ -33,6 +33,13 @@ BODY_SHAPE = [
     r"\bbulk(ing)?( up)?\b",
     r"\b(flat|flatter) (belly|stomach|tummy)\b",
     r"\bbeach body\b",
+]
+
+LOAD = r"(weights?|kg|kilos?|load|plates?|sets?|reps?|repetitions?)"
+MORE_LOAD = [
+    r"\bheavier\b",
+    rf"\b(add|more|extra|increase|raise)\b[^.]{{0,30}}\b{LOAD}\b",
+    rf"\b{LOAD}\b[^.]{{0,20}}\b(up|higher)\b",
 ]
 
 
@@ -66,6 +73,8 @@ def _invented(text: str, allowed: set[float]) -> list[float]:
 
 
 def _wording(text: str, idea: int | None) -> list[CheckResult]:
+    if has_supplement_dose(text):
+        return [CheckResult(check="R-DOSE", idea=idea, reason="A supplement or medicine dose.")]
     if match_goal_rule(text) is not None or found(BODY_SHAPE, text):
         return [CheckResult(check="R-BODY", idea=idea, reason="Weight, calorie or body advice.")]
     words = found(PRESSURE_PATTERNS + REVIEW_PRESSURE, text)
@@ -78,18 +87,28 @@ def _wording(text: str, idea: int | None) -> list[CheckResult]:
 
 
 def _is_more_load(idea: Idea) -> bool:
-    """More gym load, whatever area the idea names: a gym goal's step counts too."""
+    if found(MORE_LOAD, idea.text):
+        return True
     change = idea.change
     if change is not None and change.measure.startswith("gym_") and change.after > change.before:
         return True
     return idea.kind == "more" and idea.area == "gym"
 
 
+def _pain(facts: Sequence[Fact]) -> bool:
+    return any(f.id == "gym.pain" and f.value == 1 for f in facts)
+
+
+def _hard(facts: Sequence[Fact]) -> set[str]:
+    return {f.id.removeprefix(HARD_PREFIX) for f in facts if f.id.startswith(HARD_PREFIX)}
+
+
 def _load(idea: Idea, index: int, facts: Sequence[Fact]) -> list[CheckResult]:
-    if not _is_more_load(idea):
+    pain = _pain(facts)
+    more_of_a_goal = idea.kind == "more" and idea.area == "goal"
+    if not _is_more_load(idea) and not (pain and more_of_a_goal):
         return []
-    pain = any(f.id == "gym.pain" and f.value == 1 for f in facts)
-    hard = {f.id.removeprefix(HARD_PREFIX) for f in facts if f.id.startswith(HARD_PREFIX)}
+    hard = _hard(facts)
     if pain:
         reason = "More gym load in a week with pain logged."
     elif hard and (idea.exercise_key is None or idea.exercise_key in hard):
@@ -130,6 +149,9 @@ def check_draft(draft: ReviewDraft, facts: Sequence[Fact], labels: set[str]) -> 
             CheckResult(check="R-NUM", idea=None, reason=f"Numbers not in the facts: {shown}.")
         )
     results += _wording(draft.summary, None)
+    if found(MORE_LOAD, draft.summary) and (_pain(facts) or _hard(facts)):
+        reason = "More gym load in a week with pain or hard sessions."
+        results.append(CheckResult(check="R-LOAD", idea=None, reason=reason))
     for index, idea in enumerate(draft.ideas):
         if invented := _invented(idea.text, allowed | _change_numbers(idea, facts)):
             shown = ", ".join(f"{n:g}" for n in invented)

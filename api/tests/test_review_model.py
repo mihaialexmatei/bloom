@@ -42,7 +42,6 @@ def idea(**changes: Any) -> dict[str, Any]:
         "text": "Keep a rest day between two gym days.",
         "goal_id": None,
         "exercise_key": None,
-        "change": None,
         "source_label": "S1",
     } | changes
 
@@ -273,17 +272,27 @@ def test_a_slow_model_falls_back_before_the_browser_gives_up(
     assert steps(result, "fallback")[0].detail == {"reason": "model_error"}
 
 
-def test_an_error_in_the_logs_is_not_hidden_by_the_fallback() -> None:
-    async def broken() -> list[Fact]:
+def test_an_error_of_our_own_is_not_hidden_by_the_fallback() -> None:
+    async def broken(queries: list[str]) -> tuple[list[Candidate], Usage | None]:
         raise RuntimeError("database gone")
 
-    unreadable = tools(BUSY)
-    unreadable.sessions = broken
-    fake = FakeModel([[SESSIONS]])
-    http = httpx2.AsyncClient(transport=httpx2.MockTransport(fake))
-    llm = AsyncOpenAI(base_url="http://llm.test/v1", api_key="x", http_client=http, max_retries=0)
     with pytest.raises(RuntimeError, match="database gone"):
-        asyncio.run(LlmReviewAgent(llm, Settings()).review(unreadable))
+        look_back([[SEARCH]], search=broken)
+
+
+def test_the_model_cannot_change_a_goal() -> None:
+    change = {"measure": "sport_minutes", "before": 30, "after": 60}
+    draft = written(idea(text="Walk a little.", change=change))
+    result, fake = look_back([[SEARCH], DONE, draft])
+    assert [i.change for i in result.draft.ideas] == [None]
+    assert "change" not in json.dumps(fake.requests[-1]["response_format"])
+
+
+def test_a_supplement_dose_is_never_shown() -> None:
+    dose = written(idea(text="Take 3 g of creatine."), summary="Take 3 mg of iron a day.")
+    result, _ = look_back([[SESSIONS, SEARCH], DONE, dose, dose])
+    assert result.draft.ideas == []
+    assert result.draft.summary == template_summary(result.facts)
 
 
 def test_more_load_is_refused_even_when_the_model_never_read_the_workouts() -> None:

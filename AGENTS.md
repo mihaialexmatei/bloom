@@ -120,7 +120,7 @@ when cycle tracking is on) runs the review agent over that week and stores one r
 accepted the review stands (200 with the stored one). `GET /review/week?week_start=`,
 `POST /review/{id}/ideas/{index} {choice: accept|dismiss}` and `GET /review/traces/{id}` (owner only). Facts are
 computed in code (`review_facts.py`), the draft is checked in code (`review_checks.py`: R-NUM, R-CITE, R-LOAD,
-R-STEP, R-BODY, R-TONE). `BLOOM_REVIEW_AGENT=fake|model` (`fake` is the default): `fake` uses the tools in a
+R-STEP, R-BODY, R-TONE, R-DOSE). `BLOOM_REVIEW_AGENT=fake|model` (`fake` is the default): `fake` uses the tools in a
 fixed order with a template summary and rule ideas; `model` (`LlmReviewAgent`) lets the chat model choose the tools
 (at most 8 calls), draft once and redraft once when the checks fail. What still fails is dropped or replaced by the
 template, and without a model answer the fake writes the review. The checks always see the whole week, also what the

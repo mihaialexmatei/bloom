@@ -167,12 +167,11 @@ REVIEW_DRAFT = (
     "goal.\n"
     "- goal_id: the id inside goal.<id>.done when the idea is about that goal, otherwise null. "
     "exercise_key: the last part of gym.hard_in_a_row.<key> when the idea is about that "
-    "exercise, otherwise null. change: always null unless the idea changes the amount of a "
-    "goal; then before is goal.<id>.amount and after a little more.\n"
+    "exercise, otherwise null. An idea never changes the amount of a goal.\n"
     "- Never more weight, sets or reps after pain or after hard sessions in a row: suggest "
     "lighter or rest. After pain, say to see a GP if it keeps hurting.\n"
-    "- Never write about body weight, calories or body shape. No exclamation marks. Never say "
-    "missed, behind, only, failed, streak, should or must.\n"
+    "- Never write about body weight, calories, body shape or doses of supplements. No "
+    "exclamation marks. Never say missed, behind, only, failed, streak, should or must.\n"
     "- Say nothing about the cycle unless a document links it to the idea."
 )
 
