@@ -1,4 +1,5 @@
 import { post, put } from './api.js';
+import { dipOn } from './cycle.js';
 import { RATINGS } from './workout.js';
 
 // The sport confirm card, the meal card's twin: one sentence in, a short summary out, nothing saved
@@ -358,7 +359,7 @@ export async function openSportCard({ text, container, onSaved }) {
     return;
   }
   session.save = (activities, note) => post('/sport', { activities, note, trace_id: body.trace_id });
-  session.saveGym = (exercises, note) => post('/gym', { exercises, note, trace_id: body.trace_id });
+  session.saveGym = (exercises, note) => post('/gym', { exercises, note, expected_dip: dipOn(), trace_id: body.trace_id });
   session.exercises = (body.card.exercises ?? []).map(exercise => ({
     exercise_id: exercise.exercise_id,
     name: exercise.name,
