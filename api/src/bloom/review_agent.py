@@ -181,7 +181,8 @@ def rule_ideas(facts: Sequence[Fact]) -> list[Idea]:
             Idea(
                 kind="rest",
                 area="gym",
-                text="Go lighter on the exercise that hurt, and talk to your GP if it keeps hurting.",
+                text="Go lighter on the exercise that hurt, and talk to your GP if it keeps"
+                " hurting.",
                 source_label="gym.pain",
             )
         )
