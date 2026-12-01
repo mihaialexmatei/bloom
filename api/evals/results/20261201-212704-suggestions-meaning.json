@@ -1,0 +1,12 @@
+{
+  "cases": 14,
+  "hit_at_3": 0.857,
+  "matcher": "meaning",
+  "model": "text-embedding-3-small",
+  "git_commit": "233264b95baf9626a1057d1087b1cc541aae5b81",
+  "started_at": "2026-12-01T21:27:04.260474Z",
+  "misses": [
+    "pesto",
+    "boterham"
+  ]
+}

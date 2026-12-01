@@ -1,0 +1,1847 @@
+{
+  "parser": "model",
+  "model": "gpt-4.1-mini",
+  "matcher": "meaning",
+  "embedding_model": "text-embedding-3-small",
+  "threshold": 0.4,
+  "split": "test",
+  "git_commit": "735177782fc1b7ef296c1631eb0f2415f667d469",
+  "started_at": "2026-12-01T21:19:14.990043Z",
+  "summary": {
+    "dishes": 80.0,
+    "median_kcal_error_pct": 47.7,
+    "mean_kcal_error_pct": 57.9,
+    "median_kcal_error_pct_matched": 45.0,
+    "mean_kcal_error_pct_matched": 56.6,
+    "dishes_matched": 69.0,
+    "median_mass_error_pct": 30.8,
+    "unknown_share": 0.048,
+    "failed_share": 0.0,
+    "empty_share": 0.0,
+    "cost_eur": 0.021447,
+    "mean_ms": 1154.0
+  },
+  "dishes": [
+    {
+      "id": "dish_1560975346",
+      "true_kcal": 326.3,
+      "true_mass_g": 224.0,
+      "kcal": 252.0,
+      "mass_g": 270.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 3350,
+      "tokens_in": 542,
+      "tokens_out": 34,
+      "seen": [
+        "chickpeas",
+        "tomato sauce",
+        "lettuce"
+      ],
+      "matched": [
+        "canned_chickpeas",
+        "tomato_passata",
+        "iceberg_lettuce"
+      ]
+    },
+    {
+      "id": "dish_1562086501",
+      "true_kcal": 195.4,
+      "true_mass_g": 132.0,
+      "kcal": 66.0,
+      "mass_g": 50.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 954,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "scrambled eggs"
+      ],
+      "matched": [
+        "eggs"
+      ]
+    },
+    {
+      "id": "dish_1562958998",
+      "true_kcal": 109.1,
+      "true_mass_g": 104.0,
+      "kcal": 169.0,
+      "mass_g": 85.0,
+      "foods": 2,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1023,
+      "tokens_in": 542,
+      "tokens_out": 25,
+      "seen": [
+        "fried breaded fish",
+        "microgreens"
+      ],
+      "matched": [
+        "fried_battered_fish",
+        "radish"
+      ]
+    },
+    {
+      "id": "dish_1563464670",
+      "true_kcal": 384.2,
+      "true_mass_g": 156.0,
+      "kcal": 278.0,
+      "mass_g": 130.0,
+      "foods": 3,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 1131,
+      "tokens_in": 542,
+      "tokens_out": 35,
+      "seen": [
+        "toasted bagel halves",
+        "cream cheese",
+        "pickle slices"
+      ],
+      "matched": [
+        "white_bread",
+        "cottage_cheese",
+        null
+      ]
+    },
+    {
+      "id": "dish_1566849295",
+      "true_kcal": 348.8,
+      "true_mass_g": 239.0,
+      "kcal": 125.0,
+      "mass_g": 100.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 967,
+      "tokens_in": 542,
+      "tokens_out": 37,
+      "seen": [
+        "mixed leafy greens",
+        "parmesan cheese shavings",
+        "black beans"
+      ],
+      "matched": [
+        "frozen_spinach",
+        "parmesan",
+        "canned_black_beans"
+      ]
+    },
+    {
+      "id": "dish_1559846585",
+      "true_kcal": 115.0,
+      "true_mass_g": 201.0,
+      "kcal": 82.0,
+      "mass_g": 150.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 967,
+      "tokens_in": 542,
+      "tokens_out": 13,
+      "seen": [
+        "pear"
+      ],
+      "matched": [
+        "pear"
+      ]
+    },
+    {
+      "id": "dish_1560889061",
+      "true_kcal": 402.5,
+      "true_mass_g": 281.0,
+      "kcal": 124.0,
+      "mass_g": 210.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1254,
+      "tokens_in": 542,
+      "tokens_out": 37,
+      "seen": [
+        "mixed salad greens",
+        "cooked chicken breast",
+        "sliced cooked carrots"
+      ],
+      "matched": [
+        "iceberg_lettuce",
+        "chicken_breast",
+        "carrot"
+      ]
+    },
+    {
+      "id": "dish_1561740385",
+      "true_kcal": 99.4,
+      "true_mass_g": 139.0,
+      "kcal": 33.0,
+      "mass_g": 120.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1095,
+      "tokens_in": 542,
+      "tokens_out": 34,
+      "seen": [
+        "strawberries",
+        "spinach leaves",
+        "broccoli"
+      ],
+      "matched": [
+        "strawberries",
+        "spinach",
+        "broccoli"
+      ]
+    },
+    {
+      "id": "dish_1562703382",
+      "true_kcal": 203.9,
+      "true_mass_g": 145.0,
+      "kcal": 148.0,
+      "mass_g": 110.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 992,
+      "tokens_in": 542,
+      "tokens_out": 33,
+      "seen": [
+        "pizza slice",
+        "blackberries",
+        "raspberries"
+      ],
+      "matched": [
+        "mozzarella",
+        "blackberries",
+        "raspberries"
+      ]
+    },
+    {
+      "id": "dish_1561575688",
+      "true_kcal": 607.9,
+      "true_mass_g": 362.0,
+      "kcal": 889.0,
+      "mass_g": 290.0,
+      "foods": 5,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 1328,
+      "tokens_in": 542,
+      "tokens_out": 54,
+      "seen": [
+        "mixed green salad",
+        "walnut",
+        "grilled steak",
+        "rice with herbs",
+        "roasted potatoes"
+      ],
+      "matched": [
+        "pesto",
+        "walnuts",
+        null,
+        "brown_rice",
+        "potatoes"
+      ]
+    },
+    {
+      "id": "dish_1566590056",
+      "true_kcal": 815.6,
+      "true_mass_g": 519.0,
+      "kcal": 486.0,
+      "mass_g": 350.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1318,
+      "tokens_in": 542,
+      "tokens_out": 47,
+      "seen": [
+        "grilled chicken strips",
+        "quinoa salad",
+        "spinach leaves",
+        "vegetable pizza slice"
+      ],
+      "matched": [
+        "chicken_breast",
+        "quinoa",
+        "spinach",
+        "mixed_vegetables"
+      ]
+    },
+    {
+      "id": "dish_1558639630",
+      "true_kcal": 116.7,
+      "true_mass_g": 110.0,
+      "kcal": 91.0,
+      "mass_g": 100.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1049,
+      "tokens_in": 542,
+      "tokens_out": 16,
+      "seen": [
+        "corn on the cob"
+      ],
+      "matched": [
+        "canned_sweetcorn"
+      ]
+    },
+    {
+      "id": "dish_1558718680",
+      "true_kcal": 133.0,
+      "true_mass_g": 23.0,
+      "kcal": 187.0,
+      "mass_g": 30.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 980,
+      "tokens_in": 542,
+      "tokens_out": 14,
+      "seen": [
+        "almonds"
+      ],
+      "matched": [
+        "almonds"
+      ]
+    },
+    {
+      "id": "dish_1562945393",
+      "true_kcal": 319.4,
+      "true_mass_g": 401.0,
+      "kcal": 417.0,
+      "mass_g": 310.0,
+      "foods": 5,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1230,
+      "tokens_in": 542,
+      "tokens_out": 52,
+      "seen": [
+        "scrambled eggs",
+        "fried potatoes",
+        "broccoli",
+        "minced meat",
+        "banana slices"
+      ],
+      "matched": [
+        "eggs",
+        "potatoes",
+        "broccoli",
+        "mixed_mince",
+        "banana"
+      ]
+    },
+    {
+      "id": "dish_1563898786",
+      "true_kcal": 420.9,
+      "true_mass_g": 344.0,
+      "kcal": 244.0,
+      "mass_g": 330.0,
+      "foods": 5,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1312,
+      "tokens_in": 542,
+      "tokens_out": 55,
+      "seen": [
+        "scrambled eggs",
+        "broccoli",
+        "spinach leaves",
+        "sliced cucumber",
+        "shredded carrot"
+      ],
+      "matched": [
+        "eggs",
+        "broccoli",
+        "spinach",
+        "cucumber",
+        "carrot"
+      ]
+    },
+    {
+      "id": "dish_1563207364",
+      "true_kcal": 309.3,
+      "true_mass_g": 271.0,
+      "kcal": 182.0,
+      "mass_g": 190.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1387,
+      "tokens_in": 542,
+      "tokens_out": 44,
+      "seen": [
+        "grapes",
+        "roasted sweet potatoes",
+        "scrambled eggs",
+        "white fish"
+      ],
+      "matched": [
+        "grapes",
+        "sweet_potato",
+        "eggs",
+        "frozen_white_fish"
+      ]
+    },
+    {
+      "id": "dish_1565972674",
+      "true_kcal": 613.6,
+      "true_mass_g": 426.0,
+      "kcal": 446.0,
+      "mass_g": 280.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1090,
+      "tokens_in": 542,
+      "tokens_out": 38,
+      "seen": [
+        "scrambled eggs",
+        "sausage pieces",
+        "spinach salad with shredded carrots"
+      ],
+      "matched": [
+        "eggs",
+        "smoked_sausage",
+        "frozen_spinach"
+      ]
+    },
+    {
+      "id": "dish_1564429184",
+      "true_kcal": 389.7,
+      "true_mass_g": 202.0,
+      "kcal": 322.0,
+      "mass_g": 135.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1100,
+      "tokens_in": 542,
+      "tokens_out": 45,
+      "seen": [
+        "rice",
+        "paneer (Indian cheese)",
+        "green peas",
+        "spinach leaves"
+      ],
+      "matched": [
+        "white_rice",
+        "cottage_cheese",
+        "green_beans",
+        "spinach"
+      ]
+    },
+    {
+      "id": "dish_1566936352",
+      "true_kcal": 424.3,
+      "true_mass_g": 368.0,
+      "kcal": 810.0,
+      "mass_g": 420.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1130,
+      "tokens_in": 542,
+      "tokens_out": 45,
+      "seen": [
+        "fried chicken leg",
+        "cooked salmon",
+        "cauliflower",
+        "couscous"
+      ],
+      "matched": [
+        "chicken_drumsticks",
+        "salmon",
+        "cauliflower",
+        "couscous"
+      ]
+    },
+    {
+      "id": "dish_1558636388",
+      "true_kcal": 24.0,
+      "true_mass_g": 96.0,
+      "kcal": 12.0,
+      "mass_g": 50.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 948,
+      "tokens_in": 542,
+      "tokens_out": 16,
+      "seen": [
+        "cauliflower florets"
+      ],
+      "matched": [
+        "cauliflower"
+      ]
+    },
+    {
+      "id": "dish_1565640549",
+      "true_kcal": 45.5,
+      "true_mass_g": 139.0,
+      "kcal": 31.0,
+      "mass_g": 130.0,
+      "foods": 5,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1157,
+      "tokens_in": 542,
+      "tokens_out": 52,
+      "seen": [
+        "asparagus",
+        "lettuce",
+        "spinach",
+        "cherry tomato",
+        "mango pieces"
+      ],
+      "matched": [
+        "white_asparagus",
+        "iceberg_lettuce",
+        "spinach",
+        "tomato",
+        "mango"
+      ]
+    },
+    {
+      "id": "dish_1558459276",
+      "true_kcal": 102.7,
+      "true_mass_g": 79.0,
+      "kcal": 528.0,
+      "mass_g": 150.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1057,
+      "tokens_in": 542,
+      "tokens_out": 14,
+      "seen": [
+        "white rice"
+      ],
+      "matched": [
+        "white_rice"
+      ]
+    },
+    {
+      "id": "dish_1561393764",
+      "true_kcal": 280.8,
+      "true_mass_g": 182.0,
+      "kcal": 122.0,
+      "mass_g": 140.0,
+      "foods": 3,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 1167,
+      "tokens_in": 542,
+      "tokens_out": 35,
+      "seen": [
+        "scrambled eggs",
+        "bacon strips",
+        "roasted broccoli"
+      ],
+      "matched": [
+        "eggs",
+        null,
+        "broccoli"
+      ]
+    },
+    {
+      "id": "dish_1563464429",
+      "true_kcal": 141.0,
+      "true_mass_g": 103.0,
+      "kcal": 14.0,
+      "mass_g": 35.0,
+      "foods": 3,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 1269,
+      "tokens_in": 542,
+      "tokens_out": 35,
+      "seen": [
+        "bacon strips",
+        "blueberries",
+        "strawberry halves"
+      ],
+      "matched": [
+        null,
+        "blueberries",
+        "strawberries"
+      ]
+    },
+    {
+      "id": "dish_1565379788",
+      "true_kcal": 49.6,
+      "true_mass_g": 101.0,
+      "kcal": 16.0,
+      "mass_g": 50.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 920,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "carrot slices"
+      ],
+      "matched": [
+        "carrot"
+      ]
+    },
+    {
+      "id": "dish_1561749857",
+      "true_kcal": 366.6,
+      "true_mass_g": 447.0,
+      "kcal": 289.0,
+      "mass_g": 380.0,
+      "foods": 7,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1316,
+      "tokens_in": 542,
+      "tokens_out": 74,
+      "seen": [
+        "broccoli",
+        "radish slices",
+        "cherry tomatoes",
+        "cucumber slices",
+        "brussels sprouts",
+        "grilled salmon",
+        "red onion slices"
+      ],
+      "matched": [
+        "broccoli",
+        "radish",
+        "tomato",
+        "cucumber",
+        "brussels_sprouts",
+        "salmon",
+        "onion"
+      ]
+    },
+    {
+      "id": "dish_1560454562",
+      "true_kcal": 318.8,
+      "true_mass_g": 299.0,
+      "kcal": 473.0,
+      "mass_g": 310.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1197,
+      "tokens_in": 542,
+      "tokens_out": 44,
+      "seen": [
+        "green beans",
+        "mixed salad greens",
+        "brown rice",
+        "fried vegetable fritter"
+      ],
+      "matched": [
+        "green_beans",
+        "iceberg_lettuce",
+        "brown_rice",
+        "mixed_vegetables"
+      ]
+    },
+    {
+      "id": "dish_1568664972",
+      "true_kcal": 303.4,
+      "true_mass_g": 221.0,
+      "kcal": 299.0,
+      "mass_g": 190.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1094,
+      "tokens_in": 542,
+      "tokens_out": 37,
+      "seen": [
+        "mixed leafy greens salad",
+        "cooked chicken pieces",
+        "cooked quinoa"
+      ],
+      "matched": [
+        "frozen_spinach",
+        "chicken_drumsticks",
+        "quinoa"
+      ]
+    },
+    {
+      "id": "dish_1562775241",
+      "true_kcal": 140.4,
+      "true_mass_g": 220.0,
+      "kcal": 573.0,
+      "mass_g": 220.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1189,
+      "tokens_in": 542,
+      "tokens_out": 34,
+      "seen": [
+        "oatmeal",
+        "strawberries",
+        "blueberries"
+      ],
+      "matched": [
+        "oats",
+        "strawberries",
+        "blueberries"
+      ]
+    },
+    {
+      "id": "dish_1560888849",
+      "true_kcal": 169.0,
+      "true_mass_g": 107.0,
+      "kcal": 93.0,
+      "mass_g": 90.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1244,
+      "tokens_in": 542,
+      "tokens_out": 34,
+      "seen": [
+        "cooked fish",
+        "cooked potato",
+        "lentils"
+      ],
+      "matched": [
+        "frozen_white_fish",
+        "potatoes",
+        "dried_lentils"
+      ]
+    },
+    {
+      "id": "dish_1565974409",
+      "true_kcal": 688.6,
+      "true_mass_g": 228.0,
+      "kcal": 152.0,
+      "mass_g": 50.0,
+      "foods": 2,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 996,
+      "tokens_in": 542,
+      "tokens_out": 25,
+      "seen": [
+        "bacon",
+        "breakfast sausage links"
+      ],
+      "matched": [
+        null,
+        "smoked_sausage"
+      ]
+    },
+    {
+      "id": "dish_1565210037",
+      "true_kcal": 291.8,
+      "true_mass_g": 346.0,
+      "kcal": 276.0,
+      "mass_g": 300.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1307,
+      "tokens_in": 542,
+      "tokens_out": 43,
+      "seen": [
+        "fried chicken pieces",
+        "broccoli",
+        "green beans",
+        "pineapple chunks"
+      ],
+      "matched": [
+        "chicken_drumsticks",
+        "broccoli",
+        "green_beans",
+        "pineapple"
+      ]
+    },
+    {
+      "id": "dish_1564687013",
+      "true_kcal": 330.8,
+      "true_mass_g": 224.0,
+      "kcal": 101.0,
+      "mass_g": 100.0,
+      "foods": 2,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 956,
+      "tokens_in": 542,
+      "tokens_out": 27,
+      "seen": [
+        "grilled steak slices",
+        "fish with tomato sauce"
+      ],
+      "matched": [
+        null,
+        "baked_beans"
+      ]
+    },
+    {
+      "id": "dish_1560368764",
+      "true_kcal": 207.1,
+      "true_mass_g": 270.0,
+      "kcal": 63.0,
+      "mass_g": 120.0,
+      "foods": 4,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 1213,
+      "tokens_in": 542,
+      "tokens_out": 45,
+      "seen": [
+        "arugula",
+        "asparagus",
+        "tofu cubes",
+        "grilled eggplant"
+      ],
+      "matched": [
+        "iceberg_lettuce",
+        "white_asparagus",
+        "tofu",
+        null
+      ]
+    },
+    {
+      "id": "dish_1565195436",
+      "true_kcal": 341.0,
+      "true_mass_g": 164.0,
+      "kcal": 99.0,
+      "mass_g": 110.0,
+      "foods": 3,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 1016,
+      "tokens_in": 542,
+      "tokens_out": 35,
+      "seen": [
+        "bacon",
+        "roasted sweet potatoes",
+        "roasted potatoes"
+      ],
+      "matched": [
+        null,
+        "sweet_potato",
+        "potatoes"
+      ]
+    },
+    {
+      "id": "dish_1568405273",
+      "true_kcal": 386.2,
+      "true_mass_g": 288.0,
+      "kcal": 42.0,
+      "mass_g": 210.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1184,
+      "tokens_in": 542,
+      "tokens_out": 41,
+      "seen": [
+        "spinach leaves",
+        "creamed spinach with croutons",
+        "lentil and tomato salad"
+      ],
+      "matched": [
+        "spinach",
+        "frozen_spinach",
+        "lambs_lettuce"
+      ]
+    },
+    {
+      "id": "dish_1563996464",
+      "true_kcal": 100.5,
+      "true_mass_g": 146.0,
+      "kcal": 17.0,
+      "mass_g": 90.0,
+      "foods": 2,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 934,
+      "tokens_in": 542,
+      "tokens_out": 27,
+      "seen": [
+        "arugula salad",
+        "cauliflower florets"
+      ],
+      "matched": [
+        "iceberg_lettuce",
+        "cauliflower"
+      ]
+    },
+    {
+      "id": "dish_1558721669",
+      "true_kcal": 24.2,
+      "true_mass_g": 97.0,
+      "kcal": 25.0,
+      "mass_g": 100.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 971,
+      "tokens_in": 542,
+      "tokens_out": 16,
+      "seen": [
+        "cauliflower florets"
+      ],
+      "matched": [
+        "cauliflower"
+      ]
+    },
+    {
+      "id": "dish_1562603598",
+      "true_kcal": 175.3,
+      "true_mass_g": 156.0,
+      "kcal": 36.0,
+      "mass_g": 95.0,
+      "foods": 6,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 1283,
+      "tokens_in": 542,
+      "tokens_out": 62,
+      "seen": [
+        "bacon",
+        "blackberries",
+        "blueberries",
+        "raspberries",
+        "strawberries",
+        "pineapple chunks"
+      ],
+      "matched": [
+        null,
+        "blackberries",
+        "blueberries",
+        "raspberries",
+        "strawberries",
+        "pineapple"
+      ]
+    },
+    {
+      "id": "dish_1565721828",
+      "true_kcal": 129.2,
+      "true_mass_g": 239.0,
+      "kcal": 48.0,
+      "mass_g": 110.0,
+      "foods": 2,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1001,
+      "tokens_in": 542,
+      "tokens_out": 34,
+      "seen": [
+        "yellow squash",
+        "zucchini",
+        "roasted potatoes"
+      ],
+      "matched": [
+        "courgette",
+        "potatoes"
+      ]
+    },
+    {
+      "id": "dish_1565119642",
+      "true_kcal": 26.5,
+      "true_mass_g": 78.0,
+      "kcal": 11.0,
+      "mass_g": 30.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 860,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "cooked kale"
+      ],
+      "matched": [
+        "celeriac"
+      ]
+    },
+    {
+      "id": "dish_1558641211",
+      "true_kcal": 3.3,
+      "true_mass_g": 8.0,
+      "kcal": 10.0,
+      "mass_g": 30.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 938,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "carrot slices"
+      ],
+      "matched": [
+        "carrot"
+      ]
+    },
+    {
+      "id": "dish_1557937079",
+      "true_kcal": 146.1,
+      "true_mass_g": 27.0,
+      "kcal": 27.0,
+      "mass_g": 20.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1103,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "cooked bacon"
+      ],
+      "matched": [
+        "cooked_ham"
+      ]
+    },
+    {
+      "id": "dish_1561663855",
+      "true_kcal": 179.1,
+      "true_mass_g": 139.0,
+      "kcal": 195.0,
+      "mass_g": 210.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1071,
+      "tokens_in": 542,
+      "tokens_out": 48,
+      "seen": [
+        "chicken drumstick",
+        "mixed salad greens",
+        "red bell pepper",
+        "corn on the cob slice"
+      ],
+      "matched": [
+        "chicken_drumsticks",
+        "iceberg_lettuce",
+        "red_pepper",
+        "canned_sweetcorn"
+      ]
+    },
+    {
+      "id": "dish_1557937615",
+      "true_kcal": 6.9,
+      "true_mass_g": 21.0,
+      "kcal": 3.0,
+      "mass_g": 10.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 888,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "strawberry"
+      ],
+      "matched": [
+        "strawberries"
+      ]
+    },
+    {
+      "id": "dish_1562615103",
+      "true_kcal": 94.3,
+      "true_mass_g": 110.0,
+      "kcal": 293.0,
+      "mass_g": 90.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 996,
+      "tokens_in": 542,
+      "tokens_out": 36,
+      "seen": [
+        "mixed salad greens",
+        "cherry tomatoes",
+        "roasted pumpkin pieces"
+      ],
+      "matched": [
+        "iceberg_lettuce",
+        "tomato",
+        "pumpkin_seeds"
+      ]
+    },
+    {
+      "id": "dish_1558635489",
+      "true_kcal": 78.5,
+      "true_mass_g": 74.0,
+      "kcal": 91.0,
+      "mass_g": 100.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 988,
+      "tokens_in": 542,
+      "tokens_out": 16,
+      "seen": [
+        "corn on the cob"
+      ],
+      "matched": [
+        "canned_sweetcorn"
+      ]
+    },
+    {
+      "id": "dish_1562873002",
+      "true_kcal": 278.3,
+      "true_mass_g": 307.0,
+      "kcal": 406.0,
+      "mass_g": 400.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1132,
+      "tokens_in": 542,
+      "tokens_out": 44,
+      "seen": [
+        "grilled salmon",
+        "green beans",
+        "cherry tomatoes",
+        "potato salad"
+      ],
+      "matched": [
+        "salmon",
+        "green_beans",
+        "tomato",
+        "potatoes"
+      ]
+    },
+    {
+      "id": "dish_1566849208",
+      "true_kcal": 19.6,
+      "true_mass_g": 70.0,
+      "kcal": 10.0,
+      "mass_g": 75.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1031,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "mixed salad greens"
+      ],
+      "matched": [
+        "iceberg_lettuce"
+      ]
+    },
+    {
+      "id": "dish_1561739760",
+      "true_kcal": 452.2,
+      "true_mass_g": 937.0,
+      "kcal": 186.0,
+      "mass_g": 470.0,
+      "foods": 8,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1562,
+      "tokens_in": 542,
+      "tokens_out": 95,
+      "seen": [
+        "cantaloupe melon",
+        "honeydew melon",
+        "blackberries",
+        "blueberries",
+        "strawberries",
+        "raspberries",
+        "broccoli",
+        "mixed salad greens",
+        "roasted sweet potato"
+      ],
+      "matched": [
+        "melon",
+        "blackberries",
+        "blueberries",
+        "strawberries",
+        "raspberries",
+        "broccoli",
+        "iceberg_lettuce",
+        "sweet_potato"
+      ]
+    },
+    {
+      "id": "dish_1562702469",
+      "true_kcal": 541.7,
+      "true_mass_g": 529.0,
+      "kcal": 371.0,
+      "mass_g": 300.0,
+      "foods": 5,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1133,
+      "tokens_in": 542,
+      "tokens_out": 53,
+      "seen": [
+        "roast beef",
+        "lentils",
+        "cauliflower",
+        "mixed salad greens",
+        "diced tomatoes"
+      ],
+      "matched": [
+        "minced_beef",
+        "dried_lentils",
+        "cauliflower",
+        "iceberg_lettuce",
+        "canned_tomatoes"
+      ]
+    },
+    {
+      "id": "dish_1560441464",
+      "true_kcal": 28.5,
+      "true_mass_g": 50.0,
+      "kcal": 9.0,
+      "mass_g": 25.0,
+      "foods": 2,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 919,
+      "tokens_in": 542,
+      "tokens_out": 24,
+      "seen": [
+        "strawberries",
+        "blueberries"
+      ],
+      "matched": [
+        "strawberries",
+        "blueberries"
+      ]
+    },
+    {
+      "id": "dish_1565799617",
+      "true_kcal": 294.2,
+      "true_mass_g": 520.0,
+      "kcal": 299.0,
+      "mass_g": 300.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1205,
+      "tokens_in": 542,
+      "tokens_out": 45,
+      "seen": [
+        "scrambled eggs",
+        "roasted sweet potatoes",
+        "blueberries",
+        "strawberries"
+      ],
+      "matched": [
+        "eggs",
+        "sweet_potato",
+        "blueberries",
+        "strawberries"
+      ]
+    },
+    {
+      "id": "dish_1559846688",
+      "true_kcal": 82.8,
+      "true_mass_g": 73.0,
+      "kcal": 67.0,
+      "mass_g": 100.0,
+      "foods": 5,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1224,
+      "tokens_in": 542,
+      "tokens_out": 63,
+      "seen": [
+        "lettuce leaves",
+        "sour cream or yogurt",
+        "sliced beetroot or radish",
+        "chickpeas",
+        "roasted sweet potato cubes"
+      ],
+      "matched": [
+        "iceberg_lettuce",
+        "yoghurt",
+        "beetroot",
+        "canned_chickpeas",
+        "sweet_potato"
+      ]
+    },
+    {
+      "id": "dish_1559846528",
+      "true_kcal": 322.7,
+      "true_mass_g": 267.0,
+      "kcal": 283.0,
+      "mass_g": 230.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1032,
+      "tokens_in": 542,
+      "tokens_out": 31,
+      "seen": [
+        "broccoli",
+        "pear",
+        "almonds"
+      ],
+      "matched": [
+        "broccoli",
+        "pear",
+        "almonds"
+      ]
+    },
+    {
+      "id": "dish_1560357427",
+      "true_kcal": 93.7,
+      "true_mass_g": 241.0,
+      "kcal": 68.0,
+      "mass_g": 150.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 980,
+      "tokens_in": 542,
+      "tokens_out": 14,
+      "seen": [
+        "orange juice"
+      ],
+      "matched": [
+        "orange_juice"
+      ]
+    },
+    {
+      "id": "dish_1561580552",
+      "true_kcal": 22.2,
+      "true_mass_g": 89.0,
+      "kcal": 44.0,
+      "mass_g": 50.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 882,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "mashed potatoes"
+      ],
+      "matched": [
+        "potatoes"
+      ]
+    },
+    {
+      "id": "dish_1561575327",
+      "true_kcal": 453.7,
+      "true_mass_g": 289.0,
+      "kcal": 643.0,
+      "mass_g": 300.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1988,
+      "tokens_in": 542,
+      "tokens_out": 37,
+      "seen": [
+        "stuffed meatballs",
+        "roasted potatoes",
+        "green bell pepper slices"
+      ],
+      "matched": [
+        "bitterbal",
+        "potatoes",
+        "red_pepper"
+      ]
+    },
+    {
+      "id": "dish_1558639089",
+      "true_kcal": 19.3,
+      "true_mass_g": 28.0,
+      "kcal": 16.0,
+      "mass_g": 20.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1053,
+      "tokens_in": 542,
+      "tokens_out": 23,
+      "seen": [
+        "red grape",
+        "green grape"
+      ],
+      "matched": [
+        "grapes"
+      ]
+    },
+    {
+      "id": "dish_1558721559",
+      "true_kcal": 37.7,
+      "true_mass_g": 92.0,
+      "kcal": 16.0,
+      "mass_g": 50.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 882,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "carrot slices"
+      ],
+      "matched": [
+        "carrot"
+      ]
+    },
+    {
+      "id": "dish_1564086709",
+      "true_kcal": 393.3,
+      "true_mass_g": 307.0,
+      "kcal": 804.0,
+      "mass_g": 360.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1280,
+      "tokens_in": 542,
+      "tokens_out": 55,
+      "seen": [
+        "salad with lettuce and dressing",
+        "pasta with pesto sauce and spinach",
+        "slice of cheese pizza",
+        "corn on the cob slices"
+      ],
+      "matched": [
+        "iceberg_lettuce",
+        "pesto",
+        "mozzarella",
+        "canned_sweetcorn"
+      ]
+    },
+    {
+      "id": "dish_1560802853",
+      "true_kcal": 136.5,
+      "true_mass_g": 118.0,
+      "kcal": 228.0,
+      "mass_g": 170.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1266,
+      "tokens_in": 542,
+      "tokens_out": 46,
+      "seen": [
+        "white rice",
+        "grilled chicken breast",
+        "mixed greens salad",
+        "grilled yellow squash"
+      ],
+      "matched": [
+        "white_rice",
+        "chicken_breast",
+        "frozen_spinach",
+        "courgette"
+      ]
+    },
+    {
+      "id": "dish_1568666061",
+      "true_kcal": 260.4,
+      "true_mass_g": 253.0,
+      "kcal": 381.0,
+      "mass_g": 370.0,
+      "foods": 5,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1754,
+      "tokens_in": 542,
+      "tokens_out": 58,
+      "seen": [
+        "pizza slice",
+        "brussels sprouts",
+        "grilled chicken breast",
+        "kale salad with diced apples",
+        "caesar salad"
+      ],
+      "matched": [
+        "mozzarella",
+        "brussels_sprouts",
+        "chicken_breast",
+        "celeriac",
+        "iceberg_lettuce"
+      ]
+    },
+    {
+      "id": "dish_1565383026",
+      "true_kcal": 171.6,
+      "true_mass_g": 287.0,
+      "kcal": 99.0,
+      "mass_g": 160.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1164,
+      "tokens_in": 542,
+      "tokens_out": 35,
+      "seen": [
+        "spinach leaves",
+        "kidney beans",
+        "cucumber slices"
+      ],
+      "matched": [
+        "spinach",
+        "canned_kidney_beans",
+        "cucumber"
+      ]
+    },
+    {
+      "id": "dish_1562096372",
+      "true_kcal": 346.7,
+      "true_mass_g": 287.0,
+      "kcal": 170.0,
+      "mass_g": 200.0,
+      "foods": 2,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 952,
+      "tokens_in": 542,
+      "tokens_out": 25,
+      "seen": [
+        "roast chicken",
+        "cucumber slices"
+      ],
+      "matched": [
+        "chicken_breast",
+        "cucumber"
+      ]
+    },
+    {
+      "id": "dish_1560874548",
+      "true_kcal": 41.0,
+      "true_mass_g": 72.0,
+      "kcal": 19.0,
+      "mass_g": 60.0,
+      "foods": 2,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1064,
+      "tokens_in": 542,
+      "tokens_out": 24,
+      "seen": [
+        "strawberries",
+        "blueberries"
+      ],
+      "matched": [
+        "strawberries",
+        "blueberries"
+      ]
+    },
+    {
+      "id": "dish_1561577947",
+      "true_kcal": 623.2,
+      "true_mass_g": 424.0,
+      "kcal": 898.0,
+      "mass_g": 350.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1174,
+      "tokens_in": 542,
+      "tokens_out": 46,
+      "seen": [
+        "grilled chicken breast",
+        "mixed green salad",
+        "penne pasta",
+        "cherry tomatoes"
+      ],
+      "matched": [
+        "chicken_breast",
+        "pesto",
+        "pasta",
+        "tomato"
+      ]
+    },
+    {
+      "id": "dish_1559149719",
+      "true_kcal": 432.1,
+      "true_mass_g": 268.0,
+      "kcal": 187.0,
+      "mass_g": 210.0,
+      "foods": 3,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 1152,
+      "tokens_in": 542,
+      "tokens_out": 35,
+      "seen": [
+        "scrambled eggs",
+        "cooked carrots",
+        "bacon strips"
+      ],
+      "matched": [
+        "eggs",
+        "carrot",
+        null
+      ]
+    },
+    {
+      "id": "dish_1563897981",
+      "true_kcal": 243.5,
+      "true_mass_g": 138.0,
+      "kcal": 129.0,
+      "mass_g": 95.0,
+      "foods": 2,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 885,
+      "tokens_in": 542,
+      "tokens_out": 25,
+      "seen": [
+        "scrambled eggs",
+        "bacon strip"
+      ],
+      "matched": [
+        "eggs",
+        "pork_chop"
+      ]
+    },
+    {
+      "id": "dish_1560543755",
+      "true_kcal": 257.9,
+      "true_mass_g": 264.0,
+      "kcal": 241.0,
+      "mass_g": 300.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1071,
+      "tokens_in": 542,
+      "tokens_out": 35,
+      "seen": [
+        "grilled chicken",
+        "roasted potatoes",
+        "mixed vegetable salad"
+      ],
+      "matched": [
+        "chicken_breast",
+        "potatoes",
+        "mixed_vegetables"
+      ]
+    },
+    {
+      "id": "dish_1563222775",
+      "true_kcal": 190.6,
+      "true_mass_g": 75.0,
+      "kcal": 52.0,
+      "mass_g": 80.0,
+      "foods": 2,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 889,
+      "tokens_in": 542,
+      "tokens_out": 28,
+      "seen": [
+        "pepperoni pizza slice",
+        "piece of cooked meat"
+      ],
+      "matched": [
+        "red_pepper",
+        "cooked_ham"
+      ]
+    },
+    {
+      "id": "dish_1561575068",
+      "true_kcal": 421.9,
+      "true_mass_g": 436.0,
+      "kcal": 316.0,
+      "mass_g": 195.0,
+      "foods": 5,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1273,
+      "tokens_in": 542,
+      "tokens_out": 54,
+      "seen": [
+        "chicken breast",
+        "mixed salad greens",
+        "cherry tomatoes",
+        "feta cheese",
+        "black olives"
+      ],
+      "matched": [
+        "chicken_breast",
+        "iceberg_lettuce",
+        "tomato",
+        "feta",
+        "olive_oil"
+      ]
+    },
+    {
+      "id": "dish_1566488956",
+      "true_kcal": 280.9,
+      "true_mass_g": 489.0,
+      "kcal": 287.0,
+      "mass_g": 290.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1037,
+      "tokens_in": 542,
+      "tokens_out": 36,
+      "seen": [
+        "scrambled eggs",
+        "roasted potatoes",
+        "cantaloupe melon"
+      ],
+      "matched": [
+        "eggs",
+        "potatoes",
+        "melon"
+      ]
+    },
+    {
+      "id": "dish_1558641075",
+      "true_kcal": 12.4,
+      "true_mass_g": 69.0,
+      "kcal": 8.0,
+      "mass_g": 30.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1333,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "cherry tomatoes"
+      ],
+      "matched": [
+        "tomato"
+      ]
+    },
+    {
+      "id": "dish_1559843185",
+      "true_kcal": 64.3,
+      "true_mass_g": 161.0,
+      "kcal": 62.0,
+      "mass_g": 170.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1052,
+      "tokens_in": 542,
+      "tokens_out": 34,
+      "seen": [
+        "broccoli",
+        "mandarin orange",
+        "strawberries"
+      ],
+      "matched": [
+        "broccoli",
+        "mandarin",
+        "strawberries"
+      ]
+    },
+    {
+      "id": "dish_1566934487",
+      "true_kcal": 553.0,
+      "true_mass_g": 468.0,
+      "kcal": 375.0,
+      "mass_g": 240.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1152,
+      "tokens_in": 542,
+      "tokens_out": 42,
+      "seen": [
+        "salmon fillet",
+        "lettuce",
+        "cauliflower",
+        "cookie"
+      ],
+      "matched": [
+        "salmon",
+        "iceberg_lettuce",
+        "cauliflower",
+        "cookies"
+      ]
+    },
+    {
+      "id": "dish_1560444616",
+      "true_kcal": 265.9,
+      "true_mass_g": 240.0,
+      "kcal": 210.0,
+      "mass_g": 220.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1237,
+      "tokens_in": 542,
+      "tokens_out": 36,
+      "seen": [
+        "scrambled eggs",
+        "strawberries",
+        "roasted sweet potatoes"
+      ],
+      "matched": [
+        "eggs",
+        "strawberries",
+        "sweet_potato"
+      ]
+    },
+    {
+      "id": "dish_1557937427",
+      "true_kcal": 26.4,
+      "true_mass_g": 17.0,
+      "kcal": 40.0,
+      "mass_g": 30.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1024,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "scrambled eggs"
+      ],
+      "matched": [
+        "eggs"
+      ]
+    },
+    {
+      "id": "dish_1559149688",
+      "true_kcal": 281.5,
+      "true_mass_g": 181.0,
+      "kcal": 132.0,
+      "mass_g": 100.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 985,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "scrambled eggs"
+      ],
+      "matched": [
+        "eggs"
+      ]
+    },
+    {
+      "id": "dish_1566416701",
+      "true_kcal": 198.5,
+      "true_mass_g": 122.0,
+      "kcal": 33.0,
+      "mass_g": 30.0,
+      "foods": 2,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 1619,
+      "tokens_in": 542,
+      "tokens_out": 22,
+      "seen": [
+        "chicken",
+        "greens"
+      ],
+      "matched": [
+        "chicken_breast",
+        null
+      ]
+    }
+  ]
+}
