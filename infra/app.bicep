@@ -70,10 +70,12 @@ var settings = [
   { name: 'BLOOM_AUTH_ISSUER', value: '${signInAuthority}/v2.0' }
   { name: 'BLOOM_AUTH_AUDIENCE', value: signInClientId }
   { name: 'BLOOM_AUTH_JWKS_URL', value: '${signInAuthority}/discovery/v2.0/keys' }
-  // Ada's meal, sport and photo readers on the chat model, which also reads images.
+  // Ada's meal, sport and photo readers and the goal planner on the chat model, which also
+  // reads images.
   { name: 'BLOOM_MEAL_PARSER', value: 'model' }
   { name: 'BLOOM_SPORT_PARSER', value: 'model' }
   { name: 'BLOOM_PHOTO_PARSER', value: 'model' }
+  { name: 'BLOOM_GOAL_PLANNER', value: 'model' }
   { name: 'BLOOM_BARCODE_LOOKUP', value: 'off' }
   { name: 'BLOOM_VISION_MODEL', value: chatModel }
   {
