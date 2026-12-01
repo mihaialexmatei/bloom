@@ -16,6 +16,7 @@ from bloom.food_match import FoodMatcher, Match, MatchKind, match_names
 from bloom.meal_card import MAX_GRAMS, Lang, MealCard, ParsedFood, ParsedMeal, build_card
 from bloom.meal_routes import ParseResponse, plural
 from bloom.meal_trace import PHOTO_POLICY_VERSION, LogStep, save_log_trace
+from bloom.model_usage import count_request
 from bloom.photo_parser import PhotoFood, PhotoParser, PhotoResult, cleaned
 
 log = logging.getLogger(__name__)
@@ -155,6 +156,7 @@ async def parse_photo(
     catalog: Mapping[str, FoodItem] = state.catalog
     parser: PhotoParser = state.photo_parser
     image = decode_photo(body.image)
+    await count_request(request, user)
     try:
         result = await parser.parse(image, "image/jpeg")
     except ModelError as error:

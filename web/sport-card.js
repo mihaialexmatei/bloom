@@ -348,9 +348,8 @@ export async function openSportCard({ text, container, onSaved }) {
     body = await post('/sport/parse', { text, lang: 'en' }, 20000);
   } catch (error) {
     if (latest.get(container) !== session) return;
-    message(container, error.status === 503
-      ? 'Bloom can’t read that right now, try again in a moment.'
-      : 'Something went wrong. Your text is still here.');
+    const byStatus = { 429: error.detail, 503: 'Bloom can’t read that right now, try again in a moment.' };
+    message(container, byStatus[error.status] ?? 'Something went wrong. Your text is still here.');
     return;
   }
   if (latest.get(container) !== session) return;

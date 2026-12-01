@@ -187,8 +187,10 @@ Howest sign-in: `infra/signin.sh` keeps the "Bloom sign-in" app registration in 
 app signs in with a Howest account (authorization code with PKCE, `web/signin.js`) and sends the ID
 token; `GET /auth/config` tells it which sign-in to use. The registered addresses include
 `http://localhost:8000/app/`, so open the app on `localhost`, not `127.0.0.1`. Chat answers
-and goal drafts share a cap per 24 hours (`BLOOM_DAILY_ANSWERS`, `BLOOM_DAILY_ANSWERS_PER_USER`);
-red flags always get their fixed reply.
+and goal drafts share a cap per 24 hours (`BLOOM_DAILY_ANSWERS`, `BLOOM_DAILY_ANSWERS_PER_USER`).
+Every request that calls the model (chat, goals, meals, sport, photos) also counts against one limit per
+person a day, before the call (`BLOOM_DAILY_REQUESTS_PER_USER`, `model_usage.py`). Red flags always get
+their fixed reply.
 
 ## Verification
 
