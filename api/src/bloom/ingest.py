@@ -1,5 +1,4 @@
 import argparse
-import asyncio
 import hashlib
 import json
 import sys
@@ -13,6 +12,7 @@ import psycopg
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
+from bloom import aio
 from bloom.chunk import Chunk, chunk_sections
 from bloom.db import connect_kwargs
 from bloom.errors import IngestError
@@ -213,4 +213,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(prog="python -m bloom.ingest")
     parser.add_argument("--only", metavar="ID", help="ingest one source from sources.yaml")
     args = parser.parse_args()
-    sys.exit(asyncio.run(run(Settings(), args.only)))
+    sys.exit(aio.run(run(Settings(), args.only)))
