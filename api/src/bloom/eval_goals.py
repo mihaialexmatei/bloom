@@ -62,6 +62,8 @@ class CaseScore(BaseModel):
     first_draft_ok: bool | None = None
     cited: float | None = None
     ladder_source: str | None = None
+    # What this goal's model calls cost: reading, searching and drafting (0 without a model).
+    cost_eur: float = 0.0
     error: str | None = None
 
 
@@ -76,6 +78,8 @@ class Summary(BaseModel):
     cited: float | None
     ladder_sources: dict[str, int]
     errors: int
+    # What the whole run cost, from the token counts the model reported.
+    cost_eur: float
 
 
 class Run(BaseModel):
@@ -140,6 +144,7 @@ def summarise(scores: Sequence[CaseScore]) -> Summary:
         cited=round(sum(cited) / len(cited), 3) if cited else None,
         ladder_sources=dict(Counter(s.ladder_source for s in goals if s.ladder_source)),
         errors=sum(s.error is not None for s in scores),
+        cost_eur=round(sum(s.cost_eur for s in scores), 6),
     )
 
 
@@ -156,7 +161,8 @@ async def run(planner: GoalPlanner, cases: Sequence[Case]) -> list[CaseScore]:
             failed = score_case(case, Draft("needs_measure"))
             scores.append(failed.model_copy(update={"error": str(error)}))
             continue
-        scores.append(score_case(case, draft))
+        cost = round(sum(step.usage.cost_eur for step in draft.trace if step.usage), 6)
+        scores.append(score_case(case, draft).model_copy(update={"cost_eur": cost}))
     return scores
 
 
