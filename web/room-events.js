@@ -138,5 +138,10 @@ function choose() {
 export async function openingEvent() {
   if (playing || still.matches) return;
   playing = true;
-  try { await choose()(); } finally { playing = false; }
+  try {
+    await choose()();
+  } finally {
+    document.querySelectorAll('.event, .event *').forEach((n) => n.getAnimations().forEach((a) => a.cancel()));
+    playing = false;
+  }
 }

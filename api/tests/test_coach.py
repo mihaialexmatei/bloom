@@ -823,9 +823,15 @@ def chat(client: TestClient, body: dict[str, Any], headers: dict[str, str]) -> d
 
 def test_a_profile_is_empty_until_saved_and_stays_private(client: TestClient) -> None:
     alice, bob = auth(), auth()
-    empty = {"diet": None, "goal": None, "note": None, "weight_kg": None}
+    empty = {"diet": None, "goal": None, "note": None, "weight_kg": None, "age": None}
     assert client.get("/profile", headers=alice).json() == empty
-    saved = {"diet": "vegetarian", "goal": "energy", "note": "low iron", "weight_kg": 62.5}
+    saved = {
+        "diet": "vegetarian",
+        "goal": "energy",
+        "note": "low iron",
+        "weight_kg": 62.5,
+        "age": 21,
+    }
     assert client.put("/profile", json=saved, headers=alice).json() == saved
     assert client.get("/profile", headers=alice).json() == saved
     assert client.get("/profile", headers=bob).json() == empty
@@ -834,7 +840,15 @@ def test_a_profile_is_empty_until_saved_and_stays_private(client: TestClient) ->
 
 
 @pytest.mark.parametrize(
-    "body", [{"diet": "keto"}, {"goal": "abs"}, {"note": "x" * 201}, {"weight_kg": 20}, {"age": 20}]
+    "body",
+    [
+        {"diet": "keto"},
+        {"goal": "abs"},
+        {"note": "x" * 201},
+        {"weight_kg": 20},
+        {"age": 10},
+        {"height_cm": 175},
+    ],
 )
 def test_a_profile_only_takes_the_listed_values(client: TestClient, body: dict[str, Any]) -> None:
     assert client.put("/profile", json=body, headers=auth()).status_code == 422

@@ -13,6 +13,7 @@ import { initChat } from './chat.js';
 import { initAccount } from './account.js';
 import { initCycle } from './cycle.js';
 import { initProfile } from './profile.js';
+import { initOnboarding } from './onboarding.js';
 import { initConnect } from './connect.js';
 import { enterRoom, initRoom, syncRoom } from './room.js';
 import { initLife, setWeather } from './life.js';
@@ -205,6 +206,41 @@ function listen() {
     panel.hidden = !panel.hidden;
     shopping.setAttribute('aria-expanded', String(!panel.hidden));
   });
+  initSwipe();
+}
+
+function canSwipeFrom(target) {
+  if (!target || target.closest('dialog, input, textarea, select, [contenteditable]')) return false;
+  let node = target;
+  while (node && node !== document.body) {
+    const ox = getComputedStyle(node).overflowX;
+    if ((ox === 'auto' || ox === 'scroll') && node.scrollWidth > node.clientWidth + 4) return false;
+    node = node.parentElement;
+  }
+  return !document.querySelector('dialog[open]');
+}
+
+function initSwipe() {
+  let start = null;
+  document.addEventListener('touchstart', (event) => {
+    if (event.touches.length !== 1 || !canSwipeFrom(event.target)) { start = null; return; }
+    const t = event.touches[0];
+    if (t.clientX < 20 || t.clientX > innerWidth - 20) { start = null; return; }
+    start = { x: t.clientX, y: t.clientY, time: Date.now() };
+  }, { passive: true });
+  document.addEventListener('touchcancel', () => { start = null; }, { passive: true });
+  document.addEventListener('touchend', (event) => {
+    if (!start || event.changedTouches.length !== 1) return;
+    const t = event.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    const dt = Date.now() - start.time;
+    start = null;
+    if (dt > 600 || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    const index = ROUTES.indexOf(state.view);
+    const next = dx < 0 ? index + 1 : index - 1;
+    if (next >= 0 && next < ROUTES.length) navigate(ROUTES[next]);
+  }, { passive: true });
 }
 
 async function syncLive() {
@@ -227,6 +263,7 @@ initChat({ online: probe, onLogged: () => { food.refreshLogs(); activity.refresh
 initAccount({ openDialog });
 initCycle();
 initProfile();
+initOnboarding({ openDialog });
 probe().then(initConnect);
 listen();
 render();

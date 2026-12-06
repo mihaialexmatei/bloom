@@ -9,6 +9,7 @@ import { BREEDS, collarOf, dog, dogStyles, trotSeconds } from './dogs.js';
 const SVG = 'http://www.w3.org/2000/svg';
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const coarse = matchMedia('(pointer: coarse)');
 export const pick = (list) => list[Math.floor(Math.random() * list.length)];
 export const between = (low, high) => low + Math.random() * (high - low);
 export const chance = (share) => Math.random() < share;
@@ -301,7 +302,8 @@ function tick() {
   const [walk, bike, jog, dogs] = rates(hourNow());
   tickers.forEach((callback) => callback());
   const out = document.querySelectorAll('.life-near .ambient-cross, .life-far .ambient-cross').length;
-  if (out >= (bike > 3 ? 8 : 5)) return;
+  const cap = coarse.matches ? 3 : (bike > 3 ? 5 : 4);
+  if (out >= cap) return;
   if (chance((walk * (wet ? 0.6 : 1)) / 60)) walker(chance(0.45) ? 'far' : 'near');
   if (chance((bike * (wet ? 0.7 : 1)) / 60)) rider(chance(0.3) ? 'far' : 'near');
   if (chance((jog * (wet ? 0.4 : 1)) / 60)) jogger();
@@ -312,9 +314,9 @@ function settle() {
   if (!root.dataset.weather) setWeather(null);
   findLanes();
   walker('near', between(0.25, 0.45));
-  walker('far', between(0.3, 0.7));
+  if (!coarse.matches) walker('far', between(0.3, 0.7));
   if (hourNow() > 6 && hourNow() < 22) {
-    dogWalker(between(0.5, 0.7));
+    if (!coarse.matches) dogWalker(between(0.5, 0.7));
     rider('near', between(0.05, 0.2));
   }
   settlers.forEach((callback) => callback());

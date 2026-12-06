@@ -347,6 +347,7 @@ function sceneFront(id) {
 export function mountScenery() {
   document.querySelectorAll('[data-room-art]').forEach((node) => {
     const id = `cozy-${++sceneCount}`;
-    node.innerHTML = `${sceneBack(id)}<canvas class="scene-weather" hidden></canvas>${sceneFront(id)}`;
+    const front = node.closest('.camera') ? '' : sceneFront(id);
+    node.innerHTML = `${sceneBack(id)}<canvas class="scene-weather" hidden></canvas>${front}`;
   });
 }

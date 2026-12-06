@@ -10,7 +10,9 @@
   --scene-ease: cubic-bezier(.22,.7,.24,1);
 }
 
-[data-motion="living"] .view { animation: living-arrival .3s var(--scene-ease); }
+[data-motion="living"] .view { animation: living-arrival .26s var(--scene-ease); }
+[data-motion="living"][data-dir="forward"] .view:not(.today-view) { animation: slide-forward .26s var(--scene-ease); }
+[data-motion="living"][data-dir="back"] .view:not(.today-view) { animation: slide-back .26s var(--scene-ease); }
 
 /* The selection travels between destinations without moving their labels. */
 :root { --nav-index: 0; --nav-count: 4; }
@@ -55,7 +57,7 @@
 /* Life outside. A figure crosses once (life.js sets the distance and the time), and its joints
    repeat one walk cycle: 60% of it with the foot on the ground, 40% swinging through. */
 .cozy-room .sway { transform: rotate(calc(var(--wind, 0) * var(--bend, 2.4deg))); transition: transform 1.6s cubic-bezier(.35,.05,.3,1); }
-.cozy-room .sprout { transform-origin: 0 -38px; animation: plant-breathe 7s ease-in-out infinite alternate; }
+.cozy-room .sprout { transform-box: view-box; transform-origin: 0 -38px; animation: plant-breathe 7s ease-in-out infinite alternate; }
 .cozy-room .scene-plant.grew .sprout { animation: plant-grow 1.6s cubic-bezier(.2,.8,.2,1), plant-breathe 7s ease-in-out 1.6s infinite alternate; }
 .cozy-room .umbrella { transform: rotate(calc(var(--wind, 0) * -9deg)); transform-origin: 4.5px -24.5px; transition: transform .9s cubic-bezier(.3,.1,.3,1); }
 .cozy-room .overcast, .cozy-room .grey-sky { opacity: 0; transition: opacity 1.2s; }
@@ -176,6 +178,8 @@
 }
 @keyframes cloud-pass { from { transform: translateX(-5px); } to { transform: translateX(8px); } }
 @keyframes living-arrival { from { opacity: .6; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes slide-forward { from { opacity: .65; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes slide-back { from { opacity: .65; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
 @keyframes mug-acknowledge { 45% { transform: translateY(-2px) rotate(1.5deg); } }
 
 /* Ambient pause keeps the current frame; reduced motion makes the entire UI static. */

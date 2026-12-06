@@ -174,12 +174,14 @@
           <p class="eyebrow">About you</p>
           <label>Diet<select name="diet"><option value="">Anything</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option><option value="pescatarian">Pescatarian</option></select></label>
           <label>Goal<select name="goal"><option value="">None</option><option value="energy">More energy</option><option value="eat_better">Eat better</option><option value="stronger">Get stronger</option><option value="event">Train for an event</option></select></label>
+          <label>Age<input type="number" name="age" min="13" max="120" step="1" inputmode="numeric" placeholder="–"></label>
           <label>Weight (kg)<input type="number" name="weight_kg" min="30" max="250" step="0.1" inputmode="decimal" placeholder="–"></label>
           <label class="profile-note">Anything Bloom should know<textarea name="note" maxlength="200" rows="2" placeholder="Lactose intolerant, knee injury…"></textarea></label>
           <p id="profile-status" class="profile-status" role="status" aria-live="polite"></p>
         </form>
         <div id="account-card" class="soft-card account-card" hidden></div>
         <div id="connect-card" class="soft-card connect-card" hidden></div>
+        <div class="settings-footer"><button id="tour-replay" type="button" class="quiet-link">Setup &amp; walk-around</button></div>
         <p class="fine-print">Bloom is not a doctor. Its advice comes only from official sources, always shown.</p>
       </section>
     </main>
@@ -212,6 +214,10 @@
   <dialog id="barcode-dialog" class="sheet barcode-sheet" aria-labelledby="barcode-title">
     <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close scanner">×</button></div>
     <div id="barcode-content" class="sheet-body"></div>
+  </dialog>
+  <dialog id="onboarding-dialog" class="sheet onboarding-sheet" aria-labelledby="onboarding-title">
+    <div class="sheet-tools"><button class="close-button" data-close-dialog aria-label="Close setup">×</button></div>
+    <div id="onboarding-content" class="sheet-body"></div>
   </dialog>
   <script src="boot.js"></script>
 </body>

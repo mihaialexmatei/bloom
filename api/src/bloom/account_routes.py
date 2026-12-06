@@ -20,7 +20,7 @@ async def export_account(
     pool: AsyncConnectionPool = request.app.state.pool
     async with pool.connection() as conn, conn.cursor(row_factory=dict_row) as cur:
         await cur.execute(
-            "select diet, goal, note, weight_kg, updated_at from profile where user_id = %s",
+            "select diet, goal, note, weight_kg, age, updated_at from profile where user_id = %s",
             (user.id,),
         )
         profile = await cur.fetchone()

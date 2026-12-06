@@ -40,7 +40,10 @@ def test_export_and_delete_are_owner_scoped_and_complete(
     alice = _headers(alice_sub)
     bob = _headers(bob_sub)
 
-    assert client.put("/profile", headers=alice, json={"diet": "vegetarian"}).status_code == 200
+    assert (
+        client.put("/profile", headers=alice, json={"diet": "vegetarian", "age": 21}).status_code
+        == 200
+    )
     assert client.put("/profile", headers=bob, json={"diet": "vegan"}).status_code == 200
 
     assert (
@@ -69,6 +72,7 @@ def test_export_and_delete_are_owner_scoped_and_complete(
     assert "bloom-data.json" in exported.headers["content-disposition"]
     body = exported.json()
     assert body["profile"]["diet"] == "vegetarian"
+    assert body["profile"]["age"] == 21
     assert len(body["logs"]) == 1
     assert len(body["weekly_reviews"]) == 1
     assert len(body["mcp_tokens"]) == 1
