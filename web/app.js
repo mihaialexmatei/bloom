@@ -147,7 +147,9 @@ function render() {
     if (link.dataset.route === state.view) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   });
   document.title = `Bloom — ${TITLES[state.view]}`;
-  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue(state.view === 'today' ? '--room-wall' : '--bg').trim();
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue(state.view === 'today' ? '--room-bar' : '--bg').trim();
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+  if (scheme) scheme.content = state.time === 'night' ? 'only dark' : 'only light';
   renderFood();
   if (state.view === 'food') proactive?.refresh();
   syncRoom();

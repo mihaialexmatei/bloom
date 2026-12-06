@@ -137,7 +137,7 @@ function curtain(side) {
 
 function lamp() {
   return thing('lamp', 'Switch the lamp', [14, 622, 124, 232], `
-    <path d="M26 840Q4 848-12 872Q-34 902-400 912" stroke="#4f475c" stroke-width="2.200" fill="none" stroke-linecap="round"/>
+    <path d="M26 840Q14 832 14 806Q14 786 24 776" stroke="#4f475c" stroke-width="2.200" fill="none" stroke-linecap="round"/>
     <ellipse cx="54" cy="844" rx="36" ry="7.500" fill="#3a3044" opacity=".16"/>
     <ellipse cx="54" cy="840" rx="31" ry="8" fill="#4f475c"/><ellipse cx="54" cy="837" rx="31" ry="7.500" fill="#665c76"/>
     <ellipse cx="54" cy="835.500" rx="24" ry="5" fill="#7a6f8b"/><path d="M32 834q8-4 20-4" stroke="#b9aecb" stroke-width="1.600" fill="none" stroke-linecap="round" opacity=".7"/>
@@ -251,70 +251,52 @@ export function front(cupDesign, treatItem) {
       <linearGradient id="room-oak" x1="12" y1="8" x2="468" y2="678" gradientUnits="userSpaceOnUse">
         <stop stop-color="#cda06f"/><stop offset=".5" stop-color="#b98752"/><stop offset="1" stop-color="#a06f3f"/>
       </linearGradient>
-      <linearGradient id="room-table" x1="0" y1="776" x2="0" y2="1040" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#d2b08a"/><stop offset="1" stop-color="#b8905f"/>
-      </linearGradient>
-      <linearGradient id="room-beam" x1="100" y1="666" x2="260" y2="920" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#ffe9a8" stop-opacity=".55"/><stop offset=".6" stop-color="#ffe9a8" stop-opacity=".18"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+      <linearGradient id="room-plank" x1="0" y1="778" x2="0" y2="1040" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#7a5f48" stop-opacity=".16"/><stop offset=".82" stop-color="#7a5f48" stop-opacity=".16"/><stop offset="1" stop-color="#7a5f48" stop-opacity="0"/>
       </linearGradient>
       <radialGradient id="room-pool"><stop stop-color="#ffe7a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient>
       <radialGradient id="room-glow"><stop stop-color="#fff0b8" stop-opacity=".8"/><stop offset="1" stop-color="#fff0b8" stop-opacity="0"/></radialGradient>
-      <radialGradient id="room-lit"><stop stop-color="#000"/><stop offset=".55" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-      <radialGradient id="room-corner" cx=".5" cy=".42" r=".75" gradientUnits="userSpaceOnUse" gradientTransform="scale(480 1040)"><stop offset=".55" stop-color="#3a3044" stop-opacity="0"/><stop offset="1" stop-color="#3a3044" stop-opacity=".16"/></radialGradient>
       <pattern id="room-lace" width="12" height="12" patternUnits="userSpaceOnUse">
         <circle cx="6" cy="6" r="2.300" stroke="#cfc8ba" stroke-width=".8"/><circle cx="6" cy="6" r=".8" fill="#cfc8ba"/>
         <circle cx="0" cy="0" r="1" fill="#d9d2c5"/><circle cx="12" cy="0" r="1" fill="#d9d2c5"/><circle cx="0" cy="12" r="1" fill="#d9d2c5"/><circle cx="12" cy="12" r="1" fill="#d9d2c5"/>
       </pattern>
       <filter id="room-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
       <clipPath id="room-glass"><path d="${PANE}"/></clipPath>
-      <mask id="room-wall-mask"><rect x="0" y="0" width="480" height="1040" fill="#fff"/><path d="${OUTER}" fill="#000" transform="${WINDOW}"/></mask>
-      <mask id="room-dim-mask"><rect x="0" y="0" width="480" height="1040" fill="#fff"/><path d="${PANE}" fill="#000" transform="${WINDOW}"/>
-        <path d="${CURTAIN}" fill="#fff"/><path d="${CURTAIN}" fill="#fff" transform="translate(480 0) scale(-1 1)"/></mask>
-      <mask id="room-lit-mask"><rect x="0" y="0" width="480" height="1040" fill="#fff"/><path d="${PANE}" fill="#000" transform="${WINDOW}"/>
-        <path d="${CURTAIN}" fill="#fff"/><path d="${CURTAIN}" fill="#fff" transform="translate(480 0) scale(-1 1)"/>
-        <ellipse cx="210" cy="860" rx="330" ry="300" fill="url(#room-lit)"/></mask>
     </defs>
 
-    <g mask="url(#room-wall-mask)">
-      <rect x="0" y="0" width="480" height="1040" fill="var(--room-wall)"/>
-      <rect x="0" y="0" width="480" height="1040" fill="url(#room-corner)"/>
-      <circle class="lamp-wash" cx="108" cy="706" r="210" fill="url(#room-pool)"/>
-    </g>
+    <ellipse class="lamp-wash" cx="118" cy="706" rx="116" ry="150" fill="url(#room-pool)"/>
+    <ellipse class="lamp-pool" cx="238" cy="915" rx="178" ry="56" fill="url(#room-pool)"/>
     <g transform="${WINDOW}">
       <g clip-path="url(#room-glass)">
         <path d="M318 30 178 654h34L352 30Zm64 0L242 654h12L394 30Z" fill="#fff9eb" opacity=".06"/>
         ${EVENT_ART}
       </g>
-      ${frame()}
     </g>
-    <path d="M28 664h424v10H28Z" fill="#3a3044" opacity=".1" filter="url(#room-soft)"/>
-    <path d="M24 650h432v16q0 5-5 5H29q-5 0-5-5Z" fill="#c4935f"/>
-    <path d="M24 650h432" stroke="#f0d2aa" stroke-opacity=".7" stroke-width="2"/><path d="M24 666h432" stroke="#7c5430" stroke-opacity=".4" stroke-width="1.400"/>
-    <path d="M60 657h120M230 660h190" stroke="#7c5430" stroke-opacity=".16" stroke-width="1.400" stroke-linecap="round"/>
+    <g class="room-furniture">
+      <g transform="${WINDOW}">${frame()}</g>
+      <path d="M28 664h424v10H28Z" fill="#3a3044" opacity=".1" filter="url(#room-soft)"/>
+      <path d="M24 650h432v16q0 5-5 5H29q-5 0-5-5Z" fill="#c4935f"/>
+      <path d="M24 650h432" stroke="#f0d2aa" stroke-opacity=".7" stroke-width="2"/><path d="M24 666h432" stroke="#7c5430" stroke-opacity=".4" stroke-width="1.400"/>
+      <path d="M60 657h120M230 660h190" stroke="#7c5430" stroke-opacity=".16" stroke-width="1.400" stroke-linecap="round"/>
 
-    <path d="M12 31h456" stroke="#b98752" stroke-width="4.500" stroke-linecap="round"/>
-    <circle cx="12" cy="31" r="5" fill="#cda06f"/><circle cx="468" cy="31" r="5" fill="#cda06f"/>
-    ${curtain('left')}${curtain('right')}
+      <path d="M12 31h456" stroke="#b98752" stroke-width="4.500" stroke-linecap="round"/>
+      <circle cx="12" cy="31" r="5" fill="#cda06f"/><circle cx="468" cy="31" r="5" fill="#cda06f"/>
+      ${curtain('left')}${curtain('right')}
 
-    <path d="M0 746h480v32H0Z" fill="#3a3044" opacity=".07"/>
-    <path d="M0 776h480v264H0Z" fill="url(#room-table)"/>
-    <path d="M0 776h480" stroke="#f0d2aa" stroke-opacity=".7" stroke-width="2.500"/><path d="M0 779h480" stroke="#7a5f48" stroke-opacity=".14" stroke-width="2"/>
-    <path d="M104 778 56 1040M240 778l-4 262M376 778l48 262" stroke="#7a5f48" stroke-opacity=".16" stroke-width="1.600"/>
-    <path d="M18 806q60-5 96 0M270 800q50-4 86 1M146 866q44-5 90 0M392 880q30-3 60 1M24 946q30-4 62 0M250 1030q60-4 110 0M430 950q20-3 36 0" stroke="#7a5f48" stroke-opacity=".1" stroke-width="1.800" stroke-linecap="round" fill="none"/>
+      <path d="M104 778 56 1040M240 778l-4 262M376 778l48 262" stroke="url(#room-plank)" stroke-width="1.600"/>
+      <path d="M18 806q60-5 96 0M270 800q50-4 86 1M146 866q44-5 90 0M392 880q30-3 60 1M24 946q30-4 62 0M250 1030q60-4 110 0M430 950q20-3 36 0" stroke="#7a5f48" stroke-opacity=".1" stroke-width="1.800" stroke-linecap="round" fill="none"/>
 
-    <g class="sun-patch">
-      <path d="M130 780H350L440 1040H40Z" fill="#fff3c9" opacity=".11"/>
+      <g class="sun-patch">
+        <path d="M130 780H350L440 1040H40Z" fill="#fff3c9" opacity=".11"/>
+      </g>
+      ${lamp()}
+      ${penHolder()}
+      ${plant()}
+      ${cup(cupDesign)}
+      ${book()}
+      ${sweet(treatItem)}
     </g>
-    <ellipse class="lamp-pool" cx="238" cy="915" rx="178" ry="56" fill="url(#room-pool)"/>
-    ${lamp()}
-    ${penHolder()}
-    ${plant()}
-    ${cup(cupDesign)}
-    ${book()}
-    ${sweet(treatItem)}
 
-    <rect class="room-dim dim-off" x="0" y="0" width="480" height="1040" fill="#141a33" mask="url(#room-dim-mask)"/>
-    <rect class="room-dim dim-on" x="0" y="0" width="480" height="1040" fill="#141a33" mask="url(#room-lit-mask)"/>
     <ellipse class="lamp-cone" cx="215" cy="805" rx="140" ry="118" transform="rotate(-18 215 805)" fill="url(#room-pool)"/>
     <circle class="lamp-glow" cx="104" cy="670" r="66" fill="url(#room-glow)"/>
     <g class="moth" transform="translate(106 674)"><g class="moth-orbit"><g class="moth-body">

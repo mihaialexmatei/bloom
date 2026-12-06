@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --bg: #f6f2eb; --surface: #fffdf7; --ink: #383344; --muted: #716b76; --line: #e2dbd4;
   --accent: #705b80; --accent-hover: #5c496b; --tint: #ece5ef; --focus: #825a9b;
   --wall: #eee6d9; --wall-side: #ded3bf; --wood: #c2a281; --wood-light: #dfc5a5; --wood-dark: #a88869;
@@ -11,7 +11,7 @@
 [data-time="morning"] { --sky: #bed7df; --sky-low: #f5e4c7; --wall: #f1eada; --light: #f6d995; --roof: #8c91a1; --far: #bec1c5; --water: #c0d2d6; }
 [data-time="day"] { --sky: #b6d5e4; --sky-low: #deeaeb; --wall: #f0eadc; --light: #f5d78d; --roof: #92929d; --far: #b2c2c2; --water: #b6ced2; }
 [data-time="night"] {
-  color-scheme: dark;
+  color-scheme: only dark;
   --bg: #292831; --surface: #34323d; --ink: #f0e9e2; --muted: #bdb4c5; --line: #4a4552;
   --accent: #c7b5d7; --accent-hover: #dfcde9; --tint: #46404f; --focus: #d8bce9;
   --sky: #30354f; --sky-low: #65617d; --wall: #40474b; --wall-side: #353d42;
