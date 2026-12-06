@@ -16,6 +16,7 @@ from pydantic import BaseModel
 from starlette.middleware.base import RequestResponseEndpoint
 from starlette.routing import Route
 
+from bloom.account_routes import router as account_router
 from bloom.auth import SignIn, User, current_user, sign_in
 from bloom.barcode_routes import router as barcode_router
 from bloom.coach_api import router as coach_router
@@ -240,6 +241,7 @@ def create_app(
     app.include_router(proactive_router)
     app.include_router(weather_router)
     app.include_router(profile_router)
+    app.include_router(account_router)
     app.include_router(mcp_token_router)
     mcp, mcp_endpoint = build_mcp(app)
     app.router.routes.append(Route(MCP_PATH, endpoint=mcp_endpoint))
