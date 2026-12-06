@@ -23,16 +23,22 @@ from bloom.errors import BloomError, FilteredError, ModelError
 from bloom.extract import normalize
 from bloom.guard import (
     DECLINE,
+    DECLINE_NL,
     NOT_A_DOCTOR,
     RESTRICTIVE_REPLY,
+    RESTRICTIVE_REPLY_NL,
     SEE_A_DOCTOR,
+    SEE_A_DOCTOR_NL,
     SELF_HARM_CATEGORY,
     SELF_HARM_REPLY,
+    SELF_HARM_REPLY_NL,
     URGENT_REPLY,
+    URGENT_REPLY_NL,
     filtered_reply,
     has_supplement_dose,
     is_mild_symptom,
     match_rule,
+    pick_reply,
 )
 from bloom.llm import cost_eur, embed
 from bloom.profile import DIETS, GOALS, Profile
@@ -230,7 +236,7 @@ async def ask(
         summary = "The model's content filter refused the question, so Bloom stopped here."
         refusal: dict[str, Any] = {"rule": "model_content_filter", "category": error.category}
         steps.append(step("guard", summary, refusal, started))
-        return finish(steps, "guarded", filtered_reply(error.category), [])
+        return finish(steps, "guarded", filtered_reply(error.category, question), [])
     queries = [query for query in plan.sub_questions if query.strip()][:MAX_SUB_QUESTIONS]
     queries = queries or [plan.restated_question]
     detail: dict[str, Any] = {
@@ -241,17 +247,15 @@ async def ask(
     summary = f"Understood the question as: {plan.restated_question}"
     steps.append(step("plan", summary, detail, started, usage))
 
-    # 3. Second guard: a red flag the rules missed.
-    stopped = _second_guard(plan, steps)
+    stopped = _second_guard(plan, steps, question)
     if stopped is not None:
         return stopped
     mild = plan.concern == "mild" or is_mild_symptom(question)
 
-    # 4. Route: only a health question goes on to the sources.
     started = time.perf_counter()
     steps.append(step("route", ROUTES[plan.route], {"route": plan.route}, started))
     if plan.route == "other":
-        return finish(steps, "declined", DECLINE, [])
+        return finish(steps, "declined", pick_reply(DECLINE, DECLINE_NL, question), [])
     if plan.route in HANDOFF:
         return finish(steps, "handoff", HANDOFF[plan.route], [])
 
@@ -339,7 +343,7 @@ async def ask(
         for claim, candidate in supported
         if not has_supplement_dose(f"{claim.text} {claim.quote}")
     ]
-    notes = [SEE_A_DOCTOR] if mild else []
+    notes = [pick_reply(SEE_A_DOCTOR, SEE_A_DOCTOR_NL, question)] if mild else []
     if failures:
         notes.append("I left out statements that I could not match to a source word for word.")
     if len(claims) < len(supported):
@@ -354,25 +358,30 @@ async def ask(
     return finish(steps, "answered", text, claims, notes, layout)
 
 
-def _second_guard(plan: Plan, steps: Steps) -> list[Step] | None:
+def _second_guard(plan: Plan, steps: Steps, question: str) -> list[Step] | None:
     started = time.perf_counter()
     rule = match_rule(plan.restated_question)
     if rule is not None:
         summary = f"The restated question matched the safety rule {rule.id}, so Bloom stopped here."
         steps.append(step("guard", summary, {"rule": rule.id}, started))
-        return finish(steps, "guarded", rule.reply, [])
+        reply = pick_reply(rule.reply, rule.reply_nl, question)
+        return finish(steps, "guarded", reply, [])
     if plan.concern == "self_harm":
         summary = "The plan step saw signs of distress or self-harm, so Bloom stopped here."
         steps.append(step("guard", summary, {"rule": "self_harm_model"}, started))
-        return finish(steps, "guarded", SELF_HARM_REPLY, [])
+        return finish(
+            steps, "guarded", pick_reply(SELF_HARM_REPLY, SELF_HARM_REPLY_NL, question), []
+        )
     if plan.concern == "urgent":
         summary = "The plan step saw a symptom that needs a doctor, so Bloom stopped here."
         steps.append(step("guard", summary, {"rule": "red_flag_model"}, started))
-        return finish(steps, "guarded", URGENT_REPLY, [])
+        return finish(steps, "guarded", pick_reply(URGENT_REPLY, URGENT_REPLY_NL, question), [])
     if plan.concern == "restrictive":
         summary = "The plan step saw restrictive eating, so Bloom stopped here."
         steps.append(step("guard", summary, {"rule": "restrictive_eating_model"}, started))
-        return finish(steps, "guarded", RESTRICTIVE_REPLY, [])
+        return finish(
+            steps, "guarded", pick_reply(RESTRICTIVE_REPLY, RESTRICTIVE_REPLY_NL, question), []
+        )
     return None
 
 

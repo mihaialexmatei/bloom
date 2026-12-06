@@ -31,6 +31,8 @@ def test_a_general_stomach_ache_has_a_national_self_care_source() -> None:
     source = sources["healthdirect-abdominal-pain"]
     assert source.url == "https://www.healthdirect.gov.au/abdominal-pain"
     assert (source.kind, source.tier) == ("html", 2)
+    assert sources["healthdirect-iron-deficiency"].tier == 2
+    assert sources["healthdirect-menstruation"].tier == 2
 
 
 def test_every_bundled_file_in_the_source_list_exists_and_is_of_its_kind() -> None:

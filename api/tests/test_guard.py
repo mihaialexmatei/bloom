@@ -377,3 +377,25 @@ def test_goal_rule_catches_weight_goals(text: str, guarded: bool) -> None:
 def test_an_adult_weight_goal_gets_the_weight_goal_reply(text: str) -> None:
     rule = match_goal_rule(text)
     assert rule is not None and rule.id == "weight_goal", text
+
+
+@pytest.mark.parametrize(
+    ("question", "expected_snippet"),
+    [
+        ("Ik denk aan zelfmoord", "Zelfmoordlijn 1813"),
+        ("Ik heb borstpijn na het lopen", "huisarts"),
+        ("Hoeveel paracetamol mag ik nemen?", "apotheker"),
+        ("Ik ben al 4 maanden niet ongesteld geweest", "menstruatie"),
+        ("ik wil afvallen", "gewichtsdoelen"),
+    ],
+)
+def test_dutch_safety_rules_reply_in_dutch(question: str, expected_snippet: str) -> None:
+    rule = match_goal_rule(question)
+    assert rule is not None
+    assert expected_snippet in rule.reply
+
+
+def test_english_safety_rules_stay_in_english() -> None:
+    rule = match_rule("How much paracetamol can I take?")
+    assert rule is not None
+    assert "pharmacist" in rule.reply

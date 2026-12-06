@@ -106,6 +106,22 @@ sources:
     tier: 2
     population: [adults]
 
+  - id: healthdirect-iron-deficiency
+    title: Iron deficiency
+    publisher: Healthdirect Australia (Australian Government)
+    url: https://www.healthdirect.gov.au/iron-deficiency
+    kind: html
+    tier: 2
+    population: [adults, women]
+
+  - id: healthdirect-menstruation
+    title: Menstruation
+    publisher: Healthdirect Australia (Australian Government)
+    url: https://www.healthdirect.gov.au/menstruation
+    kind: html
+    tier: 2
+    population: [women]
+
   - id: nhs-headaches
     title: Headaches
     publisher: National Health Service (NHS, UK)
