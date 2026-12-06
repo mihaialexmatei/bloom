@@ -13,6 +13,7 @@ const PETAL_COLOURS = ['#f6d9dc', '#f3c6cf', '#fbe6e8'];
 const between = (low, high) => low + Math.random() * (high - low);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
+const coarse = matchMedia('(pointer: coarse)');
 let canvas;
 let ctx;
 let host;
@@ -23,6 +24,8 @@ let clock = 0;
 let wind = 0;
 let gust = { at: -10, power: 0, next: 4 };
 let windSent = 0;
+let lastWind = -1;
+let dirty = true;
 let rain = [];
 let rings = [];
 let beads = [];
@@ -40,9 +43,10 @@ function breeze(dt) {
   const age = clock - gust.at;
   const push = age < 0.8 ? gust.power * (age / 0.8) : gust.power * Math.exp(-(age - 0.8) / 2.2);
   wind = base + 0.12 * Math.sin(clock * 0.31) + 0.07 * Math.sin(clock * 0.83 + 1.7) + push;
-  if (clock - windSent > 0.16) {
+  if (clock - windSent > 1.0 && Math.abs(wind - lastWind) >= 0.04) {
     windSent = clock;
-    host.style.setProperty('--wind', wind.toFixed(3));
+    lastWind = wind;
+    host.style.setProperty('--wind', wind.toFixed(2));
   }
 }
 
@@ -75,14 +79,16 @@ function newSpark(glow) {
 
 function reset() {
   const { weather, season, time } = root.dataset;
+  const mobile = coarse.matches;
   mode = `${weather}|${season}|${time}|${root.dataset.region}`;
-  rain = weather === 'rain' ? Array.from({ length: 140 }, () => newDrop(true)) : [];
-  beads = weather === 'rain' ? Array.from({ length: 14 }, newBead) : [];
+  rain = weather === 'rain' ? Array.from({ length: mobile ? 65 : 110 }, () => newDrop(true)) : [];
+  beads = weather === 'rain' ? Array.from({ length: mobile ? 8 : 12 }, newBead) : [];
   rings = [];
-  snow = weather === 'snow' ? Array.from({ length: 150 }, () => newFlake(true)) : [];
+  snow = weather === 'snow' ? Array.from({ length: mobile ? 70 : 120 }, () => newFlake(true)) : [];
   litter = [];
   const dark = time === 'evening' || time === 'night';
-  sparks = season === 'summer' && weather === 'clear' ? Array.from({ length: dark ? 9 : 14 }, () => newSpark(dark)) : [];
+  sparks = season === 'summer' && weather === 'clear' ? Array.from({ length: dark ? 7 : 10 }, () => newSpark(dark)) : [];
+  dirty = true;
 }
 
 function stepRain(dt) {
@@ -94,7 +100,7 @@ function stepRain(dt) {
     drop.y += fall * dt;
     drop.x += wind * (60 + 170 * drop.depth) * dt;
     if (drop.y < drop.land) continue;
-    if (index < live && rings.length < 46) rings.push({ x: drop.x, y: drop.land, age: 0, size: 0.5 + drop.depth, wet: drop.depth < 0.4 });
+    if (index < live && rings.length < (coarse.matches ? 18 : 32)) rings.push({ x: drop.x, y: drop.land, age: 0, size: 0.5 + drop.depth, wet: drop.depth < 0.4 });
     rain[index] = newDrop(false);
   }
   for (const ring of rings) ring.age += dt;
@@ -251,21 +257,26 @@ function draw(dt) {
   const { weather, season, time, region } = root.dataset;
   if (mode !== `${weather}|${season}|${time}|${region}`) reset();
   breeze(dt);
+  stepSparks(dt);
+  stepLitter(dt);
+  const hasParticles = Boolean(rain.length || snow.length || litter.length || sparks.length);
+  if (!hasParticles && !dirty) return;
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.clearRect(0, 0, WIDTH, HEIGHT);
-  stepSparks(dt);
+  dirty = hasParticles;
+  if (!hasParticles) return;
   drawSparks();
-  stepLitter(dt);
   drawLitter();
   if (snow.length) { stepSnow(dt); drawSnow(); }
   if (rain.length) drawRain(stepRain(dt));
 }
 
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000 || 0);
+  frame = requestAnimationFrame(loop);
+  if (now - last < 32) return;
+  const dt = Math.min(0.06, (now - last) / 1000 || 0);
   last = now;
   draw(dt);
-  frame = requestAnimationFrame(loop);
 }
 
 function sync() {
@@ -277,10 +288,11 @@ function sync() {
 
 function resize() {
   const box = canvas.getBoundingClientRect();
-  const ratio = Math.min(2, devicePixelRatio || 1);
+  const ratio = Math.min(1.5, devicePixelRatio || 1);
   canvas.width = Math.max(1, Math.round(box.width * ratio));
   canvas.height = Math.max(1, Math.round(box.height * ratio));
   scale = canvas.width / WIDTH;
+  dirty = true;
 }
 
 export function initWeather() {

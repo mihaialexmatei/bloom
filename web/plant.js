@@ -19,14 +19,27 @@ export function plantStage() {
 }
 
 export function plantDrawing(stage) {
-  const height = [30, 42, 56, 68, 76][stage];
-  const leaves = [[0.46, 'L', 1], [0.86, 'R', 1], [0.2, 'R', 0.62], [0.62, 'L', 0.74], [0.38, 'R', 0.7], [0.74, 'L', 0.6]].slice(0, stage + 2);
-  const drawn = leaves.map(([at, side, size]) => `<g transform="translate(0 ${(-38 - height * at).toFixed(1)}) scale(${size})"><path d="${side === 'L' ? LEFT : RIGHT}" fill="${side === 'L' ? '#a9c39b' : '#bfd4ae'}"/></g>`).join('');
+  const height = [30, 40, 50, 60, 66][stage];
+  const leaves = [
+    [0.34, 'L', 0.95],
+    [0.52, 'R', 0.95],
+    [0.68, 'L', 0.8],
+    [0.76, 'R', 0.72],
+    [0.24, 'R', 0.62],
+    [0.44, 'L', 0.66],
+  ].slice(0, stage + 2);
+  const drawn = leaves
+    .map(
+      ([at, side, size]) =>
+        `<g transform="translate(0 ${(-38 - height * at).toFixed(1)}) scale(${size})"><path d="${side === 'L' ? LEFT : RIGHT}" fill="${side === 'L' ? '#a9c39b' : '#bfd4ae'}"/></g>`,
+    )
+    .join('');
   const top = -38 - height;
-  const bud = stage === 3 ? `<path d="M0 ${top + 2}q-6-6 0-15 6 9 0 15Z" fill="#e8b8a8"/>` : '';
-  const flower = stage === 4
-    ? `<g transform="translate(0 ${top - 6})"><g fill="#f0c9b8">${[0, 60, 120, 180, 240, 300].map((turn) => `<ellipse cy="-8" rx="4.600" ry="7.400" transform="rotate(${turn})"/>`).join('')}</g><circle r="4.400" fill="#f1cb94"/></g>`
-    : '';
+  const bud = stage === 3 ? `<path d="M0 ${top + 2}q-6-6 0-14 6 8 0 14Z" fill="#e8b8a8"/>` : '';
+  const flower =
+    stage === 4
+      ? `<g transform="translate(0 ${top - 5})"><g fill="#f0c9b8">${[0, 60, 120, 180, 240, 300].map((turn) => `<ellipse cy="-7.2" rx="4.2" ry="6.8" transform="rotate(${turn})"/>`).join('')}</g><circle r="4" fill="#f1cb94"/></g>`
+      : '';
   const dots = [[-13, -28], [0, -30], [13, -28], [-7, -19], [7, -19], [-11, -9], [0, -8], [11, -9]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.200" fill="#e7b75f"/>`).join('');
   return `<ellipse cx="0" cy="1.500" rx="31" ry="5.200" fill="#6b575b" opacity=".12"/>
     <ellipse cx="0" cy="-.500" rx="20" ry="3.600" fill="#5c4f6c"/>
@@ -35,8 +48,8 @@ export function plantDrawing(stage) {
     ${dots}<path d="M-16-31l3 20" stroke="#b6a8c5" stroke-width="2.400" stroke-linecap="round" opacity=".6"/>
     <path d="M-26-40h52v3.500q-4.333 4-8.667 0q-4.333 4-8.667 0q-4.333 4-8.667 0q-4.333 4-8.667 0q-4.333 4-8.667 0q-4.333 4-8.667 0Z" fill="#a08ab4"/>
     <ellipse cx="0" cy="-40" rx="26" ry="3" fill="#b6a8c5"/><ellipse cx="0" cy="-39.600" rx="21" ry="2.200" fill="#6e5546"/>
-    <g class="sprout" stroke="#6f8a67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M0-38V${top}" fill="none"/>${drawn}${bud}${flower}
+    <g class="sprout">
+      <path d="M0-38V${top}" fill="none" stroke="#6f8a67" stroke-width="3" stroke-linecap="round"/>${drawn}${bud}${flower}
     </g>`;
 }
 
