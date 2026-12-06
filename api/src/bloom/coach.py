@@ -2,7 +2,8 @@ import base64
 import html
 import re
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from typing import Any, Literal
 
 from openai import (
@@ -12,6 +13,8 @@ from openai import (
     OpenAIError,
     omit,
 )
+from openai.types import CompletionUsage
+from openai.types.chat import ChatCompletionMessage
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, ValidationError
 
@@ -337,16 +340,48 @@ async def ask(
 async def call_model[T: BaseModel](
     llm: AsyncOpenAI, settings: Settings, name: str, system: str, user: str, schema: type[T]
 ) -> tuple[T, Usage]:
+    messages: list[dict[str, Any]] = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": user},
+    ]
+    return await call_model_messages(llm, settings, name, messages, schema)
+
+
+async def call_model_messages[T: BaseModel](
+    llm: AsyncOpenAI,
+    settings: Settings,
+    name: str,
+    messages: list[dict[str, Any]],
+    schema: type[T],
+) -> tuple[T, Usage]:
     return await _parse_call(
-        llm,
-        name,
-        settings.chat_model,
-        [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        schema,
-        # qwen3 thinks first unless told not to: 4-5x slower, and the JSON parses either
-        # way. gpt-4.1-mini has no thinking mode, so Azure gets no reasoning_effort.
-        reasoning_effort="none" if settings.llm_provider == "ollama" else omit,
+        llm, name, settings.chat_model, messages, schema, reasoning_effort=reasoning(settings)
     )
+
+
+async def call_tools(
+    llm: AsyncOpenAI,
+    settings: Settings,
+    name: str,
+    messages: list[dict[str, Any]],
+    tools: list[dict[str, Any]],
+) -> tuple[ChatCompletionMessage, Usage]:
+    with model_errors(name):
+        response = await llm.chat.completions.create(
+            model=settings.chat_model,
+            messages=messages,  # type: ignore[arg-type]
+            tools=tools,  # type: ignore[arg-type]
+            temperature=0,
+            max_completion_tokens=1000,
+            reasoning_effort=reasoning(settings),
+        )
+    return response.choices[0].message, usage_of(settings.chat_model, response.usage)
+
+
+def reasoning(settings: Settings) -> Any:
+    # qwen3 thinks first unless told not to: 4-5x slower, and the JSON parses either
+    # way. gpt-4.1-mini has no thinking mode, so Azure gets no reasoning_effort.
+    return "none" if settings.llm_provider == "ollama" else omit
 
 
 async def call_vision_model[T: BaseModel](
@@ -379,7 +414,7 @@ async def _parse_call[T: BaseModel](
     schema: type[T],
     reasoning_effort: Any = omit,
 ) -> tuple[T, Usage]:
-    try:
+    with model_errors(name):
         response = await llm.chat.completions.parse(
             model=model,
             messages=messages,  # type: ignore[arg-type]
@@ -388,6 +423,18 @@ async def _parse_call[T: BaseModel](
             max_completion_tokens=1000,
             reasoning_effort=reasoning_effort,
         )
+    parsed = response.choices[0].message.parsed
+    if parsed is None:
+        raise ModelError(f"{name}: no structured output")
+    # Postgres cannot store the NUL character a model sometimes writes.
+    parsed = schema.model_validate_json(parsed.model_dump_json().replace("\\u0000", ""))
+    return parsed, usage_of(model, response.usage)
+
+
+@contextmanager
+def model_errors(name: str) -> Iterator[None]:
+    try:
+        yield
     except ContentFilterFinishReasonError as error:
         raise FilteredError(f"{name}: content filter") from error
     except BadRequestError as error:
@@ -396,14 +443,12 @@ async def _parse_call[T: BaseModel](
         raise ModelError(f"{name}: {type(error).__name__}") from error
     except (OpenAIError, ValidationError) as error:
         raise ModelError(f"{name}: {type(error).__name__}") from error
-    parsed = response.choices[0].message.parsed
-    if parsed is None:
-        raise ModelError(f"{name}: no structured output")
-    # Postgres cannot store the NUL character a model sometimes writes.
-    parsed = schema.model_validate_json(parsed.model_dump_json().replace("\\u0000", ""))
-    tokens_in = response.usage.prompt_tokens if response.usage else 0
-    tokens_out = response.usage.completion_tokens if response.usage else 0
-    return parsed, Usage(
+
+
+def usage_of(model: str, usage: CompletionUsage | None) -> Usage:
+    tokens_in = usage.prompt_tokens if usage else 0
+    tokens_out = usage.completion_tokens if usage else 0
+    return Usage(
         model=model,
         tokens_in=tokens_in,
         tokens_out=tokens_out,
@@ -520,20 +565,23 @@ def documents_prompt(
         f"{context_prompt(context or Context())}<question>\n{defuse(question)}\n</question>"
         f"{understood}"
     ]
-    for label, doc in documents.items():
-        values = {
-            "id": label,
-            "tier": doc.tier,
-            "publisher": doc.publisher,
-            "title": doc.title,
-            "population": ", ".join(doc.population),
-            "section": doc.heading,
-        }
-        attributes = " ".join(
-            f'{name}="{html.escape(str(value), quote=True)}"' for name, value in values.items()
-        )
-        parts.append(f"<document {attributes}>\n{defuse(doc.text.translate(PLAIN))}\n</document>")
+    parts += [document_block(label, doc) for label, doc in documents.items()]
     return "\n\n".join(parts)
+
+
+def document_block(label: str, doc: Candidate) -> str:
+    values = {
+        "id": label,
+        "tier": doc.tier,
+        "publisher": doc.publisher,
+        "title": doc.title,
+        "population": ", ".join(doc.population),
+        "section": doc.heading,
+    }
+    attributes = " ".join(
+        f'{name}="{html.escape(str(value), quote=True)}"' for name, value in values.items()
+    )
+    return f"<document {attributes}>\n{defuse(doc.text.translate(PLAIN))}\n</document>"
 
 
 def defuse(text: str) -> str:

@@ -1,0 +1,21 @@
+/* Weekly review (UC7) in the Log screen, above the goals. Colours come from soft.css tokens. */
+.review { margin: 32px 0 0; }
+.review-week { color: var(--muted); font-size: .8125rem; }
+.review-card { padding: 16px; display: grid; gap: 12px; }
+.review-facts { display: flex; flex-wrap: wrap; gap: 6px; }
+.review-fact { padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: .75rem; line-height: 1.4; }
+.review-summary { margin: 0; font-size: .9375rem; line-height: 1.55; overflow-wrap: anywhere; }
+.review-card .list-title { margin: 4px 0 0; font-weight: 500; font-size: .875rem; }
+.review-ideas { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.review-idea { display: grid; justify-items: start; gap: 8px; padding: 12px; border-radius: 14px; background: var(--field); box-shadow: var(--well); }
+.review-idea p { margin: 0; font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.review-idea.dismissed p { color: var(--muted); }
+.review-idea .goal-source { margin-top: 0; }
+.review-own::before { background: var(--velvet); }
+.review-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.review-card > .quiet-link { justify-self: start; min-height: 40px; padding: 0 12px; margin-left: -12px; }
+.review-card .fold { margin-top: 0; }
+.review-card .why-trace .step-body { margin-left: 0; }
+.review-card .plain { margin: 0; padding-left: 18px; }
+.review-card .plain .fail { color: var(--ink); }
+@media (max-width: 420px) { .review-choices .size-choice { flex: 1 1 0; } }

@@ -5,6 +5,7 @@ import { getRecipes, getShoppingGroups } from './recipes.js';
 import { initFood } from './food.js';
 import { initActivity } from './activity.js';
 import { initGoals } from './goals.js';
+import { initReview } from './review.js';
 import { createIcon, foodIcon } from './icons.js';
 import { probe } from './api.js';
 import { initChat } from './chat.js';
@@ -208,8 +209,9 @@ document.querySelectorAll('[data-icon]').forEach((node) => node.replaceChildren(
 food = initFood({ getState: () => state, openDialog, onShoppingChange: renderShopping });
 const activity = initActivity({ openDialog });
 const goals = initGoals({ openDialog });
+const review = initReview();
 initRoom({ navigate });
-initChat({ online: probe, onLogged: () => { food.refreshLogs(); activity.refresh(); goals.refresh(); } });
+initChat({ online: probe, onLogged: () => { food.refreshLogs(); activity.refresh(); goals.refresh(); review.refresh(); } });
 initAccount({ openDialog });
 initCycle();
 initProfile();

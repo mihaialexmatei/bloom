@@ -116,6 +116,18 @@ table when the draft breaks a cap twice. Caps live in `goal_rules.py`; the weekl
 are refused by `guard.match_goal_rule`. Score with `uv run python -m bloom.eval_goals [--planner model]`
 (24 cases in `api/evals/goals_v1.yaml`; a paid model needs `--approved`).
 
+Weekly review (UC7): `POST /review/week {week_start, cycle_phase?}` (a local Monday with offset; the phase only
+when cycle tracking is on) runs the review agent over that week and stores one review per user and week
+(`weekly_review`, a `review` trace with policy `weekly-review-v1`). Regenerating replaces a draft; once an idea is
+accepted the review stands (200 with the stored one). `GET /review/week?week_start=`,
+`POST /review/{id}/ideas/{index} {choice: accept|dismiss}` and `GET /review/traces/{id}` (owner only). Facts are
+computed in code (`review_facts.py`), the draft is checked in code (`review_checks.py`: R-NUM, R-CITE, R-LOAD,
+R-STEP, R-BODY, R-TONE, R-DOSE). `BLOOM_REVIEW_AGENT=fake|model` (`fake` is the default): `fake` uses the tools in a
+fixed order with a template summary and rule ideas; `model` (`LlmReviewAgent`) lets the chat model choose the tools
+(at most 8 calls), draft once and redraft once when the checks fail. What still fails is dropped or replaced by the
+template, and without a model answer the fake writes the review. The checks always see the whole week, also what the
+model did not read. A review counts as one answer against the daily caps and as one request.
+
 Photo logging: `POST /meals/photo` takes a base64 JPEG in JSON (at most 1.5 MB; the browser shrinks and
 re-encodes it, so EXIF/GPS is gone) and returns the same confirm card as a sentence, with a `meal-photo-v2`
 trace. The photo is never stored. `BLOOM_PHOTO_PARSER=fake|model` (`fake` is the default),
@@ -189,7 +201,7 @@ app signs in with a Howest account (authorization code with PKCE, `web/signin.js
 token; `GET /auth/config` tells it which sign-in to use. The registered addresses include
 `http://localhost:8000/app/`, so open the app on `localhost`, not `127.0.0.1`. Chat answers
 and goal drafts share a cap per 24 hours (`BLOOM_DAILY_ANSWERS`, `BLOOM_DAILY_ANSWERS_PER_USER`).
-Every request that calls the model (chat, goals, meals, sport, photos) also counts against one limit per
+Every request that calls the model (chat, goals, meals, sport, photos, the weekly review) also counts against one limit per
 person a day, before the call (`BLOOM_DAILY_REQUESTS_PER_USER`, `model_usage.py`). Red flags always get
 their fixed reply.
 

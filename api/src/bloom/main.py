@@ -46,6 +46,8 @@ from bloom.photo_routes import router as photo_router
 from bloom.proactive.routes import router as proactive_router
 from bloom.product_lookup import FakeLookup, OffLookup, ProductLookup
 from bloom.profile import router as profile_router
+from bloom.review_agent import FakeReviewAgent, LlmReviewAgent, ReviewAgent
+from bloom.review_routes import router as review_router
 from bloom.settings import Settings
 from bloom.sport_catalog import load_sports
 from bloom.sport_parser import FakeSportParser, LlmSportParser, SportParser
@@ -80,6 +82,7 @@ def create_app(
     photo_parser: PhotoParser | None = None,
     exercise_ranker: ExerciseRanker | None = None,
     goal_planner: GoalPlanner | None = None,
+    review_agent: ReviewAgent | None = None,
     product_lookup: ProductLookup | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
@@ -165,6 +168,9 @@ def create_app(
         if settings.goal_planner == "model"
         else FakeGoalPlanner(sports, app.state.exercise_aliases, groups)
     )
+    app.state.review_agent = review_agent or (
+        LlmReviewAgent(llm, settings) if settings.review_agent == "model" else FakeReviewAgent()
+    )
     app.state.weather = weather or WeatherService()
     app.state.jwks = (
         jwt.PyJWKClient(settings.auth_jwks_url, timeout=5) if settings.auth_jwks_url else None
@@ -199,6 +205,7 @@ def create_app(
         return sign_in(settings)
 
     app.include_router(coach_router)
+    app.include_router(review_router)
     app.include_router(meal_router)
     app.include_router(photo_router)
     app.include_router(barcode_router)
