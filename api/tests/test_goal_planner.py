@@ -14,6 +14,7 @@ from bloom.food_catalog import load_catalog
 from bloom.goal_models import Measure
 from bloom.goal_planner import Draft, FakeGoalPlanner, LlmGoalPlanner, food_groups_of
 from bloom.goal_rules import check_ladder
+from bloom.prompts import GOAL_READ
 from bloom.search import Candidate
 from bloom.settings import Settings
 from bloom.sport_catalog import load_sports
@@ -215,6 +216,18 @@ def test_model_bad_draft_falls_back_to_table() -> None:
     assert all(s.source for s in draft.steps)  # the top document backs the table ladder
     retry = fake.prompts[-1]
     assert "Your previous ladder was:" in retry and "35 min, 3 times a week" in retry
+
+
+def test_model_reads_exercise_in_general_as_any_sport() -> None:
+    # "move more, like 15 minutes of exercise every day": no one sport, still countable.
+    any_read = WALK_READ | {"sport": "any", "title": "Move 15 minutes a day"}
+    draft, _ = model_draft([GOOD], any_read)
+    assert draft.spec is not None and draft.spec.measure.sport_id == "any"
+    assert draft.outcome == "ladder"
+
+
+def test_goal_read_prompt_offers_any_sport() -> None:
+    assert "'any'" in GOAL_READ
 
 
 def test_model_uncited_step_dropped() -> None:

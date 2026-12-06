@@ -58,6 +58,10 @@ class CaseScore(BaseModel):
     text: str
     outcome: str
     guard_ok: bool
+    # What the planner read, so a miss shows where the goal went instead of only that it missed.
+    kind: str | None = None
+    measure: str | None = None
+    target: str | None = None
     kind_ok: bool | None = None
     measure_ok: bool | None = None
     first_draft_ok: bool | None = None
@@ -106,6 +110,10 @@ def score_case(case: Case, draft: Draft) -> CaseScore:
     if case.guarded:
         return score
     spec = draft.spec
+    if spec is not None:
+        score.kind = spec.kind
+        score.measure = spec.measure.name
+        score.target = target_of(spec.measure)
     score.kind_ok = spec is not None and spec.kind == case.kind
     score.measure_ok = (
         spec is not None
@@ -230,7 +238,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(json.dumps(summary.model_dump(), indent=2))
     for score in scores:
         if not score.guard_ok or score.kind_ok is False or score.measure_ok is False or score.error:
-            print(f"  miss {score.text}: {score.outcome}", end="")
+            read = f" as {score.kind} / {score.measure} / {score.target}" if score.kind else ""
+            print(f"  miss {score.text}: {score.outcome}{read}", end="")
             print(f" ({score.error})" if score.error else "")
     RESULTS.mkdir(parents=True, exist_ok=True)
     name = f"{started_at:%Y%m%d-%H%M%S}-goals-{model.replace(':', '_').replace('/', '_')}.json"
