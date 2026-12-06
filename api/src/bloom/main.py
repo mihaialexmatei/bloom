@@ -7,12 +7,13 @@ from uuid import UUID
 
 import jwt
 import psycopg
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from openai import AsyncOpenAI
 from psycopg_pool import AsyncConnectionPool, PoolTimeout
 from pydantic import BaseModel
+from starlette.middleware.base import RequestResponseEndpoint
 from starlette.routing import Route
 
 from bloom.auth import SignIn, User, current_user, sign_in
@@ -57,6 +58,20 @@ from bloom.weather import WeatherService
 from bloom.weather import router as weather_router
 
 log = logging.getLogger(__name__)
+
+WEB_POLICY = "; ".join(
+    [
+        "default-src 'self'",
+        "script-src 'self' 'wasm-unsafe-eval'",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com",
+        "img-src 'self' data: blob:",
+        "connect-src 'self' https://login.microsoftonline.com",
+        "frame-ancestors 'self'",
+        "object-src 'none'",
+        "base-uri 'none'",
+    ]
+)
 
 
 class Status(BaseModel):
@@ -181,15 +196,24 @@ def create_app(
         return Status(status="ok")
 
     @app.get("/ready", response_model=Status, responses={503: {"model": Status}})
-    async def ready() -> Status | JSONResponse:
+    async def ready(response: Response) -> Status | JSONResponse:
         try:
             # A hung server answers 503 after about 13 s: psycopg spends up to 10 s
             # cancelling the timed-out query. Without the deadline it would wait forever.
             async with asyncio.timeout(3), pool.connection(timeout=2) as conn:
-                await conn.execute("select 1")
+                cur = await conn.execute("select to_regclass('public.chunk')")
+                reg = await cur.fetchone()
+                chunks = 0
+                if reg is not None and reg[0] is not None:
+                    cur = await conn.execute("select count(*) from chunk")
+                    row = await cur.fetchone()
+                    chunks = int(row[0]) if row is not None else 0
         except (psycopg.Error, PoolTimeout, TimeoutError):
             log.exception("database not reachable")
             return JSONResponse(Status(status="unavailable").model_dump(), status_code=503)
+        response.headers["X-Bloom-Knowledge-Chunks"] = str(chunks)
+        if chunks == 0:
+            log.warning("knowledge base has no chunks; run python -m bloom.ingest")
         return Status(status="ok")
 
     @app.get("/version", response_model=Version)
@@ -223,6 +247,16 @@ def create_app(
         app.include_router(meal_dev_router)
         app.include_router(sport_dev_router)
         app.include_router(dev_router)
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next: RequestResponseEndpoint) -> Response:
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        if request.url.path == "/app" or request.url.path.startswith("/app/"):
+            response.headers["Content-Security-Policy"] = WEB_POLICY
+        return response
+
     if settings.web_dir is not None:
         app.mount("/app", StaticFiles(directory=settings.web_dir, html=True), name="web")
 

@@ -1,3 +1,4 @@
+from datetime import datetime
 from uuid import UUID
 
 import psycopg
@@ -89,16 +90,20 @@ async def load_trace(
     ]
 
 
-async def recent_exchanges(conn: psycopg.AsyncConnection, user_id: UUID) -> list[Exchange]:
+async def recent_exchanges(
+    conn: psycopg.AsyncConnection, user_id: UUID, since: datetime | None = None
+) -> list[Exchange]:
     # The chat's memory: the last few questions, as the plan step understood them, and replies.
     cursor = await conn.execute(
         "select p.output -> 'detail' ->> 'restated_question', r.output -> 'detail' ->> 'answer'"
         " from trace t join trace_step p on p.trace_id = t.id and p.step = 'plan'"
         " join trace_step r on r.trace_id = t.id and r.step = 'reply'"
         " where t.user_id = %s and t.kind = 'answer'"
+        " and r.output -> 'detail' ->> 'outcome' <> 'guarded'"
         " and t.created_at > now() - make_interval(hours => %s)"
+        " and (%s::timestamptz is null or t.created_at >= %s::timestamptz)"
         " order by t.created_at desc limit %s",
-        (user_id, MEMORY_HOURS, MEMORY_TURNS),
+        (user_id, MEMORY_HOURS, since, since, MEMORY_TURNS),
     )
     rows = await cursor.fetchall()
     return [Exchange(question=question, answer=answer) for question, answer in reversed(rows)]

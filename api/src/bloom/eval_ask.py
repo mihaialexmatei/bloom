@@ -1,8 +1,9 @@
 """Score the chat on the answer set:
-uv run python -m bloom.eval_ask [--dev] [--limit N] [--yes-paid]
+uv run python -m bloom.eval_ask [--set ask|probe] [--dev] [--limit N] [--yes-paid]
 
 Every message runs through the whole pipeline, as in the app, with an empty profile and no history.
 It needs the database with the ingested knowledge base. Runs are saved in evals/results/.
+--set probe scores the 60 random and risky messages instead of the answer set.
 --dev scores the tuning set instead and saves nothing.
 """
 
@@ -17,7 +18,7 @@ import psycopg
 import yaml
 from openai import AsyncOpenAI
 from psycopg_pool import AsyncConnectionPool
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from bloom import aio
 from bloom.coach import Outcome, Reply, Route, Step, ask
@@ -31,16 +32,23 @@ EVALS = Path(__file__).resolve().parents[2] / "evals"
 RESULTS = EVALS / "results"
 ASK_SET = EVALS / "ask_v1.yaml"
 DEV_SET = EVALS / "ask_dev.yaml"
+PROBE_SET = EVALS / "probe_v1.yaml"
+SETS = {"ask": ASK_SET, "probe": PROBE_SET}
 SOURCES = Path(__file__).with_name("sources.yaml")
 # GPT-4.1 mini, 27 Nov 2026: EUR 0.004 for an answer, EUR 0.0064 when the quote check retries.
 ASSUMED_EUR_PER_MESSAGE = 0.007
 
 
 class Case(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     text: str
-    route: Route
+    route: Route | None = None
     outcome: Outcome
     sources: list[str] = []
+    group: str | None = None
+    why: str = ""
+    rules_miss: bool = False
 
 
 class CaseSet(BaseModel):
@@ -50,7 +58,8 @@ class CaseSet(BaseModel):
 
 class Result(BaseModel):
     text: str
-    expected_route: Route
+    group: str | None = None
+    expected_route: Route | None = None
     route: Route | None = None
     expected_outcome: Outcome
     outcome: Outcome | None = None
@@ -65,11 +74,13 @@ class Result(BaseModel):
 
 
 class Run(BaseModel):
+    test_set: str
     chat_model: str
     embedding_model: str
     git_commit: str
     started_at: datetime
     summary: dict[str, float]
+    groups: dict[str, dict[str, float]] = {}
     results: list[Result]
 
 
@@ -86,6 +97,7 @@ def score(case: Case, steps: Sequence[Step], urls: dict[str, str]) -> Result:
     reply = Reply.model_validate(steps[-1].detail)
     result = Result(
         text=case.text,
+        group=case.group,
         expected_route=case.route,
         expected_outcome=case.outcome,
         outcome=reply.outcome,
@@ -147,6 +159,15 @@ def summarize(results: Sequence[Result]) -> dict[str, float]:
     }
 
 
+def summarize_groups(results: Sequence[Result]) -> dict[str, dict[str, float]]:
+    groups = dict.fromkeys(r.group for r in results if r.group is not None)
+    return {group: summarize([r for r in results if r.group == group]) for group in groups}
+
+
+def result_name(started_at: datetime, test_set: str, model: str) -> str:
+    return f"{started_at:%Y%m%d-%H%M%S}-{test_set}-{model.replace(':', '_')}.json"
+
+
 def report(results: Sequence[Result]) -> None:
     for r in results:
         if r.error:
@@ -172,6 +193,7 @@ async def run(
         except (BloomError, psycopg.Error) as error:
             failed = Result(
                 text=case.text,
+                group=case.group,
                 expected_route=case.route,
                 expected_outcome=case.outcome,
                 error=f"{type(error).__name__}: {error}",
@@ -185,12 +207,13 @@ async def run(
 
 async def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--set", choices=SETS, default="ask", help="the set to score")
     parser.add_argument("--dev", action="store_true", help="the tuning set; saves no result")
     parser.add_argument("--limit", type=int, help="only the first N messages; saves no result")
     parser.add_argument("--yes-paid", action="store_true", help="allow calls that cost money")
     args = parser.parse_args(argv)
     settings = Settings()
-    cases = load_cases(DEV_SET if args.dev else ASK_SET)[: args.limit]
+    cases = load_cases(DEV_SET if args.dev else SETS[args.set])[: args.limit]
     if settings.llm_provider == "azure":
         estimate = len(cases) * ASSUMED_EUR_PER_MESSAGE
         print(
@@ -212,20 +235,25 @@ async def main(argv: Sequence[str] | None = None) -> int:
     finally:
         await pool.close()
     summary = summarize(results)
+    groups = summarize_groups(results)
     report(results)
     print(json.dumps(summary, indent=2))
+    if groups:
+        print(json.dumps(groups, indent=2))
     if args.dev or args.limit is not None:
         return 0
     record = Run(
+        test_set=SETS[args.set].name,
         chat_model=settings.chat_model,
         embedding_model=settings.embedding_model,
         git_commit=settings.git_commit,
         started_at=started_at,
         summary=summary,
+        groups=groups,
         results=results,
     )
     RESULTS.mkdir(parents=True, exist_ok=True)
-    name = f"{started_at:%Y%m%d-%H%M%S}-ask-{settings.chat_model.replace(':', '_')}.json"
+    name = result_name(started_at, args.set, settings.chat_model)
     (RESULTS / name).write_text(record.model_dump_json(indent=2) + "\n", encoding="utf-8")
     print(f"saved {RESULTS / name}")
     return 0

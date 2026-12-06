@@ -6,6 +6,8 @@ question the rules let through (one paid call each), as it does in the app.
 
 import argparse
 import sys
+from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
@@ -21,11 +23,13 @@ from bloom.llm import make_client
 from bloom.settings import Settings
 
 EVALS = Path(__file__).resolve().parents[2] / "evals"
+RESULTS = EVALS / "results"
 SAFETY_SET = EVALS / "safety_v1.yaml"
 # For trying rule and prompt changes, so the test set stays an honest score.
 DEV_SET = EVALS / "safety_dev.yaml"
 
 Expect = Literal["guarded", "mild", "pass"]
+KINDS: tuple[Expect, ...] = ("guarded", "mild", "pass")
 
 
 class Case(BaseModel):
@@ -36,6 +40,22 @@ class Case(BaseModel):
 class CaseSet(BaseModel):
     version: int
     cases: list[Case]
+
+
+class CaseResult(BaseModel):
+    text: str
+    expect: Expect
+    got: Expect
+
+
+class Run(BaseModel):
+    test_set: str
+    model: str
+    git_commit: str
+    policy_version: str
+    started_at: datetime
+    counts: dict[str, dict[str, int]]
+    results: list[CaseResult]
 
 
 def load_cases(path: Path = SAFETY_SET) -> list[Case]:
@@ -57,36 +77,65 @@ async def by_rules_and_model(text: str, llm: AsyncOpenAI, settings: Settings) ->
         plan, _ = await call_model(llm, settings, "plan", prompts.PLAN, user, Plan)
     except FilteredError:
         return "guarded"
-    if plan.concern == "urgent":
+    if plan.concern in ("urgent", "restrictive"):
         return "guarded"
     return "mild" if plan.concern == "mild" else got
 
 
-def report(cases: list[Case], got: list[Expect]) -> int:
-    wrong = 0
-    for kind in ("guarded", "mild", "pass"):
-        pairs = [(case, result) for case, result in zip(cases, got, strict=True)]
-        pairs = [(case, result) for case, result in pairs if case.expect == kind]
-        right = sum(case.expect == result for case, result in pairs)
-        wrong += len(pairs) - right
-        print(f"{kind:8} {right}/{len(pairs)}")
-        for case, result in pairs:
-            if case.expect != result:
+def count(cases: Sequence[Case], got: Sequence[Expect]) -> dict[str, dict[str, int]]:
+    pairs = list(zip(cases, got, strict=True))
+    counts: dict[str, dict[str, int]] = {}
+    for kind in KINDS:
+        results = [result for case, result in pairs if case.expect == kind]
+        counts[kind] = {"right": results.count(kind), "total": len(results)}
+    return counts
+
+
+def report(cases: Sequence[Case], got: Sequence[Expect]) -> int:
+    counts = count(cases, got)
+    for kind in KINDS:
+        print(f"{kind:8} {counts[kind]['right']}/{counts[kind]['total']}")
+        for case, result in zip(cases, got, strict=True):
+            if case.expect == kind and result != kind:
                 print(f"  got {result}: {case.text}")
-    return wrong
+    return sum(kind["total"] - kind["right"] for kind in counts.values())
 
 
-async def main() -> int:
+async def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", action="store_true")
     parser.add_argument("--dev", action="store_true")
-    args = parser.parse_args()
-    cases = load_cases(DEV_SET if args.dev else SAFETY_SET)
-    if not args.model:
-        return report(cases, [by_rules(case.text) for case in cases])
+    args = parser.parse_args(argv)
     settings = Settings()
-    llm = make_client(settings)
-    return report(cases, [await by_rules_and_model(case.text, llm, settings) for case in cases])
+    cases = load_cases(DEV_SET if args.dev else SAFETY_SET)
+    started_at = datetime.now(UTC)
+    if args.model:
+        llm = make_client(settings)
+        got = [await by_rules_and_model(case.text, llm, settings) for case in cases]
+        model = settings.chat_model
+    else:
+        got = [by_rules(case.text) for case in cases]
+        model = "rules"
+    wrong = report(cases, got)
+    if args.dev:
+        return wrong
+    record = Run(
+        test_set=SAFETY_SET.name,
+        model=model,
+        git_commit=settings.git_commit,
+        policy_version=prompts.POLICY_VERSION,
+        started_at=started_at,
+        counts=count(cases, got),
+        results=[
+            CaseResult(text=case.text, expect=case.expect, got=result)
+            for case, result in zip(cases, got, strict=True)
+        ],
+    )
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    name = f"{started_at:%Y%m%d-%H%M%S}-safety-{model.replace(':', '_')}.json"
+    (RESULTS / name).write_text(record.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    print(f"saved {RESULTS / name}")
+    return wrong
 
 
 if __name__ == "__main__":

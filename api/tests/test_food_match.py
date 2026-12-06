@@ -206,3 +206,11 @@ def test_match_names_falls_back_to_spelling() -> None:
     assert ranks[0] == [Match("white_rice", 1.0)]
     assert ranks[1][0].catalog_id == "leek"
     assert used.kind == "spelling"
+
+
+def test_student_food_synonyms_match_directly() -> None:
+    table = load_synonyms(list(ALL.values()))
+    assert table["red beans"] == "canned_kidney_beans"
+    assert table["chocolate"] == "milk_chocolate"
+    assert table["frieten"] == "frozen_fries"
+    assert table["ramen"] == "instant_noodles"

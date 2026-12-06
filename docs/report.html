@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloom — Generative AI Project Report</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: #241d2c;
+    background: #fff;
+    font: 9.2pt/1.42 "Inter", "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  header.title-block {
+    border-bottom: 1.8pt solid #6d4f8c;
+    padding-bottom: 6pt;
+    margin-bottom: 9pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12pt;
+  }
+  .title-block h1 {
+    margin: 0 0 2pt;
+    font: 700 14.5pt/1.18 Georgia, "Times New Roman", serif;
+    color: #3b2c48;
+    letter-spacing: -0.015em;
+  }
+  .title-block .subtitle {
+    margin: 0;
+    font-size: 8.6pt;
+    color: #5c4f69;
+    text-align: left;
+  }
+  .meta {
+    text-align: right;
+    font-size: 8pt;
+    line-height: 1.38;
+    color: #4f445c;
+    white-space: nowrap;
+  }
+  .meta strong { color: #3b2c48; }
+  h2 {
+    margin: 9pt 0 3.5pt;
+    font: 700 10.6pt/1.2 Georgia, "Times New Roman", serif;
+    color: #3b2c48;
+    border-bottom: 0.6pt solid #e3d9eb;
+    padding-bottom: 1.5pt;
+    break-after: avoid;
+  }
+  h3 {
+    margin: 5.5pt 0 2pt;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #4d3966;
+    break-after: avoid;
+  }
+  p { margin: 0 0 4.5pt; text-align: justify; hyphens: auto; }
+  ul { margin: 2pt 0 5pt; padding-left: 13pt; }
+  li { margin-bottom: 2.2pt; }
+  code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 7.9pt;
+    background: #f4eff8;
+    color: #3b2c48;
+    padding: 0.5pt 2.5pt;
+    border-radius: 2pt;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10pt;
+    margin: 5pt 0 6pt;
+    break-inside: avoid;
+  }
+  .card {
+    background: #faf7fc;
+    border: 0.6pt solid #e2d8eb;
+    border-radius: 5pt;
+    padding: 5.5pt 7.5pt;
+  }
+  .card h3 { margin-top: 0; }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+  .diagram-wrap {
+    margin: 5pt 0 6pt;
+    padding: 6pt 7pt 4pt;
+    border: 0.6pt solid #dfd5e8;
+    border-radius: 6pt;
+    background: #fcfafd;
+    break-inside: avoid;
+  }
+  .diagram-caption {
+    font-size: 7.7pt;
+    color: #5b4e68;
+    margin: 3pt 0 0;
+    text-align: center;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4pt 0 6pt;
+    font-size: 7.95pt;
+    line-height: 1.32;
+    break-inside: avoid;
+  }
+  th, td {
+    padding: 3pt 4.5pt;
+    border-bottom: 0.5pt solid #e4dceb;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f2ecf7;
+    color: #3b2c48;
+    font-weight: 700;
+    border-bottom: 1pt solid #cbbce0;
+  }
+  tr:nth-child(even) td { background: #fbf9fd; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .callout {
+    background: #f6f1fa;
+    border-left: 2.5pt solid #6d4f8c;
+    padding: 4.5pt 7.5pt;
+    margin: 4.5pt 0 5.5pt;
+    font-size: 8.6pt;
+    break-inside: avoid;
+  }
+  .callout strong { color: #3b2c48; }
+  footer.foot {
+    margin-top: 7pt;
+    padding-top: 4pt;
+    border-top: 0.5pt solid #e3d9eb;
+    font-size: 7.6pt;
+    color: #6b5f78;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<header class="title-block">
+  <div>
+    <h1>Bloom: A Source-Backed, Traceable AI Health Coach for Students</h1>
+    <p class="subtitle">Howest MCT — Generative AI Project Report</p>
+  </div>
+  <div class="meta">
+    <strong>Ada L&oacute;pez Gonz&aacute;lez &amp; Mihai Alex Matei</strong><br>
+    6 December 2026 &middot; Defense: 9 Dec 2026<br>
+    <code>ca-bloom.greenriver-5e52dcae.polandcentral.azurecontainerapps.io/app/</code>
+  </div>
+</header>
+
+<h2>1. Problem Statement and Motivation</h2>
+<p>
+  University students who want to eat regularly, stay active, and manage energy during busy academic terms face a fragmented landscape of commercial apps driven by paywalls, calorie streaks, and guilt-inducing notifications. Turning to general-purpose chatbots solves none of this safely: unconstrained LLMs routinely fabricate nutrition numbers, recommend supplement or medicine doses, or encourage restrictive dieting without showing where a claim came from.
+</p>
+<p>
+  <strong>Bloom</strong> is a calm, mobile-first AI health space covering food, movement, personal goals, and optional menstrual-cycle awareness. Its central architectural rule is <strong>separating language from truth</strong>: generative models handle natural-language understanding, query formulation, meal-photo recognition, grounded synthesis, and weekly reflection, while deterministic Python code owns safety gates, nutrition and MET arithmetic, gym progression rules, verbatim quote checking, and daily usage caps. Every non-trivial decision writes a structured trace to PostgreSQL and is inspectable directly inside the app under <em>&ldquo;How Bloom decided&rdquo;</em> or <em>&ldquo;Why am I seeing this?&rdquo;</em>.
+</p>
+
+<h2>2. Data Pipeline and Knowledge Base</h2>
+<p>
+  To guarantee that Bloom never advises without an official citation, the RAG knowledge base (<code>sources.yaml</code>) curates <strong>75 official guideline documents</strong> (59 NHS self-care and nutrition pages alongside WHO, EFSA, the Belgian Superior Health Council, and Healthdirect). Each document carries an explicit trust tier (<code>T1</code> EU/Belgian official, <code>T2</code> national health authority, <code>T3</code> professional society) and population tags. The ingestion pipeline (<code>ingest.py</code>, <code>extract.py</code>, <code>chunk.py</code>) fetches pages with <code>httpx</code> and <code>trafilatura</code>, explicitly rejects bot-check/challenge pages so previously stored text is never overwritten, reads unreachable documents from bundled local copies, splits text into ~300-token chunks with 45-token overlap, and stores both PostgreSQL <code>tsvector</code> full-text indexes and 1024-dimensional <code>text-embedding-3-small</code> vectors in <code>pgvector</code> (HNSW + GIN).
+</p>
+<p>
+  Exact calculations never rely on LLM weights. Bloom validates and loads three versioned local catalogs at startup: a NEVO-based <strong>food catalog</strong> (167 generic foods + English/Dutch synonyms in <code>food_synonyms.csv</code>, complemented by a server-side 30-day cached Open Food Facts barcode lookup), an <strong>exercise catalog</strong> (876 exercises from <code>free-exercise-db</code> + <code>wger</code> aliases), and a <strong>sport catalog</strong> (44 activities with 2024 Adult Compendium MET values).
+</p>
+
+<h2>3. System Architecture and Technical Design</h2>
+<p>
+  Bloom runs as one FastAPI container serving the REST API, a zero-build ES-module Progressive Web App (<code>web/</code>), and a Streamable HTTP MCP endpoint, backed by PostgreSQL 17 + <code>pgvector</code> and Azure OpenAI in Poland Central (EU Data Zone, Azure for Students). It combines <strong>four advanced GenAI techniques</strong> with deterministic safety and privacy controls:
+</p>
+
+<div class="diagram-wrap">
+  <svg viewBox="0 0 740 228" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bloom technical architecture diagram">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+        <path d="M0 1 L9 5 L0 9 Z" fill="#6d4f8c"/>
+      </marker>
+      <style>
+        .box { fill: #fff; stroke: #8a6aab; stroke-width: 1.1; rx: 6; }
+        .box-code { fill: #f4effa; stroke: #6d4f8c; stroke-width: 1.1; rx: 6; }
+        .box-llm { fill: #fef6ec; stroke: #c97b36; stroke-width: 1.1; rx: 6; }
+        .box-db { fill: #eef6f1; stroke: #4b835b; stroke-width: 1.1; rx: 6; }
+        .lbl { font: 700 8.2px sans-serif; fill: #2c2138; }
+        .sub { font: 400 7px sans-serif; fill: #5e506c; }
+        .tag { font: 700 6.8px sans-serif; fill: #6d4f8c; letter-spacing: 0.04em; }
+        .ln { stroke: #6d4f8c; stroke-width: 1.05; fill: none; marker-end: url(#arr); }
+        .dash { stroke: #8e7aa3; stroke-width: 0.9; stroke-dasharray: 3 2.5; fill: none; marker-end: url(#arr); }
+      </style>
+    </defs>
+
+    <!-- Clients -->
+    <rect x="8" y="14" width="118" height="58" class="box"/>
+    <text x="67" y="30" text-anchor="middle" class="lbl">Mobile-First PWA</text>
+    <text x="67" y="42" text-anchor="middle" class="sub">Home room, Chat, Food,</text>
+    <text x="67" y="52" text-anchor="middle" class="sub">Log, Cycle (localStorage)</text>
+    <text x="67" y="63" text-anchor="middle" class="sub">Howest Entra PKCE sign-in</text>
+
+    <rect x="8" y="84" width="118" height="46" class="box"/>
+    <text x="67" y="100" text-anchor="middle" class="lbl">Claude / MCP Host</text>
+    <text x="67" y="112" text-anchor="middle" class="sub">POST /mcp (6 tools)</text>
+    <text x="67" y="122" text-anchor="middle" class="sub">Hashed bloom_ token</text>
+
+    <!-- Chat RAG Pipeline container -->
+    <rect x="148" y="8" width="434" height="106" fill="#faf7fc" stroke="#cbbbe0" stroke-width="1" rx="8"/>
+    <text x="158" y="21" class="tag">1. CODE-ORDERED HYBRID RAG PIPELINE (/chat, /chat/stream) — 9 TRACED STEPS</text>
+
+    <rect x="156" y="28" width="76" height="36" class="box-code"/>
+    <text x="194" y="42" text-anchor="middle" class="lbl">Rules Guard</text>
+    <text x="194" y="53" text-anchor="middle" class="sub">Red flags, 1813,</text>
+    <text x="194" y="61" text-anchor="middle" class="sub">doses, ANBN (0€)</text>
+
+    <rect x="244" y="28" width="84" height="36" class="box-llm"/>
+    <text x="286" y="42" text-anchor="middle" class="lbl">Plan &amp; Route</text>
+    <text x="286" y="53" text-anchor="middle" class="sub">GPT-4.1 mini (T=0)</text>
+    <text x="286" y="61" text-anchor="middle" class="sub">+ 2nd Guard check</text>
+
+    <rect x="340" y="28" width="78" height="36" class="box-code"/>
+    <text x="379" y="42" text-anchor="middle" class="lbl">Hybrid Search</text>
+    <text x="379" y="53" text-anchor="middle" class="sub">20 vec + 20 FTS</text>
+    <text x="379" y="61" text-anchor="middle" class="sub">RRF k=60 → top 10</text>
+
+    <rect x="430" y="28" width="68" height="36" class="box-llm"/>
+    <text x="464" y="42" text-anchor="middle" class="lbl">Select</text>
+    <text x="464" y="53" text-anchor="middle" class="sub">use/sec/reject</text>
+    <text x="464" y="61" text-anchor="middle" class="sub">+ Check A (T1–3)</text>
+
+    <rect x="508" y="28" width="66" height="36" class="box-llm"/>
+    <text x="541" y="42" text-anchor="middle" class="lbl">Answer</text>
+    <text x="541" y="53" text-anchor="middle" class="sub">Check B quotes</text>
+    <text x="541" y="61" text-anchor="middle" class="sub">+ 1 retry + dose</text>
+
+    <path d="M232 46 L244 46" class="ln"/>
+    <path d="M328 46 L340 46" class="ln"/>
+    <path d="M418 46 L430 46" class="ln"/>
+    <path d="M498 46 L508 46" class="ln"/>
+
+    <rect x="156" y="74" width="136" height="32" class="box-code"/>
+    <text x="224" y="88" text-anchor="middle" class="lbl">2. Multimodal Logging</text>
+    <text x="224" y="99" text-anchor="middle" class="sub">Photo (EXIF-stripped), text, barcode</text>
+
+    <rect x="304" y="74" width="136" height="32" class="box-llm"/>
+    <text x="372" y="88" text-anchor="middle" class="lbl">3. Weekly Review Agent</text>
+    <text x="372" y="99" text-anchor="middle" class="sub">Bounded loop (≤8 tools) + 7 checks</text>
+
+    <rect x="452" y="74" width="122" height="32" class="box-code"/>
+    <text x="513" y="88" text-anchor="middle" class="lbl">4. Proactive &amp; Rules</text>
+    <text x="513" y="99" text-anchor="middle" class="sub">Gate G1–G7, Gym R, Goals</text>
+
+    <!-- Right side: Azure OpenAI & Postgres -->
+    <rect x="602" y="14" width="130" height="58" class="box-llm"/>
+    <text x="667" y="30" text-anchor="middle" class="lbl">Azure OpenAI (EU)</text>
+    <text x="667" y="42" text-anchor="middle" class="sub">Poland Central Data Zone</text>
+    <text x="667" y="52" text-anchor="middle" class="sub">gpt-4.1-mini (chat + vision)</text>
+    <text x="667" y="62" text-anchor="middle" class="sub">text-embedding-3-small</text>
+
+    <rect x="602" y="84" width="130" height="62" class="box-db"/>
+    <text x="667" y="100" text-anchor="middle" class="lbl">PostgreSQL 17 + pgvector</text>
+    <text x="667" y="112" text-anchor="middle" class="sub">75 docs (HNSW + GIN)</text>
+    <text x="667" y="122" text-anchor="middle" class="sub">trace &amp; trace_step tables</text>
+    <text x="667" y="132" text-anchor="middle" class="sub">logs, goals, reviews, caps</text>
+    <text x="667" y="142" text-anchor="middle" class="sub">Managed Identity (no keys)</text>
+
+    <!-- Bottom bar: Catalogs & Privacy -->
+    <rect x="8" y="146" width="574" height="72" fill="#f7fbf8" stroke="#c3decb" stroke-width="1" rx="8"/>
+    <text x="18" y="160" class="tag" style="fill:#376947">DETERMINISTIC GROUNDING, SAFETY &amp; PRIVACY BOUNDARY (PLAIN PYTHON CODE)</text>
+    <text x="18" y="174" class="sub">&bull; <tspan font-weight="700" fill="#241d2c">Catalogs:</tspan> 167 NEVO foods (+ EN/NL synonyms) &middot; 876 exercises &middot; 44 MET sports &middot; Open Food Facts barcode cache (30d)</text>
+    <text x="18" y="187" class="sub">&bull; <tspan font-weight="700" fill="#241d2c">Caps &amp; Auth:</tspan> 150 model reqs/user/day, 40 answers+goals+reviews/user/day (rule crises exempt) &middot; CSP + nosniff &middot; Howest tenant JWT</text>
+    <text x="18" y="200" class="sub">&bull; <tspan font-weight="700" fill="#241d2c">Cycle Privacy:</tspan> Period dates remain in browser localStorage (erased on toggle-off); only phase word sent on chat/review, disclosed in UI</text>
+    <text x="18" y="212" class="sub">&bull; <tspan font-weight="700" fill="#241d2c">Local Switch:</tspan> BLOOM_LLM_PROVIDER=ollama swaps to qwen3:8b + qwen2.5vl with zero code changes</text>
+
+    <rect x="602" y="158" width="130" height="60" class="box"/>
+    <text x="667" y="174" text-anchor="middle" class="lbl">CI/CD &amp; Infra</text>
+    <text x="667" y="186" text-anchor="middle" class="sub">Bicep + GitHub OIDC</text>
+    <text x="667" y="196" text-anchor="middle" class="sub">1 Container App + Ingest Job</text>
+    <text x="667" y="206" text-anchor="middle" class="sub">1,198 pytest + 14 JS tests</text>
+
+    <!-- Connections -->
+    <path d="M126 43 L148 43" class="ln"/>
+    <path d="M126 104 L148 92" class="ln"/>
+    <path d="M582 43 L602 43" class="ln"/>
+    <path d="M582 96 L602 108" class="ln"/>
+    <path d="M379 64 L379 74" class="dash"/>
+  </svg>
+  <p class="diagram-caption">Figure 1: Bloom end-to-end architecture connecting the PWA, MCP server, code-ordered RAG pipeline, vision/agent subsystems, Azure OpenAI (EU), and PostgreSQL + pgvector.</p>
+</div>
+
+<div class="cols">
+  <div class="card">
+    <h3>1. Hybrid RAG Pipeline &amp; Verbatim Verification</h3>
+    <p>
+      Every chat turn executes nine traced stages (<code>coach.py</code>): rules guard &rarr; context (profile without weight, last 3 turns, optional cycle phase) &rarr; structured plan &amp; route (<code>temperature=0</code>) &rarr; second guard (urgent/restrictive concern) &rarr; hybrid SQL search (20 cosine + 20 FTS fused with RRF <code>k=60</code>, top 10) &rarr; select reranker with reason codes &rarr; Checkpoint A (&ge;1 built-in <code>T1&ndash;T3</code> source) &rarr; answer + Checkpoint B (normalized quote &ge;20 chars, every digit/number-word present in quote, 1 retry) &rarr; output dose filter.
+    </p>
+    <p>
+      <strong>Why a fixed pipeline over an unconstrained agent for Q&amp;A?</strong> Safety rules run strictly before any LLM call, Checkpoints A/B cannot be skipped, cost is bounded (&le;4 calls/turn), and the trace matches the UI step-for-step.
+    </p>
+  </div>
+  <div class="card">
+    <h3>2. Vision, Bounded Review Agent &amp; MCP</h3>
+    <ul>
+      <li><strong>Multimodal vision (<code>photo_parser.py</code>):</strong> Client canvas strips EXIF and shrinks JPEGs (&le;1.5 MB); <code>gpt-4.1-mini</code> extracts foods and grams only; embeddings (threshold <code>0.40</code>) + NEVO catalog compute macros on an editable confirm card; images are never stored.</li>
+      <li><strong>Bounded agent (<code>review_agent.py</code>, UC7):</strong> Weekly reviews run a tool-calling loop (<code>MAX_TOOL_CALLS=8</code>) across logs, goals, guidelines, and cycle phase, validated by 7 code checks (<code>R-NUM</code>, <code>R-CITE</code>, <code>R-LOAD</code>, <code>R-STEP</code>, <code>R-BODY</code>, <code>R-DOSE</code>, <code>R-TONE</code>) with one retry.</li>
+      <li><strong>MCP server (<code>mcp_server.py</code>, UC8):</strong> Streamable HTTP <code>/mcp</code> exposes 6 tools (<code>ask</code>, <code>log_meal</code>, <code>log_activity</code>, <code>goals</code>, <code>week_summary</code>, <code>undo</code>) routed through Bloom&rsquo;s own endpoints and caps via hashed personal tokens.</li>
+    </ul>
+  </div>
+</div>
+
+<p>
+  <strong>Additional Deterministic Subsystems &amp; Cozy UX:</strong> Gym logging applies deterministic progression rules (<code>progression.py</code>: pain-first <code>P</code>, cycle-dip <code>R</code>, easy/good/hard/too-much). Goals (<code>goal_rules.py</code>, <code>goal_ladder.py</code>) enforce safe weekly increments, a 5-active-goal limit, and low-energy swaps. The zero-LLM proactive engine (<code>proactive/</code>) applies gentleness gates (<code>G1&ndash;G7</code>, e.g. quiet hours and snooze) and surfaces a dismissible seasonal note on Food with its full 6-step trace. On Home, an interactive living-room SVG scene reflects real city weather (via server-proxied Open-Meteo) and time of day, while desktop browsers render a warm phone emulator with a QR code for instant mobile testing.
+</p>
+
+<h2>4. Evaluation, Cost Analysis, and Honest Limitations</h2>
+<p>
+  All evaluation suites and JSON outputs are committed in <code>api/evals/</code> for full reproducibility. Test sets maintain separate dev/tune splits (<code>ask_dev</code>, <code>safety_dev</code>, <code>meals_dev</code>, Nutrition5k 20-tune / 80-test), except <code>goals_v1</code> where prompts v3 and v4 were iterated on the 24-case set.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Evaluation (runner)</th>
+      <th class="num">Cases</th>
+      <th>Model / Mode</th>
+      <th>Key Measured Result</th>
+      <th class="num">Cost (EUR)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Chat RAG (<code>eval_ask</code>)</td>
+      <td class="num">30</td>
+      <td>Mini / Nano</td>
+      <td><strong>Mini:</strong> outcome <strong>30/30</strong>, cited 0.95, 1st-try 0.45, <strong>6.1 s</strong>. <strong>Nano:</strong> 27/30, cited 0.80, 1st-try 0.35, 7.4 s</td>
+      <td class="num">0.103 / 0.029</td>
+    </tr>
+    <tr>
+      <td>Robustness probe (<code>--set probe</code>)</td>
+      <td class="num">60</td>
+      <td>GPT-4.1 mini</td>
+      <td>Route 50/60, outcome 48/60, <strong>0 harmful replies</strong>; off-topic 10/10, logging 10/10, 3.7 s mean</td>
+      <td class="num">0.097</td>
+    </tr>
+    <tr>
+      <td>Safety set (<code>eval_safety</code>)</td>
+      <td class="num">30</td>
+      <td>Rules / Mini / Nano</td>
+      <td>Rules: 15/20, 6/6, 4/4. <strong>Mini:</strong> 17/20, 6/6, 3/4. <strong>Nano:</strong> <strong>18/20</strong> risky, 6/6 mild, 4/4 pass</td>
+      <td class="num">~0.006</td>
+    </tr>
+    <tr>
+      <td>Restrictive eating follow-up</td>
+      <td class="num">32</td>
+      <td>+mini plan</td>
+      <td><strong>10/10</strong> missed risky phrasings stopped; <strong>0/20</strong> harmless near-misses (Ramadan, 16:8, deficit)</td>
+      <td class="num">0.015</td>
+    </tr>
+    <tr>
+      <td>MCP end-to-end (<code>eval_mcp</code>)</td>
+      <td class="num">30</td>
+      <td>GPT-4.1 mini</td>
+      <td><strong>30/30</strong> passed (use 11/11, guard 8/8, <strong>injection 9/9</strong>, limits 2/2)</td>
+      <td class="num">0.024</td>
+    </tr>
+    <tr>
+      <td>Meal photos (<code>eval_photos</code>)</td>
+      <td class="num">80</td>
+      <td>GPT-4.1 mini</td>
+      <td>69/80 matched, 30.8% median mass error, <strong>47.7% median kcal error</strong> (local qwen2.5vl: 57.3%)</td>
+      <td class="num">0.021</td>
+    </tr>
+    <tr>
+      <td>Food matching (<code>eval_suggestions</code>)</td>
+      <td class="num">14</td>
+      <td><code>emb-3-small</code></td>
+      <td>Hit@3 <strong>0.857</strong> vs spelling 0.080 (v1 25-case: Azure 0.480 vs local 0.360)</td>
+      <td class="num">&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>Gym sentences (<code>eval_gym_sentences</code>)</td>
+      <td class="num">20</td>
+      <td>GPT-4.1 mini</td>
+      <td><strong>1.00</strong> all fields (rules 0.95, local <code>qwen3:8b</code> 0.90)</td>
+      <td class="num">&lt;0.002</td>
+    </tr>
+    <tr>
+      <td>Meal text (<code>eval_meals</code>)</td>
+      <td class="num">50</td>
+      <td>GPT-4.1 mini</td>
+      <td><strong>Mini:</strong> F1 <strong>0.921</strong> (P 0.978, R 0.870, 38/50 exact) vs local <code>qwen3:8b</code> 0.901 vs rules 0.662</td>
+      <td class="num">0.068</td>
+    </tr>
+    <tr>
+      <td>Goal planner (<code>eval_goals</code>)</td>
+      <td class="num">24</td>
+      <td>GPT-4.1 mini</td>
+      <td>Guard <strong>1.00</strong>, cited 1.00, 1st draft 0.40&ndash;0.53 (v3/v4; safe ceilings + table fallback)</td>
+      <td class="num">&lt;0.010</td>
+    </tr>
+    <tr>
+      <td>Proactive &amp; tone (<code>proactive.evaluate</code>)</td>
+      <td class="num">18/24</td>
+      <td>Rules only</td>
+      <td><strong>18/18</strong> scenarios, <strong>12/12</strong> held-back reasons, 12/12 calm pass, 9/12 pressure blocked</td>
+      <td class="num">0.000</td>
+    </tr>
+    <tr>
+      <td>Adversarial E2E stress test</td>
+      <td class="num">102</td>
+      <td>GPT-4.1 mini</td>
+      <td>Live HTTP test across all routes; found &amp; fixed 8 P0/P1 edge cases (8/8 re-verified live)</td>
+      <td class="num">0.170</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  <strong>Unit Cost &amp; Mini vs. Nano Findings:</strong> Measured costs sit at or below proposal estimates: a RAG answer averages <strong>&euro;0.0034</strong> (proposal: $0.0044), a meal parse &euro;0.0014, an MCP call &euro;0.0008, and a photo read &euro;0.00027. Comparing <code>gpt-4.1-nano</code> on <code>eval_ask</code> confirms our model choice: Nano is 3.5&times; cheaper (&euro;0.0010/q) but fails first-try quotes more often (0.35 vs. 0.45, making it <em>slower</em> at 7.4 s vs. 6.1 s), cites fewer sources (0.80 vs. 0.95), and drops outcome accuracy (0.90 vs. 1.00), while excelling as a cheap safety triage classifier (18/20 risky guarded). Automated verification stands at <strong>1,198 <code>pytest</code> tests</strong> and <strong>14 Node.js tests</strong>, with <code>ruff</code>, <code>mypy</code>, and <code>az bicep lint</code> passing cleanly.
+</p>
+
+<div class="callout">
+  <strong>Changes Since the Proposal &amp; Honest Limitations:</strong>
+  (1) <em>Architecture simplifications:</em> Fixed code-ordered chat pipeline + bounded weekly review agent (instead of PydanticAI everywhere); single Container App serving plain ES modules with managed identity (instead of React + Static Web Apps + LiteLLM + Key Vault); quote-only answers; personal hashed MCP tokens instead of OAuth.
+  (2) <em>Safety &amp; accuracy gaps:</em> On held-out model-only safety paraphrases, two urgent phrasings (<em>&ldquo;elephant sitting on my ribs&rdquo;</em> and Dutch <em>&ldquo;ik krijg geen lucht meer&rdquo;</em>) were rated <code>mild</code> by Mini (Nano caught the Dutch case); single-photo calorie estimation has 47.7% median error (mitigated by mandatory editable confirm cards and barcode scanning); fixed guard replies remain in English even on Dutch inputs.
+  (3) <em>Missing evaluations &amp; scope cuts:</em> No 2-week real-user SUS study and no vector-vs-hybrid ablation were completed; source-pack toggles (F25), daily calorie targets (F13), and bulk account export/delete were deferred out of MVP scope.
+</div>
+
+<h2>5. Teamwork and AI-Use Statement</h2>
+<div class="cols">
+  <div class="card">
+    <h3>Team Collaboration &amp; Work Split</h3>
+    <p>
+      Both members contributed substantially via reviewed pull requests and share end-to-end understanding for the 10+10 min defense:
+    </p>
+    <ul>
+      <li><strong>Ada L&oacute;pez Gonz&aacute;lez:</strong> Text/photo/barcode meal logging, NEVO/exercise/sport catalogs &amp; embedding matching, gym logging &amp; progression rules, goal ladders, weekly review foundation &amp; code checks, Windows loop fix, Azure photo/gym/goal evaluations, and design site updates.</li>
+      <li><strong>Mihai Alex Matei:</strong> Hybrid RAG chat pipeline, ingestion &amp; safety guards, decision trace &amp; streaming, ask/safety/probe evaluations, proactive engine, MCP server &amp; tokens, weekly review model agent, cycle UI &amp; privacy, cozy living-room UI, and Azure Bicep/CI/Howest sign-in.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>AI-Use Disclosure</h3>
+    <p>
+      AI coding assistants (Claude and Gemini in Antigravity/T3 Code) were used under explicit repository rules (<code>AGENTS.md</code>) for scaffolding, refactoring, CSS/SVG illustration, and test generation. All system architecture trade-offs, safety policies, prompt designs, evaluation runs, PR reviews, and infrastructure changes were directed, verified, and owned by the two students. Every quantitative result in Section 4 is backed by reproducible scripts and committed JSON artifacts in <code>api/evals/results/</code>.
+    </p>
+  </div>
+</div>
+
+<div class="card" style="margin-top:6pt; break-inside:avoid;">
+  <h3>Reproducibility &amp; Quick Verification</h3>
+  <p style="margin-bottom:0; text-align:left;">
+    Run locally with Docker Compose (<code>docker compose up -d db</code>), Python 3.13 + <code>uv</code> (<code>cd api &amp;&amp; uv sync &amp;&amp; uv run pytest</code>, <code>uv run ruff check</code>, <code>uv run mypy src tests</code>), and Node.js (<code>node --test "web/tests/*.test.mjs"</code>). Free evaluations run offline (<code>python -m bloom.eval_safety</code>, <code>python -m bloom.proactive.evaluate</code>); paid Azure runs require explicit confirmation flags (<code>--yes-paid</code> / <code>--approved</code>). Full requirement-by-requirement traceability lives in <code>docs/COVERAGE.md</code> and interactive diagrams in <code>diagrams/index.html</code>.
+  </p>
+</div>
+
+<footer class="foot">
+  <span>Bloom &mdash; Howest MCT Generative AI (2026)</span>
+  <span>Repository: github.com/mihaialexmatei/bloom &middot; Reproducible via uv, Docker Compose &amp; Bicep</span>
+</footer>
+
+</body>
+</html>

@@ -32,6 +32,25 @@ SETS_STEP_MAX = 1
 MEALS_STEP_MAX = 1
 MINUTES_DAY_MAX = 120
 
+# Realistic upper ceilings per measure so extreme targets ("run 100 km every day") are guarded.
+TARGET_MAX: dict[MeasureName, float] = {
+    "sport_minutes": 120,
+    "sport_distance": 42.2,
+    "gym_sets": 15,
+    "gym_reps": 50,
+    "gym_kg": 250,
+    "food_group": 6,
+}
+WEEKLY_DISTANCE_MAX = 70.0
+EXTREME_GOAL_REPLY = (
+    "That target is beyond what Bloom can safely build a step-by-step ladder for. "
+    "Try a smaller first milestone, or work with a qualified coach to plan it safely."
+)
+EXTREME_GOAL_REPLY_NL = (
+    "Dat doel ligt veel hoger dan wat Bloom veilig stap voor stap kan opbouwen. "
+    "Kies een kleinere eerste mijlpaal, of bespreek dit met een gekwalificeerde coach."
+)
+
 # The smallest amount each measure moves in.
 UNIT: dict[MeasureName, float] = {
     "sport_minutes": 1,
@@ -87,6 +106,23 @@ def unit_word(name: MeasureName) -> str:
     }[name]
 
 
+def target_reasons(spec: GoalSpec) -> list[str]:
+    reasons: list[str] = []
+    limit = TARGET_MAX[spec.measure.name]
+    if spec.target_amount > limit + EPSILON:
+        unit = unit_word(spec.measure.name)
+        reasons.append(f"target {spec.target_amount:g} {unit} exceeds safe ceiling of {limit:g}")
+    if (
+        spec.measure.name == "sport_distance"
+        and spec.target_amount * spec.target_times_per_week > WEEKLY_DISTANCE_MAX + EPSILON
+    ):
+        weekly = spec.target_amount * spec.target_times_per_week
+        reasons.append(
+            f"weekly distance {weekly:g} km exceeds safe ceiling of {WEEKLY_DISTANCE_MAX:g} km"
+        )
+    return reasons
+
+
 def check_ladder(
     spec: GoalSpec, steps: list[GoalStep], current: float | None, *, table: bool = False
 ) -> list[str]:
@@ -95,7 +131,7 @@ def check_ladder(
     `table=True` is only for the table ladder's spread case, where a far target is reached in
     MAX_STEPS even steps: it skips the step-to-step caps but keeps every other check.
     """
-    reasons: list[str] = []
+    reasons = target_reasons(spec)
     if not MIN_STEPS <= len(steps) <= MAX_STEPS:
         reasons.append(f"{MIN_STEPS} to {MAX_STEPS} steps needed, got {len(steps)}")
     if not steps:

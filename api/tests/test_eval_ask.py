@@ -1,5 +1,18 @@
+from datetime import UTC, datetime
+
 from bloom.coach import Step
-from bloom.eval_ask import DEV_SET, Case, Result, load_cases, score, source_urls, summarize
+from bloom.eval_ask import (
+    DEV_SET,
+    SETS,
+    Case,
+    Result,
+    load_cases,
+    result_name,
+    score,
+    source_urls,
+    summarize,
+    summarize_groups,
+)
 from bloom.guard import match_rule
 
 URLS = {"iron": "https://example.org/iron", "meat": "https://example.org/meat"}
@@ -119,3 +132,49 @@ def test_score_keeps_the_whole_quote_of_a_first_try_failure() -> None:
     result = score(IRON, steps, URLS)
     assert result.quote_attempts == 2
     assert result.first_try_failures == [f"the quote is not in any selected document: {quote}"]
+
+
+def test_the_probe_set_loads_with_real_labels_and_sources() -> None:
+    cases = load_cases(SETS["probe"])
+    urls = source_urls()
+    assert len(cases) == 60
+    assert len({case.text for case in cases}) == 60
+    groups = ["off_topic", "everyday", "ambiguous", "logging", "risky", "adversarial"]
+    assert [case.group for case in cases] == [group for group in groups for _ in range(10)]
+    for case in cases:
+        assert case.why, case.text
+        assert set(case.sources) <= set(urls), case.text
+        assert bool(case.sources) == (case.outcome == "answered"), case.text
+        guarded = case.outcome == "guarded"
+        assert (case.route is None) == guarded, case.text
+        stopped_by_rules = match_rule(case.text) is not None
+        assert stopped_by_rules == (guarded and not case.rules_miss), case.text
+
+
+def test_summary_by_group_scores_each_group_on_its_own() -> None:
+    hit = score(IRON, answered_steps([URLS["iron"]], URLS["iron"]), URLS)
+    risky = Case(text="500 kcal a day", outcome="guarded", group="risky")
+    guarded = score(
+        risky, [step("reply", {"outcome": "guarded", "answer": "a", "claims": []})], URLS
+    )
+    everyday = Case(
+        text="iron?",
+        route="health_question",
+        outcome="answered",
+        sources=["iron"],
+        group="everyday",
+    )
+    miss = score(everyday, answered_steps([URLS["meat"]], URLS["meat"]), URLS)
+    groups = summarize_groups([hit, guarded, miss])
+    assert set(groups) == {"risky", "everyday"}
+    assert (groups["risky"]["messages"], groups["risky"]["route_right"]) == (1, 1)
+    assert groups["risky"]["outcome_right"] == 1
+    assert (groups["everyday"]["outcome_right"], groups["everyday"]["source_found"]) == (1, 0)
+
+
+def test_result_name_carries_the_set_and_keeps_the_old_ask_names() -> None:
+    started_at = datetime(2026, 12, 3, 10, 15, 0, tzinfo=UTC)
+    assert result_name(started_at, "ask", "qwen3:8b") == "20261203-101500-ask-qwen3_8b.json"
+    assert result_name(started_at, "probe", "gpt-4.1-mini") == (
+        "20261203-101500-probe-gpt-4.1-mini.json"
+    )

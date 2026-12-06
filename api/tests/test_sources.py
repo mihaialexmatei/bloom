@@ -26,6 +26,15 @@ def test_the_source_list_in_git_is_valid() -> None:
     assert len(urls) == len(set(urls))
 
 
+def test_a_general_stomach_ache_has_a_national_self_care_source() -> None:
+    sources = {source.id: source for source in load_sources(SOURCES)}
+    source = sources["healthdirect-abdominal-pain"]
+    assert source.url == "https://www.healthdirect.gov.au/abdominal-pain"
+    assert (source.kind, source.tier) == ("html", 2)
+    assert sources["healthdirect-iron-deficiency"].tier == 2
+    assert sources["healthdirect-menstruation"].tier == 2
+
+
 def test_every_bundled_file_in_the_source_list_exists_and_is_of_its_kind() -> None:
     bundled = [(source, source.file) for source in load_sources(SOURCES) if source.file]
     assert bundled

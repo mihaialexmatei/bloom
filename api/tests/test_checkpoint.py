@@ -8,7 +8,7 @@ from bloom.search import Candidate
 PASSAGE = "The PRI for iron is 11 mg/day for men and 16 mg/day for premenopausal women."
 
 
-def candidate() -> Candidate:
+def candidate(text: str = PASSAGE) -> Candidate:
     return Candidate(
         chunk_id=uuid4(),
         title="Dietary Reference Values",
@@ -18,7 +18,7 @@ def candidate() -> Candidate:
         population=["adult"],
         heading="4.6. Iron",
         locator="p. 32",
-        text=PASSAGE,
+        text=text,
         score=1.0,
         found_by=["vector"],
     )
@@ -78,3 +78,92 @@ def test_failures_echo_only_a_short_piece_of_the_model_output() -> None:
 )
 def test_numbers_are_compared_by_value(text: str, expected: set[float]) -> None:
     assert numbers(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Drink two litres", {2}),
+        ("Twenty-five minutes", {25}),
+        ("twenty five minutes", {25}),
+        ("Twenty-one days", {21}),
+        ("Drink zero or ninety", {0, 90}),
+        ("Drink een glas, twee liter, of één kop", {2}),
+        ("Vijfentwintig minuten of tweeëntwintig", {25, 22}),
+        ("Een halve liter, dertig gram, honderd keer", {30}),
+        ("Beweeg ten minste 150 minuten", {150}),
+        ("One of the best ways", set()),
+        ("Neem het in acht", set()),
+        ("An elf, half an hour, one hundred grams", set()),
+    ],
+)
+def test_number_words_are_read_as_numbers(text: str, expected: set[float]) -> None:
+    assert numbers(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("stored", "text", "quote", "passes"),
+    [
+        ("Adults should drink 2 litres a day.", "Drink 2 litres.", "drink 2 litres a day", True),
+        ("Adults should drink 2 litres a day.", "Drink two litres.", "drink 2 litres a day", True),
+        (
+            "Adults should drink two litres a day.",
+            "Drink 2 litres.",
+            "drink two litres a day",
+            True,
+        ),
+        (
+            "Adults should drink 2 litres a day.",
+            "Drink three litres.",
+            "drink 2 litres a day",
+            False,
+        ),
+        (
+            "Adults should drink two litres a day.",
+            "Drink 3 litres.",
+            "drink two litres a day",
+            False,
+        ),
+        (
+            "Rest for half an hour after eating.",
+            "Rest 30 minutes.",
+            "half an hour after eating",
+            False,
+        ),
+        (
+            "Beweeg minstens 150 minuten per week.",
+            "Beweeg ten minste 150 minuten per week.",
+            "minstens 150 minuten per week",
+            True,
+        ),
+        (
+            "Red meat is a rich source of iron.",
+            "One of the best sources of iron is red meat.",
+            "red meat is a rich source of iron",
+            True,
+        ),
+        (
+            "Let op je ijzerinname bij een vegetarisch dieet.",
+            "Neem je ijzerinname in acht.",
+            "let op je ijzerinname bij een vegetarisch dieet",
+            True,
+        ),
+        (
+            "Eat 100 g of vegetables a day.",
+            "Eat one hundred grams of vegetables.",
+            "eat 100 g of vegetables a day",
+            True,
+        ),
+        (
+            "Walk for 30 minutes a day.",
+            "Walk for half an hour.",
+            "walk for 30 minutes a day",
+            True,
+        ),
+    ],
+)
+def test_a_number_written_as_a_word_is_checked_against_its_quote(
+    stored: str, text: str, quote: str, passes: bool
+) -> None:
+    claim = DraftClaim(text=text, chunk_id="c1", quote=quote)
+    assert (check_claims([claim], {"c1": candidate(stored)})[1] == []) is passes

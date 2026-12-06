@@ -7,7 +7,6 @@ goes back to the model on a retry and into the trace.
 import re
 from collections.abc import Sequence
 
-from bloom.coach import numbers
 from bloom.goal_rules import EPSILON, MINUTES_DAY_MAX, allowed_increase
 from bloom.guard import has_supplement_dose, match_goal_rule
 from bloom.proactive.tone import PRESSURE_PATTERNS, found
@@ -53,13 +52,17 @@ DOSES = [
 ]
 
 
+def _digits(text: str) -> set[float]:
+    clean = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text).replace(",", ".")
+    return {float(number) for number in re.findall(r"\d+(?:\.\d+)?", clean)}
+
+
 def _allowed_numbers(facts: Sequence[Fact]) -> set[float]:
     allowed = {DAYS_IN_A_WEEK}
     for fact in facts:
         if isinstance(fact.value, int | float):
             allowed.add(float(fact.value))
-        # Labels are written by code; a goal title in one ("Walk 30 min") may be quoted.
-        allowed |= numbers(fact.label)
+        allowed |= _digits(fact.label)
     return allowed
 
 
@@ -79,7 +82,7 @@ def _change_numbers(idea: Idea, facts: Sequence[Fact]) -> set[float]:
 
 
 def _invented(text: str, allowed: set[float]) -> list[float]:
-    return sorted(n for n in numbers(text) if not any(abs(n - a) < 0.051 for a in allowed))
+    return sorted(n for n in _digits(text) if not any(abs(n - a) < 0.051 for a in allowed))
 
 
 def _wording(text: str, idea: int | None) -> list[CheckResult]:

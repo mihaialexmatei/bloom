@@ -8,9 +8,9 @@ param postgresAdmin = {
 }
 
 param models = [
-  { name: 'gpt-4.1-mini', version: '2025-04-14', capacity: 50 }
-  { name: 'gpt-4.1-nano', version: '2025-04-14', capacity: 50 }
-  { name: 'text-embedding-3-small', version: '1', capacity: 50 }
+  { name: 'gpt-4.1-mini', version: '2025-04-14', capacity: 200 }
+  { name: 'gpt-4.1-nano', version: '2025-04-14', capacity: 100 }
+  { name: 'text-embedding-3-small', version: '1', capacity: 150 }
 ]
 
 param budget = {

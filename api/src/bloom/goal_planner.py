@@ -21,8 +21,17 @@ from bloom.coach import Context, Usage, call_model, context_prompt, defuse, docu
 from bloom.exercise_match import OWN_PREFIX, match_exercise, own_key
 from bloom.food_catalog import FoodItem
 from bloom.goal_models import GoalKind, GoalSpec, GoalStep, Measure, MeasureName
-from bloom.goal_rules import FIRST_DAYS_MAX, check_ladder, first_cap, table_ladder, unit_word
-from bloom.guard import match_goal_rule
+from bloom.goal_rules import (
+    EXTREME_GOAL_REPLY,
+    EXTREME_GOAL_REPLY_NL,
+    FIRST_DAYS_MAX,
+    check_ladder,
+    first_cap,
+    table_ladder,
+    target_reasons,
+    unit_word,
+)
+from bloom.guard import match_goal_rule, pick_reply
 from bloom.llm import cost_eur, embed
 from bloom.meal_trace import LogStep, LogStepName
 from bloom.search import Candidate, hybrid_search
@@ -205,6 +214,8 @@ class FakeGoalPlanner:
             return Draft("needs_measure", trace=[guard, step])
         spec, ladder = read
         trace = [guard, timed("read", f"Read a {spec.kind} goal.", read_detail(spec), started)]
+        if ceiling := _ceiling_guard(spec, trace, text):
+            return ceiling
         started = time.perf_counter()
         level = await current(spec.measure)
         steps = ladder or table_ladder(spec, level)
@@ -470,6 +481,8 @@ class LlmGoalPlanner:
             )
             return Draft("needs_measure", trace=trace)
         trace.append(timed("read", f"Read a {spec.kind} goal.", read_detail(spec), started, usage))
+        if ceiling := _ceiling_guard(spec, trace, text):
+            return ceiling
 
         started = time.perf_counter()
         queries = queries_for(spec)
@@ -541,3 +554,20 @@ class LlmGoalPlanner:
         }
         trace.append(timed("check", summary, checked, started))
         return Draft("ladder", spec, steps, ladder_source, trace=trace)
+
+
+def _ceiling_guard(spec: GoalSpec, trace: list[LogStep], text: str) -> Draft | None:
+    reasons = target_reasons(spec)
+    if not reasons:
+        return None
+    started = time.perf_counter()
+    trace.append(
+        timed(
+            "guard",
+            "Target exceeded Bloom's safe goal ceiling.",
+            {"rule": "goal_ceiling", "reasons": reasons},
+            started,
+        )
+    )
+    reply = pick_reply(EXTREME_GOAL_REPLY, EXTREME_GOAL_REPLY_NL, text)
+    return Draft("guarded", reply=reply, trace=trace)

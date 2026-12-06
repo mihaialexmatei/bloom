@@ -26,7 +26,7 @@ def make_client(settings: Settings) -> AsyncOpenAI:
             azure_ad_token_provider=token_provider,
             api_version=AZURE_API_VERSION,
             timeout=60,
-            max_retries=1,
+            max_retries=3,
         )
     return AsyncOpenAI(base_url=settings.llm_base_url, api_key="ollama", timeout=60, max_retries=1)
 

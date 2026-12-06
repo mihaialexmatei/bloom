@@ -1,11 +1,14 @@
 """The weather outside the window: one call to Open-Meteo per city, kept for ten minutes."""
 
+import logging
 import time
 from typing import Any, Literal, Protocol
 
 import httpx
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
+
+log = logging.getLogger(__name__)
 
 URL = "https://api.open-meteo.com/v1/forecast"
 PLACES = {"kortrijk": (50.83, 3.26), "valencia": (39.47, -0.38)}
@@ -93,4 +96,5 @@ async def weather(region: str, request: Request) -> Weather:
     try:
         return await service.now(region)
     except (httpx.HTTPError, KeyError, ValueError) as error:
+        log.warning("weather fetch failed: %s", type(error).__name__)
         raise HTTPException(status_code=503, detail="weather is not available") from error

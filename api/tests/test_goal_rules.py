@@ -116,3 +116,14 @@ def test_skill_ladder_new_exercise_still_has_caps() -> None:
         GoalStep(label="Pull-up", measure=PULLUP, amount=1, times_per_week=2),
     ]
     assert any("step 2 starts above" in r for r in check_ladder(goal, big, None))
+
+
+def test_extreme_targets_fail_even_table_ladders() -> None:
+    extreme = spec(RUN, 100, 7)
+    ladder = table_ladder(extreme, None)
+    assert any("safe ceiling" in r for r in check_ladder(extreme, ladder, None, table=True))
+    heavy_week = spec(RUN, 20, 5)
+    assert any(
+        "weekly distance" in r
+        for r in check_ladder(heavy_week, table_ladder(heavy_week, None), None, table=True)
+    )

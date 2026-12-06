@@ -2,6 +2,7 @@ import asyncio
 import json
 import logging
 from collections.abc import AsyncIterator, Callable
+from datetime import datetime
 from typing import Annotated, Any
 from uuid import UUID
 
@@ -21,6 +22,7 @@ from bloom.traces import load_trace, recent_exchanges, save_trace
 log = logging.getLogger(__name__)
 router = APIRouter()
 UNAVAILABLE = "Bloom can't answer right now"
+KEEP_ALIVE_SECONDS = 15.0
 running: set[asyncio.Task[None]] = set()
 
 
@@ -37,6 +39,7 @@ class Message(BaseModel):
 
     message: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
     cycle_phase: Phase | None = None
+    history_since: datetime | None = None
 
 
 class Trace(BaseModel):
@@ -75,7 +78,9 @@ async def chat(
     body: Message, request: Request, user: Annotated[User, Depends(current_user)]
 ) -> Trace:
     await check_limit(body.message, request, user)
-    return await reply_to(body.message, request, user, body.cycle_phase)
+    return await reply_to(
+        body.message, request, user, body.cycle_phase, history_since=body.history_since
+    )
 
 
 @router.post("/chat/stream", responses=MODEL_DOWN)
@@ -90,7 +95,9 @@ async def chat_stream(
 
     async def answer() -> None:
         try:
-            trace = await reply_to(body.message, request, user, body.cycle_phase, on_step)
+            trace = await reply_to(
+                body.message, request, user, body.cycle_phase, on_step, body.history_since
+            )
             queue.put_nowait(line({"trace": trace.model_dump(mode="json")}))
         except HTTPException as error:
             queue.put_nowait(line({"error": error.detail, "status": error.status_code}))
@@ -102,7 +109,14 @@ async def chat_stream(
             queue.put_nowait(None)
 
     async def lines() -> AsyncIterator[str]:
-        while (item := await queue.get()) is not None:
+        while True:
+            try:
+                item = await asyncio.wait_for(queue.get(), KEEP_ALIVE_SECONDS)
+            except TimeoutError:
+                yield line({"wait": True})
+                continue
+            if item is None:
+                return
             yield item
 
     # The answer runs to the end even when the browser leaves, so it is saved and counted.
@@ -155,11 +169,12 @@ async def reply_to(
     user: User,
     cycle_phase: Phase | None = None,
     on_step: Callable[[Step], None] | None = None,
+    history_since: datetime | None = None,
 ) -> Trace:
     state = request.app.state
     async with state.pool.connection() as conn:
         profile = await load_profile(conn, user.id)
-        history = await recent_exchanges(conn, user.id)
+        history = await recent_exchanges(conn, user.id, history_since)
     context = Context(profile=profile, cycle_phase=cycle_phase, history=history)
     try:
         steps = await ask(text, state.llm, state.pool, state.settings, context, on_step)
