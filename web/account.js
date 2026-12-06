@@ -1,6 +1,7 @@
 // The Howest account: a welcome sheet when sign-in is needed, the account card in Settings, and
 // every "Sign in with Howest" button in the app.
 import { account, needsSignIn, probe, signIn, signOut } from './api.js';
+import { forgetChat } from './chat.js';
 import { el } from './coach.js';
 
 const ASKED_KEY = 'bloom-signin-asked-v1';
@@ -39,7 +40,7 @@ export async function initAccount({ openDialog }) {
   const card = document.getElementById('account-card');
   document.addEventListener('click', (event) => {
     if (event.target.closest('[data-sign-in]')) signIn();
-    else if (event.target.closest('[data-sign-out]')) { signOut(); location.reload(); }
+    else if (event.target.closest('[data-sign-out]')) { signOut(); forgetChat(); location.reload(); }
   });
   // Signed out, the log forms look ready; using one asks for the sign-in first.
   for (const type of ['click', 'submit']) {

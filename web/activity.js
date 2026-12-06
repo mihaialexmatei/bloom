@@ -18,6 +18,7 @@ const quick = {
 const icons = { walking: 'walk', hiking: 'walk', running: 'run', strength_training: 'workout', circuit_training: 'workout', hiit: 'workout' };
 const OFFLINE = 'Logging needs the Bloom server.';
 const DAY_MS = 24 * 60 * 60 * 1000;
+const NOTE_MS = 6000;
 
 function today() {
   const date = new Date();
@@ -108,6 +109,7 @@ export function initActivity({ openDialog }) {
   let entries = [];
   let removed = null;
   let removedTimer = null;
+  let noteTimer = null;
 
   function announce(message, canUndo = false) {
     status.replaceChildren(document.createTextNode(message));
@@ -131,10 +133,11 @@ export function initActivity({ openDialog }) {
       const gym = entry.kind === 'gym';
       illustration.append(createIcon(gym ? 'workout' : icons[entry.activities[0].sport_id] || 'other'));
       const copy = node('div', 'activity-entry-copy');
-      const title = names(entry);
+      const single = gym && entry.exercises.length === 1;
+      const title = gym && !single ? 'Workout' : names(entry);
       copy.append(node('h3', '', title));
       if (gym) {
-        for (const exercise of entry.exercises) copy.append(node('p', '', `${exercise.display_name}: ${setsText(exercise.sets)}`));
+        for (const exercise of entry.exercises) copy.append(node('p', '', single ? setsText(exercise.sets) : `${exercise.display_name}: ${setsText(exercise.sets)}`));
       }
       for (const activity of gym ? [] : entry.activities) {
         const facts = [`${activity.duration_min} min`, EFFORTS[activity.intensity]];
@@ -212,6 +215,8 @@ export function initActivity({ openDialog }) {
   function saved(message) {
     sportNote.textContent = message;
     focus(sportNote);
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => { if (sportNote.textContent === message) sportNote.textContent = ''; }, NOTE_MS);
     load();
   }
 

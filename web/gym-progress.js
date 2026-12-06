@@ -34,22 +34,24 @@ function chart(width, height, label) {
 const number = value => (Number.isInteger(value) ? String(value) : value.toFixed(1));
 
 // Horizontal bars, one per entry: [{ label, value }].
-export function bars(entries, { label }) {
+export function bars(entries, { label, unit = '' }) {
   const width = 320;
   const row = 26;
   const labelWidth = 104;
+  const valueWidth = unit ? 60 : 36;
   const height = Math.max(row * entries.length, row);
-  const words = entries.map(entry => `${entry.label} ${number(entry.value)}`).join(', ');
+  const amount = value => (unit ? `${number(value)} ${value === 1 ? unit.replace(/s$/, '') : unit}` : number(value));
+  const words = entries.map(entry => `${entry.label} ${amount(entry.value)}`).join(', ');
   const svg = chart(width, height, `${label}: ${words || 'none yet'}`);
   const max = Math.max(...entries.map(entry => entry.value), 1);
   entries.forEach((entry, index) => {
     const y = index * row;
     const name = svgNode('text', { x: 0, y: y + 17 });
     name.textContent = entry.label;
-    const length = Math.max(((width - labelWidth - 36) * entry.value) / max, 2);
+    const length = Math.max(((width - labelWidth - valueWidth) * entry.value) / max, 2);
     const bar = svgNode('rect', { x: labelWidth, y: y + 5, width: length, height: 16, rx: 4, class: 'gym-bar' });
     const value = svgNode('text', { x: labelWidth + length + 6, y: y + 17 });
-    value.textContent = number(entry.value);
+    value.textContent = amount(entry.value);
     svg.append(name, bar, value);
   });
   return svg;
@@ -193,12 +195,12 @@ export function initGymProgress(root) {
     const muscles = Object.entries(summary.sets_per_muscle)
       .map(([muscle, value]) => ({ label: muscle, value }))
       .sort((a, b) => b.value - a.value);
-    if (muscles.length) parts.push(bars(muscles, { label: 'Sets per muscle this week (half a set for a helping muscle)' }));
+    if (muscles.length) parts.push(node('p', 'gym-note gym-chart-note', 'Sets per muscle. A helping muscle counts as half a set.'), bars(muscles, { label: 'Sets per muscle this week (half a set for a helping muscle)', unit: 'sets' }));
     else parts.push(node('p', 'gym-note', 'No sets ticked this week yet.'));
     if (summary.left_out) parts.push(node('p', 'gym-note', `${summary.left_out} ${summary.left_out === 1 ? 'set' : 'sets'} of your own exercises aren’t counted per muscle.`));
     parts.push(node('h3', '', 'Your split'), node('p', 'gym-split', summary.split_text), node('p', 'gym-note', 'From your workouts of the last 4 weeks.'));
     if (records.length) {
-      parts.push(node('h3', '', 'Records'));
+      parts.push(node('h3', '', 'Records'), node('p', 'gym-note gym-chart-note', 'Tap an exercise to see its line over 12 weeks.'));
       const list = node('ul', 'gym-records');
       const line = node('div', 'gym-line-place');
       line.setAttribute('aria-live', 'polite');

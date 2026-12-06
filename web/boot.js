@@ -1,6 +1,5 @@
-// On a phone the app starts at once. On a wide screen it is shown inside a phone-sized frame,
-// because Bloom is designed for a phone.
-const wide = window.top === window.self && window.innerWidth >= 700;
+const touch = matchMedia('(pointer: coarse)').matches || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const wide = window.top === window.self && !touch && (window.innerWidth >= 700 || (window.innerWidth >= 420 && matchMedia('(pointer: fine)').matches));
 
 function signInCard(phone) {
   const card = document.createElement('aside');
@@ -22,19 +21,44 @@ function signInCard(phone) {
   return card;
 }
 
+function caption() {
+  const aside = document.createElement('aside');
+  aside.className = 'desk-caption';
+  aside.setAttribute('aria-labelledby', 'desk-caption-title');
+  aside.innerHTML = `<h1 id="desk-caption-title">Bloom</h1>
+    <p class="desk-lede">A calm AI health coach for students.</p>
+    <section class="desk-qr" aria-labelledby="desk-qr-title">
+      <h2 id="desk-qr-title">Try on your phone</h2>
+      <p>Scan to open Bloom.</p>
+      <img src="icons/qr.svg" width="176" height="176" alt="QR code that opens Bloom on your phone">
+    </section>`;
+  return aside;
+}
+
+function followFrame(phone) {
+  window.addEventListener('bloom-view-changed', () => {
+    const hash = phone.contentWindow.location.hash;
+    if (hash !== window.location.hash) history.replaceState(null, '', window.location.pathname + hash);
+  });
+  window.addEventListener('hashchange', () => {
+    const frame = phone.contentWindow.location;
+    if (frame.hash !== window.location.hash) frame.hash = window.location.hash;
+  });
+}
+
 if (wide) {
   const phone = document.createElement('iframe');
   phone.className = 'phone';
   phone.title = 'Bloom';
   phone.src = window.location.href;
-  // The app inside the frame finishes a sign-in; the address bar keeps only the view.
   history.replaceState(null, '', window.location.pathname + window.location.hash);
+  followFrame(phone);
   const shell = document.createElement('div');
   shell.className = 'phone-shell';
   shell.append(phone);
   shell.append(signInCard(phone));
   document.body.className = 'desk';
-  document.body.replaceChildren(shell);
+  document.body.replaceChildren(caption(), shell);
 } else {
   import('./app.js');
 }

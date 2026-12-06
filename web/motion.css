@@ -1,5 +1,4 @@
-/* Three small motion studies share the same bounded SVG scene and controls.
-   Ambient work is CSS-only; the app pauses it when it cannot be seen. */
+/* Ambient motion for the living window; pauses automatically when hidden. */
 :root {
   --rain-duration: 3.2s;
   --water-duration: 7.5s;
@@ -11,48 +10,7 @@
   --scene-ease: cubic-bezier(.22,.7,.24,1);
 }
 
-/* Living window: soft weather, warm steam and a gentle lift into each view. */
 [data-motion="living"] .view { animation: living-arrival .3s var(--scene-ease); }
-
-/* Paper & ink: quieter weather; movement feels like setting down a page. */
-[data-motion="paper"] {
-  --rain-duration: 4.1s;
-  --water-duration: 11s;
-  --ripple-duration: 7s;
-  --steam-duration: 8s;
-  --cloud-duration: 42s;
-  --water-travel: 5px;
-  --ripple-scale: 1.35;
-}
-[data-motion="paper"] .view { animation: paper-arrival .32s var(--scene-ease); transform-origin: 50% 20%; }
-[data-motion="paper"] .primary:active,
-[data-motion="paper"] .secondary:active { transform: translateY(2px) scale(.985); }
-[data-motion="paper"] .navigation a { position: relative; }
-[data-motion="paper"] .navigation a[aria-current="page"] { background: transparent; }
-[data-motion="paper"] .navigation a::after {
-  content: '';
-  position: absolute;
-  left: 24%; right: 24%; bottom: 6px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-  opacity: 0;
-  transform: scaleX(.4);
-  transition: transform .25s var(--scene-ease), opacity .2s;
-}
-[data-motion="paper"] .navigation a[aria-current="page"]::after { opacity: 1; transform: scaleX(1); }
-
-/* Ripple room: water carries the movement, with one small response to a tap. */
-[data-motion="ripple"] {
-  --rain-duration: 2.8s;
-  --water-duration: 6s;
-  --ripple-duration: 4.5s;
-  --steam-duration: 6s;
-  --cloud-duration: 30s;
-  --water-travel: 12px;
-  --ripple-scale: 2.1;
-}
-[data-motion="ripple"] .view { animation: ripple-arrival .34s var(--scene-ease); }
 
 /* The selection travels between destinations without moving their labels. */
 :root { --nav-index: 0; --nav-count: 4; }
@@ -65,11 +23,6 @@
   .navigation a:hover { color: var(--ink); }
   .navigation a:hover svg { transform: translateY(-1px); }
 }
-[data-motion="paper"] .navigation::before { display: none; }
-[data-motion="paper"] #diary-note { background: repeating-linear-gradient(transparent 0, transparent calc(1.9em - 1px), var(--line) calc(1.9em - 1px), var(--line) 1.9em); background-position: 0 8px; }
-[data-motion="paper"] .diary-sheet { border-radius: 10px 24px 12px 24px; }
-[data-motion="ripple"] .diary-sheet { border-radius: 32px; }
-.diary-sheet[data-saved="true"] .save-mark { animation: note-kept .3s var(--scene-ease); }
 
 .cozy-room .ambient-rain {
   animation: rain-fall var(--rain-duration) linear infinite;
@@ -193,31 +146,14 @@
   transition: opacity .16s, transform .16s var(--scene-ease);
 }
 .scene-hotspot:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
-.mug-hotspot::after, .diary-hotspot::after { display: none; }
+.mug-hotspot::after { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .scene-hotspot:hover::after { opacity: 1; transform: translate(-50%, 0); }
   .scene-hotspot:hover { background: color-mix(in srgb, var(--surface) 14%, transparent); }
 }
 
-.cozy-room .scene-diary,
 .cozy-room .scene-mug { transform-box: fill-box; transform-origin: center bottom; }
-.room-art[data-interaction="diary"] .scene-diary { animation: diary-acknowledge .4s var(--scene-ease); }
 .room-art[data-interaction="mug"] .scene-mug { animation: mug-acknowledge .4s var(--scene-ease); }
-[data-motion="paper"] .room-art[data-interaction="diary"] .scene-diary { animation: diary-paper-acknowledge .42s var(--scene-ease); }
-
-.touch-ripple { display: none; pointer-events: none; }
-[data-motion="ripple"] .touch-ripple {
-  display: block;
-  position: absolute;
-  z-index: 1;
-  left: var(--tap-x, 50%);
-  top: var(--tap-y, 50%);
-  width: 38px;
-  height: 38px;
-  border: 1.5px solid color-mix(in srgb, var(--surface) 75%, transparent);
-  border-radius: 50%;
-  opacity: 0;
-}
 
 @keyframes rain-fall {
   from { transform: translate(0, 0); }
@@ -240,15 +176,7 @@
 }
 @keyframes cloud-pass { from { transform: translateX(-5px); } to { transform: translateX(8px); } }
 @keyframes living-arrival { from { opacity: .6; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes paper-arrival { from { opacity: 0; transform: translateY(4px) rotate(-.2deg); } to { opacity: 1; transform: none; } }
-@keyframes ripple-arrival { from { opacity: 0; transform: translateY(4px) scale(.992); } to { opacity: 1; transform: none; } }
-@keyframes diary-lift { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-@keyframes diary-page { from { opacity: 0; transform: perspective(900px) rotateX(7deg) rotate(-1.2deg) translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes diary-surface { from { opacity: 0; transform: translateY(16px) scale(.94); } to { opacity: 1; transform: none; } }
-@keyframes diary-acknowledge { 45% { transform: translateY(-3px) rotate(-1deg); } }
-@keyframes diary-paper-acknowledge { 45% { transform: translateY(-2px) scaleX(.96) rotate(-2deg); } }
 @keyframes mug-acknowledge { 45% { transform: translateY(-2px) rotate(1.5deg); } }
-@keyframes note-kept { from { opacity: 0; transform: translateY(4px) scale(.8); } to { opacity: 1; transform: none; } }
 
 /* Ambient pause keeps the current frame; reduced motion makes the entire UI static. */
 @media (prefers-reduced-motion: reduce) {
@@ -257,7 +185,6 @@
   .cozy-room .ambient-water { opacity: .32; }
   .cozy-room .ambient-ripple { opacity: .15; }
   .cozy-room .ambient-steam { opacity: .5; }
-  .touch-ripple { display: none !important; }
 }
 
 @keyframes cross-over { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }

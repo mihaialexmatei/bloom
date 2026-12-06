@@ -29,7 +29,7 @@
 
 /* A meal in today's list opens in the card when tapped. */
 .meal-log-edit { flex: 1; min-width: 0; min-height: 44px; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.meal-log-edit:hover p { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); text-underline-offset: 4px; }
+@media (hover: hover) { .meal-log-edit:hover p { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); text-underline-offset: 4px; } }
 
 /* Today sits under the box, before the recipe ideas. */
 #food-log { margin: 0 0 28px; padding-top: 0; border-top: 0; }

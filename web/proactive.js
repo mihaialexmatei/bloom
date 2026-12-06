@@ -38,8 +38,8 @@ export function todayRequest(state) {
   return {
     now,
     region: state.region,
-    settings: { pace: state.pace, muted: state.idea === 'pause' ? FOOD_TRIGGERS : [] },
-    history: state.idea === 'later' && snooze ? [{ ...snooze, created_at: now, status: 'later' }] : [],
+    settings: { pace: state.pace || 'gentle', muted: state.idea === 'pause' ? FOOD_TRIGGERS : [] },
+    history: snooze ? [{ ...snooze, created_at: now, status: 'later' }] : [],
     vegetarian: true,
   };
 }
@@ -92,46 +92,73 @@ function stepList(steps) {
   return list;
 }
 
-const QUIET_TITLES = { G1: 'Bloom waits until you ask.', G2: 'Food ideas are paused.', G3: 'Quiet hours.', G4: 'Enough for today.', G7: 'Tucked away until tomorrow.' };
+const QUIET_TITLES = { G1: 'Bloom waits until you ask', G2: 'Food ideas are paused', G3: 'Quiet hours', G4: 'Enough for today', G7: 'Tucked away until tomorrow' };
 
-// Fills the Today card and the Why sheet from the engine's response. Returns the card shown.
-export function applyToday(response, state) {
-  const card = response.cards[0] || null;
-  const result = card ? response.results.find(r => r.card?.id === card.id)
-    : response.results.find(r => FOOD_TRIGGERS.includes(r.trigger_id) && r.outcome !== 'not_due')
-      || response.results.find(r => r.trigger_id === 'weekly_food_ideas');
-  const idea = document.getElementById('daily-idea');
-  const rest = document.getElementById('idea-rest');
-  idea.hidden = !card;
-  rest.hidden = Boolean(card);
-  if (card) {
-    idea.querySelector('[data-copy="idea-body"]').textContent = card.body;
-    idea.querySelector('[data-copy="idea-context"]').textContent = card.context_line;
-    const action = idea.querySelector('.primary');
-    action.href = `#view=${card.action.route}`;
-    action.dataset.route = card.action.route;
-    action.firstChild.textContent = `${card.action.label} `;
-  } else {
+export function initProactive({ getState, online }) {
+  const box = document.getElementById('proactive-note');
+  if (!box) return { refresh() {} };
+  let lastKey = '';
+  let pending = 0;
+
+  function renderResponse(response) {
+    const card = response.cards[0] || null;
+    const result = card ? response.results.find(r => r.card?.id === card.id)
+      : response.results.find(r => FOOD_TRIGGERS.includes(r.trigger_id) && r.outcome !== 'not_due')
+        || response.results.find(r => r.trigger_id === 'weekly_food_ideas');
     const failed = result?.steps.find(s => s.name === 'gate')?.details.checkpoint.rules.find(r => !r.passed);
     const code = failed?.id.split('.')[0];
-    rest.querySelector('h2').textContent = QUIET_TITLES[code] || 'Room to just be.';
-    document.getElementById('idea-rest-message').textContent = failed ? failed.detail : `${result?.summary || 'Nothing is due today.'}`;
-    const undo = document.getElementById('undo-idea');
-    undo.hidden = !(state.idea || state.pace === 'quiet');
+    const sources = card?.sources.map(s => el('li', {},
+      el('a', { href: s.url, target: '_blank', rel: 'noreferrer', text: `${s.publisher} (${s.year}) ↗` }),
+      ' ', el('q', { text: s.quote }))) || [];
+    const fold = el('details', { class: 'fold proactive-why' },
+      el('summary', {}, el('span', { text: card ? 'Why am I seeing this?' : 'Why is Bloom quiet?' }), el('span', { class: 'fold-mark', 'aria-hidden': 'true', text: '⌄' })),
+      el('p', { class: 'proactive-why-copy', text: card ? card.why : (result?.summary || 'No trigger is due right now.') }),
+      sources.length ? el('ul', { class: 'plain why-sources' }, sources) : null,
+      stepList(result ? result.steps : []),
+      el('p', { class: 'fine-print', text: `Rules only, no language model · ${response.local_label} · ${response.engine_version}` }),
+    );
+    if (card) {
+      const later = el('button', { type: 'button', class: 'quiet-link proactive-action', text: 'Not today' });
+      later.addEventListener('click', () => { rememberSnooze(card); lastKey = ''; refresh(); });
+      box.replaceChildren(
+        el('div', { class: 'proactive-head' },
+          el('p', { class: 'eyebrow', text: card.context_line || 'A gentle note' }),
+          later,
+        ),
+        el('p', { class: 'proactive-body', text: card.body }),
+        fold,
+      );
+    } else {
+      const snoozed = Boolean(readSnooze());
+      const undo = snoozed ? el('button', { type: 'button', class: 'quiet-link proactive-action', text: 'Show again' }) : null;
+      undo?.addEventListener('click', () => { forgetSnooze(); lastKey = ''; refresh(); });
+      box.replaceChildren(
+        el('div', { class: 'proactive-head' },
+          el('p', { class: 'eyebrow', text: QUIET_TITLES[code] || 'Quiet for now' }),
+          undo,
+        ),
+        el('p', { class: 'proactive-quiet', text: failed ? failed.detail : (result?.summary || 'Nothing is due right now.') }),
+        fold,
+      );
+    }
+    box.hidden = false;
   }
-  document.getElementById('why-quiet').hidden = Boolean(card);
 
-  document.getElementById('why-title').textContent = card ? 'Picked with you in mind.' : 'Why Bloom is quiet.';
-  document.getElementById('why-copy').textContent = card ? card.why : (result?.summary || 'No trigger is due right now.');
-  document.querySelector('#why-dialog .sheet-actions').hidden = !card || card.kind !== 'food_ideas';
-  const sources = card?.sources.map(s => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noreferrer', text: `${s.publisher} (${s.year}) ↗` }), ' ', el('q', { text: s.quote }))) || [];
-  const trace = document.getElementById('why-trace');
-  trace.replaceChildren(...[
-    sources.length ? el('ul', { class: 'plain why-sources' }, sources) : null,
-    el('p', { class: 'list-title', text: 'How Bloom decided' }),
-    stepList(result ? result.steps : []),
-    card ? null : el('ul', { class: 'plain fine' }, response.results.filter(r => r !== result).map(r => el('li', {}, el('code', { text: r.trigger_id }), `: ${r.summary}`))),
-  ].filter(Boolean));
-  document.getElementById('why-note').textContent = `Live from Bloom's engine · rules only, no language model · ${response.local_label} · ${response.engine_version}`;
-  return card;
+  async function refresh() {
+    const state = getState();
+    const key = `${state.region}:${state.season}:${state.time}:${readSnooze()?.occurrence || ''}`;
+    if (key === lastKey && !box.hidden) return;
+    if (!(await online())) { box.hidden = true; return; }
+    const ticket = ++pending;
+    try {
+      const response = await fetchToday(state);
+      if (ticket !== pending) return;
+      lastKey = key;
+      renderResponse(response);
+    } catch {
+      if (ticket === pending) box.hidden = true;
+    }
+  }
+
+  return { refresh };
 }
