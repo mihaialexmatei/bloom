@@ -88,7 +88,7 @@ const nodeIdOf = (g, nodes = {}) => {
 
 const emptyDetail = (f) => f.notes
   ? [el("h4", {}, "Step by step"), el("ol", { class: "notes" }, f.notes.map((t) => el("li", {}, t)))]
-  : [el("p", { class: "empty" }, "Click any box in the diagram to see who does it, why it's designed this way, the alternative it beat, the course link, the cost and the open questions.")];
+  : [el("p", { class: "empty" }, "Click any box in the diagram to see what it does in the built app, what was planned in October when that differs, why it's designed this way, the alternative it beat, the course link, the cost and its known limits.")];
 
 async function openFlow(id) {
   const f = ALL.find((x) => x.id === id);
@@ -137,11 +137,12 @@ function selectNode(g, nid) {
     el("h4", {}, label),
     el("div", { style: "height:8px" }),
     field("What happens", info.does),
+    field("Planned in October", info.was, "was"),
     field("Why this design", info.why),
     field("Alternative considered", info.alt),
     field("Course link", info.course, "course"),
     field("Cost", info.cost, "cost"),
-    field("Open question / to decide", info.open, "open"),
+    field("Known limit", info.open, "open"),
   ].filter(Boolean));
 }
 
@@ -176,10 +177,10 @@ window.addEventListener("resize", () => { if ($("#flows").classList.contains("on
 // ───────── decisions + cost
 (function buildDecisions() {
   const page = $("#decisionsPage");
-  const label = { decided: "Decided", proposed: "Proposed", open: "Needs a spike" };
+  const label = { built: "Built as planned", changed: "Built differently", notbuilt: "Not built" };
   page.append(
     el("h2", {}, "Decisions log"),
-    el("p", { class: "lead" }, "Every architecture choice with its reason, the alternative it beat, its cost and the course material behind it. 'Decided' means Alex said so; 'Proposed' is a recommendation waiting for a yes; 'Needs a spike' depends on something we have to try first. This log is also the raw material for the 3-page report."),
+    el("p", { class: "lead" }, "Every architecture choice, as planned in October and as built by 2 December, with its reason, the alternative it beat, its cost and the course material behind it. 'Built differently' says what changed and why; those changes are the most useful part for the report and the defense."),
   );
   const bar = el("div", { class: "counts" });
   const cards = el("div");
@@ -188,27 +189,28 @@ window.addEventListener("resize", () => { if ($("#flows").classList.contains("on
     cards.querySelectorAll(".card").forEach((cd) => (cd.style.display = !st || cd.dataset.st === st ? "" : "none"));
   };
   const count = (st) => DECISIONS.filter((d) => d.status === st).length;
-  for (const [st, text] of [["", `All ${DECISIONS.length}`], ["decided", `Decided ${count("decided")}`], ["proposed", `Proposed ${count("proposed")}`], ["open", `Needs a spike ${count("open")}`]]) {
+  for (const [st, text] of [["", `All ${DECISIONS.length}`], ["built", `As planned ${count("built")}`], ["changed", `Differently ${count("changed")}`], ["notbuilt", `Not built ${count("notbuilt")}`]]) {
     bar.append(el("button", { "data-st": st, onclick: () => filt(st) }, text));
   }
   for (const d of DECISIONS) {
-    const view = ARCH_VIEWS.find((v) => v.id === d.view);
+    const view = ALL.find((v) => v.id === d.view);
     cards.append(el("div", { class: "card", "data-st": d.status },
       el("div", { class: "top" }, el("span", { class: `st ${d.status}` }, label[d.status]), el("h3", {}, `${d.id} · ${d.title}`)),
-      el("p", { class: "dec" }, d.decision),
+      d.planned ? el("div", { class: "field was", style: "margin-top:10px" }, el("b", {}, "Planned in October"), d.planned) : null,
+      el("div", { class: "field built", style: "margin-top:10px" }, el("b", {}, d.status === "notbuilt" ? "Where it stands" : "What we built"), d.built),
       el("div", { class: "grid3" },
         el("div", {}, el("b", {}, "Why"), d.why),
         el("div", {}, el("b", {}, "Alternative it beat"), d.alt),
         el("div", {}, el("b", {}, "Cost · course"), d.cost, d.course ? el("span", { class: "crs" }, d.course) : null)),
-      d.open ? el("div", { class: "field open", style: "margin-top:10px" }, el("b", {}, "To check"), d.open) : null,
+      d.open ? el("div", { class: "field open", style: "margin-top:10px" }, el("b", {}, "Still open"), d.open) : null,
       el("button", { class: "linkbtn", onclick: () => openFlow(d.view) }, `→ open diagram: ${view.title}`),
     ));
   }
   page.append(bar, cards);
   filt("");
   page.append(
-    el("h2", { style: "margin-top:28px" }, "Monthly cost (estimate)"),
-    el("p", { class: "lead" }, "Rough numbers to check in the Azure pricing calculator before the first deploy. Model costs scale with use; every evaluation run shows its estimate and waits for approval."),
+    el("h2", { style: "margin-top:28px" }, "What it costs (as built)"),
+    el("p", { class: "lead" }, "The resources Bicep creates and the model costs measured in traces and evaluation runs. Azure list prices are estimates; check the subscription's cost analysis for the real bill. Every paid evaluation run printed its estimate and waited for Alex's approval."),
     el("div", { class: "card" }, el("table", {},
       el("thead", {}, el("tr", {}, ["Item", "Tier / unit", "Estimate"].map((h) => el("th", {}, h)))),
       el("tbody", {}, COSTS.map((r) => el("tr", {}, r.map((c) => el("td", {}, c))))))),
@@ -222,7 +224,7 @@ window.addEventListener("resize", () => { if ($("#flows").classList.contains("on
   AUDIT.forEach((a) => c[a.sev]++);
   page.append(
     el("h2", {}, "Audit of the proposal"),
-    el("p", { class: "lead" }, "Checked against the teacher feedback on LEHO, the project brief (deadlines, ~3-page report, defense format) and the course labs (Lab 03 guardrails and evaluation, Lab 04 RAG). Each finding links to the flow that addresses it."),
+    el("p", { class: "lead" }, "Written on 23 Oct, checked against the teacher feedback on LEHO, the project brief (deadlines, ~3-page report, defense format) and the course labs (Lab 03 guardrails and evaluation, Lab 04 RAG). 'What happened' says how each finding was handled by 2 December. Each finding links to the flow that addresses it."),
   );
   const bar = el("div", { class: "counts" });
   const cards = el("div");
@@ -240,6 +242,7 @@ window.addEventListener("resize", () => { if ($("#flows").classList.contains("on
         el("div", {}, el("b", {}, "Proposal says"), a.says),
         el("div", {}, el("b", {}, "Why it matters"), a.why),
         el("div", {}, el("b", {}, "Suggested fix"), a.fix)),
+      el("div", { class: "field built", style: "margin-top:10px" }, el("b", {}, "What happened"), el("span", { class: `st ${a.done}`, style: "margin-right:6px" }, { done: "fixed", partly: "partly", open: "open" }[a.done]), a.outcome),
       a.flow ? el("button", { class: "linkbtn", onclick: () => openFlow(a.flow) }, `→ open diagram: ${ALL.find((f) => f.id === a.flow).title}`) : null,
     ));
   }
@@ -248,17 +251,18 @@ window.addEventListener("resize", () => { if ($("#flows").classList.contains("on
 })();
 
 // ───────── plan
+const PLAN_LABEL = { done: "done", changed: "changed", todo: "to do", dropped: "dropped" };
 (function buildPlan() {
   const page = $("#planPage");
   page.append(
-    el("h2", {}, "Plan (draft)"),
-    el("p", { class: "lead" }, "A first sketch to argue about, not a commitment. It front-loads the reasoning trace and the risky spikes, so the 17 Nov practice defense shows the part the teacher asked about."),
+    el("h2", {}, "Plan vs built"),
+    el("p", { class: "lead" }, "The plan from 23 Oct, with what happened to each item by 2 December. It front-loaded the reasoning trace and the risky spikes, so the 17 Nov practice defense showed the part the teacher asked about."),
   );
   const tl = el("div", { class: "timeline" });
   for (const p of PLAN) {
     tl.append(el("div", { class: "card tl" },
       el("div", {}, el("div", { class: "when" }, p.when), el("div", { class: "area" }, p.what)),
-      el("ul", {}, p.items.map((i) => el("li", {}, i)))));
+      el("ul", {}, p.items.map(([text, st, note]) => el("li", {}, el("span", { class: `st ${st}` }, PLAN_LABEL[st]), text, note ? el("span", { class: "area" }, ` · ${note}`) : null)))));
   }
   page.append(tl);
 })();
@@ -279,8 +283,8 @@ window.addEventListener("resize", () => { if ($("#flows").classList.contains("on
       row(["EFSA · Dietary reference values for iron", "T1", tag("USE"), "EU reference value for women 18–30; user is in Belgium"]),
       row(["NIH ODS · RDA table", "T2", tag("SECONDARY"), "lower_tier_conflict: different number than EFSA; shown, not used as the main value"]),
       row(["WHO · Anaemia fact sheet", "T2", tag("REJECT"), "off_topic: prevalence and causes, not food advice"]),
+      row(["ACSM pack", "T3", tag("EXCLUDED"), "switched off by user; filtered in SQL, never retrieved (source switch not built yet)"]),
       row(["ISSN · Position stand, athletes", "T3", tag("REJECT"), "wrong_population: competitive athletes"]),
-      row(["ACSM pack", "T3", tag("EXCLUDED"), "switched off by user; filtered in SQL, never retrieved"]),
     ));
 
   const traceJson = {
@@ -293,9 +297,9 @@ window.addEventListener("resize", () => { if ($("#flows").classList.contains("on
   };
 
   page.append(
-    el("h2", {}, "What a reasoning answer should look like"),
-    el("p", { class: "lead" }, "This is the behaviour aimed at the teacher feedback: the answer first, then a 'How I got this' panel that shows the plan, the searches, which sources were used or rejected and why, and the code checks. The same JSON is stored and scored by the evaluation."),
-    el("div", { class: "mockflag" }, "Illustrative mock. Source names are real candidates, but the passages are placeholders, not quotes. The real text comes from retrieval, and the exact iron values must be checked in the documents."),
+    el("h2", {}, "What a reasoning answer looks like"),
+    el("p", { class: "lead" }, "The behaviour aimed at the teacher feedback: the answer first, then a 'How I got this' panel that shows the plan, the searches, which sources were used or rejected and why, and the code checks. The app shows the real panel under every answer in Chat, and the same steps are stored as a trace that the evaluation reads (GET /coach/traces/{id})."),
+    el("div", { class: "mockflag" }, "Illustrative mock from October, kept as the target picture. Source names are real candidates, but the passages are placeholders, not quotes. The built panel has two more steps at the start (the safety rules, and the profile facts and cycle phase it was given) and a route step after the plan. Marked 'not built yet' below: the per-user source switch and the reranker. NIH ODS is not in the knowledge base yet; the built iron answers use NHS and EFSA."),
     el("div", { class: "chat" },
       el("div", { class: "bubble me" }, "I'm vegetarian and low on iron. What should I eat?"),
       el("div", { class: "bubble" },
@@ -311,7 +315,7 @@ window.addEventListener("resize", () => { if ($("#flows").classList.contains("on
         el("p", {}, el("b", {}, "Sub-questions: "), traceJson.plan.sub_questions.join(" · ")),
         el("p", {}, el("b", {}, "Profile facts used: "), "vegetarian, female, 22. ", el("b", {}, "Not used: "), "weight, training log (not relevant).")),
       step("②", "Search: where I looked", "8 candidates",
-        el("p", {}, "3 searches, one per sub-question, only in your switched-on sources: EFSA, Belgian Superior Health Council, NIH ODS, WHO. Method: meaning (vector) plus exact words (full-text), fused, then reranked.")),
+        el("p", {}, "3 searches, one per sub-question, only in your switched-on sources: EFSA, Belgian Superior Health Council, NIH ODS, WHO. Method: meaning (vector) plus exact words (full-text), fused, then reranked. (Not built yet: the source switch and the reranker; the built search takes the top 10 after fusion.)")),
       step("③", "Select: which sources I used and why", "3 used · 1 secondary · 2 rejected",
         selTable),
       step("④", "Answer: every claim tied to a passage", "",
@@ -321,7 +325,7 @@ window.addEventListener("resize", () => { if ($("#flows").classList.contains("on
           el("li", {}, "Reference intake for women 18–30 → [3] EFSA DRV iron · ", el("i", {}, "value to check")))),
       step("✓", "Checks (plain code)", "all passed",
         el("ul", {},
-          el("li", {}, "Checkpoint A · policy: at least one T1/T2 source, no switched-off source used ✓"),
+          el("li", {}, "Checkpoint A · policy: at least one T1/T2 source, no switched-off source used ✓ (built: at least one passage marked use comes from a built-in source, tier 1–3)"),
           el("li", {}, "Checkpoint B · grounding: 3 of 3 quotes found verbatim in their passages ✓"),
           el("li", {}, "Output guard: no supplement doses, disclaimer present ✓"))),
       el("details", { class: "step" }, el("summary", {}, el("span", { class: "n" }, "{}"), "Stored trace JSON (what the evaluation reads)"),
