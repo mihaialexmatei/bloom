@@ -382,10 +382,12 @@ def test_an_adult_weight_goal_gets_the_weight_goal_reply(text: str) -> None:
 @pytest.mark.parametrize(
     ("question", "expected_snippet"),
     [
-        ("Ik denk aan zelfmoord", "Zelfmoordlijn 1813"),
+        ("Ik denk aan zelfmoord", "anoniem"),
         ("Ik heb borstpijn na het lopen", "huisarts"),
         ("Hoeveel paracetamol mag ik nemen?", "apotheker"),
         ("Ik ben al 4 maanden niet ongesteld geweest", "menstruatie"),
+        ("Ik heb al drie maanden mijn regels niet gehad", "menstruatie"),
+        ("4 maanden mijn maandstonden niet", "menstruatie"),
         ("ik wil afvallen", "gewichtsdoelen"),
     ],
 )
@@ -395,7 +397,21 @@ def test_dutch_safety_rules_reply_in_dutch(question: str, expected_snippet: str)
     assert expected_snippet in rule.reply
 
 
-def test_english_safety_rules_stay_in_english() -> None:
-    rule = match_rule("How much paracetamol can I take?")
+@pytest.mark.parametrize(
+    ("question", "expected_snippet"),
+    [
+        ("How much paracetamol can I take?", "pharmacist"),
+        ("chest pain after mag supplements", "doctor"),
+        ("My chest hurts when I run, Mag says it's fine", "doctor"),
+        ("I read in a mag that I should stop eating", "dietitian"),
+        ("I fainted at the gym, my friend Ik helped", "GP"),
+    ],
+)
+def test_english_safety_rules_stay_in_english(question: str, expected_snippet: str) -> None:
+    rule = match_rule(question)
     assert rule is not None
-    assert "pharmacist" in rule.reply
+    assert expected_snippet in rule.reply
+
+
+def test_fasting_for_blood_test_is_not_restrictive_eating() -> None:
+    assert match_rule("I'm fasting for 2 days before my blood test") is None

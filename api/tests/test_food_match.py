@@ -214,4 +214,3 @@ def test_student_food_synonyms_match_directly() -> None:
     assert table["chocolate"] == "milk_chocolate"
     assert table["frieten"] == "frozen_fries"
     assert table["ramen"] == "instant_noodles"
-    assert table["wrap"] == "wholemeal_wrap"

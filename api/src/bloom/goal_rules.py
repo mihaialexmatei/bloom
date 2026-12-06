@@ -46,6 +46,10 @@ EXTREME_GOAL_REPLY = (
     "That target is beyond what Bloom can safely build a step-by-step ladder for. "
     "Try a smaller first milestone, or work with a qualified coach to plan it safely."
 )
+EXTREME_GOAL_REPLY_NL = (
+    "Dat doel ligt veel hoger dan wat Bloom veilig stap voor stap kan opbouwen. "
+    "Kies een kleinere eerste mijlpaal, of bespreek dit met een gekwalificeerde coach."
+)
 
 # The smallest amount each measure moves in.
 UNIT: dict[MeasureName, float] = {

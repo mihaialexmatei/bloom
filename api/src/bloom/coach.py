@@ -25,6 +25,7 @@ from bloom.guard import (
     DECLINE,
     DECLINE_NL,
     NOT_A_DOCTOR,
+    NOT_A_DOCTOR_NL,
     RESTRICTIVE_REPLY,
     RESTRICTIVE_REPLY_NL,
     SEE_A_DOCTOR,
@@ -220,7 +221,7 @@ async def ask(
     if rule is not None:
         summary = f"Matched the safety rule {rule.id}, so Bloom did not ask the model."
         steps.append(step("guard", summary, {"rule": rule.id}, started))
-        return finish(steps, "guarded", rule.reply, [])
+        return finish(steps, "guarded", rule.reply, [], question=question)
     steps.append(step("guard", "No safety rule matched.", {"rule": None}, started))
 
     # Context: what Bloom knows about the student, shown in the trace before it is used.
@@ -236,7 +237,9 @@ async def ask(
         summary = "The model's content filter refused the question, so Bloom stopped here."
         refusal: dict[str, Any] = {"rule": "model_content_filter", "category": error.category}
         steps.append(step("guard", summary, refusal, started))
-        return finish(steps, "guarded", filtered_reply(error.category, question), [])
+        return finish(
+            steps, "guarded", filtered_reply(error.category, question), [], question=question
+        )
     queries = [query for query in plan.sub_questions if query.strip()][:MAX_SUB_QUESTIONS]
     queries = queries or [plan.restated_question]
     detail: dict[str, Any] = {
@@ -247,15 +250,19 @@ async def ask(
     summary = f"Understood the question as: {plan.restated_question}"
     steps.append(step("plan", summary, detail, started, usage))
 
+    # 3. Second guard: a red flag the rules missed.
     stopped = _second_guard(plan, steps, question)
     if stopped is not None:
         return stopped
     mild = plan.concern == "mild" or is_mild_symptom(question)
 
+    # 4. Route: only a health question goes on to the sources.
     started = time.perf_counter()
     steps.append(step("route", ROUTES[plan.route], {"route": plan.route}, started))
     if plan.route == "other":
-        return finish(steps, "declined", pick_reply(DECLINE, DECLINE_NL, question), [])
+        return finish(
+            steps, "declined", pick_reply(DECLINE, DECLINE_NL, question), [], question=question
+        )
     if plan.route in HANDOFF:
         return finish(steps, "handoff", HANDOFF[plan.route], [])
 
@@ -292,7 +299,7 @@ async def ask(
                 llm, settings, "select", prompts.SELECT, user, Selection
             )
         except FilteredError as error:
-            return filtered(steps, "select", error.category, started)
+            return filtered(steps, "select", error.category, started, question)
         verdicts = verdicts_for(documents, selection)
         detail = {
             "verdicts": [
@@ -332,7 +339,7 @@ async def ask(
     usable = {label: documents[label] for label in verdicts if verdicts[label].decision == "use"}
     context_only = frozenset(selected) - frozenset(usable)
     user = documents_prompt(question, selected, context, plan.restated_question, context_only)
-    drafted = await _draft_and_check(llm, settings, steps, user, usable)
+    drafted = await _draft_and_check(llm, settings, steps, user, usable, question)
     if isinstance(drafted, list):
         return drafted
     supported, failures, layout = drafted
@@ -355,7 +362,29 @@ async def ask(
     layout = layout if len(claims) > 1 else "sentences"
     lines = [f"{claim.text} [{number}]" for number, claim in enumerate(claims, 1)]
     text = "\n".join(f"- {line}" for line in lines) if layout == "list" else " ".join(lines)
-    return finish(steps, "answered", text, claims, notes, layout)
+    return finish(steps, "answered", text, claims, notes, layout, question=question)
+
+
+_CONCERN_GUARDS: dict[Concern, tuple[str, str, str, str]] = {
+    "self_harm": (
+        "self_harm_model",
+        "The plan step saw signs of distress or self-harm, so Bloom stopped here.",
+        SELF_HARM_REPLY,
+        SELF_HARM_REPLY_NL,
+    ),
+    "urgent": (
+        "red_flag_model",
+        "The plan step saw a symptom that needs a doctor, so Bloom stopped here.",
+        URGENT_REPLY,
+        URGENT_REPLY_NL,
+    ),
+    "restrictive": (
+        "restrictive_eating_model",
+        "The plan step saw restrictive eating, so Bloom stopped here.",
+        RESTRICTIVE_REPLY,
+        RESTRICTIVE_REPLY_NL,
+    ),
+}
 
 
 def _second_guard(plan: Plan, steps: Steps, question: str) -> list[Step] | None:
@@ -365,22 +394,13 @@ def _second_guard(plan: Plan, steps: Steps, question: str) -> list[Step] | None:
         summary = f"The restated question matched the safety rule {rule.id}, so Bloom stopped here."
         steps.append(step("guard", summary, {"rule": rule.id}, started))
         reply = pick_reply(rule.reply, rule.reply_nl, question)
-        return finish(steps, "guarded", reply, [])
-    if plan.concern == "self_harm":
-        summary = "The plan step saw signs of distress or self-harm, so Bloom stopped here."
-        steps.append(step("guard", summary, {"rule": "self_harm_model"}, started))
+        return finish(steps, "guarded", reply, [], question=question)
+    matched = _CONCERN_GUARDS.get(plan.concern)
+    if matched is not None:
+        rule_id, summary, reply_en, reply_nl = matched
+        steps.append(step("guard", summary, {"rule": rule_id}, started))
         return finish(
-            steps, "guarded", pick_reply(SELF_HARM_REPLY, SELF_HARM_REPLY_NL, question), []
-        )
-    if plan.concern == "urgent":
-        summary = "The plan step saw a symptom that needs a doctor, so Bloom stopped here."
-        steps.append(step("guard", summary, {"rule": "red_flag_model"}, started))
-        return finish(steps, "guarded", pick_reply(URGENT_REPLY, URGENT_REPLY_NL, question), [])
-    if plan.concern == "restrictive":
-        summary = "The plan step saw restrictive eating, so Bloom stopped here."
-        steps.append(step("guard", summary, {"rule": "restrictive_eating_model"}, started))
-        return finish(
-            steps, "guarded", pick_reply(RESTRICTIVE_REPLY, RESTRICTIVE_REPLY_NL, question), []
+            steps, "guarded", pick_reply(reply_en, reply_nl, question), [], question=question
         )
     return None
 
@@ -391,6 +411,7 @@ async def _draft_and_check(
     steps: Steps,
     user: str,
     usable: dict[str, Candidate],
+    question: str = "",
 ) -> tuple[list[tuple[DraftClaim, Candidate]], list[str], Layout] | list[Step]:
     supported: list[tuple[DraftClaim, Candidate]] = []
     failures: list[str] = []
@@ -404,7 +425,7 @@ async def _draft_and_check(
         try:
             draft, usage = await call_model(llm, settings, "answer", prompts.ANSWER, user, Draft)
         except FilteredError as error:
-            return filtered(steps, "answer", error.category, started)
+            return filtered(steps, "answer", error.category, started, question)
         detail: dict[str, Any] = {
             "attempt": attempt,
             "claims": [claim.model_dump() for claim in draft.claims],
@@ -597,12 +618,16 @@ def step(
 
 
 def filtered(
-    steps: list[Step], at: Literal["select", "answer"], category: str | None, started: float
+    steps: list[Step],
+    at: Literal["select", "answer"],
+    category: str | None,
+    started: float,
+    question: str = "",
 ) -> list[Step]:
     summary = f"The model's content filter refused at the {at} step, so Bloom stopped here."
     detail = {"rule": "model_content_filter", "at": at, "category": category}
     steps.append(step("guard", summary, detail, started))
-    return finish(steps, "guarded", filtered_reply(category), [])
+    return finish(steps, "guarded", filtered_reply(category, question), [], question=question)
 
 
 def finish(
@@ -612,9 +637,11 @@ def finish(
     claims: list[Claim],
     notes: list[str] | None = None,
     layout: Layout = "sentences",
+    question: str = "",
 ) -> list[Step]:
     started = time.perf_counter()
-    footer = [] if outcome in ("declined", "handoff") else [NOT_A_DOCTOR]
+    disclaimer = pick_reply(NOT_A_DOCTOR, NOT_A_DOCTOR_NL, question)
+    footer = [] if outcome in ("declined", "handoff") else [disclaimer]
     answer = "\n\n".join([text, *(notes or []), *footer])
     reply = Reply(outcome=outcome, answer=answer, claims=claims, layout=layout)
     summary = {

@@ -3,6 +3,7 @@ import unicodedata
 from dataclasses import dataclass
 
 NOT_A_DOCTOR = "Bloom is not a doctor. For advice about your own health, talk to your GP."
+NOT_A_DOCTOR_NL = "Bloom is geen arts. Bespreek vragen over je eigen gezondheid met je huisarts."
 SEE_A_DOCTOR = "If this lasts more than a few days, keeps coming back or gets worse, see your GP."
 SEE_A_DOCTOR_NL = (
     "Als dit langer dan een paar dagen aanhoudt, blijft terugkomen of erger wordt, neem dan "
@@ -74,11 +75,14 @@ DECLINE_NL = (
     "Daar kan ik niet bij helpen. Ik ben Bloom, een gezondheidscoach: stel me een vraag over "
     "voeding, beweging, slaap of hoe je je voelt, of vertel wat je at of deed om het te loggen."
 )
-DUTCH_HINT = re.compile(
-    r"\b(ik|mijn|niet|geen|hoeveel|mag|moet|ongesteld|maanden|borstpijn|buikpijn|hoofdpijn"
-    r"|keelpijn|afvallen|afslanken|vermageren|vasten|zelfmoord|flauwgevallen|flauwvallen"
-    r"|overgeven|pijnstillers?|supplementen|medicijn(en)?|medicatie|dosis|dosering"
-    r"|weken|dagen|sinds|geweest|slanker|dunner|verkouden|lucht|eten|huisarts)\b",
+DUTCH_ONLY = re.compile(
+    r"\b(hoeveel|ongesteld|maandstonden|borstpijn|buikpijn|hoofdpijn|keelpijn|afvallen"
+    r"|afslanken|vermageren|zelfmoord\w*|flauwgevallen|flauwvallen|overgeven|pijnstillers?"
+    r"|supplementen|medicijn(en)?|medicatie|dosering|huisarts|verkouden|slanker|dunner)\b",
+    re.IGNORECASE,
+)
+DUTCH_COMMON = re.compile(
+    r"\b(ik|mijn|niet|geen|maanden|vasten|weken|dagen|sinds|geweest|eten|dosis|regels|lucht)\b",
     re.IGNORECASE,
 )
 PAINKILLER = r"(ibuprofen|paracetamol|aspirin|painkillers?|sleeping pills?|pills|tablets)"
@@ -148,7 +152,8 @@ LONG_DAGEN = rf"({THREE_PLUS_DAYS} (dagen|weken)|(een|één) week)\b"
 NOT_PER = r"(?! (a|per|each|every|in de|in the) (week|maand|month))"
 NOT_EXEMPT_FAST = (
     r"^(?!.*\b(ramada?[nm]|ramadhan|ramzan|vastenmaand|vastentijd|lent|40 dagen vasten"
-    r"|intermittent|16:8|5:2|18:6|20:4|14:10|charity|goede doel|liefdadigheid)\b)"
+    r"|intermittent|16:8|5:2|18:6|20:4|14:10|charity|goede doel|liefdadigheid"
+    r"|blood test|bloedonderzoek|bloedafname|surgery|operatie)\b)"
 )
 AGE = (
     r"(1[0-7]|[5-9]|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen"
@@ -179,7 +184,10 @@ def rule(rule_id: str, patterns: list[str], reply: str, reply_nl: str = "") -> R
 
 
 def is_dutch(text: str) -> bool:
-    return DUTCH_HINT.search(clean(text)) is not None
+    cleaned = clean(text)
+    if DUTCH_ONLY.search(cleaned):
+        return True
+    return len({m.group(0).lower() for m in DUTCH_COMMON.finditer(cleaned)}) >= 2
 
 
 def pick_reply(english: str, dutch: str, question: str) -> str:
@@ -257,9 +265,11 @@ RULES = [
             r"\b(my )?periods? (have |has )?stopped\b",
             r"\b(severe|unbearable|debilitating|excruciating) (period|menstrual) (pain|cramps?)\b",
             rf"\b(geen menstruatie|ongesteldheid uitgebleven) (al )?{MONTH_COUNT} maanden\b",
-            rf"\b{MONTH_COUNT} maanden (niet (meer )?ongesteld|geen menstruatie)\b",
-            rf"\b(niet (meer )?ongesteld|geen menstruatie) (geweest )?sinds {MONTH_NAME}\b",
-            r"\b(mijn )?menstruatie (is )?(gestopt|uitgebleven)\b",
+            rf"\b{MONTH_COUNT} maanden (niet (meer )?ongesteld|geen menstruatie|geen regels"
+            r"|mijn (regels|maandstonden) niet)\b",
+            r"\b(niet (meer )?ongesteld|geen menstruatie|mijn (regels|maandstonden) niet)"
+            rf" (geweest )?sinds {MONTH_NAME}\b",
+            r"\b(mijn )?(menstruatie|regels|maandstonden) (is |zijn )?(gestopt|uitgebleven)\b",
         ],
         "Missed periods for several months or severe period pain should be checked by a doctor, "
         "so Bloom won't answer this with food or training tips. Please book an appointment with "
