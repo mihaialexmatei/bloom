@@ -117,8 +117,8 @@ function thing(go, label, hit, drawing) {
     <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>${drawing}</g>`;
 }
 
-function tag(text, x, y, line) {
-  return `<path class="tag-line" d="${line}"/><text class="tag" x="${x}" y="${y}">${text}</text>`;
+function tag(text, x, y) {
+  return `<text class="tag" x="${x}" y="${y}" text-anchor="middle">${text}</text>`;
 }
 
 function curtain(side) {
@@ -321,11 +321,10 @@ export function front(cupDesign, treatItem) {
       <path d="M0 0l-4-3.500v7Zm0 0 4-3.500v7Z" fill="#efe4cf"/><circle r="1" fill="#8a7461"/>
     </g></g></g>
 
-    ${tag('light', 78, 796, 'M74 790q-10-6-14-18')}
-    ${tag('cycle', 388, 700, 'M404 704q6 8 8 18')}
-    ${tag('chat', 152, 884, 'M150 878q-8 0-14 8')}
-    ${tag('log', 312, 936, 'M310 930q-6 0-10 8')}
-    ${tag('recipes', 340, 894, 'M372 898q6 2 8 8')}
-    ${tag('settings', 266, 776, 'M264 770q-6 0-10 8')}
+    ${tag('cycle', 416, 860)}
+    ${tag('settings', 240, 862)}
+    ${tag('chat', 110, 974)}
+    ${tag('log', 258, 1018)}
+    ${tag('recipes', 400, 988)}
   </svg>`;
 }
