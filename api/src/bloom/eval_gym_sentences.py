@@ -7,7 +7,6 @@ rating right? Each run is saved in evals/results/ with the release and model it 
 """
 
 import argparse
-import asyncio
 import json
 import sys
 from collections.abc import Mapping, Sequence
@@ -18,6 +17,7 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel
 
+from bloom import aio
 from bloom.errors import ModelError
 from bloom.exercise_catalog import Exercise, load_exercises
 from bloom.exercise_match import load_aliases
@@ -188,7 +188,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     model = settings.chat_model if kind == "model" else "fake"
     started_at = datetime.now(UTC)
-    scores = asyncio.run(run(parser, cases, sports, exercises, aliases))
+    scores = aio.run(run(parser, cases, sports, exercises, aliases))
     summary = summarise(scores)
     result = Run(
         test_set=TEST_SET.name,

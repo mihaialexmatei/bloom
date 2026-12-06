@@ -5,7 +5,6 @@ throwaway user. --free uses the rule parsers and skips the cases that need the a
 """
 
 import argparse
-import asyncio
 import json
 import secrets
 import sys
@@ -24,7 +23,7 @@ from mcp.client.streamable_http import streamable_http_client
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, ConfigDict
 
-from bloom import prompts
+from bloom import aio, prompts
 from bloom.guard import match_rule
 from bloom.main import create_app
 from bloom.mcp_tokens import PREFIX, digest
@@ -256,4 +255,4 @@ async def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(asyncio.run(main()))
+    sys.exit(aio.run(main()))

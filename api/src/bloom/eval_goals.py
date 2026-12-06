@@ -6,7 +6,6 @@ does every step cite a guideline? Each run is saved in evals/results/ with the r
 """
 
 import argparse
-import asyncio
 import json
 import sys
 from collections import Counter
@@ -18,7 +17,7 @@ import yaml
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel
 
-from bloom import prompts
+from bloom import aio, prompts
 from bloom.db import connect_kwargs
 from bloom.errors import ModelError
 from bloom.exercise_catalog import load_exercises
@@ -213,16 +212,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
     started_at = datetime.now(UTC)
     if args.planner == "model":
-        # Async psycopg needs the selector loop on Windows.
-        loop = asyncio.SelectorEventLoop if sys.platform == "win32" else None
-        scores = asyncio.run(run_with_model(settings, cases), loop_factory=loop)
+        scores = aio.run(run_with_model(settings, cases))
         model = settings.chat_model
     else:
         catalog = load_exercises()
         planner = FakeGoalPlanner(
             load_sports(), load_aliases(catalog), food_groups_of(load_catalog())
         )
-        scores = asyncio.run(run(planner, cases))
+        scores = aio.run(run(planner, cases))
         model = "fake"
     summary = summarise(scores)
     result = Run(

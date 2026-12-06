@@ -9,7 +9,6 @@ Runs are saved in evals/results/ with the release and models they tested.
 """
 
 import argparse
-import asyncio
 import json
 import statistics
 from collections.abc import Mapping, Sequence
@@ -20,6 +19,7 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel
 
+from bloom import aio
 from bloom.errors import ModelError
 from bloom.food_catalog import load_catalog
 from bloom.food_match import EmbeddingMatcher, FoodMatcher, SpellingMatcher, load_synonyms
@@ -283,7 +283,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.threshold is not None:
         matcher.threshold = args.threshold
     started_at = datetime.now(UTC)
-    results = asyncio.run(run(dishes, photo_parser, matcher, cache_path, args.limit, args.no_cache))
+    results = aio.run(run(dishes, photo_parser, matcher, cache_path, args.limit, args.no_cache))
     if args.limit is not None:
         left = sum(dish.id not in load_cache(cache_path) for dish in dishes) if cache_path else 0
         print(f"batch done: {left} {args.split} photos still to read; no result file saved")

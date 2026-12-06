@@ -155,7 +155,8 @@ cases that need the answer model, an Azure run needs `--yes-paid` and Alex's app
 
 On Windows, point tests at `BLOOM_DATABASE_URL=postgresql://bloom@127.0.0.1:5432/bloom`: `localhost` costs
 about 5 s per connection, which makes the test suite look stuck. Running uvicorn directly on Windows fails (async psycopg can't
-use Windows' default event loop), so on Windows run the API in Docker; the container reaches the key
+use Windows' default event loop; the ingest and eval commands start through `bloom.aio.run`, which picks the
+selector loop, so they work as written), so on Windows run the API in Docker; the container reaches the key
 server through `host.docker.internal`:
 
 ```powershell

@@ -5,7 +5,6 @@ would see. Each run is saved in evals/results/ with the release and model it tes
 """
 
 import argparse
-import asyncio
 import json
 import sys
 import time
@@ -17,6 +16,7 @@ from typing import Literal, Self
 import yaml
 from pydantic import BaseModel, model_validator
 
+from bloom import aio
 from bloom.errors import ModelError
 from bloom.food_catalog import FoodItem, load_catalog
 from bloom.llm import cost_eur, make_client
@@ -220,7 +220,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     model = settings.chat_model if kind == "model" else "fake"
     started_at = datetime.now(UTC)
-    scored = asyncio.run(run(parser, cases, catalog))
+    scored = aio.run(run(parser, cases, catalog))
     result = Run(
         test_set=test_set.name,
         parser=kind,
