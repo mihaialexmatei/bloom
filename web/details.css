@@ -2,7 +2,7 @@
 .meal { display: block; padding: 0; }
 .meal:first-child { padding-top: 0; }
 .meal-open { display: grid; grid-template-columns: 48px minmax(0, 1fr) 20px; gap: 20px; align-items: center; width: 100%; padding: 24px 4px; background: transparent; text-align: left; border-radius: 16px; }
-.meal-open:hover { background: color-mix(in srgb, var(--tint) 48%, transparent); }
+@media (hover: hover) { .meal-open:hover { background: color-mix(in srgb, var(--tint) 48%, transparent); } }
 .meal-copy, .meal-title, .meal-description, .meal-meta { display: block; }
 .meal-title { font: 400 1.2rem/1.4 var(--head); letter-spacing: -.025em; }
 .meal-description { margin-top: 6px; color: var(--muted); font-size: .875rem; }

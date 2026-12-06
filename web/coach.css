@@ -10,7 +10,10 @@
 .source-list li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: .8125rem; line-height: 1.55; }
 .source-list li:target { background: var(--tint); border-radius: 12px; }
 .source-number { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--accent); font-size: .6875rem; }
-.source-list a { color: var(--accent); font-weight: 500; }
+.source-link { display: block; min-height: 40px; color: var(--ink); text-decoration: none; }
+.source-link strong { display: block; color: var(--accent); font-weight: 500; }
+.source-out { margin-left: 4px; color: var(--accent); }
+.source-list .tier { margin: 4px 0 0; }
 .source-list q { display: block; margin: 4px 0 2px; color: var(--ink); font-style: italic; }
 .source-list small { display: block; color: var(--muted); font-size: .75rem; }
 .tier { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; background: var(--tint); color: var(--muted); font-size: .6875rem; }

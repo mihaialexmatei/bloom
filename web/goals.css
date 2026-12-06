@@ -48,13 +48,21 @@
 .goal-title-field { display: grid; gap: 6px; margin-bottom: 8px; font-weight: 500; font-size: .875rem; }
 .goal-title-field input { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--field); color: var(--ink); font: 400 .9375rem/1.5 var(--body); box-shadow: var(--well); }
 .goal-unit-note { margin: 0 0 12px; color: var(--muted); }
-.goal-ladder-edit { display: grid; gap: 12px; margin: 0 0 12px; }
-.goal-step { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; height: auto; }
-.goal-step .goal-stage { margin-top: 2px; }
-.goal-step-body { min-width: 0; }
-.goal-step-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
-.goal-step-fields input, .goal-step-fields select { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--field); color: var(--ink); font: 400 .8125rem/1.2 var(--body); box-shadow: var(--well); }
-.goal-step-fields input { width: 76px; }
+.goal-form .meal-form-row { flex-wrap: wrap; }
+.goal-form .meal-form-row input { flex: 1 1 12rem; }
+.goal-form .meal-form-row .primary { flex: 1 0 auto; }
+.goal-ladder-edit { display: grid; gap: 16px; margin: 0 0 12px; container-type: inline-size; }
+.goal-step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: center; height: auto; }
+.goal-step-body { display: contents; }
+.goal-step-fields, .goal-step .goal-source { grid-column: 1 / -1; }
+.goal-step .goal-source { justify-self: start; margin-top: 0; }
+.goal-step-fields { display: grid; grid-template-columns: 72px auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.goal-step-fields input, .goal-step-fields select { width: 100%; min-width: 0; min-height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--field); color: var(--ink); font: 400 .8125rem/1.2 var(--body); box-shadow: var(--well); }
+.goal-step-fields .meal-card-leave { grid-column: 1 / -1; justify-self: start; min-height: 40px; padding: 0 12px; }
 .goal-unit { color: var(--muted); font-size: .8125rem; }
+@container (min-width: 340px) {
+  .goal-step-fields { grid-template-columns: 72px auto minmax(0, 1fr) auto; }
+  .goal-step-fields .meal-card-leave { grid-column: auto; }
+}
 .goal-title-field input:focus-visible, .goal-step-fields input:focus-visible, .goal-step-fields select:focus-visible { outline: 0; box-shadow: var(--well), var(--ring); }
 .goal-sheet-card { margin: 16px 0 0; }

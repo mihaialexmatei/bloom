@@ -6,7 +6,6 @@ import { openingEvent } from './room-events.js';
 const root = document.documentElement;
 const ROUTES = { ask: 'ask', log: 'log', food: 'food', cycle: 'cycle', settings: 'settings' };
 const ACTS = Object.keys(ROUTES).map((go) => `acting-${go}`);
-const TAGS_KEY = 'bloom-room-tags-v1';
 const LAMP_KEY = 'bloom-room-lamp-v1';
 const DAY_MS = 86400000;
 const EVENT_GAP_MS = 90000;
@@ -31,15 +30,6 @@ function draw() {
 
 function squareWindow() {
   document.querySelectorAll('.scene-back clipPath path').forEach((path) => path.setAttribute('d', PANE));
-}
-
-function showTags() {
-  try {
-    if (localStorage.getItem(TAGS_KEY) === 'seen') return;
-    localStorage.setItem(TAGS_KEY, 'seen');
-  } catch { /* Labels then show on every open. */ }
-  root.classList.add('show-tags');
-  setTimeout(() => root.classList.remove('show-tags'), 6000);
 }
 
 function setLamp(on) {
@@ -100,6 +90,5 @@ export function initRoom(options) {
     const target = event.target.closest('.thing');
     if (target && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); open(target.dataset.go); }
   });
-  showTags();
   playEvent();
 }

@@ -1,4 +1,5 @@
 import { getRecipe } from './recipes.js';
+import { createIcon } from './icons.js';
 import { del, get, isOnline, localIso, needsSignIn, post, probe } from './api.js';
 import { openScanner } from './barcode.js';
 import { editMealCard, openBarcodeCard, openMealCard, openPhotoCard } from './meal-card.js';
@@ -63,16 +64,28 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
   function renderToday() {
     for (const container of logContainers) {
       container.replaceChildren();
-      container.hidden = !meals.length && !removed && !listStatus;
+      const inFood = container.id === 'food-log';
+      const empty = !meals.length && !removed && !listStatus;
+      container.hidden = empty && !inFood;
       if (container.hidden) continue;
       container.classList.add('meal-log');
-      const heading = node('h3', '', container.id === 'diary-meals' ? 'From your kitchen' : 'Today');
+      const heading = node(inFood ? 'h2' : 'h3', '', inFood ? 'Today’s meals' : 'From your kitchen');
+      if (inFood) heading.id = 'food-log-title';
       heading.tabIndex = -1;
+      if (empty) {
+        const note = node('div', 'activity-empty meal-log-empty');
+        const icon = node('span');
+        icon.setAttribute('aria-hidden', 'true');
+        icon.append(createIcon('bowl'));
+        note.append(icon, node('p', '', 'Nothing logged yet today. Write what you ate above, or cook one of the ideas below.'));
+        container.append(heading, note);
+        continue;
+      }
       const list = node('ul', 'meal-log-list');
       for (const meal of meals) {
         const item = node('li', 'meal-log-item');
         // In the Food tab a meal opens in the card to be corrected; the diary only lists.
-        const editable = container.id === 'food-log';
+        const editable = inFood;
         const text = node(editable ? 'button' : 'div', editable ? 'meal-log-edit' : '');
         const names = mealNames(meal);
         if (editable) {
@@ -239,10 +252,10 @@ export function initFood({ getState, openDialog, onShoppingChange = () => {} }) 
       } else if (remove) {
         await removeMeal(remove.dataset.removeMeal);
         const again = container.querySelector('[data-undo-meal]');
-        focus(again || container.querySelector('h3') || document.getElementById('food-title'));
+        focus(again || container.querySelector('h2, h3') || document.getElementById('food-title'));
       } else if (undo) {
         await undoRemove();
-        focus(container.hidden ? document.getElementById('food-title') : container.querySelector('h3'));
+        focus(container.hidden ? document.getElementById('food-title') : container.querySelector('h2, h3'));
       }
     });
   }

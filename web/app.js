@@ -6,6 +6,7 @@ import { initFood } from './food.js';
 import { initActivity } from './activity.js';
 import { initGoals } from './goals.js';
 import { initReview } from './review.js';
+import { initProactive } from './proactive.js';
 import { createIcon, foodIcon } from './icons.js';
 import { probe } from './api.js';
 import { initChat } from './chat.js';
@@ -28,6 +29,8 @@ const CHOICES = {
   season: ['spring', 'summer', 'autumn', 'winter'],
   region: ['kortrijk', 'valencia'],
 };
+const LIVE_NOTE = 'Following the real clock and weather — switch this off to choose.';
+const PICK_NOTE = 'Choose the time of day and season below.';
 const STATE_KEY = 'bloom-room-preview-v1';
 const SHOPPING_KEY = 'bloom-room-shopping-v1';
 
@@ -35,10 +38,11 @@ const state = { time: 'evening', season: 'autumn', region: 'kortrijk', view: 'to
 const picked = new Set();
 let renderedFood = '';
 let food;
+let proactive;
 
 function restore() {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(STATE_KEY)) || {};
+    const saved = JSON.parse(localStorage.getItem(STATE_KEY)) || {};
     for (const [key, values] of Object.entries(CHOICES)) if (values.includes(saved[key])) state[key] = saved[key];
     const items = JSON.parse(sessionStorage.getItem(SHOPPING_KEY));
     if (Array.isArray(items)) items.filter((item) => typeof item === 'string').forEach((item) => picked.add(item));
@@ -48,7 +52,7 @@ function restore() {
 function persist() {
   try {
     const { time, season, region } = state;
-    sessionStorage.setItem(STATE_KEY, JSON.stringify({ time, season, region }));
+    localStorage.setItem(STATE_KEY, JSON.stringify({ time, season, region }));
   } catch { /* Nothing to keep. */ }
 }
 
@@ -61,6 +65,11 @@ function readLocation() {
 function writeLocation(push = false) {
   const params = new URLSearchParams({ view: state.view, time: state.time, season: state.season, region: state.region });
   history[push ? 'pushState' : 'replaceState'](null, '', `#${params}`);
+}
+
+function shareLocation() {
+  if (window.top === window.self) return;
+  try { window.top.dispatchEvent(new Event('bloom-view-changed')); } catch {}
 }
 
 function renderShopping() {
@@ -131,6 +140,7 @@ function render() {
   form.elements.live.checked = isLive();
   form.elements.time.disabled = isLive();
   form.elements.season.disabled = isLive();
+  document.getElementById('live-note').textContent = isLive() ? LIVE_NOTE : PICK_NOTE;
   document.querySelectorAll('[data-view]').forEach((panel) => { panel.hidden = panel.dataset.view !== state.view; });
   document.querySelectorAll('.navigation [data-route]').forEach((link) => {
     if (link.dataset.route === state.view) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
@@ -138,7 +148,9 @@ function render() {
   document.title = `Bloom — ${TITLES[state.view]}`;
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue(state.view === 'today' ? '--room-wall' : '--bg').trim();
   renderFood();
+  if (state.view === 'food') proactive?.refresh();
   syncRoom();
+  shareLocation();
 }
 
 function navigate(view, push = true) {
@@ -182,7 +194,7 @@ function listen() {
   });
   document.getElementById('preferences-form').addEventListener('change', (event) => {
     const { name, value } = event.target;
-    if (name === 'live') { setLive(event.target.checked); syncLive(); render(); return; }
+    if (name === 'live') { setLive(event.target.checked); persist(); syncLive(); render(); return; }
     if (name === 'region') refresh(value).then(render);
     if (CHOICES[name]?.includes(value)) { state[name] = value; persist(); writeLocation(); render(); }
   });
@@ -210,7 +222,7 @@ food = initFood({ getState: () => state, openDialog, onShoppingChange: renderSho
 const activity = initActivity({ openDialog });
 const goals = initGoals({ openDialog });
 const review = initReview();
-initRoom({ navigate });
+proactive = initProactive({ getState: () => state, online: probe });
 initChat({ online: probe, onLogged: () => { food.refreshLogs(); activity.refresh(); goals.refresh(); review.refresh(); } });
 initAccount({ openDialog });
 initCycle();
@@ -218,7 +230,9 @@ initProfile();
 probe().then(initConnect);
 listen();
 render();
+initRoom({ navigate });
 writeLocation();
+shareLocation();
 initLife();
 initWeather();
 initPlant();

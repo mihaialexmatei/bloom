@@ -7,6 +7,7 @@ const KEY = 'bloom-live-v1';
 const readings = {};
 
 export function isLive() {
+  if (new URLSearchParams(location.search).get('live') === '0') return false;
   try { return localStorage.getItem(KEY) !== 'off'; } catch { return true; }
 }
 

@@ -1,7 +1,7 @@
 /* The live workout (UC2) and the gym progress section. Built on the Activity sheet's fields. */
 .workout-starts { display: grid; gap: 10px; }
 .workout-start { display: grid; gap: 4px; width: 100%; min-height: 52px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); text-align: left; font-size: .9375rem; }
-.workout-start:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+@media (hover: hover) { .workout-start:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); } }
 .workout-start.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
 .workout-start-note { color: var(--muted); font-size: .75rem; overflow-wrap: anywhere; }
 .workout-routines { display: grid; gap: 10px; margin: 18px 0; }
@@ -44,8 +44,10 @@
 .gym-chart .gym-dot { fill: currentColor; }
 .gym-records { list-style: none; padding: 0; margin: 0; }
 .gym-records li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: .875rem; }
-.gym-records button { padding: 0; border: 0; background: none; color: var(--ink); text-align: left; font: inherit; min-height: 32px; text-decoration: underline; text-decoration-color: var(--line); }
+.gym-records button { padding: 0; border: 0; background: none; color: var(--ink); text-align: left; font: inherit; min-height: 40px; text-decoration: underline; text-decoration-color: var(--line); }
+.gym-records li { align-items: center; padding: 4px 0; }
 .gym-records span { color: var(--muted); }
+.gym-chart-note { margin: -4px 0 10px; }
 .gym-routine-list { list-style: none; padding: 0; margin: 0; }
 .gym-routine-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: .875rem; }
 .gym-routine-list li > span { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }

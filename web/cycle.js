@@ -18,6 +18,10 @@ function write(value) {
   try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* Then it lasts for this visit only. */ }
 }
 
+function clearSaved() {
+  try { localStorage.removeItem(KEY); } catch { /* Optional storage. */ }
+}
+
 // Day counts where each phase ends: period, follicular, ovulation window, luteal.
 function phaseEnds(length) {
   const ovulation = length - 14;
@@ -87,6 +91,7 @@ export function initCycle() {
   const form = document.getElementById('cycle-form');
   const fields = document.getElementById('cycle-fields');
   const card = document.getElementById('cycle-today');
+  const intro = document.getElementById('cycle-intro');
   const saved = read();
   form.elements.on.checked = saved.on === true;
   form.elements.start.value = saved.start || '';
@@ -95,10 +100,16 @@ export function initCycle() {
 
   function show() {
     const length = Math.min(40, Math.max(21, Number(form.elements.days.value) || 28));
-    const value = { on: form.elements.on.checked, start: form.elements.start.value, length };
-    write(value);
-    fields.hidden = !value.on;
-    const now = value.on && value.start ? cycleToday(value) : null;
+    const on = form.elements.on.checked;
+    if (!on) {
+      form.elements.start.value = '';
+      clearSaved();
+    } else {
+      write({ on, start: form.elements.start.value, length });
+    }
+    fields.hidden = !on;
+    intro.hidden = on;
+    const now = on && form.elements.start.value ? cycleToday({ start: form.elements.start.value, length }) : null;
     card.hidden = !now;
     if (!now) return;
     document.getElementById('cycle-ring').innerHTML = ring(now);

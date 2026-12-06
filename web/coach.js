@@ -10,10 +10,20 @@ const FACTS = { diet: 'Diet', goal: 'Goal', note: 'Note' };
 const GOALS = { energy: 'more energy', eat_better: 'eat better', stronger: 'get stronger', event: 'train for an event' };
 const CHECK_TITLES = { evidence: 'Check the evidence', quotes: 'Check the quotes' };
 const DECISIONS = { use: 'Used', secondary: 'Background', reject: 'Set aside' };
+const TIERS = {
+  1: 'Official EU or Belgian advice', 2: 'National health authority',
+  3: 'Professional society', 4: 'Added by you, not reviewed',
+};
 const REASONS = {
   off_topic: 'off topic', wrong_population: 'written for another group', superseded: 'replaced by newer guidance',
   lower_tier_conflict: 'disagrees with a stronger source', unverified_user_source: 'a source you added, not reviewed',
 };
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const HOLD_MAX = 20;
+
+export function scrollMotion() { return still.matches ? 'instant' : 'smooth'; }
+
+export function reveal(node, block = 'nearest') { node.scrollIntoView({ block, behavior: scrollMotion() }); }
 
 export function el(tag, options = {}, ...children) {
   const node = document.createElement(tag);
@@ -27,11 +37,14 @@ export function el(tag, options = {}, ...children) {
 }
 
 // The API sends each step as it finishes (onStep gets its name), then the whole reply.
-export async function ask(question, onStep) {
+export async function ask(question, onStep, historySince = null) {
   const phase = currentPhase();
+  const payload = { message: question };
+  if (phase) payload.cycle_phase = phase;
+  if (historySince) payload.history_since = historySince;
   let trace = null;
   let failed = null;
-  await postLines('/chat/stream', phase ? { message: question, cycle_phase: phase } : { message: question }, (event) => {
+  await postLines('/chat/stream', payload, (event) => {
     if (event.step) onStep(event.step.name);
     if (event.trace) trace = event.trace;
     if (event.error) failed = event;
@@ -52,6 +65,9 @@ export function checkpointList(checkpoint) {
 
 const GUARDS = {
   red_flag_model: 'Second check: the plan step read the whole question and saw a symptom that needs a doctor.',
+  self_harm_model: 'Second check: the plan step read the whole question and saw signs of distress or self-harm.',
+  restrictive_eating_model: 'Second check: the plan step read the whole question and saw restrictive eating.',
+  goal_ceiling: 'Safety check: the goal target exceeded Bloom’s safe step-up ceiling.',
   model_content_filter: "Second check: the model provider's own content filter refused the question.",
 };
 
@@ -78,11 +94,11 @@ function stepBody(step) {
     case 'search':
       return [el('p', { text: 'Meaning search and word search over the knowledge base, merged into one ranking.' }),
         el('ol', { class: 'plain candidates' }, d.candidates.map(c => el('li', {},
-          el('strong', { text: c.publisher }), ` · ${c.title} · tier ${c.tier} · found by ${[].concat(c.found_by).join(' + ')}`)))];
+          el('strong', { text: c.publisher }), ` · ${c.title} · ${tierName(c.tier)} · found by ${[].concat(c.found_by).join(' + ')}`)))];
     case 'select':
       return [el('ul', { class: 'decisions' }, d.verdicts.map(v => el('li', { class: `decision decision-${v.decision === 'reject' ? 'reject' : 'use'}` },
         el('span', { class: 'reason-code', text: DECISIONS[v.decision] + (v.reason ? `: ${REASONS[v.reason] || v.reason}` : '') }),
-        el('span', {}, el('strong', { text: v.title }), ` · tier ${v.tier}`),
+        el('span', {}, el('strong', { text: v.title }), ` · ${tierName(v.tier)}`),
         el('span', { class: 'reason', text: v.note }))))];
     case 'check':
       return d.checkpoint === 'evidence'
@@ -97,22 +113,42 @@ function stepBody(step) {
   }
 }
 
+function tierName(tier) { return TIERS[tier] || `Tier ${tier}`; }
+
+function isWebLink(text) { return /^https?:\/\//i.test(text || ''); }
+
 function sourceList(claims) {
-  return el('ol', { class: 'source-list' }, claims.map((c, i) => el('li', {},
-    el('span', { class: 'source-number', text: `${i + 1}` }),
-    el('div', {},
-      el('a', { href: c.url, target: '_blank', rel: 'noreferrer', text: `${c.publisher} ↗` }),
-      el('span', { class: `tier tier-${c.tier}`, text: `Tier ${c.tier}` }),
-      el('q', { text: c.quote }),
-      el('small', { text: `${c.title} · ${c.locator}` })))));
+  return el('ol', { class: 'source-list' }, claims.map((c, i) => {
+    const href = [c.locator, c.url].find(isWebLink);
+    const name = [el('strong', { text: c.publisher }), el('span', { text: c.title })];
+    return el('li', {},
+      el('span', { class: 'source-number', text: `${i + 1}` }),
+      el('div', {},
+        href
+          ? el('a', { class: 'source-link', href, target: '_blank', rel: 'noreferrer' }, name, el('span', { class: 'source-out', 'aria-hidden': 'true', text: '↗' }))
+          : el('span', { class: 'source-link' }, name),
+        el('span', { class: `tier tier-${c.tier}`, text: tierName(c.tier) }),
+        el('q', { text: c.quote }),
+        isWebLink(c.locator) ? null : el('small', { text: c.locator })));
+  }));
+}
+
+function modelNote(trace) {
+  const used = trace.steps.filter(step => step.usage);
+  const names = (steps) => [...new Set(steps.map(step => step.usage.model))].join(', ');
+  const answered = used.filter(step => step.name !== 'search');
+  const searched = used.filter(step => step.name === 'search');
+  const cost = used.reduce((sum, step) => sum + step.usage.cost_eur, 0);
+  const seconds = trace.steps.reduce((sum, step) => sum + step.duration_ms, 0) / 1000;
+  return [
+    answered.length ? `Answered by ${names(answered)}` : 'No language model needed',
+    searched.length ? `searched with ${names(searched)}` : null,
+    `€${cost.toFixed(4)}`,
+    `${seconds.toFixed(1)} s`,
+  ].filter(Boolean).join(' · ');
 }
 
 function stepList(trace) {
-  const used = trace.steps.filter(step => step.usage);
-  const models = [...new Set(used.map(step => step.usage.model))];
-  const cost = used.reduce((sum, step) => sum + step.usage.cost_eur, 0);
-  const seconds = trace.steps.reduce((sum, step) => sum + step.duration_ms, 0) / 1000;
-  const note = `${models.length ? models.join(', ') : 'no model call'} · €${cost.toFixed(4)} · ${seconds.toFixed(1)} s`;
   const list = el('ol', { class: 'trace-list live-trace' }, trace.steps.filter(step => step.name !== 'reply').map((step, i) => {
     const title = step.name === 'check' ? CHECK_TITLES[step.detail.checkpoint] : STEP_TITLES[step.name];
     return el('li', {}, el('details', {},
@@ -120,15 +156,21 @@ function stepList(trace) {
         el('span', { class: 'trace-copy' }, el('strong', { text: title }), el('span', { text: step.summary }))),
       el('div', { class: 'step-body' }, stepBody(step))));
   }));
-  return [el('p', { class: 'trace-note', text: note }), list];
+  return [el('p', { class: 'trace-note', text: modelNote(trace) }), list];
 }
 
 function fold(label, content) {
-  return el('details', { class: 'fold' }, el('summary', {}, el('span', { text: label }), el('span', { class: 'fold-mark', 'aria-hidden': 'true', text: '⌄' })), content);
+  const node = el('details', { class: 'fold' }, el('summary', {}, el('span', { text: label }), el('span', { class: 'fold-mark', 'aria-hidden': 'true', text: '⌄' })), content);
+  node.addEventListener('toggle', () => { if (node.open) reveal(node, 'start'); });
+  return node;
 }
 
-// One reply from Bloom as a chat message: the answer, then its sources and its reasoning,
-// folded away until asked for.
+function cited(text, chip) {
+  const cut = text.lastIndexOf(' ') + 1;
+  if (text.length - cut > HOLD_MAX) return [text, ' ', chip];
+  return [text.slice(0, cut), el('span', { class: 'cite-hold' }, text.slice(cut), ' ', chip)];
+}
+
 export function replyMessage(trace) {
   const message = el('article', { class: `msg msg-bloom outcome-${trace.outcome}` });
   const [first, ...rest] = trace.answer.split('\n\n');
@@ -138,9 +180,9 @@ export function replyMessage(trace) {
     const body = message.appendChild(el(list ? 'ul' : 'p', { class: list ? 'msg-list' : '' }));
     trace.claims.forEach((claim, i) => {
       const chip = el('button', { type: 'button', class: 'cite', 'aria-label': `Source ${i + 1}`, text: `${i + 1}` });
-      chip.addEventListener('click', () => { sources.open = true; sources.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
-      if (list) body.append(el('li', {}, claim.text, ' ', chip));
-      else body.append(claim.text, ' ', chip, ' ');
+      chip.addEventListener('click', () => { if (sources.open) reveal(sources, 'start'); else sources.open = true; });
+      if (list) body.append(el('li', {}, cited(claim.text, chip)));
+      else body.append(...cited(claim.text, chip), ' ');
     });
     rest.forEach(text => message.append(el('p', { class: 'msg-note', text })));
   } else {

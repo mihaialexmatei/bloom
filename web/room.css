@@ -2,14 +2,14 @@
 [data-time="morning"] { --room-wall: #f1ede6; }
 [data-time="evening"] { --room-wall: #e9e2d8; }
 [data-time="night"] { --room-wall: #d9d4cc; }
-.stage { position: fixed; inset: 0; overflow: hidden; container-type: size; background: var(--room-wall); }
+.stage { --bar-space: calc(76px + var(--nav-bottom, 10px)); position: fixed; inset: 0; overflow: hidden; container-type: size; background: var(--room-wall); }
 
-.camera { position: absolute; left: 50%; top: 0; width: max(100cqw, 100cqh * .4615); aspect-ratio: 480 / 1040; translate: -50% 0; transform-origin: 50% 80%; transition: transform .95s cubic-bezier(.6, 0, .3, 1), filter .5s; will-change: transform; }
+.camera { position: absolute; left: 50%; bottom: var(--bar-space); width: min(100cqw, (100cqh - var(--bar-space)) * .4615); aspect-ratio: 480 / 1040; translate: -50% 0; transform-origin: 50% 80%; transition: transform .95s cubic-bezier(.6, 0, .3, 1), filter .5s; will-change: transform; }
 .camera .room-art { position: absolute; left: 5%; top: 3.846%; width: 90%; margin: 0; }
 .camera .scene-weather { border-radius: 0; }
 .camera .room-art::before { display: none; }
 .camera .room-art [data-room-art] > svg.scene-front { display: none; }
-#room-front, #room-front > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#room-front, #room-front > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
 
 .thing { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.2, .9, .3, 1.3), filter .3s; -webkit-tap-highlight-color: transparent; }
 /* Hover traces a thin cream edge around the thing, like a sticker cut out; it does not move. */
@@ -17,17 +17,17 @@
 .thing:focus-visible { filter: drop-shadow(0 0 5px #fff3c4) drop-shadow(0 0 2px #fff3c4); }
 .thing:active { transform: translateY(1px) scale(.98); }
 
-.tag { font: 500 17px 'Caveat', cursive; fill: #4a3f55; opacity: 0; transition: opacity .6s; pointer-events: none; paint-order: stroke; stroke: #fff8ea; stroke-width: 4px; stroke-linejoin: round; }
-.tag-line { stroke: #4a3f55; stroke-width: 1.2; fill: none; stroke-linecap: round; opacity: 0; transition: opacity .6s; pointer-events: none; }
-.show-tags .tag, .show-tags .tag-line { opacity: .92; }
-[data-time="evening"] .tag, [data-time="night"] .tag { fill: #fff3d6; stroke: #2a2431; }
-[data-time="evening"] .tag-line, [data-time="night"] .tag-line { stroke: #fff3d6; }
+.tag { font: 500 13.5px 'Lexend', system-ui, sans-serif; letter-spacing: .04em; fill: #3f3449; opacity: .58; animation: tag-in .5s ease-out both; pointer-events: none; paint-order: stroke; stroke: #efe4d299; stroke-width: 2.2px; stroke-linejoin: round; }
+@keyframes tag-in { from { opacity: 0; } }
+[data-time="evening"] .tag, [data-time="night"] .tag { fill: #fff3d6; opacity: .64; stroke: #241e2b88; }
 
 
 .lamp-glow, .lamp-cone, .lamp-pool { opacity: 0; transition: opacity .45s; pointer-events: none; }
-.lamp-on .lamp-glow { opacity: 1; }
+.lamp-on .lamp-glow { opacity: 1; animation: lamp-warmth 6s ease-in-out infinite alternate; }
 .lamp-on .lamp-cone { opacity: .3; }
-.lamp-on .lamp-pool { opacity: .55; }
+.lamp-on .lamp-pool { opacity: .55; animation: lamp-pool-warmth 6s ease-in-out infinite alternate; }
+@keyframes lamp-warmth { from { opacity: .88; } to { opacity: 1; } }
+@keyframes lamp-pool-warmth { from { opacity: .48; } to { opacity: .58; } }
 .lamp-bulb { fill: #cfc4b2; transition: fill .3s; }
 .lamp-on .lamp-bulb { fill: #fff0b8; }
 .room-dim { opacity: 0; transition: opacity .6s; pointer-events: none; }
@@ -69,7 +69,7 @@
 @keyframes page-breath { 0%, 84%, 100% { transform: none; } 90% { transform: rotate(-5deg) scaleX(.96); } 95% { transform: rotate(-1.5deg); } }
 .event { opacity: 0; pointer-events: none; }
 
-@media (prefers-reduced-motion: reduce) { .camera, .thing, .cup-lift, .book-page { transition: none; } .moth, .event { display: none; } }
+@media (prefers-reduced-motion: reduce) { .camera, .thing, .cup-lift, .book-page { transition: none; } .tag, .lamp-glow, .lamp-pool { animation: none; } .moth, .event { display: none; } }
 [data-time="evening"] .lace-edge { opacity: .6; }
 [data-time="night"] .lace-edge { opacity: .3; }
 .arriving .camera { animation: room-arrive .75s cubic-bezier(.2, .8, .2, 1); }
