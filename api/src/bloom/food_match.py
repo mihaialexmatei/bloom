@@ -18,8 +18,10 @@ from bloom.meal_card import spelling_score
 log = logging.getLogger(__name__)
 
 SPELLING_THRESHOLD = 0.8
-# Starting values, retuned against real photos and meals.
-MATCH_THRESHOLDS: dict[str, float] = {"qwen3-embedding:0.6b": 0.6, "text-embedding-3-small": 0.5}
+# Tuned on the 20 Nutrition5k tune photos (eval_photos --split tune): qwen3 0.6 on 24 Nov 2026;
+# text-embedding-3-small 0.4 on 1 Dec 2026 (median kcal error 56 % at 0.5, 40 % at 0.4; at 0.3
+# every food matched, so a wrong match is never asked about).
+MATCH_THRESHOLDS: dict[str, float] = {"qwen3-embedding:0.6b": 0.6, "text-embedding-3-small": 0.4}
 DEFAULT_THRESHOLD = 0.6
 # qwen3-embedding expects queries (not documents) to carry a task instruction.
 QWEN3_QUERY = (

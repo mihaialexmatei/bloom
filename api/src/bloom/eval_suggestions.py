@@ -20,7 +20,7 @@ from bloom.llm import PRICES_EUR_PER_MILLION, embed, make_client
 from bloom.settings import Settings
 
 EVALS = Path(__file__).resolve().parents[2] / "evals"
-TEST_SET = EVALS / "suggestions_v1.yaml"
+TEST_SET = EVALS / "suggestions_v2.yaml"
 RESULTS = EVALS / "results"
 ASSUMED_TOKENS_PER_TEXT = 20
 

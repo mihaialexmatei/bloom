@@ -1,0 +1,484 @@
+{
+  "parser": "model",
+  "model": "gpt-4.1-mini",
+  "matcher": "meaning",
+  "embedding_model": "text-embedding-3-small",
+  "threshold": 0.4,
+  "split": "tune",
+  "git_commit": "735177782fc1b7ef296c1631eb0f2415f667d469",
+  "started_at": "2026-12-01T21:19:06.180295Z",
+  "summary": {
+    "dishes": 20.0,
+    "median_kcal_error_pct": 35.2,
+    "mean_kcal_error_pct": 57.1,
+    "median_kcal_error_pct_matched": 32.0,
+    "mean_kcal_error_pct_matched": 55.2,
+    "dishes_matched": 18.0,
+    "median_mass_error_pct": 21.4,
+    "unknown_share": 0.034,
+    "failed_share": 0.0,
+    "empty_share": 0.0,
+    "cost_eur": 0.005362,
+    "mean_ms": 1753.0
+  },
+  "dishes": [
+    {
+      "id": "dish_1564169298",
+      "true_kcal": 187.1,
+      "true_mass_g": 299.0,
+      "kcal": 123.0,
+      "mass_g": 210.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 3725,
+      "tokens_in": 542,
+      "tokens_out": 34,
+      "seen": [
+        "whole wheat bread",
+        "watermelon",
+        "mixed vegetable salad"
+      ],
+      "matched": [
+        "wholemeal_bread",
+        "melon",
+        "mixed_vegetables"
+      ]
+    },
+    {
+      "id": "dish_1559244546",
+      "true_kcal": 469.9,
+      "true_mass_g": 281.0,
+      "kcal": 529.0,
+      "mass_g": 300.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1274,
+      "tokens_in": 542,
+      "tokens_out": 43,
+      "seen": [
+        "chicken breast",
+        "white rice",
+        "spinach",
+        "cherry tomatoes"
+      ],
+      "matched": [
+        "chicken_breast",
+        "white_rice",
+        "spinach",
+        "tomato"
+      ]
+    },
+    {
+      "id": "dish_1567023375",
+      "true_kcal": 248.6,
+      "true_mass_g": 268.0,
+      "kcal": 394.0,
+      "mass_g": 270.0,
+      "foods": 5,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 11216,
+      "tokens_in": 542,
+      "tokens_out": 52,
+      "seen": [
+        "mixed leafy greens",
+        "cucumber slices",
+        "tofu",
+        "broccoli",
+        "brown rice"
+      ],
+      "matched": [
+        "frozen_spinach",
+        "cucumber",
+        "tofu",
+        "broccoli",
+        "brown_rice"
+      ]
+    },
+    {
+      "id": "dish_1558632080",
+      "true_kcal": 72.1,
+      "true_mass_g": 68.0,
+      "kcal": 46.0,
+      "mass_g": 50.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 960,
+      "tokens_in": 542,
+      "tokens_out": 16,
+      "seen": [
+        "corn on the cob"
+      ],
+      "matched": [
+        "canned_sweetcorn"
+      ]
+    },
+    {
+      "id": "dish_1564675411",
+      "true_kcal": 235.5,
+      "true_mass_g": 308.0,
+      "kcal": 436.0,
+      "mass_g": 250.0,
+      "foods": 3,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 1090,
+      "tokens_in": 542,
+      "tokens_out": 34,
+      "seen": [
+        "mashed potatoes",
+        "brown gravy",
+        "grilled sausage"
+      ],
+      "matched": [
+        "potatoes",
+        null,
+        "smoked_sausage"
+      ]
+    },
+    {
+      "id": "dish_1562774531",
+      "true_kcal": 379.8,
+      "true_mass_g": 254.0,
+      "kcal": 279.0,
+      "mass_g": 230.0,
+      "foods": 5,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1227,
+      "tokens_in": 542,
+      "tokens_out": 52,
+      "seen": [
+        "watermelon",
+        "blueberries",
+        "strawberries",
+        "roasted potatoes",
+        "sausages"
+      ],
+      "matched": [
+        "melon",
+        "blueberries",
+        "strawberries",
+        "potatoes",
+        "smoked_sausage"
+      ]
+    },
+    {
+      "id": "dish_1567024066",
+      "true_kcal": 228.7,
+      "true_mass_g": 86.0,
+      "kcal": 126.0,
+      "mass_g": 50.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 950,
+      "tokens_in": 542,
+      "tokens_out": 14,
+      "seen": [
+        "pizza slice"
+      ],
+      "matched": [
+        "mozzarella"
+      ]
+    },
+    {
+      "id": "dish_1563827482",
+      "true_kcal": 894.5,
+      "true_mass_g": 621.0,
+      "kcal": 367.0,
+      "mass_g": 300.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1410,
+      "tokens_in": 542,
+      "tokens_out": 44,
+      "seen": [
+        "grilled beef strips",
+        "cauliflower",
+        "lettuce",
+        "zucchini"
+      ],
+      "matched": [
+        "minced_beef",
+        "cauliflower",
+        "iceberg_lettuce",
+        "courgette"
+      ]
+    },
+    {
+      "id": "dish_1559238608",
+      "true_kcal": 237.4,
+      "true_mass_g": 438.0,
+      "kcal": 167.0,
+      "mass_g": 370.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1255,
+      "tokens_in": 542,
+      "tokens_out": 42,
+      "seen": [
+        "pear",
+        "strawberries",
+        "blueberries",
+        "mandarin orange"
+      ],
+      "matched": [
+        "pear",
+        "strawberries",
+        "blueberries",
+        "mandarin"
+      ]
+    },
+    {
+      "id": "dish_1563911185",
+      "true_kcal": 159.8,
+      "true_mass_g": 133.0,
+      "kcal": 130.0,
+      "mass_g": 130.0,
+      "foods": 2,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 934,
+      "tokens_in": 542,
+      "tokens_out": 24,
+      "seen": [
+        "fried chicken wing",
+        "green beans"
+      ],
+      "matched": [
+        "chicken_drumsticks",
+        "green_beans"
+      ]
+    },
+    {
+      "id": "dish_1568320338",
+      "true_kcal": 390.2,
+      "true_mass_g": 163.0,
+      "kcal": 484.0,
+      "mass_g": 200.0,
+      "foods": 2,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 975,
+      "tokens_in": 542,
+      "tokens_out": 25,
+      "seen": [
+        "cheese pizza",
+        "grilled beef"
+      ],
+      "matched": [
+        "mozzarella",
+        "minced_beef"
+      ]
+    },
+    {
+      "id": "dish_1562007817",
+      "true_kcal": 444.1,
+      "true_mass_g": 391.0,
+      "kcal": 329.0,
+      "mass_g": 400.0,
+      "foods": 4,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1251,
+      "tokens_in": 542,
+      "tokens_out": 50,
+      "seen": [
+        "grilled chicken breast",
+        "fried pork pieces",
+        "Brussels sprouts",
+        "Caesar salad with lettuce and dressing"
+      ],
+      "matched": [
+        "chicken_breast",
+        "pork_chop",
+        "brussels_sprouts",
+        "iceberg_lettuce"
+      ]
+    },
+    {
+      "id": "dish_1559244417",
+      "true_kcal": 72.8,
+      "true_mass_g": 59.0,
+      "kcal": 222.0,
+      "mass_g": 50.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1022,
+      "tokens_in": 542,
+      "tokens_out": 15,
+      "seen": [
+        "mixed green salad"
+      ],
+      "matched": [
+        "pesto"
+      ]
+    },
+    {
+      "id": "dish_1562169762",
+      "true_kcal": 262.3,
+      "true_mass_g": 210.0,
+      "kcal": 196.0,
+      "mass_g": 160.0,
+      "foods": 2,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1093,
+      "tokens_in": 542,
+      "tokens_out": 29,
+      "seen": [
+        "scrambled eggs",
+        "escargot (snails)"
+      ],
+      "matched": [
+        "eggs",
+        "grey_shrimps"
+      ]
+    },
+    {
+      "id": "dish_1560455158",
+      "true_kcal": 69.1,
+      "true_mass_g": 55.0,
+      "kcal": 6.0,
+      "mass_g": 40.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 994,
+      "tokens_in": 542,
+      "tokens_out": 16,
+      "seen": [
+        "arugula salad"
+      ],
+      "matched": [
+        "iceberg_lettuce"
+      ]
+    },
+    {
+      "id": "dish_1566416299",
+      "true_kcal": 45.0,
+      "true_mass_g": 86.0,
+      "kcal": 12.0,
+      "mass_g": 50.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 851,
+      "tokens_in": 542,
+      "tokens_out": 14,
+      "seen": [
+        "green beans"
+      ],
+      "matched": [
+        "green_beans"
+      ]
+    },
+    {
+      "id": "dish_1558457530",
+      "true_kcal": 16.0,
+      "true_mass_g": 64.0,
+      "kcal": 12.0,
+      "mass_g": 50.0,
+      "foods": 1,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1027,
+      "tokens_in": 542,
+      "tokens_out": 14,
+      "seen": [
+        "cauliflower"
+      ],
+      "matched": [
+        "cauliflower"
+      ]
+    },
+    {
+      "id": "dish_1560787781",
+      "true_kcal": 108.6,
+      "true_mass_g": 97.0,
+      "kcal": 40.0,
+      "mass_g": 65.0,
+      "foods": 4,
+      "unknown": 1,
+      "error": null,
+      "duration_ms": 1175,
+      "tokens_in": 542,
+      "tokens_out": 44,
+      "seen": [
+        "bacon",
+        "blackberries",
+        "raspberries",
+        "roasted sweet potatoes"
+      ],
+      "matched": [
+        null,
+        "blackberries",
+        "raspberries",
+        "sweet_potato"
+      ]
+    },
+    {
+      "id": "dish_1565811335",
+      "true_kcal": 121.5,
+      "true_mass_g": 219.0,
+      "kcal": 360.0,
+      "mass_g": 195.0,
+      "foods": 3,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1210,
+      "tokens_in": 542,
+      "tokens_out": 39,
+      "seen": [
+        "bok choy",
+        "cooked buckwheat",
+        "diced yellow bell pepper"
+      ],
+      "matched": [
+        "chinese_cabbage",
+        "wholewheat_couscous",
+        "red_pepper"
+      ]
+    },
+    {
+      "id": "dish_1563823390",
+      "true_kcal": 670.2,
+      "true_mass_g": 372.0,
+      "kcal": 618.0,
+      "mass_g": 450.0,
+      "foods": 8,
+      "unknown": 0,
+      "error": null,
+      "duration_ms": 1426,
+      "tokens_in": 542,
+      "tokens_out": 83,
+      "seen": [
+        "grilled chicken",
+        "green beans",
+        "brown rice",
+        "grilled beef strips",
+        "roasted potatoes",
+        "broccoli",
+        "cauliflower",
+        "roasted red pepper"
+      ],
+      "matched": [
+        "chicken_breast",
+        "green_beans",
+        "brown_rice",
+        "minced_beef",
+        "potatoes",
+        "broccoli",
+        "cauliflower",
+        "red_pepper"
+      ]
+    }
+  ]
+}

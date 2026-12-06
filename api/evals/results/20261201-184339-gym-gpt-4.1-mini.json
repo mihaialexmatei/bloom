@@ -1,0 +1,323 @@
+{
+  "test_set": "gym_sentences_v1.yaml",
+  "parser": "model",
+  "model": "gpt-4.1-mini",
+  "git_commit": "65ed5f99e199d734b961350176ea7929de00abe1",
+  "started_at": "2026-12-01T18:43:39.460404Z",
+  "summary": {
+    "cases": 20,
+    "exercises": 22,
+    "accuracy": {
+      "exercise": 1.0,
+      "sets": 1.0,
+      "reps": 1.0,
+      "kg": 1.0,
+      "rating": 1.0
+    },
+    "all_fields": 1.0,
+    "sport_ok": 1.0,
+    "errors": 0
+  },
+  "cases": [
+    {
+      "text": "bench 3x8 at 40, easy",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "squat 5x5 at 60 kg",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "deadlift 3x5 at 80, hard",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "pull-ups 3x8, good",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "push-ups 4x15",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "OHP 3x10 at 25, too much",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "lat pulldown 3x12 at 45 and seated row 3x12 at 40",
+      "fields": {
+        "exercise": 2,
+        "sets": 2,
+        "reps": 2,
+        "kg": 2,
+        "rating": 2
+      },
+      "checked": 2,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "leg press 4x10 at 120, easy and leg curl 3x12 at 35, good",
+      "fields": {
+        "exercise": 2,
+        "sets": 2,
+        "reps": 2,
+        "kg": 2,
+        "rating": 2
+      },
+      "checked": 2,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "RDL 3x8 at 50",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "hip thrust 3x10 at 70, makkelijk",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "bankdrukken 3x8 op 40, zwaar",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "squatten 4x6 op 70 kg, goed",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "optrekken 3x5, te zwaar",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "30 min fietsen, bankdrukken 3x8 op 40, zwaar",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "run 5 km, then squat 3x8 at 50",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "landmine twist 3x12 at 10",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "bicep curls 3x12 at 12.5 and tricep pushdown 3x15 at 20, easy",
+      "fields": {
+        "exercise": 2,
+        "sets": 2,
+        "reps": 2,
+        "kg": 2,
+        "rating": 2
+      },
+      "checked": 2,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "lateral raises 4x15 at 6",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "did bench today, felt hard",
+      "fields": {
+        "exercise": 1,
+        "sets": 1,
+        "reps": 1,
+        "kg": 1,
+        "rating": 1
+      },
+      "checked": 1,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    },
+    {
+      "text": "gym, an hour",
+      "fields": {
+        "exercise": 0,
+        "sets": 0,
+        "reps": 0,
+        "kg": 0,
+        "rating": 0
+      },
+      "checked": 0,
+      "missing": 0,
+      "extra": 0,
+      "sport_ok": true,
+      "error": null
+    }
+  ]
+}

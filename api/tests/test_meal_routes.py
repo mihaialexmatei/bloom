@@ -126,7 +126,7 @@ def match_detail(database_url: str, trace_id: str) -> Any:
 
 def test_unknown_food_gets_suggestions_by_meaning(database_url: str, jwks_url: str) -> None:
     with client(database_url, jwks_url, food_matcher=OliveOilMatcher()) as c:
-        body = c.post("/meals/parse", json={"text": "pesto"}, headers=auth()).json()
+        body = c.post("/meals/parse", json={"text": "tiramisu"}, headers=auth()).json()
     item = body["card"]["items"][0]
     assert item["catalog_id"] is None
     assert item["suggestions"][0]["catalog_id"] == "olive_oil"
@@ -135,7 +135,7 @@ def test_unknown_food_gets_suggestions_by_meaning(database_url: str, jwks_url: s
 
 def test_suggestions_fall_back_to_spelling(database_url: str, jwks_url: str) -> None:
     with client(database_url, jwks_url, food_matcher=BrokenMatcher()) as c:
-        response = c.post("/meals/parse", json={"text": "pesto"}, headers=auth())
+        response = c.post("/meals/parse", json={"text": "tiramisu"}, headers=auth())
     assert response.status_code == 200
     body = response.json()
     assert body["card"]["items"][0]["suggestions"]

@@ -24,7 +24,7 @@ VECTORS = {
     "Leek / Prei": [1.0, 0.0, 0.0],
     "Olive oil / Olijfolie": [0.0, 1.0, 0.0],
     "White rice / Witte rijst": [0.0, 0.0, 1.0],
-    "pesto": [0.1, 0.95, 0.05],
+    "tiramisu": [0.1, 0.95, 0.05],
 }
 
 
@@ -42,7 +42,7 @@ class FakeEmbed:
 
 def test_embedding_matcher_ranks_by_meaning() -> None:
     matcher = EmbeddingMatcher(FakeEmbed(), CATALOG, "m")
-    [ranked] = asyncio.run(matcher.rank(["pesto"]))
+    [ranked] = asyncio.run(matcher.rank(["tiramisu"]))
     assert ranked[0].catalog_id == "olive_oil"
     assert ranked[0].score > 0.9
     assert len(ranked) == 3
@@ -53,8 +53,8 @@ def test_catalog_is_embedded_once() -> None:
     matcher = EmbeddingMatcher(embed, CATALOG, "m")
 
     async def go() -> None:
-        await matcher.rank(["pesto"])
-        await matcher.rank(["pesto"])
+        await matcher.rank(["tiramisu"])
+        await matcher.rank(["tiramisu"])
 
     asyncio.run(go())
     catalog_texts = [text for call in embed.calls for text in call if " / " in text]
@@ -65,9 +65,9 @@ def test_failed_embedding_is_not_cached() -> None:
     embed = FakeEmbed(fail=True)
     matcher = EmbeddingMatcher(embed, CATALOG, "m")
     with pytest.raises(ModelError):
-        asyncio.run(matcher.rank(["pesto"]))
+        asyncio.run(matcher.rank(["tiramisu"]))
     embed.fail = False
-    [ranked] = asyncio.run(matcher.rank(["pesto"]))
+    [ranked] = asyncio.run(matcher.rank(["tiramisu"]))
     assert ranked[0].catalog_id == "olive_oil"
 
 
@@ -80,19 +80,19 @@ def test_rank_or_spell_falls_back() -> None:
 
 
 def test_threshold_per_model() -> None:
-    assert EmbeddingMatcher(FakeEmbed(), CATALOG, "text-embedding-3-small").threshold == 0.5
+    assert EmbeddingMatcher(FakeEmbed(), CATALOG, "text-embedding-3-small").threshold == 0.4
     assert EmbeddingMatcher(FakeEmbed(), CATALOG, "other").threshold == DEFAULT_THRESHOLD
 
 
 def test_qwen3_embedding_queries_get_the_instruction_but_catalog_texts_do_not() -> None:
     embed = FakeEmbed()
     matcher = EmbeddingMatcher(embed, CATALOG, "qwen3-embedding:0.6b")
-    asyncio.run(matcher.rank(["pesto"]))
+    asyncio.run(matcher.rank(["tiramisu"]))
     sent = [text for call in embed.calls for text in call]
     assert "Leek / Prei" in sent
-    [query] = [text for text in sent if "pesto" in text]
+    [query] = [text for text in sent if "tiramisu" in text]
     assert query.startswith("Instruct: Given a food name")
-    assert query.endswith("\nQuery: pesto")
+    assert query.endswith("\nQuery: tiramisu")
 
 
 SYNONYMS = load_synonyms(list(ALL.values()))
@@ -189,9 +189,9 @@ class FakeMatcher:
 def test_match_names_mixes_synonyms_and_meaning() -> None:
     matcher = FakeMatcher()
     ranks, kinds, used = asyncio.run(
-        match_names(matcher, CATALOG, SYNONYMS, ["spaghetti", "pesto", "Rice"])
+        match_names(matcher, CATALOG, SYNONYMS, ["spaghetti", "tiramisu", "Rice"])
     )
-    assert matcher.calls == [["pesto"]]
+    assert matcher.calls == [["tiramisu"]]
     assert kinds == ["synonym", "meaning", "synonym"]
     assert ranks[0] == [Match("pasta", 1.0)]
     assert ranks[1] == [Match("olive_oil", 0.9)]

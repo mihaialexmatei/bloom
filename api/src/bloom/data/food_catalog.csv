@@ -155,3 +155,14 @@ chocolate_spread,Chocolate hazelnut spread,Chocopasta (hazelnoot),rest_group,red
 instant_noodles,Instant noodles,Instantnoedels,rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,461,10.2,64.6,17.2,3.6,1.8,17,1,75,,gluten,pantry,NEVO 2025 code 5397
 soft_drink,Cola-type soft drink (with sugar),Frisdrank cola (met suiker),rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,41,0,10.4,0,0,0,5,0,330,vegetarian;vegan,,pantry,NEVO 2025 code 395
 beer,Pilsner beer,Pils (bier),rest_group,red,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,44,0.4,3,0,0.3,0,3,0,250,vegetarian;vegan,gluten,pantry,NEVO 2025 code 390
+chocolate_sprinkles,Chocolate sprinkles,Hagelslag (chocolade),rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,449,5.7,69.3,15.3,5.2,6.5,70,0,15,vegetarian,milk;soy,pantry,NEVO 2025 code 1311
+custard_vla,"Custard dessert (vla, full fat)","Vla (vanille, vol)",rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,86,2.3,12.8,2.8,0.4,0,89,0,150,vegetarian,milk,fresh,NEVO 2025 code 282
+ontbijtkoek,Dutch spiced breakfast cake,Ontbijtkoek,rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,308,3,69.5,1.2,3.6,0.7,17,0,25,vegetarian,gluten,pantry,NEVO 2025 code 240
+croissant,Croissant,Croissant,rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,403,9.6,42.2,21.2,2.5,0.7,24,0,60,vegetarian,gluten;milk;eggs,fresh,NEVO 2025 code 2818
+pancake,Pancake (homemade),Pannenkoek,grains_potatoes,grey,3,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,206,8.3,29.2,5.8,1.6,0.8,106,0,150,vegetarian,gluten;milk;eggs,fresh,NEVO 2025 code 467
+fried_battered_fish,Battered fried white fish,Kibbeling / lekkerbekje,rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,supermarket;market,2,210,19,8.2,11.2,0.2,0.7,101,0,150,,fish;gluten,fresh,NEVO 2025 code 818
+smoked_sausage,Smoked sausage (cooked),Rookworst,meat,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,304,14.1,2.6,26.3,0.5,1.3,22,25,100,,,fresh,NEVO 2025 code 324
+frikandel,Frikandel (deep-fried),Frikandel,meat,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,251,13.8,6.7,18.4,1.8,2.1,108,1,70,,,frozen,NEVO 2025 code 322
+bitterbal,Bitterballen (deep-fried),Bitterballen,rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,362,9.9,20.7,26.2,1.7,1.1,14,0,60,,gluten;milk,frozen,NEVO 2025 code 5560
+sushi,Sushi (salmon and cucumber),Sushi (zalm en komkommer),grains_potatoes,grey,3,1;2;3;4;5;6;7;8;9;10;11;12,supermarket,3,133,5.5,22.8,1.8,1.2,1,18,2,200,,fish,fresh,NEVO 2025 code 5360
+burrito,Burrito with minced meat,Burrito met gehakt,grains_potatoes,grey,4,1;2;3;4;5;6;7;8;9;10;11;12,supermarket,2,205,9.4,12.5,12.5,1.6,0.9,100,12,250,,gluten;milk,fresh,NEVO 2025 code 5457
