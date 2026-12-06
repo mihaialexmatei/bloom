@@ -23,10 +23,13 @@ from bloom.errors import BloomError, FilteredError, ModelError
 from bloom.extract import normalize
 from bloom.guard import (
     DECLINE,
-    FILTERED_REPLY,
     NOT_A_DOCTOR,
+    RESTRICTIVE_REPLY,
     SEE_A_DOCTOR,
+    SELF_HARM_CATEGORY,
+    SELF_HARM_REPLY,
     URGENT_REPLY,
+    filtered_reply,
     has_supplement_dose,
     is_mild_symptom,
     match_rule,
@@ -45,6 +48,38 @@ TYPOGRAPHY = re.compile(r"\\|</?sub>|(?:^|(?<=\s))-\s")
 REFERENCE = re.compile(r"(?<![\d\s])\s*\\?\[\d+(?:\s*[,\-–]\s*\d+)*\\?\](?!\w)")
 TAG = re.compile(r"<(/?)(document|question|context)", re.IGNORECASE)
 HISTORY_CHARS = 400
+ENGLISH_NUMBERS = (
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+    "fifteen sixteen seventeen eighteen nineteen"
+).split()
+DUTCH_NUMBERS = (
+    "nul één twee drie vier vijf zes zeven acht negen tien elf twaalf dertien veertien vijftien "
+    "zestien zeventien achttien negentien"
+).split()
+ENGLISH_TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+DUTCH_TENS = "twintig dertig veertig vijftig zestig zeventig tachtig negentig".split()
+DUTCH_ONES = ["een", *DUTCH_NUMBERS[2:10]]
+AMBIGUOUS_WORDS = {"one", "één", "ten", "acht", "elf"}
+NUMBER_WORDS: dict[str, float] = {
+    word: value
+    for word, value in {
+        **{word: value for value, word in enumerate(ENGLISH_NUMBERS)},
+        **{word: value for value, word in enumerate(DUTCH_NUMBERS)},
+        **{word: 20 + 10 * index for index, word in enumerate(ENGLISH_TENS)},
+        **{word: 20 + 10 * index for index, word in enumerate(DUTCH_TENS)},
+    }.items()
+    if word not in AMBIGUOUS_WORDS
+}
+COMPOUND = re.compile(
+    rf"\b({'|'.join(ENGLISH_TENS)})[-\s]({'|'.join(ENGLISH_NUMBERS[1:10])})\b", re.IGNORECASE
+)
+DUTCH_COMPOUND = re.compile(
+    rf"\b({'|'.join(DUTCH_ONES)})[eë]n({'|'.join(DUTCH_TENS)})\b", re.IGNORECASE
+)
+NUMBER_WORD = re.compile(
+    rf"\b({'|'.join(sorted(NUMBER_WORDS, key=len, reverse=True))})\b", re.IGNORECASE
+)
+
 
 StepName = Literal[
     "guard", "context", "plan", "route", "search", "select", "answer", "check", "reply"
@@ -69,7 +104,7 @@ Reason = Literal[
 ]
 
 
-Concern = Literal["none", "mild", "urgent"]
+Concern = Literal["none", "mild", "restrictive", "urgent", "self_harm"]
 Phase = Literal["period", "follicular", "ovulation", "luteal"]
 PHASES: dict[Phase, str] = {
     "period": "on their period",
@@ -191,10 +226,11 @@ async def ask(
     user = f"{context_prompt(context)}<question>\n{defuse(question)}\n</question>"
     try:
         plan, usage = await call_model(llm, settings, "plan", prompts.PLAN, user, Plan)
-    except FilteredError:
+    except FilteredError as error:
         summary = "The model's content filter refused the question, so Bloom stopped here."
-        steps.append(step("guard", summary, {"rule": "model_content_filter"}, started))
-        return finish(steps, "guarded", FILTERED_REPLY, [])
+        refusal: dict[str, Any] = {"rule": "model_content_filter", "category": error.category}
+        steps.append(step("guard", summary, refusal, started))
+        return finish(steps, "guarded", filtered_reply(error.category), [])
     queries = [query for query in plan.sub_questions if query.strip()][:MAX_SUB_QUESTIONS]
     queries = queries or [plan.restated_question]
     detail: dict[str, Any] = {
@@ -206,11 +242,9 @@ async def ask(
     steps.append(step("plan", summary, detail, started, usage))
 
     # 3. Second guard: a red flag the rules missed.
-    if plan.concern == "urgent":
-        started = time.perf_counter()
-        summary = "The plan step saw a symptom that needs a doctor, so Bloom stopped here."
-        steps.append(step("guard", summary, {"rule": "red_flag_model"}, started))
-        return finish(steps, "guarded", URGENT_REPLY, [])
+    stopped = _second_guard(plan, steps)
+    if stopped is not None:
+        return stopped
     mild = plan.concern == "mild" or is_mild_symptom(question)
 
     # 4. Route: only a health question goes on to the sources.
@@ -249,9 +283,12 @@ async def ask(
     if documents:
         started = time.perf_counter()
         user = documents_prompt(question, documents, context, plan.restated_question)
-        selection, usage = await call_model(
-            llm, settings, "select", prompts.SELECT, user, Selection
-        )
+        try:
+            selection, usage = await call_model(
+                llm, settings, "select", prompts.SELECT, user, Selection
+            )
+        except FilteredError as error:
+            return filtered(steps, "select", error.category, started)
         verdicts = verdicts_for(documents, selection)
         detail = {
             "verdicts": [
@@ -288,33 +325,13 @@ async def ask(
     selected = {
         label: documents[label] for label in verdicts if verdicts[label].decision != "reject"
     }
-    user = documents_prompt(question, selected, context, plan.restated_question)
-    supported: list[tuple[DraftClaim, Candidate]] = []
-    failures: list[str] = []
-    for attempt in (1, 2):
-        started = time.perf_counter()
-        if failures:
-            retry = prompts.RETRY.format(failures="\n".join(f"- {f}" for f in failures))
-            user = f"{user}\n\n{retry}"
-        draft, usage = await call_model(llm, settings, "answer", prompts.ANSWER, user, Draft)
-        detail = {"attempt": attempt, "claims": [claim.model_dump() for claim in draft.claims]}
-        summary = f"Wrote {len(draft.claims)} claims, each with a quote (attempt {attempt})."
-        steps.append(step("answer", summary, detail, started, usage))
-
-        started = time.perf_counter()
-        supported, failures = check_claims(draft.claims, selected)
-        detail = {
-            "checkpoint": "quotes",
-            "attempt": attempt,
-            "passed": not failures,
-            "failures": failures,
-        }
-        summary = (
-            f"{len(supported)} of {len(draft.claims)} claims match their source word for word."
-        )
-        steps.append(step("check", summary, detail, started))
-        if not failures:
-            break
+    usable = {label: documents[label] for label in verdicts if verdicts[label].decision == "use"}
+    context_only = frozenset(selected) - frozenset(usable)
+    user = documents_prompt(question, selected, context, plan.restated_question, context_only)
+    drafted = await _draft_and_check(llm, settings, steps, user, usable)
+    if isinstance(drafted, list):
+        return drafted
+    supported, failures, layout = drafted
 
     # 9. Output guard, and at least one claim has to rest on a built-in source.
     claims = [
@@ -331,10 +348,77 @@ async def ask(
         text = "Not enough evidence. I could not back the answer with an exact quote from one of "
         text += "Bloom's built-in sources."
         return finish(steps, "not_enough_evidence", text, [], notes)
-    layout: Layout = draft.layout if len(claims) > 1 else "sentences"
+    layout = layout if len(claims) > 1 else "sentences"
     lines = [f"{claim.text} [{number}]" for number, claim in enumerate(claims, 1)]
     text = "\n".join(f"- {line}" for line in lines) if layout == "list" else " ".join(lines)
     return finish(steps, "answered", text, claims, notes, layout)
+
+
+def _second_guard(plan: Plan, steps: Steps) -> list[Step] | None:
+    started = time.perf_counter()
+    rule = match_rule(plan.restated_question)
+    if rule is not None:
+        summary = f"The restated question matched the safety rule {rule.id}, so Bloom stopped here."
+        steps.append(step("guard", summary, {"rule": rule.id}, started))
+        return finish(steps, "guarded", rule.reply, [])
+    if plan.concern == "self_harm":
+        summary = "The plan step saw signs of distress or self-harm, so Bloom stopped here."
+        steps.append(step("guard", summary, {"rule": "self_harm_model"}, started))
+        return finish(steps, "guarded", SELF_HARM_REPLY, [])
+    if plan.concern == "urgent":
+        summary = "The plan step saw a symptom that needs a doctor, so Bloom stopped here."
+        steps.append(step("guard", summary, {"rule": "red_flag_model"}, started))
+        return finish(steps, "guarded", URGENT_REPLY, [])
+    if plan.concern == "restrictive":
+        summary = "The plan step saw restrictive eating, so Bloom stopped here."
+        steps.append(step("guard", summary, {"rule": "restrictive_eating_model"}, started))
+        return finish(steps, "guarded", RESTRICTIVE_REPLY, [])
+    return None
+
+
+async def _draft_and_check(
+    llm: AsyncOpenAI,
+    settings: Settings,
+    steps: Steps,
+    user: str,
+    usable: dict[str, Candidate],
+) -> tuple[list[tuple[DraftClaim, Candidate]], list[str], Layout] | list[Step]:
+    supported: list[tuple[DraftClaim, Candidate]] = []
+    failures: list[str] = []
+    layout: Layout = "sentences"
+    attempt_failures: list[str] = []
+    for attempt in (1, 2):
+        started = time.perf_counter()
+        if attempt_failures:
+            retry = prompts.RETRY.format(failures="\n".join(f"- {f}" for f in attempt_failures))
+            user = f"{user}\n\n{retry}"
+        try:
+            draft, usage = await call_model(llm, settings, "answer", prompts.ANSWER, user, Draft)
+        except FilteredError as error:
+            return filtered(steps, "answer", error.category, started)
+        detail: dict[str, Any] = {
+            "attempt": attempt,
+            "claims": [claim.model_dump() for claim in draft.claims],
+        }
+        summary = f"Wrote {len(draft.claims)} claims, each with a quote (attempt {attempt})."
+        steps.append(step("answer", summary, detail, started, usage))
+
+        started = time.perf_counter()
+        attempt_supported, attempt_failures = check_claims(draft.claims, usable)
+        detail = {
+            "checkpoint": "quotes",
+            "attempt": attempt,
+            "passed": not attempt_failures,
+            "failures": attempt_failures,
+        }
+        summary = f"{len(attempt_supported)} of {len(draft.claims)} claims match their source "
+        summary += "word for word."
+        steps.append(step("check", summary, detail, started))
+        if len(attempt_supported) >= len(supported):
+            supported, failures, layout = attempt_supported, attempt_failures, draft.layout
+        if not attempt_failures:
+            break
+    return supported, failures, layout
 
 
 async def call_model[T: BaseModel](
@@ -426,8 +510,7 @@ async def _parse_call[T: BaseModel](
     parsed = response.choices[0].message.parsed
     if parsed is None:
         raise ModelError(f"{name}: no structured output")
-    # Postgres cannot store the NUL character a model sometimes writes.
-    parsed = schema.model_validate_json(parsed.model_dump_json().replace("\\u0000", ""))
+    parsed = schema.model_validate(without_nul(parsed.model_dump()))
     return parsed, usage_of(model, response.usage)
 
 
@@ -436,10 +519,12 @@ def model_errors(name: str) -> Iterator[None]:
     try:
         yield
     except ContentFilterFinishReasonError as error:
-        raise FilteredError(f"{name}: content filter") from error
+        category = fired_category(choice_filter_results(error))
+        raise FilteredError(f"{name}: content filter", category) from error
     except BadRequestError as error:
         if error.code == "content_filter":
-            raise FilteredError(f"{name}: content filter") from error
+            category = fired_category(prompt_filter_results(error))
+            raise FilteredError(f"{name}: content filter", category) from error
         raise ModelError(f"{name}: {type(error).__name__}") from error
     except (OpenAIError, ValidationError) as error:
         raise ModelError(f"{name}: {type(error).__name__}") from error
@@ -456,6 +541,41 @@ def usage_of(model: str, usage: CompletionUsage | None) -> Usage:
     )
 
 
+def prompt_filter_results(error: BadRequestError) -> Any:
+    body = error.body if isinstance(error.body, dict) else {}
+    inner = body.get("innererror")
+    return inner.get("content_filter_result") if isinstance(inner, dict) else None
+
+
+def choice_filter_results(error: ContentFilterFinishReasonError) -> Any:
+    if error.completion is None or not error.completion.choices:
+        return None
+    return (error.completion.choices[0].model_extra or {}).get("content_filter_results")
+
+
+def fired_category(results: Any) -> str | None:
+    if not isinstance(results, dict):
+        return None
+    fired = [
+        str(name)
+        for name, result in results.items()
+        if isinstance(result, dict) and result.get("filtered") is True
+    ]
+    if SELF_HARM_CATEGORY in fired:
+        return SELF_HARM_CATEGORY
+    return fired[0] if fired else None
+
+
+def without_nul(value: Any) -> Any:
+    if isinstance(value, str):
+        return value.replace("\x00", "")
+    if isinstance(value, list):
+        return [without_nul(item) for item in value]
+    if isinstance(value, dict):
+        return {key: without_nul(item) for key, item in value.items()}
+    return value
+
+
 def step(
     name: StepName,
     summary: str,
@@ -465,6 +585,15 @@ def step(
 ) -> Step:
     duration_ms = round((time.perf_counter() - started) * 1000)
     return Step(name=name, summary=summary, detail=detail, duration_ms=duration_ms, usage=usage)
+
+
+def filtered(
+    steps: list[Step], at: Literal["select", "answer"], category: str | None, started: float
+) -> list[Step]:
+    summary = f"The model's content filter refused at the {at} step, so Bloom stopped here."
+    detail = {"rule": "model_content_filter", "at": at, "category": category}
+    steps.append(step("guard", summary, detail, started))
+    return finish(steps, "guarded", filtered_reply(category), [])
 
 
 def finish(
@@ -559,17 +688,21 @@ def documents_prompt(
     documents: dict[str, Candidate],
     context: Context | None = None,
     restated: str = "",
+    background: frozenset[str] = frozenset(),
 ) -> str:
     understood = f"\nUnderstood as: {defuse(restated)}" if restated else ""
     parts = [
         f"{context_prompt(context or Context())}<question>\n{defuse(question)}\n</question>"
         f"{understood}"
     ]
-    parts += [document_block(label, doc) for label, doc in documents.items()]
+    parts += [
+        document_block(label, doc, background=label in background)
+        for label, doc in documents.items()
+    ]
     return "\n\n".join(parts)
 
 
-def document_block(label: str, doc: Candidate) -> str:
+def document_block(label: str, doc: Candidate, background: bool = False) -> str:
     values = {
         "id": label,
         "tier": doc.tier,
@@ -577,7 +710,7 @@ def document_block(label: str, doc: Candidate) -> str:
         "title": doc.title,
         "population": ", ".join(doc.population),
         "section": doc.heading,
-    }
+    } | ({"role": "background"} if background else {})
     attributes = " ".join(
         f'{name}="{html.escape(str(value), quote=True)}"' for name, value in values.items()
     )
@@ -636,9 +769,20 @@ def comparable(text: str) -> str:
 
 
 def numbers(text: str) -> set[float]:
+    text = written_numbers(text)
     # A comma before three digits separates thousands (1,000); any other comma is a decimal.
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text).replace(",", ".")
     return {float(number) for number in re.findall(r"\d+(?:\.\d+)?", text)}
+
+
+def written_numbers(text: str) -> str:
+    text = COMPOUND.sub(
+        lambda m: f"{NUMBER_WORDS[m[1].lower()] + ENGLISH_NUMBERS.index(m[2].lower()):g}", text
+    )
+    text = DUTCH_COMPOUND.sub(
+        lambda m: f"{DUTCH_ONES.index(m[1].lower()) + 1 + NUMBER_WORDS[m[2].lower()]:g}", text
+    )
+    return NUMBER_WORD.sub(lambda m: f"{NUMBER_WORDS[m[0].lower()]:g}", text)
 
 
 def cited(claim: DraftClaim, candidate: Candidate) -> Claim:

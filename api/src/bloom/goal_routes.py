@@ -491,18 +491,27 @@ async def update_goal(
             spec.title = body.title
         status = body.status or goal["status"]
         current = min(goal["current_step"], len(steps) - 1)
-        await conn.execute(
-            "update goal set title = %s, spec = %s, steps = %s, status = %s, current_step = %s,"
-            " updated_at = now() where id = %s",
-            (
-                spec.title,
-                Jsonb(spec.model_dump(mode="json")),
-                Jsonb([s.model_dump(mode="json") for s in steps]),
-                status,
-                current,
-                goal_id,
-            ),
-        )
+        async with conn.transaction():
+            if status == "active" and goal["status"] != "active":
+                cur = await conn.execute(
+                    "select count(*) from goal where user_id = %s and status = 'active'",
+                    (user.id,),
+                )
+                active = await cur.fetchone()
+                if active is not None and active[0] >= MAX_ACTIVE_GOALS:
+                    raise HTTPException(409, f"at most {MAX_ACTIVE_GOALS} goals at once")
+            await conn.execute(
+                "update goal set title = %s, spec = %s, steps = %s, status = %s, current_step = %s,"
+                " updated_at = now() where id = %s",
+                (
+                    spec.title,
+                    Jsonb(spec.model_dump(mode="json")),
+                    Jsonb([s.model_dump(mode="json") for s in steps]),
+                    status,
+                    current,
+                    goal_id,
+                ),
+            )
     return GoalOut(
         id=goal_id,
         kind=spec.kind,

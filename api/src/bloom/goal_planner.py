@@ -21,7 +21,15 @@ from bloom.coach import Context, Usage, call_model, context_prompt, defuse, docu
 from bloom.exercise_match import OWN_PREFIX, match_exercise, own_key
 from bloom.food_catalog import FoodItem
 from bloom.goal_models import GoalKind, GoalSpec, GoalStep, Measure, MeasureName
-from bloom.goal_rules import FIRST_DAYS_MAX, check_ladder, first_cap, table_ladder, unit_word
+from bloom.goal_rules import (
+    EXTREME_GOAL_REPLY,
+    FIRST_DAYS_MAX,
+    check_ladder,
+    first_cap,
+    table_ladder,
+    target_reasons,
+    unit_word,
+)
 from bloom.guard import match_goal_rule
 from bloom.llm import cost_eur, embed
 from bloom.meal_trace import LogStep, LogStepName
@@ -205,6 +213,17 @@ class FakeGoalPlanner:
             return Draft("needs_measure", trace=[guard, step])
         spec, ladder = read
         trace = [guard, timed("read", f"Read a {spec.kind} goal.", read_detail(spec), started)]
+        ceiling_issues = target_reasons(spec)
+        if ceiling_issues:
+            started = time.perf_counter()
+            ceiling_step = timed(
+                "guard",
+                "Target exceeded Bloom's safe goal ceiling.",
+                {"rule": "goal_ceiling", "reasons": ceiling_issues},
+                started,
+            )
+            trace.append(ceiling_step)
+            return Draft("guarded", reply=EXTREME_GOAL_REPLY, trace=trace)
         started = time.perf_counter()
         level = await current(spec.measure)
         steps = ladder or table_ladder(spec, level)
@@ -470,6 +489,17 @@ class LlmGoalPlanner:
             )
             return Draft("needs_measure", trace=trace)
         trace.append(timed("read", f"Read a {spec.kind} goal.", read_detail(spec), started, usage))
+        ceiling_issues = target_reasons(spec)
+        if ceiling_issues:
+            started = time.perf_counter()
+            ceiling_step = timed(
+                "guard",
+                "Target exceeded Bloom's safe goal ceiling.",
+                {"rule": "goal_ceiling", "reasons": ceiling_issues},
+                started,
+            )
+            trace.append(ceiling_step)
+            return Draft("guarded", reply=EXTREME_GOAL_REPLY, trace=trace)
 
         started = time.perf_counter()
         queries = queries_for(spec)

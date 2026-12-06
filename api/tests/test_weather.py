@@ -99,3 +99,9 @@ def test_weather_service_down_is_unavailable() -> None:
     with client(Source(fail=True)) as c:
         response = c.get("/weather/kortrijk")
     assert response.status_code == 503
+
+
+def test_weather_service_down_is_logged(caplog: pytest.LogCaptureFixture) -> None:
+    with caplog.at_level("WARNING"), client(Source(fail=True)) as c:
+        c.get("/weather/kortrijk")
+    assert "weather fetch failed: ConnectError" in caplog.text

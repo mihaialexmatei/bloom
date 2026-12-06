@@ -22,6 +22,7 @@ def test_ready_when_database_is_up(database_url: str) -> None:
         response = c.get("/ready")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+    assert response.headers["X-Bloom-Knowledge-Chunks"] == "0"
 
 
 def test_ready_reports_unavailable_database() -> None:

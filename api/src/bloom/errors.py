@@ -19,4 +19,6 @@ class ModelError(BloomError):
 
 
 class FilteredError(ModelError):
-    """The model provider's content filter refused the question or its own answer."""
+    def __init__(self, message: str, category: str | None = None) -> None:
+        super().__init__(message)
+        self.category = category

@@ -53,7 +53,7 @@ def test_vectors_of_the_wrong_size_are_refused() -> None:
         embed_with(768, ["iron"])
 
 
-@pytest.mark.parametrize("provider", ["ollama", "azure"])
-def test_a_failed_model_call_is_retried_once(provider: str) -> None:
+@pytest.mark.parametrize(("provider", "retries"), [("ollama", 1), ("azure", 3)])
+def test_a_failed_model_call_retries_bounded(provider: str, retries: int) -> None:
     settings = Settings(llm_provider=provider, llm_base_url="https://llm.test")
-    assert make_client(settings).max_retries == 1
+    assert make_client(settings).max_retries == retries

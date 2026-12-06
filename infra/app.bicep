@@ -78,6 +78,8 @@ var settings = [
   { name: 'BLOOM_GOAL_PLANNER', value: 'model' }
   { name: 'BLOOM_REVIEW_AGENT', value: 'model' }
   { name: 'BLOOM_BARCODE_LOOKUP', value: 'off' }
+  { name: 'BLOOM_FOOD_MATCHER', value: 'meaning' }
+  { name: 'BLOOM_EXERCISE_MATCHER', value: 'meaning' }
   { name: 'BLOOM_VISION_MODEL', value: chatModel }
   {
     name: 'BLOOM_DATABASE_URL'

@@ -264,6 +264,22 @@ def test_archive_and_rename(database_url: str, jwks_url: str) -> None:
         assert listed(c, headers) == []
 
 
+def test_unarchiving_respects_the_five_goal_limit(database_url: str, jwks_url: str) -> None:
+    headers = auth()
+    with client(database_url, jwks_url) as c:
+        archived = save_goal(c, headers)
+        assert (
+            c.put(
+                f"/goals/{archived['id']}", json={"status": "archived"}, headers=headers
+            ).status_code
+            == 200
+        )
+        for _ in range(5):
+            save_goal(c, headers)
+        reopen = c.put(f"/goals/{archived['id']}", json={"status": "active"}, headers=headers)
+        assert reopen.status_code == 409
+
+
 def test_a_future_week_judges_nothing(database_url: str, jwks_url: str) -> None:
     headers = auth()
     with client(database_url, jwks_url) as c:

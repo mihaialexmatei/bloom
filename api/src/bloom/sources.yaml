@@ -98,6 +98,14 @@ sources:
     tier: 2
     population: [adults]
 
+  - id: healthdirect-abdominal-pain
+    title: Abdominal pain
+    publisher: Healthdirect Australia (Australian Government)
+    url: https://www.healthdirect.gov.au/abdominal-pain
+    kind: html
+    tier: 2
+    population: [adults]
+
   - id: nhs-headaches
     title: Headaches
     publisher: National Health Service (NHS, UK)
