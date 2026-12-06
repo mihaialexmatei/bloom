@@ -8,6 +8,7 @@ const AUDIT = [
     says: "Coach answers 'with a quote and a source link'. Nothing shows how the answer was reached.",
     why: "Dieter De Preester, 7 Oct: 'we want to see how the agent reasons. The reasoning should be part of the output.' You promised a chain of thought with verified sources as checkpoints.",
     fix: "Make the answer a structured trace: ① Plan → ② Search → ③ Select → ④ Answer, with code checkpoints A (selection policy) and B (quotes verbatim). Show it as a 'How I got this' panel and store it per answer for evaluation. Use explicit steps in the output schema, not hidden model chain of thought.",
+    done: "done", outcome: "Built: every answer shows 'How I got this' with the guard, context, plan, route, search, select, both checkpoints and the answer, and the same steps are stored as a trace (D06). Logs, rules, goal drafts and cards have their own traces too.",
   },
   {
     sev: "high", area: "Teacher feedback", flow: "policy",
@@ -15,6 +16,7 @@ const AUDIT = [
     says: "Six built-in source packs that can be switched on or off. Nothing on what happens when they disagree or which one wins.",
     why: "'How did the system pick its sources?' is the follow-up the teacher will ask. Different bodies do publish different reference values (EFSA vs NIH on iron for women, for example), so conflicts will happen in the demo.",
     fix: "Write a source selection policy: tiers (T1 EU/BE official … T4 user-added), population tags, version and supersession, and showing conflicts instead of hiding them. Add tier and population metadata at ingestion. Rejected candidates appear in the trace with a reason code.",
+    done: "partly", outcome: "Built: tiers 1–3 and population tags on every source in sources.yaml, the select step's reason codes (off_topic, wrong_population, superseded, lower_tier_conflict, unverified_user_source) and checkpoint A. Not built yet: switching sources on or off (F25) and user-added sources (T4).",
   },
   {
     sev: "high", area: "Scope vs time", flow: null,
@@ -22,6 +24,7 @@ const AUDIT = [
     says: "MVP = F1–F19 + F25, F27, F29. Phases 'are our proposal'. The work split is to be decided 'in the first week'.",
     why: "As of 22 Oct the practice defense is 17 Nov (20% of the project grade) and the prototype plus report are due 6 Dec. Everything at once means nothing demo-able on 17 Nov.",
     fix: "Build a thin vertical slice first: UC6 with the full trace, onboarding plus one proactive card type (weekly food ideas) with its 'Why am I seeing this?', and UC3 chat logging. Show those plus the first evaluation numbers on 17 Nov. Then UC2, UC4, UC5, UC7, the MCP add-on (UC8) and UC9. See the 'Plan (draft)' tab.",
+    done: "done", outcome: "The thin slice (chat with trace, the first proactive cards, chat logging) was shown on 17 Nov. All nine use cases have working code by 2 Dec; the weekly review's model agent is in PR #57.",
   },
   {
     sev: "high", area: "Consistency", flow: "uc9",
@@ -29,6 +32,7 @@ const AUDIT = [
     says: "Section 4 says 'The MVP covers all eight use cases', but there are nine. UC9 has a full user story, while F28 is marked Stretch. The pitch deck gives the cycle a whole slide.",
     why: "A grader reading the deck expects cycle features in the demo. A mismatch between the deck and the requirements is an easy question to lose points on.",
     fix: "Decide explicitly. Either make UC9 MVP-lite (phase from dates + the progression-rule branch + phase in the RAG query, which are all cheap code paths) or move it out of the headline slides. Fix the 'eight' to 'nine'.",
+    done: "done", outcome: "UC9 was built MVP-lite: cycle tracking on the phone, the phase in the chat's context, rule R in the progression rule and the phase as a review tool. Not built yet: phase bands on charts and the per-user comparison after a few cycles.",
   },
   {
     sev: "high", area: "RAG quality", flow: "uc6",
@@ -36,6 +40,7 @@ const AUDIT = [
     says: "'Guideline search is a pgvector similarity query.'",
     why: "Guideline answers depend on exact numbers and names ('150–300 minutes', 'mg/day', 'luteal'). Lab 04 ex 11 shows vector search misses these and hybrid search wins.",
     fix: "Hybrid search in the same Postgres: pgvector cosine plus tsvector full-text, fused with RRF, then reranked to the top 5 (Lab 04 ex 08, ex 11). It is still one database and one query. Compare vector-only and hybrid with RAGAS as an evaluation row.",
+    done: "partly", outcome: "Built: hybrid search in one SQL query (pgvector plus Postgres full-text, fused with RRF, top 10). Not built yet: a reranker and a vector-only vs hybrid comparison row.",
   },
   {
     sev: "med", area: "Evaluation", flow: "uc6",
@@ -43,6 +48,7 @@ const AUDIT = [
     says: "RAG test: 'right source retrieved, answer faithful, link present' on 30 questions.",
     why: "If reasoning is the headline, it needs its own numbers. 'Faithful' also needs a defined metric.",
     fix: "Add metrics: selection accuracy (expected source marked USE), rejection-reason accuracy, checkpoint B pass rate (quotes verbatim), and RAGAS faithfulness, context precision and context recall (Lab 04 ex 12). Spot-check judge scores by hand, since a small judge is a weak judge.",
+    done: "partly", outcome: "The chat evaluation scores the route, how the reply ends, whether a fair source was found and cited, and quote retries (30 questions on Azure). Not built yet: RAGAS faithfulness and context precision and recall.",
   },
   {
     sev: "med", area: "Cost", flow: null,
@@ -50,6 +56,7 @@ const AUDIT = [
     says: "Guideline question $0.0044 (one call). Evaluation of '500 photos plus text tests, three times' about €3.",
     why: "Plan, select and answer are three to four calls, so a question costs about 3× more (roughly $0.012). 500 photos × 3 prompt variants × 3 runs ≈ 4,500 vision calls × $0.0045 ≈ $20, not €3.",
     fix: "Update the cost table. It is still well within the €80 credit, but it is exactly the kind of number a grader checks. Run the photo evaluation on 100 photos first, then decide whether the full 500 is worth it.",
+    done: "done", outcome: "Measured, not estimated: ≈ €0.0034 per chat question and ≈ €0.25 for all evaluation runs on 1 Dec. The photo set is 100 Nutrition5k dishes, split into tune and test.",
   },
   {
     sev: "low", area: "Risk", flow: "uc8",
@@ -57,6 +64,7 @@ const AUDIT = [
     says: "'MCP over Streamable HTTP, with OAuth sign-in through Entra External ID.'",
     why: "MCP clients expect an OAuth flow, often with dynamic client registration, and Entra may not support every part of it. This is the most likely thing to eat a week.",
     fix: "MCP is now an add-on, so this no longer blocks the core. Spike it after the practice defense. Fallback: a pre-registered client, or a personal API token for the Claude custom connector or ChatGPT developer mode.",
+    done: "done", outcome: "Avoided: MCP uses personal tokens with a daily cap instead of OAuth (D22).",
   },
   {
     sev: "med", area: "Risk", flow: null,
@@ -64,6 +72,7 @@ const AUDIT = [
     says: "'The first setup step is deploying GPT-4.1 mini and text-embedding-3-small'. The fallback is Phi-4.",
     why: "If it isn't done yet, everything else waits on it. Model availability and retirement dates also shift per region.",
     fix: "Confirm this week which deployments actually succeed in the subscription's allowed regions. Record the exact model versions in the repository. Note: LiteLLM per-user budgets are mainly a proxy feature, so with the SDK you may need your own budget table (cost per call from LiteLLM).",
+    done: "done", outcome: "gpt-4.1-mini and text-embedding-3-small deploy as EU Data Zone in Poland Central, with versions pinned in main.bicepparam. LiteLLM wasn't used; the daily caps are our own table (D07, D23).",
   },
   {
     sev: "med", area: "Safety", flow: "safety",
@@ -71,6 +80,7 @@ const AUDIT = [
     says: "'Guardrail prompt + classifier step'. F26 lets users add their own URL or PDF.",
     why: "Lab 03 ex 4 shows layered guards (rules before the model, judge after, contract checks). Lab 04 ex 14 shows that a document in the index can carry instructions. MCP tool results are the same risk.",
     fix: "Use rules first (no model), then the classifier, then output contract checks. Wrap retrieved chunks as data, flag suspicious text at ingestion, and never let a T4 user source be the only support for a claim.",
+    done: "partly", outcome: "Built: rules before the model, the plan step's concern as a second guard, the model's content filter answered with a help line, output checks for doses, and retrieved passages wrapped and defused as data. No classifier step and no user sources yet. The safety set catches 16 of 20 red flags with the local model (2 Dec); an Azure run is still to do.",
   },
   {
     sev: "med", area: "Data pipeline", flow: "ingest",
@@ -78,6 +88,7 @@ const AUDIT = [
     says: "'Playwright + trafilatura', keeping 'each page's URL and section'.",
     why: "WHO 2020 and the EFSA reference values are mainly PDFs. A PDF citation needs page numbers to be checkable, and the selection policy needs tier, population and version per chunk.",
     fix: "Add a PDF parsing path that keeps page numbers. Tag about 20 key documents by hand with tier, population and version. Optionally add a contextual prefix per chunk (Lab 04 ex 07 extra).",
+    done: "done", outcome: "Built: HTML through trafilatura and PDF through pypdf with page numbers, tier and population per source, a bot-check refusal and dated snapshots with a content hash. No contextual prefix per chunk.",
   },
   {
     sev: "med", area: "UX gaps", flow: "loop",
@@ -85,6 +96,7 @@ const AUDIT = [
     says: "Nine separate use cases. F29 (low-energy swap) is MVP with no flow. 'Confirm before saving' is impossible in an MCP host.",
     why: "The pitch is 'one calm place', but without a Today screen the flows don't connect.",
     fix: "New flows: the daily loop with a Today screen that already holds Bloom's proactive ideas, onboarding, the low-energy swap and the safety gate. MCP writes return an undo handle. Each rule-based decision gets a 'Why?' button that shows the rule id, which is reasoning for code steps too.",
+    done: "partly", outcome: "Built: a Home screen with the room, today's idea and goals, the low-energy swap ('Not feeling it today' on a goal counts half a step; the swap card runs from the command line, its app button is not built yet), the safety gate and MCP undo ids. Not built yet: the chat onboarding and the 'Why?' button on every rule outside the gym and goals.",
   },
   {
     sev: "med", area: "Product", flow: "proactive",
@@ -92,6 +104,7 @@ const AUDIT = [
     says: "Nothing yet: proactive coaching is new in Alex's review notes (23 Oct).",
     why: "Notifications, streaks and reminders are the classic way health apps create guilt. Bloom's promise is the opposite, and graders will ask how a proactive coach stays calm.",
     fix: "Rules decide when (a versioned trigger table), a gentleness gate in code (opt-in, quiet hours, max 2 a day, cooldowns, 'not this kind'), a tone guard on every card, and a tone test set in the evaluation. Cards wait on Today; push is opt-in.",
+    done: "partly", outcome: "Built in the engine: rules decide when, a gentleness gate in code, a tone guard on every card, cards that fade after two days, and a trace per card (D09). Not built yet: showing the card on Home (no screen loads it since Home became the room) and push notifications.",
   },
   {
     sev: "med", area: "Data pipeline", flow: "foodcat",
@@ -99,6 +112,7 @@ const AUDIT = [
     says: "Meal logging uses vision and text; nothing describes where food suggestions, prices or recipes come from.",
     why: "A model will happily invent nutrition values and 'cheap' ingredients. Retailer data isn't available, and Alex confirmed it isn't needed.",
     fix: "A curated catalog of about 150 generic foods (store type, price tier, season, NOVA group, nutrients) as a CSV in git, validated in CI. Code filters candidates and computes nutrition; the model only writes the recipe text.",
+    done: "done", outcome: "Built: a curated, validated catalog of 156 foods (D10). Recipes on the Food tab are authored, not generated.",
   },
   {
     sev: "med", area: "Responsible AI", flow: "datamodel",
@@ -106,6 +120,7 @@ const AUDIT = [
     says: "'Health data under GDPR: encrypted, one-tap delete' (UC9 only).",
     why: "Under GDPR, health data (food logs and cycle data included) is special-category data. Responsible AI is graded in MLOps and is an easy defense question.",
     fix: "EU region, cycle tracking off by default, export and delete for everything, meal photos processed and dropped, logs carry ids and numbers only, the model sees summaries rather than raw logs. Recorded as decision D20.",
+    done: "partly", outcome: "Built: EU region, cycle data on the phone and off by default, photos never stored, ids and numbers in traces (D20). Not built yet: export and delete everything.",
   },
   {
     sev: "low", area: "Deliverables", flow: null,
@@ -113,6 +128,7 @@ const AUDIT = [
     says: "Section-heavy proposal.",
     why: "Brief: 'a concise, well-structured report of about three pages'.",
     fix: "Keep a running decisions log (decision, why, alternative, cost) while building. The report then condenses it: problem, data pipeline, design + motivation, evaluation.",
+    done: "open", outcome: "The report is due 6 Dec; the decisions log here is its raw material.",
   },
   {
     sev: "low", area: "Teamwork", flow: null,
@@ -120,6 +136,7 @@ const AUDIT = [
     says: "'Each own complete features end to end … decide the exact split in the first week.'",
     why: "Graders assess 'real collaboration' and expect both of you to defend everything.",
     fix: "Suggestion, to be agreed with Ada. Alex: ingestion, UC6 RAG + trace, UC8 MCP, deployment (MLOps overlap). Ada: UC2/UC3 logging + progression, UC4 vision + Nutrition5k evaluation, UC5 goals. Together: UC7, safety, the evaluation set. Swap-explain each other's parts before 17 Nov.",
+    done: "done", outcome: "Split by feature: each of us built complete features end to end, as the pull requests show. The weekly review was shared: Ada built the facts, checks, routes and card, Alex the model agent.",
   },
   {
     sev: "low", area: "Stretch", flow: null,
@@ -127,44 +144,45 @@ const AUDIT = [
     says: "'Fine-tuned GPT-4.1 nano … only if the subscription allows it.'",
     why: "Fine-tuning availability on student subscriptions is doubtful. The brief lists fine-tuning as optional among several techniques.",
     fix: "Keep it Stretch. Course coverage is already RAG + agent + MCP + vision. If there's time, evaluate nano vs mini on the 50 logging messages first; that comparison is the real result anyway.",
+    done: "partly", outcome: "Not built. The gym and goal evaluations compare the rule readers with the model instead (D21).",
   },
 ];
 
 const PLAN = [
   { when: "Week of 26 Oct", what: "Decisions + spikes", items: [
-    "Decide: GitHub account, UC9 MVP or not, source tiers, the 3 MVP trigger types, work split (with Ada)",
-    "Spike: model deployments + versions in the allowed EU region on the student subscription",
-    "Spike: GitHub Actions OIDC login + Bicep what-if on an empty resource group",
-    "Spike: can the student account create an Entra External ID tenant? (fallback: Static Web Apps auth)",
-    "Repository, Docker Compose, Postgres + pgvector, trace schema v1",
+    ["Decide: GitHub account, UC9 MVP or not, source tiers, the 3 MVP trigger types, work split (with Ada)", "done", "UC9 MVP-lite; triggers low_energy_swap, weekly_food_ideas, seasonal_switch"],
+    ["Spike: model deployments + versions in the allowed EU region on the student subscription", "done", "Poland Central, EU Data Zone"],
+    ["Spike: GitHub Actions OIDC login + Bicep what-if on an empty resource group", "done"],
+    ["Spike: can the student account create an Entra External ID tenant? (fallback: Static Web Apps auth)", "changed", "Howest sign-in instead (D13)"],
+    ["Repository, Docker Compose, Postgres + pgvector, trace schema v1", "done"],
   ]},
   { when: "Week of 2 Nov", what: "Knowledge base + reasoning core", items: [
-    "Ingest about 20 key documents (HTML + PDF, tiers, population tags)",
-    "Food catalog v1 (≈ 150 foods) + validation in CI",
-    "UC6 pipeline: plan → hybrid search → select → answer → checkpoints, trace writer",
-    "First Bicep deploy of the API through CI (release manifest + /version)",
+    ["Ingest about 20 key documents (HTML + PDF, tiers, population tags)", "done", "74 documents"],
+    ["Food catalog v1 (≈ 150 foods) + validation in CI", "done", "156 foods, version 4"],
+    ["UC6 pipeline: plan → hybrid search → select → answer → checkpoints, trace writer", "done"],
+    ["First Bicep deploy of the API through CI (release manifest + /version)", "done", "release row holds commit and digest"],
   ]},
   { when: "Week of 9 Nov", what: "Demo slice + first numbers", items: [
-    "'How I got this' panel in the web app",
-    "Onboarding + proactive engine v1: weekly food ideas card with 'Why am I seeing this?'",
-    "UC3 chat logging + confirm card",
-    "RAG test set v1 (30 questions) and tone set v1, first evaluation run (cost approved first)",
+    ["'How I got this' panel in the web app", "done"],
+    ["Onboarding + proactive engine v1: weekly food ideas card with 'Why am I seeing this?'", "changed", "engine built, card not on Home yet; Settings instead of an onboarding chat"],
+    ["UC3 chat logging + confirm card", "done"],
+    ["RAG test set v1 (30 questions) and tone set v1, first evaluation run (cost approved first)", "done"],
   ]},
   { when: "17 Nov", what: "Practice defense (5 + 5 min)", items: [
-    "Demo: an iron question with the trace, a conflict shown, a proactive card explaining itself, a red flag that gets a fixed reply",
-    "Show the architecture, the decisions log and the first evaluation table; take questions on the theory",
-    "Rehearse on the deployed slice the day before: seeded profiles, a manual trigger run, warm API",
+    ["Demo: an iron question with the trace, a conflict shown, a proactive card explaining itself, a red flag that gets a fixed reply", "done"],
+    ["Show the architecture, the decisions log and the first evaluation table; take questions on the theory", "done"],
+    ["Rehearse on the deployed slice the day before: seeded profiles, a manual trigger run, warm API", "done"],
   ]},
   { when: "18–29 Nov", what: "Remaining MVP + add-on", items: [
-    "UC2 gym log + progression rule, low-energy swap, seasonal_switch trigger",
-    "UC4 meal photo + 100-photo Nutrition5k run, UC5 goals, UC7 weekly agent, safety gate + 20 safety prompts",
-    "MCP add-on (UC8) with setup docs; UC9 if decided MVP-lite",
-    "Cozy theme pass: time of day, season, region, calm motion",
+    ["UC2 gym log + progression rule, low-energy swap, seasonal_switch trigger", "done"],
+    ["UC4 meal photo + 100-photo Nutrition5k run, UC5 goals, UC7 weekly agent, safety gate + 20 safety prompts", "done", "UC7's model agent in PR #57"],
+    ["MCP add-on (UC8) with setup docs; UC9 if decided MVP-lite", "done", "personal tokens instead of OAuth (D22)"],
+    ["Cozy theme pass: time of day, season, region, calm motion", "done"],
   ]},
   { when: "30 Nov – 6 Dec", what: "Freeze, evaluate, write", items: [
-    "Full evaluation runs through the quality gate (budget-checked), reproducible scripts",
-    "Two full demo rehearsals on the deployed release: seeded profiles, triggers run with a chosen 'now', Postgres started and the API warmed beforehand, a recorded trace as backup",
-    "Report of about 3 pages from the decisions log; demo script; final release",
-    "Submit 6 Dec 23:59",
+    ["Full evaluation runs through the quality gate (budget-checked), reproducible scripts", "changed", "Azure runs on 1 Dec, results in git; no automatic gate"],
+    ["Two full demo rehearsals on the deployed release: seeded profiles, triggers run with a chosen 'now', Postgres started and the API warmed beforehand, a recorded trace as backup", "todo"],
+    ["Report of about 3 pages from the decisions log; demo script; final release", "todo"],
+    ["Submit 6 Dec 23:59", "todo"],
   ]},
 ];

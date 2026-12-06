@@ -6,7 +6,6 @@ does every step cite a guideline? Each run is saved in evals/results/ with the r
 """
 
 import argparse
-import asyncio
 import json
 import sys
 from collections import Counter
@@ -18,7 +17,7 @@ import yaml
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel
 
-from bloom import prompts
+from bloom import aio, prompts
 from bloom.db import connect_kwargs
 from bloom.errors import ModelError
 from bloom.exercise_catalog import load_exercises
@@ -58,11 +57,17 @@ class CaseScore(BaseModel):
     text: str
     outcome: str
     guard_ok: bool
+    # What the planner read, so a miss shows where the goal went instead of only that it missed.
+    kind: str | None = None
+    measure: str | None = None
+    target: str | None = None
     kind_ok: bool | None = None
     measure_ok: bool | None = None
     first_draft_ok: bool | None = None
     cited: float | None = None
     ladder_source: str | None = None
+    # What this goal's model calls cost: reading, searching and drafting (0 without a model).
+    cost_eur: float = 0.0
     error: str | None = None
 
 
@@ -77,6 +82,8 @@ class Summary(BaseModel):
     cited: float | None
     ladder_sources: dict[str, int]
     errors: int
+    # What the whole run cost, from the token counts the model reported.
+    cost_eur: float
 
 
 class Run(BaseModel):
@@ -106,6 +113,10 @@ def score_case(case: Case, draft: Draft) -> CaseScore:
     if case.guarded:
         return score
     spec = draft.spec
+    if spec is not None:
+        score.kind = spec.kind
+        score.measure = spec.measure.name
+        score.target = target_of(spec.measure)
     score.kind_ok = spec is not None and spec.kind == case.kind
     score.measure_ok = (
         spec is not None
@@ -141,6 +152,7 @@ def summarise(scores: Sequence[CaseScore]) -> Summary:
         cited=round(sum(cited) / len(cited), 3) if cited else None,
         ladder_sources=dict(Counter(s.ladder_source for s in goals if s.ladder_source)),
         errors=sum(s.error is not None for s in scores),
+        cost_eur=round(sum(s.cost_eur for s in scores), 6),
     )
 
 
@@ -157,7 +169,8 @@ async def run(planner: GoalPlanner, cases: Sequence[Case]) -> list[CaseScore]:
             failed = score_case(case, Draft("needs_measure"))
             scores.append(failed.model_copy(update={"error": str(error)}))
             continue
-        scores.append(score_case(case, draft))
+        cost = round(sum(step.usage.cost_eur for step in draft.trace if step.usage), 6)
+        scores.append(score_case(case, draft).model_copy(update={"cost_eur": cost}))
     return scores
 
 
@@ -205,16 +218,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
     started_at = datetime.now(UTC)
     if args.planner == "model":
-        # Async psycopg needs the selector loop on Windows.
-        loop = asyncio.SelectorEventLoop if sys.platform == "win32" else None
-        scores = asyncio.run(run_with_model(settings, cases), loop_factory=loop)
+        scores = aio.run(run_with_model(settings, cases))
         model = settings.chat_model
     else:
         catalog = load_exercises()
         planner = FakeGoalPlanner(
             load_sports(), load_aliases(catalog), food_groups_of(load_catalog())
         )
-        scores = asyncio.run(run(planner, cases))
+        scores = aio.run(run(planner, cases))
         model = "fake"
     summary = summarise(scores)
     result = Run(
@@ -230,7 +241,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(json.dumps(summary.model_dump(), indent=2))
     for score in scores:
         if not score.guard_ok or score.kind_ok is False or score.measure_ok is False or score.error:
-            print(f"  miss {score.text}: {score.outcome}", end="")
+            read = f" as {score.kind} / {score.measure} / {score.target}" if score.kind else ""
+            print(f"  miss {score.text}: {score.outcome}{read}", end="")
             print(f" ({score.error})" if score.error else "")
     RESULTS.mkdir(parents=True, exist_ok=True)
     name = f"{started_at:%Y%m%d-%H%M%S}-goals-{model.replace(':', '_').replace('/', '_')}.json"

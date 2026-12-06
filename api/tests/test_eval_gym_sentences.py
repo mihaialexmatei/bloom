@@ -1,6 +1,21 @@
-from bloom.eval_gym_sentences import Case, Expected, load_cases, score_case
+import asyncio
+from collections.abc import Sequence
+
+from bloom.coach import Usage
+from bloom.eval_gym_sentences import (
+    Case,
+    CaseScore,
+    Expected,
+    load_cases,
+    run,
+    score_case,
+    summarise,
+)
 from bloom.exercise_catalog import load_exercises
-from bloom.sport_card import CardExercise, CardSet, SportCard
+from bloom.exercise_match import load_aliases
+from bloom.sport_card import CardExercise, CardSet, ParsedSession, SportCard
+from bloom.sport_catalog import Sport, load_sports
+from bloom.sport_parser import ParseResult
 
 
 def exercise(
@@ -64,3 +79,38 @@ def test_a_missing_exercise_gets_no_fields() -> None:
     score = score_case(case, SportCard(title="t", activities=[], exercises=[]))
     assert score.fields == {"exercise": 0, "sets": 0, "reps": 0, "kg": 0, "rating": 0}
     assert (score.checked, score.missing, score.sport_ok) == (1, 1, True)
+
+
+class PricedParser:
+    """Answers an empty session and reports a fixed model cost per sentence."""
+
+    def __init__(self, cost: float | None) -> None:
+        self.cost = cost
+
+    async def parse(self, text: str, sports: Sequence[Sport]) -> ParseResult:
+        usage = (
+            None
+            if self.cost is None
+            else Usage(model="m", tokens_in=100, tokens_out=20, cost_eur=self.cost)
+        )
+        return ParseResult(session=ParsedSession(activities=[]), usage=usage, duration_ms=1)
+
+
+def priced_run(cost: float | None) -> list[CaseScore]:
+    catalog = load_exercises()
+    cases = load_cases()[:3]
+    sports = {sport.id: sport for sport in load_sports()}
+    exercises = {e.id: e for e in catalog}
+    return asyncio.run(run(PricedParser(cost), cases, sports, exercises, load_aliases(catalog)))
+
+
+def test_run_keeps_the_model_cost_per_case_and_in_total() -> None:
+    scores = priced_run(0.000125)
+    assert [score.cost_eur for score in scores] == [0.000125] * 3
+    assert summarise(scores).cost_eur == 0.000375
+
+
+def test_a_parser_without_a_model_costs_nothing() -> None:
+    scores = priced_run(None)
+    assert all(score.cost_eur == 0 for score in scores)
+    assert summarise(scores).cost_eur == 0

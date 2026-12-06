@@ -24,8 +24,13 @@ function phaseEnds(length) {
   return [5, ovulation - 1, ovulation + 1, length];
 }
 
+function calendarDay(when) {
+  const date = new Date(when);
+  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS;
+}
+
 export function cycleToday({ start, length }, now = Date.now()) {
-  const since = Math.floor((now - new Date(`${start}T00:00`).getTime()) / DAY_MS);
+  const since = calendarDay(now) - calendarDay(`${start}T00:00`);
   if (!Number.isFinite(since) || since < 0) return null;
   const day = (since % length) + 1;
   const phase = phaseEnds(length).findIndex((end) => day <= end);
@@ -37,6 +42,27 @@ export function currentPhase() {
   const saved = read();
   const now = saved.on && saved.start ? cycleToday({ start: saved.start, length: saved.length || 28 }) : null;
   return now ? PHASE_KEYS[now.phase] : null;
+}
+
+// The days before the next period that count as a dip, like the period itself.
+export const DIP_DAYS_BEFORE = 3;
+
+// Whether a dip in strength is expected on a workout's day, for the gym rule R: true on period
+// days and the last days of the cycle, false on other days, null when tracking is off or the day
+// is unknown. The dates stay on this device; only this yes/no goes with a workout.
+export function dipOn(when = new Date(), saved = read()) {
+  if (!saved.on || !saved.start) return null;
+  const length = saved.length || 28;
+  const now = cycleToday({ start: saved.start, length }, new Date(when).getTime());
+  if (!now) return null;
+  return now.phase === 0 || now.day > length - DIP_DAYS_BEFORE;
+}
+
+// What a workout sends: the dip only matters (rule R) when an exercise felt hard or too much,
+// so on any other workout nothing about the cycle leaves the phone.
+export function dipForWorkout(exercises, when = new Date(), saved = read()) {
+  const hard = exercises.some(exercise => exercise.rating === 'hard' || exercise.rating === 'too_much');
+  return hard ? dipOn(when, saved) : null;
 }
 
 function ring({ day, length }) {

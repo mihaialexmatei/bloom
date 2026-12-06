@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bloom Flows</title>
+<title>Bloom Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <style>
@@ -60,10 +60,13 @@ aside.detail h4{margin:0 0 2px;font-size:16px}
 .field.open{background:#FFF8E1;border-left:3px solid var(--ext);padding:8px 10px;border-radius:4px}
 .field.course{background:var(--accent-soft);border-left:3px solid var(--accent);padding:8px 10px;border-radius:4px}
 .field.cost{background:#EEF3FB;border-left:3px solid var(--user);padding:8px 10px;border-radius:4px}
+.field.was{background:#FBEFF4;border-left:3px solid var(--pink);padding:8px 10px;border-radius:4px}
+.field.built{background:var(--accent-soft);border-left:3px solid var(--accent);padding:8px 10px;border-radius:4px}
 ol.notes{padding-left:20px;margin:8px 0;font-size:14px}
 ol.notes li{margin-bottom:8px}
 .st{font-size:11px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:4px}
-.st.decided{background:var(--accent);color:#fff}.st.proposed{background:#fff;border:1px solid var(--accent);color:var(--accent)}.st.open{background:#FFF8E1;border:1px solid var(--ext);color:var(--ext)}
+.st.built,.st.done{background:var(--accent);color:#fff}.st.changed,.st.partly{background:#fff;border:1px solid var(--pink);color:var(--pink)}.st.notbuilt,.st.open,.st.todo{background:#FFF8E1;border:1px solid var(--ext);color:var(--ext)}.st.dropped{background:#F1F3F4;border:1px solid var(--code);color:var(--code)}
+.tl li .st{margin-right:6px;font-size:10px;padding:1px 6px}
 .card p.dec{margin:8px 0 0;font-weight:500}
 .crs{display:block;margin-top:6px;font-size:13px;color:var(--accent)}
 /* generic page views */
@@ -123,14 +126,14 @@ pre.json{background:#1F2A1F;color:#E3F1E7;padding:14px;border-radius:10px;overfl
 <body>
 <header>
   <h1>Bloom</h1>
-  <span class="sub">User flows &amp; architecture · working draft · 23 Oct 2026</span>
+  <span class="sub">User flows &amp; architecture · as built · 2 Dec 2026</span>
   <nav class="tabs" id="tabs">
     <button data-view="flows" class="on">User flows</button>
     <button data-view="archv">Architecture</button>
     <button data-view="decisions">Decisions &amp; cost</button>
-    <button data-view="trace">Reasoning trace (mock)</button>
+    <button data-view="trace">Reasoning trace</button>
     <button data-view="audit">Audit</button>
-    <button data-view="plan">Plan (draft)</button>
+    <button data-view="plan">Plan vs built</button>
   </nav>
 </header>
 
@@ -157,7 +160,7 @@ pre.json{background:#1F2A1F;color:#E3F1E7;padding:14px;border-radius:10px;overfl
         <span><i class="sw" style="background:#E6F4EA;border-color:var(--data)"></i>data</span>
         <span><i class="sw" style="background:#FEF7E0;border-color:var(--ext)"></i>external</span>
         <span><i class="sw" style="background:#FAFAFA;border-color:#9AA0A6;border-style:dashed"></i>add-on</span>
-        <span><i class="sw" style="background:#fff;border-color:var(--pink);border-style:dashed"></i>new vs proposal</span>
+        <span><i class="sw" style="background:#fff;border-color:var(--pink);border-style:dashed"></i>not in the proposal</span>
         <span>⬡ decision</span>
       </div>
     </div>

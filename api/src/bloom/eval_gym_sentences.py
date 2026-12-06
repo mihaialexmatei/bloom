@@ -7,7 +7,6 @@ rating right? Each run is saved in evals/results/ with the release and model it 
 """
 
 import argparse
-import asyncio
 import json
 import sys
 from collections.abc import Mapping, Sequence
@@ -18,6 +17,7 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel
 
+from bloom import aio
 from bloom.errors import ModelError
 from bloom.exercise_catalog import Exercise, load_exercises
 from bloom.exercise_match import load_aliases
@@ -57,6 +57,8 @@ class CaseScore(BaseModel):
     missing: int
     extra: int
     sport_ok: bool
+    # What the model call for this sentence cost (0 without a model).
+    cost_eur: float = 0.0
     error: str | None = None
 
 
@@ -68,6 +70,8 @@ class Summary(BaseModel):
     all_fields: float
     sport_ok: float
     errors: int
+    # What the whole run cost, from the token counts the model reported.
+    cost_eur: float
 
 
 class Run(BaseModel):
@@ -137,6 +141,7 @@ def summarise(scores: Sequence[CaseScore]) -> Summary:
         all_fields=share(perfect, len(scores)),
         sport_ok=share(sum(s.sport_ok for s in scores), len(scores)),
         errors=sum(s.error is not None for s in scores),
+        cost_eur=round(sum(s.cost_eur for s in scores), 6),
     )
 
 
@@ -156,7 +161,8 @@ async def run(
             scores.append(score_case(case, empty).model_copy(update={"error": str(error)}))
             continue
         card = build_card(result.session, sports, "en", None, exercises, aliases)
-        scores.append(score_case(case, card))
+        cost = result.usage.cost_eur if result.usage else 0.0
+        scores.append(score_case(case, card).model_copy(update={"cost_eur": cost}))
     return scores
 
 
@@ -188,7 +194,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     model = settings.chat_model if kind == "model" else "fake"
     started_at = datetime.now(UTC)
-    scores = asyncio.run(run(parser, cases, sports, exercises, aliases))
+    scores = aio.run(run(parser, cases, sports, exercises, aliases))
     summary = summarise(scores)
     result = Run(
         test_set=TEST_SET.name,

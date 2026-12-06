@@ -91,8 +91,10 @@ records. `GET /gym?from=&to=` (at most 7 days), `PUT /gym/{id}` and `DELETE /gym
 wger's, CC BY-SA); `data/exercise_catalog/README.md` says how to rebuild both. Names match by name or
 alias only (`exercise_match.py`); anything else stays the user's own exercise (`own:<name>`). The rule
 is `progression.py` (ids P, R, N, E1, G1, H1, H2, T1; policy `progression-v1`), stored per save as a
-`rule` trace. The cycle rule R reads `cycle.expected_dip`, which returns None until cycle tracking
-exists. `/sport/parse` also reads gym exercises from the sentence (`sport-parse-v2`); without a model it
+`rule` trace. The cycle rule R reads `expected_dip` from the request: the web app works it out on the
+phone (`dipOn` in `web/cycle.js`: period days and the 3 days before the next one) and sends only that
+yes/no, and only when an exercise was rated hard or too much; it is null when cycle tracking is off.
+The server keeps it only when R fired. Test the date maths with `node --test "web/tests/*.test.mjs"`. `/sport/parse` also reads gym exercises from the sentence (`sport-parse-v2`); without a model it
 knows "name NxM [at kg]", effort words (moderate, ok, light, rustig…) and a known exercise name on its
 own. For a name the catalog doesn't know, the card offers the three closest exercises:
 `BLOOM_EXERCISE_MATCHER=meaning` ranks them with the embedding model (the catalog is embedded in the
@@ -165,7 +167,8 @@ cases that need the answer model, an Azure run needs `--yes-paid` and Alex's app
 
 On Windows, point tests at `BLOOM_DATABASE_URL=postgresql://bloom@127.0.0.1:5432/bloom`: `localhost` costs
 about 5 s per connection, which makes the test suite look stuck. Running uvicorn directly on Windows fails (async psycopg can't
-use Windows' default event loop), so on Windows run the API in Docker; the container reaches the key
+use Windows' default event loop; the ingest and eval commands start through `bloom.aio.run`, which picks the
+selector loop, so they work as written), so on Windows run the API in Docker; the container reaches the key
 server through `host.docker.internal`:
 
 ```powershell
@@ -178,7 +181,7 @@ docker compose up -d --build api                       # then open http://127.0.
 
 ## Run the web app
 
-`web/` is the app (Today, Ask, Food, Log). The API serves it under `/app/` and, for local work,
+`web/` is the app (Home, Chat, Log, Food, Cycle, Settings). The API serves it under `/app/` and, for local work,
 signs the browser in with a dev token:
 
 ```sh
@@ -189,8 +192,8 @@ uv run uvicorn bloom.main:app                # then open http://127.0.0.1:8000/a
 ```
 
 `/dev/token` and `/dev/jwks.json` exist only with `BLOOM_DEV_ROUTES` and only while the issuer is
-`bloom-dev`. Today cards need no model. Ask needs the chat and embedding models (Ollama locally,
-or Azure once the infrastructure is applied) and an ingested knowledge base.
+`bloom-dev`. The chat needs the chat and embedding models (Ollama locally, or
+Azure) and an ingested knowledge base.
 
 Howest sign-in: `infra/signin.sh` keeps the "Bloom sign-in" app registration in the Howest tenant
 (sign-in only, no secret) and prints the three `BLOOM_AUTH_*` settings for it. With those, the web

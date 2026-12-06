@@ -7,7 +7,6 @@ It needs the database with the ingested knowledge base. Runs are saved in evals/
 """
 
 import argparse
-import asyncio
 import json
 import sys
 from collections.abc import Sequence
@@ -20,6 +19,7 @@ from openai import AsyncOpenAI
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel
 
+from bloom import aio
 from bloom.coach import Outcome, Reply, Route, Step, ask
 from bloom.db import connect_kwargs
 from bloom.errors import BloomError
@@ -232,4 +232,4 @@ async def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(asyncio.run(main()))
+    sys.exit(aio.run(main()))

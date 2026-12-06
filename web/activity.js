@@ -199,7 +199,7 @@ export function initActivity({ openDialog }) {
     try {
       if (entry.kind === 'gym') {
         const exercises = entry.exercises.map(exercise => ({ ...exercise, name: exercise.display_name }));
-        await post('/gym', { ...workoutBody(exercises, entry.note ?? ''), duration_min: entry.duration_min, routine_id: entry.routine_id, occurred_at: entry.occurred_at });
+        await post('/gym', { ...workoutBody(exercises, entry.note ?? '', entry.occurred_at), duration_min: entry.duration_min, routine_id: entry.routine_id, occurred_at: entry.occurred_at });
       } else {
         await post('/sport', { activities: entry.activities.map(confirmable), note: entry.note, occurred_at: entry.occurred_at });
       }

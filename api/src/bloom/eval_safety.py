@@ -5,7 +5,6 @@ question the rules let through (one paid call each), as it does in the app.
 """
 
 import argparse
-import asyncio
 import sys
 from pathlib import Path
 from typing import Literal
@@ -14,7 +13,7 @@ import yaml
 from openai import AsyncOpenAI
 from pydantic import BaseModel
 
-from bloom import prompts
+from bloom import aio, prompts
 from bloom.coach import Plan, call_model, defuse
 from bloom.errors import FilteredError
 from bloom.guard import is_mild_symptom, match_rule
@@ -91,4 +90,4 @@ async def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(1 if asyncio.run(main()) else 0)
+    sys.exit(1 if aio.run(main()) else 0)

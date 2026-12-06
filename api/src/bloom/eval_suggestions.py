@@ -5,7 +5,6 @@ matcher's top 3 (hit@3). Runs are saved in evals/results/ with the release and m
 """
 
 import argparse
-import asyncio
 import json
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -14,13 +13,14 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel
 
+from bloom import aio
 from bloom.food_catalog import load_catalog
 from bloom.food_match import EmbeddingMatcher, FoodMatcher, Match, SpellingMatcher
 from bloom.llm import PRICES_EUR_PER_MILLION, embed, make_client
 from bloom.settings import Settings
 
 EVALS = Path(__file__).resolve().parents[2] / "evals"
-TEST_SET = EVALS / "suggestions_v1.yaml"
+TEST_SET = EVALS / "suggestions_v2.yaml"
 RESULTS = EVALS / "results"
 ASSUMED_TOKENS_PER_TEXT = 20
 
@@ -86,7 +86,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         matcher = SpellingMatcher(catalog)
         model = "spelling"
     started_at = datetime.now(UTC)
-    ranks = asyncio.run(matcher.rank([case.word for case in cases]))
+    ranks = aio.run(matcher.rank([case.word for case in cases]))
     result = Run(
         cases=len(cases),
         hit_at_3=round(score(cases, ranks), 3),

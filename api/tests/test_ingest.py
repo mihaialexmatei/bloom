@@ -144,6 +144,23 @@ def test_a_response_of_the_wrong_kind_is_refused(
     assert db.execute("select count(*) from document").fetchone() == (0,)
 
 
+def test_a_challenge_page_is_refused_and_the_stored_version_kept(
+    database_url: str, db: psycopg.Connection, tmp_path: Path
+) -> None:
+    # What PubMed Central sends instead of the article when it suspects a bot.
+    challenge = (
+        b"<html><head><title>Preparing to download ...</title></head><body><p>Checking your"
+        b" browser before accessing pmc.ncbi.nlm.nih.gov ... Click here if you are not"
+        b" automatically redirected after 5 seconds.</p></body></html>"
+    )
+    run(database_url, tmp_path, PAGE)
+    before = chunks(db)
+    with pytest.raises(IngestError, match="too little text"):
+        run(database_url, tmp_path, challenge)
+    assert chunks(db) == before
+    assert len(list((tmp_path / "test-iron").iterdir())) == 1
+
+
 def test_a_download_over_the_size_limit_is_refused(
     database_url: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
