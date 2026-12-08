@@ -1,5 +1,9 @@
 # food_catalog.csv: sources
 
+Version 5: 168 foods, updated 8 December 2026. Added beef steak (rump, raw, NEVO 1400), because
+a meal photo with a steak had no catalog food to match. Synonyms: steak, beef steak, grilled steak,
+rump steak, sirloin steak, biefstuk.
+
 Version 4: 167 foods, updated 1 December 2026. Added 11 everyday Dutch/Belgian foods and dishes
 that the food suggestions eval missed because the catalog had nothing close: hagelslag (1311), vla
 (282), ontbijtkoek (240), croissant (2818), pancake (467), kibbeling/lekkerbekje (818; NEVO has no

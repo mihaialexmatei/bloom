@@ -147,6 +147,7 @@ canned_salmon,Canned salmon (drained),Zalm uit blik (uitgelekt),fish,light_green
 grey_shrimps,Grey shrimps (peeled cooked),Grijze garnalen (gepeld gekookt),fish,light_green,3,1;2;3;4;5;6;7;8;9;10;11;12,supermarket;market,3,94,19.8,0.1,1.6,0,0.2,134,0,75,,crustaceans,fresh,NEVO 2025 code 348
 chicken_drumsticks,Chicken drumsticks (with skin),Kippenboutjes (met vel),meat,light_green,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,147,19.1,0,7.9,0,0.9,8,0,150,,,fresh,NEVO 2025 code 2090
 pork_chop,Pork loin chop,Varkenskotelet (haaskarbonade),meat,orange,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,156,23.2,0,7,0,0.5,10,0,125,,,fresh,NEVO 2025 code 1424
+beef_steak,Beef steak (rump),Biefstuk (rund),meat,orange,1,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,3,108,22.9,0,1.8,0,2.3,4,0,150,,,fresh,NEVO 2025 code 1400
 cooked_ham,Cooked ham (lean),Gekookte ham (mager),meat,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,2,134,18,2.5,5.7,0.1,0.7,8,25,30,,,fresh,NEVO 2025 code 784
 frozen_fries,Frozen oven fries (pre-fried),Diepvries frieten (voorgebakken),rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,146,2.3,24.4,3.8,2.5,0.5,9,17,200,vegetarian;vegan,,frozen,NEVO 2025 code 1456
 cookies,Biscuits / cookies (assorted),Koekjes (gemiddeld),rest_group,red,4,1;2;3;4;5;6;7;8;9;10;11;12,discounter;supermarket,1,475,5.7,65.2,20.7,2.6,1.3,41,0,20,vegetarian,gluten;milk;eggs,pantry,NEVO 2025 code 258

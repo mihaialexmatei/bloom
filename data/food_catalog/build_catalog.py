@@ -195,6 +195,7 @@ FOODS = [
     ("grey_shrimps", "Grey shrimps (peeled cooked)", "Grijze garnalen (gepeld gekookt)", "fish", "light_green", 3, "ALL", "supermarket;market", 3, 348, 75, "", "crustaceans", "fresh"),
     ("chicken_drumsticks", "Chicken drumsticks (with skin)", "Kippenboutjes (met vel)", "meat", "light_green", 1, "ALL", DS, 1, 2090, 150, "", "", "fresh"),
     ("pork_chop", "Pork loin chop", "Varkenskotelet (haaskarbonade)", "meat", "orange", 1, "ALL", DS, 2, 1424, 125, "", "", "fresh"),
+    ("beef_steak", "Beef steak (rump)", "Biefstuk (rund)", "meat", "orange", 1, "ALL", DS, 3, 1400, 150, "", "", "fresh"),
     ("cooked_ham", "Cooked ham (lean)", "Gekookte ham (mager)", "meat", "red", 4, "ALL", DS, 2, 784, 30, "", "", "fresh"),
     # --- treats and drinks (rest group) ---
     ("frozen_fries", "Frozen oven fries (pre-fried)", "Diepvries frieten (voorgebakken)", "rest_group", "red", 4, "ALL", DS, 1, 1456, 200, V, "", "frozen"),
